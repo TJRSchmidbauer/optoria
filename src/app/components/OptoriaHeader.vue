@@ -3,6 +3,7 @@
   <header class="optoria-header">
     <span class="optoria-logo" aria-hidden="true">ts<span>.</span></span>
     <strong>Optoria</strong>
+    <details class="optoria-about"><summary>{{ english ? 'About' : 'Info' }}</summary><div><p>{{ english ? 'Independent educational adaptation of Ray Optics Simulation.' : 'Eigenständige Weiterentwicklung von Ray Optics Simulation für den Unterricht.' }}</p><p>Ray Optics Simulation authors and contributors · Tobias Schmidbauer · Apache-2.0</p><p>DOI: 10.5281/zenodo.6386611</p><a href="../LICENSE" target="_blank" rel="noopener">{{ english ? 'License' : 'Lizenztext' }}</a></div></details>
     <div class="optoria-actions">
       <button type="button" :aria-pressed="expert" @click="toggleExpert">{{ expert ? labels.expert : labels.student }}</button>
       <button type="button" :aria-pressed="present" @click="togglePresent">{{ labels.presentation }}</button>
@@ -47,4 +48,13 @@ export default {
 .optoria-present #toolbar,.optoria-present #toolbar-mobile-collapse { visibility:hidden; pointer-events:none; }
 @media(prefers-color-scheme:dark) { .optoria-header,.optoria-actions button {background:var(--optoria-coal);color:var(--optoria-cream)} .optoria-actions button[aria-pressed="true"] {background:var(--optoria-apricot);color:var(--optoria-coal)} }
 @media(max-width:440px) { .optoria-header {flex-wrap:wrap;} .optoria-actions {gap:4px;} .optoria-actions button {font-size:12px;} }
+.optoria-about { position:relative;font-size:14px; }
+.optoria-about summary { cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 8px; }
+.optoria-about > div { position:absolute;top:100%;left:0;width:min(300px,80vw);padding:16px;background:var(--optoria-cream);color:var(--optoria-coal);border:1px solid #9c8b7e;border-radius:8px;z-index:50; }
+.optoria-about a { color:var(--optoria-link); }
+#toolbar,#toolbar-mobile { background:var(--optoria-cream) !important; color:var(--optoria-coal); }
+#toolbar .btn-primary,#toolbar-mobile .btn-primary { background:var(--optoria-cream);color:var(--optoria-coal);border-color:#b9a99a;box-shadow:none; }
+#toolbar .btn-primary.selected,#toolbar-mobile .btn-primary.selected,#toolbar .btn-check:checked + .btn,#toolbar-mobile .btn-check:checked + .btn { background:var(--optoria-apricot);color:var(--optoria-coal); }
+#toolbar .btn:focus-visible,#toolbar-mobile .btn:focus-visible {outline:3px solid var(--optoria-link);outline-offset:-3px;}
+@media(pointer:coarse) { #toolbar .btn,#toolbar-mobile .btn { min-height:44px;min-width:44px; } }
 </style>
