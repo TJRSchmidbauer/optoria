@@ -2,10 +2,11 @@
 <template>
   <section v-if="open" class="optoria-course" :lang="language" :aria-label="t.course">
     <div class="course-head"><strong>{{t.course}}</strong><button @click="$emit('close')">{{t.close}}</button></div>
+    <label>{{t.grade}}<select v-model.number="grade" :disabled="loading" @change="filterChanged"><option :value="0">{{t.all}}</option><option v-for="n in grades" :key="n" :value="n">{{n}}</option></select></label>
     <label>{{t.level}}<select v-model.number="level" :disabled="loading" @change="filterChanged"><option :value="0">{{t.all}}</option><option v-for="n in 3" :key="n" :value="n">{{t.levels[n-1]}}</option></select></label>
     <label>{{t.task}}<select v-model="id" :disabled="loading" @change="reset"><option v-for="item in filtered" :key="item.id" :value="item.id">{{item[language].title}}</option></select></label>
     <p class="course-progress">{{completed}} / {{tasks.length}} {{t.completed}}</p>
-    <h3>{{task.title}}</h3>
+    <h3>{{task.title}}</h3><p class="course-meta">{{t.grade}} {{selected.curriculum.grade}} · {{t.scopes[selected.curriculum.scope]}} · {{t.levels[selected.level-1]}}</p>
     <button @click="share">{{t.share}}</button><button @click="exportAnswers">{{t.export}}</button><p v-if="message" role="status">{{message}}</p>
     <label>{{t.predict}}<p>{{task.prediction}}</p><textarea v-model="prediction" rows="2" @input="persist"></textarea></label>
     <button class="course-primary" :disabled="!prediction.trim() || loading" @click="load">{{loading ? t.loading : t.experiment}}</button>
@@ -24,16 +25,16 @@
 import { tasks } from '../optoria/tasks.js'
 import { app } from '../services/app.js'
 const strings={
- de:{level:'Schwierigkeit',all:'Alle',levels:['Grundlagen','Mittel','Vertiefung'],completed:'bearbeitet',share:'Aufgabenlink kopieren',export:'Antworten exportieren',copied:'Link kopiert',copyError:'Kopieren nicht möglich',course:'Lernwerkstatt',close:'Schließen',task:'Aufgabe auswählen',predict:'1. Vermutung',experiment:'2. Versuch laden',loading:'Lädt …',observe:'3. Untersuchen',result:'Beobachtung und Erklärung',hint:'Tipp',solution:'Musterlösung vergleichen',compare:'Vergleiche deine Erklärung mit der Musterlösung. Dies ist keine automatische Bewertung.',draft:'Aufgabenentwurf · lokal gespeichert, sofern der Browser dies erlaubt.',confirm:'Der aktuelle Versuchsaufbau wird ersetzt. Fortfahren?',error:'Versuch konnte nicht geladen werden.'},
- en:{level:'Difficulty',all:'All',levels:['Foundation','Intermediate','Advanced'],completed:'completed',share:'Copy task link',export:'Export answers',copied:'Link copied',copyError:'Could not copy link',course:'Learning workshop',close:'Close',task:'Choose task',predict:'1. Prediction',experiment:'2. Load experiment',loading:'Loading …',observe:'3. Investigate',result:'Observation and explanation',hint:'Hint',solution:'Compare model answer',compare:'Compare your explanation with the model answer. This is not automated grading.',draft:'Draft task · saved locally if supported by your browser.',confirm:'The current scene will be replaced. Continue?',error:'Could not load experiment.'}
+ de:{grade:'Jahrgangsstufe',scopes:{core:'Kerninhalt',support:'Unterstützung',extension:'Vertiefung'},empty:'Keine passenden Aufgaben',level:'Schwierigkeit',all:'Alle',levels:['Grundlagen','Mittel','Vertiefung'],completed:'bearbeitet',share:'Aufgabenlink kopieren',export:'Antworten exportieren',copied:'Link kopiert',copyError:'Kopieren nicht möglich',course:'Lernwerkstatt',close:'Schließen',task:'Aufgabe auswählen',predict:'1. Vermutung',experiment:'2. Versuch laden',loading:'Lädt …',observe:'3. Untersuchen',result:'Beobachtung und Erklärung',hint:'Tipp',solution:'Musterlösung vergleichen',compare:'Vergleiche deine Erklärung mit der Musterlösung. Dies ist keine automatische Bewertung.',draft:'Aufgabenentwurf · lokal gespeichert, sofern der Browser dies erlaubt.',confirm:'Der aktuelle Versuchsaufbau wird ersetzt. Fortfahren?',error:'Versuch konnte nicht geladen werden.'},
+ en:{grade:'Grade',scopes:{core:'Core content',support:'Supporting task',extension:'Extension'},empty:'No matching tasks',level:'Difficulty',all:'All',levels:['Foundation','Intermediate','Advanced'],completed:'completed',share:'Copy task link',export:'Export answers',copied:'Link copied',copyError:'Could not copy link',course:'Learning workshop',close:'Close',task:'Choose task',predict:'1. Prediction',experiment:'2. Load experiment',loading:'Loading …',observe:'3. Investigate',result:'Observation and explanation',hint:'Hint',solution:'Compare model answer',compare:'Compare your explanation with the model answer. This is not automated grading.',draft:'Draft task · saved locally if supported by your browser.',confirm:'The current scene will be replaced. Continue?',error:'Could not load experiment.'}
 }
 export default {
  props:{open:Boolean,language:{type:String,default:'de'}},emits:['close'],
- data(){return {tasks,level:0,completed:0,message:'',id:tasks[0].id,prediction:'',answer:'',started:false,hint:false,solution:false,loading:false,error:''}},
- computed:{filtered(){return this.level?tasks.filter(x=>x.level===this.level):tasks},t(){return strings[this.language]||strings.de},selected(){return tasks.find(x=>x.id===this.id)||tasks[0]},task(){return this.selected[this.language]}},
+ data(){return {tasks,grades:[5,7,8,12],grade:0,level:0,completed:0,message:'',id:tasks[0].id,prediction:'',answer:'',started:false,hint:false,solution:false,loading:false,error:''}},
+ computed:{filtered(){return tasks.filter(x=>(!this.level||x.level===this.level)&&(!this.grade||x.curriculum.grade===this.grade))},t(){return strings[this.language]||strings.de},selected(){return tasks.find(x=>x.id===this.id)||tasks[0]},task(){return this.selected[this.language]}},
  mounted(){const id=new URL(location.href).searchParams.get('task');if(tasks.some(x=>x.id===id))this.id=id;this.reset();this.countCompleted()},
  methods:{
- filterChanged(){if(!this.filtered.some(x=>x.id===this.id)){this.id=this.filtered[0].id;this.reset()}},
+ filterChanged(){if(!this.filtered.length)this.level=0;if(!this.filtered.some(x=>x.id===this.id)){this.id=this.filtered[0].id;this.reset()}},
  countCompleted(){try{this.completed=tasks.filter(x=>{const a=JSON.parse(localStorage.getItem('optoria-task-'+x.id)||'{}');return typeof a.answer==='string'&&a.answer.trim()}).length}catch{}},
  async share(){const u=new URL(location.href);u.searchParams.set('task',this.id);u.hash='';try{await navigator.clipboard.writeText(u.href);this.message=this.t.copied}catch{this.message=this.t.copyError+' · '+u.href}},
  exportAnswers(){const data=tasks.map(x=>{let a={};try{a=JSON.parse(localStorage.getItem('optoria-task-'+x.id)||'{}')}catch{};return {id:x.id,title:x[this.language].title,prediction:a.prediction||'',answer:a.answer||''}});const url=URL.createObjectURL(new Blob([JSON.stringify({format:'optoria-answers',version:1,answers:data},null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='optoria-answers.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},
@@ -48,4 +49,5 @@ export default {
 .course-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 label,textarea,select{display:block;width:100%;margin:8px 0}textarea,select{border:1px solid #9c8b7e;border-radius:8px;background:#fff;color:#2E2A28;padding:8px;font:inherit}button{min-height:44px;border:1px solid #9c8b7e;border-radius:8px;background:#FBF4EC;color:#2E2A28;padding:8px;margin:4px 4px 4px 0}button:disabled{opacity:.55}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #A0502C}button.course-primary{background:#F6B48F}.course-solution{border-left:3px solid #3F7350;padding-left:8px}h3,h4{margin-top:16px}small{display:block;margin-top:16px}
 @media(max-width:600px){.optoria-course{top:auto;bottom:8px;max-height:55dvh}}
+.course-meta{font-size:14px;color:#A0502C}
 </style>
