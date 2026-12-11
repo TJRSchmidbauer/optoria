@@ -407,7 +407,7 @@ function initAppService() {
   editor = new Editor(scene, canvas, simulator);
   app.editor = editor;
 
-  document.title = i18next.t('main:pages.simulator') + ' - ' + i18next.t('main:project.name');
+  document.title = 'Optoria – ' + i18next.t('main:pages.simulator');
   document.getElementById('home').href = mapURL('/home');
   document.getElementById('about').href = mapURL('/about');
 
@@ -1608,7 +1608,22 @@ function importShapes(paths, options) {
   return { createdCount: createdIndices.length, handleIndex };
 }
 
+async function loadOptoriaScene(id) {
+  if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid scene ID');
+  const response = await fetch(new URL('../gallery/' + id + '.json', location.href), {redirect:'error'});
+  if (!response.ok) throw new Error('Scene unavailable');
+  const json = await response.text();
+  JSON.parse(json);
+  scene.backgroundImage = null;
+  editor.loadJSON(json);
+  editor.onActionComplete();
+  hasUnsavedChange = false;
+  jsonEditorService.updateContent(editor.lastActionJson, null, true);
+  hideWelcome();
+}
+
 export const app = {
+  loadOptoriaScene,
   initScene,
   initAppService,
   setSimulationEngine,
