@@ -1,3 +1,14 @@
+# Optoria – Optik-Lernwerkstatt
+
+Independent educational adaptation of Ray Optics Simulation by Tobias Schmidbauer, with AI-assisted development. The original software and Optoria code modifications are distributed under Apache-2.0. Original attribution and license notices are retained. This is not an official upstream product.
+
+Original project: https://github.com/ricktu288/ray-optics
+Citation: https://doi.org/10.5281/zenodo.6386611
+
+Development status: experimental; not yet approved for classroom use.
+
+---
+
 ![Example figure](https://raw.githubusercontent.com/ricktu288/ray-optics/master/src/img/spherical-lens-and-mirror.jpg)
 
 # Ray Optics Simulation
