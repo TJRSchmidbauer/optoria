@@ -701,5 +701,277 @@ export const tasks = [
       "hint": "Ray optics does not account for diffraction or neural processing.",
       "solution": "Diffraction limits, receptor density and neural image processing cannot be captured by ray optics alone."
     }
+  },
+  {
+    "id": "angle30",
+    "scene": "periscope",
+    "level": 1,
+    "curriculum": {
+      "grade": 8,
+      "scope": "extension",
+      "topic": "reflection",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 30,
+      "tolerance": 0.1,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Reflexionswinkel",
+      "prediction": "Wie groß ist der Reflexionswinkel bei 30° Einfallswinkel?",
+      "activity": "Betrachte eine Reflexion im Periskop. Skizziere das Lot. Berechne den Reflexionswinkel für den vorgegebenen Einfallswinkel.",
+      "hint": "Beide Winkel werden zum Lot gemessen.",
+      "solution": "Das Reflexionsgesetz liefert 30°."
+    },
+    "en": {
+      "title": "Reflection angle",
+      "prediction": "What is the reflection angle for an incidence angle of 30°?",
+      "activity": "Inspect one reflection in the periscope. Sketch the normal. Calculate the reflection angle for the given incidence angle.",
+      "hint": "Both angles are measured from the normal.",
+      "solution": "The law of reflection gives 30°."
+    }
+  },
+  {
+    "id": "angle70",
+    "scene": "periscope",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "extension",
+      "topic": "reflection",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 20,
+      "tolerance": 0.1,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Winkel zur Spiegeloberfläche",
+      "prediction": "Ein Strahl trifft unter 70° zum Lot ein. Welchen Winkel bildet der reflektierte Strahl mit der Spiegeloberfläche?",
+      "activity": "Skizziere einen einzelnen Reflexionsvorgang und berechne den gesuchten Winkel.",
+      "hint": "Lot und Oberfläche stehen senkrecht aufeinander.",
+      "solution": "90° − 70° = 20°."
+    },
+    "en": {
+      "title": "Angle to the mirror surface",
+      "prediction": "A ray arrives at 70° to the normal. What angle does the reflected ray make with the mirror surface?",
+      "activity": "Sketch one reflection and calculate the requested angle.",
+      "hint": "Normal and surface are perpendicular.",
+      "solution": "90° − 70° = 20°."
+    }
+  },
+  {
+    "id": "snell30",
+    "scene": "reflect",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "refraction",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 19.4712,
+      "tolerance": 0.2,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Brechungswinkel berechnen",
+      "prediction": "Welchen Brechungswinkel erwartest du beim Übergang von Luft (n=1) in Glas (n=1,5) bei 30° Einfall?",
+      "activity": "Vergleiche die qualitative Ablenkung in der Simulation und berechne den Winkel für die angegebenen Werte.",
+      "hint": "n₁ sin α = n₂ sin β.",
+      "solution": "β = arcsin(1/1,5 · sin 30°) ≈ 19,5°."
+    },
+    "en": {
+      "title": "Calculate refraction angle",
+      "prediction": "Predict the refraction angle from air (n=1) into glass (n=1.5) at 30° incidence.",
+      "activity": "Compare the qualitative deflection in the simulation and calculate the angle for the stated values.",
+      "hint": "n₁ sin α = n₂ sin β.",
+      "solution": "β = arcsin(1/1.5 · sin 30°) ≈ 19.5°."
+    }
+  },
+  {
+    "id": "critical",
+    "scene": "internal-reflection",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "tir",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 41.8103,
+      "tolerance": 0.2,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Grenzwinkel berechnen",
+      "prediction": "Wie groß ist der Grenzwinkel für Glas (n=1,5) gegen Luft (n=1)?",
+      "activity": "Untersuche den Übergang zur Totalreflexion qualitativ. Berechne den Grenzwinkel für die vorgegebenen Indizes.",
+      "hint": "Beim Grenzwinkel beträgt der Brechungswinkel 90°.",
+      "solution": "αg = arcsin(1/1,5) ≈ 41,8°."
+    },
+    "en": {
+      "title": "Calculate critical angle",
+      "prediction": "What is the critical angle for glass (n=1.5) to air (n=1)?",
+      "activity": "Investigate the onset of total internal reflection qualitatively. Calculate the critical angle for the given indices.",
+      "hint": "At the critical angle the refraction angle is 90°.",
+      "solution": "αc = arcsin(1/1.5) ≈ 41.8°."
+    }
+  },
+  {
+    "id": "lens-b",
+    "scene": "lens-images",
+    "level": 2,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 30,
+      "tolerance": 0.2,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Bildweite berechnen",
+      "prediction": "Eine ideale Sammellinse hat f=10 cm, g=15 cm. Wo entsteht das Bild?",
+      "activity": "Untersuche zunächst den Trend der Bildweite im Modell. Berechne dann b für die angegebenen Daten.",
+      "hint": "1/f = 1/g + 1/b.",
+      "solution": "b = fg/(g−f) = 30 cm."
+    },
+    "en": {
+      "title": "Calculate image distance",
+      "prediction": "An ideal converging lens has f=10 cm, g=15 cm. Where does the image form?",
+      "activity": "First investigate the image-distance trend in the model. Then calculate b for the given data.",
+      "hint": "1/f = 1/g + 1/b.",
+      "solution": "b = fg/(g−f) = 30 cm."
+    }
+  },
+  {
+    "id": "lens-m",
+    "scene": "lens-images",
+    "level": 2,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 2,
+      "tolerance": 0.02,
+      "unit": ""
+    },
+    "de": {
+      "title": "Abbildungsmaßstab",
+      "prediction": "Ein reelles Bild entsteht bei g=15 cm und b=30 cm. Wie groß ist der Betrag des Abbildungsmaßstabs?",
+      "activity": "Vergleiche Gegenstands- und Bildgröße in der Simulation. Berechne den Betrag für die gegebenen Werte.",
+      "hint": "Der Betrag ist b/g.",
+      "solution": "30/15 = 2; das reelle Bild ist umgekehrt."
+    },
+    "en": {
+      "title": "Magnification",
+      "prediction": "A real image forms at g=15 cm and b=30 cm. What is the magnitude of the magnification?",
+      "activity": "Compare object and image sizes in the simulation. Calculate the magnitude for the given values.",
+      "hint": "The magnitude is b/g.",
+      "solution": "30/15 = 2; the real image is inverted."
+    }
+  },
+  {
+    "id": "power",
+    "scene": "schematic-eye",
+    "level": 2,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "eye",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 4,
+      "tolerance": 0.05,
+      "unit": "dpt"
+    },
+    "de": {
+      "title": "Brechkraft einer Linse",
+      "prediction": "Welche Brechkraft besitzt eine Sammellinse mit f=25 cm?",
+      "activity": "Betrachte die Funktion der Linse im Augenmodell. Berechne anschließend die Brechkraft der gegebenen Einzellinse.",
+      "hint": "D=1/f, f in Metern.",
+      "solution": "D=1/0,25 m = +4 dpt."
+    },
+    "en": {
+      "title": "Lens power",
+      "prediction": "What is the power of a converging lens with f=25 cm?",
+      "activity": "Consider the role of the lens in the eye model. Then calculate the power of the specified single lens.",
+      "hint": "P=1/f, f in metres.",
+      "solution": "P=1/0.25 m = +4 dioptres."
+    }
+  },
+  {
+    "id": "pinhole-size",
+    "scene": "camera-obscura",
+    "level": 3,
+    "curriculum": {
+      "grade": 8,
+      "scope": "extension",
+      "topic": "shadow",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 4,
+      "tolerance": 0.1,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Bildgröße der Lochkamera",
+      "prediction": "Ein 12 cm hoher Gegenstand steht 60 cm vor dem Loch, der Schirm 20 cm dahinter. Wie hoch ist das Bild?",
+      "activity": "Skizziere die Randstrahlen und verwende ähnliche Dreiecke für die vorgegebenen Maße.",
+      "hint": "B/G=b/g.",
+      "solution": "B=12 cm · 20/60 = 4 cm."
+    },
+    "en": {
+      "title": "Pinhole image size",
+      "prediction": "A 12 cm tall object is 60 cm in front of the pinhole, the screen 20 cm behind it. How tall is the image?",
+      "activity": "Sketch boundary rays and use similar triangles for the given dimensions.",
+      "hint": "B/G=b/g.",
+      "solution": "B=12 cm · 20/60 = 4 cm."
+    }
   }
 ];
