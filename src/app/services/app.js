@@ -1373,7 +1373,7 @@ function syncUrl() {
   }
   syncUrlTimerId = setTimeout(function () {
     var compressed = require('json-url')('lzma').compress(JSON.parse(editor.lastActionJson)).then(output => {
-      var fullURL = "https://phydemo.app/ray-optics/simulator/#" + output;
+      var fullURL = new URL("#" + output, window.location.href).href;
       if (fullURL.length > 2041) {
         warning = i18next.t('simulator:generalWarnings.autoSyncUrlTooLarge');
         updateErrorAndWarning();
@@ -1472,7 +1472,7 @@ function openFile(readFile) {
 
 function getLink() {
   require('json-url')('lzma').compress(JSON.parse(editor.lastActionJson)).then(output => {
-    var fullURL = "https://phydemo.app/ray-optics/simulator/#" + output;
+    var fullURL = new URL("#" + output, window.location.href).href;
     lastFullURL = fullURL;
     window.history.pushState(undefined, undefined, '#' + output);
     //console.log(fullURL.length);
