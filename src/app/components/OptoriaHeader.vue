@@ -1,3 +1,4 @@
+<!-- Modified for Optoria by Tobias Schmidbauer, 2026. AI-assisted development. SPDX-License-Identifier: Apache-2.0. -->
 <template>
   <header class="optoria-header">
     <span class="optoria-logo" aria-hidden="true">ts<span>.</span></span>
