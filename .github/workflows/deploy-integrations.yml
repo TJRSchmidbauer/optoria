@@ -1,9 +1,10 @@
+# Modified for Optoria by Tobias Schmidbauer: upstream deployment disabled on master.
 name: Deploy integrations
 
 on:
   push:
     branches:
-      - master
+      - original
 
 jobs:
   test:
