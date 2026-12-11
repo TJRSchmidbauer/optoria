@@ -2,7 +2,7 @@
 <template>
   <header class="optoria-header">
     <span class="optoria-logo" aria-hidden="true">ts<span>.</span></span>
-    <strong>Optoria</strong>
+    <strong>Optoria <small class="optoria-preview">{{ english ? 'Preview' : 'Testversion' }}</small></strong>
     <details class="optoria-about"><summary>{{ english ? 'About' : 'Info' }}</summary><div><p>{{ english ? 'Independent educational adaptation of Ray Optics Simulation.' : 'Eigenständige Weiterentwicklung von Ray Optics Simulation für den Unterricht.' }}</p><p>Ray Optics Simulation authors and contributors · Tobias Schmidbauer · Apache-2.0</p><p>DOI: 10.5281/zenodo.6386611</p><a href="../LICENSE" target="_blank" rel="noopener">{{ english ? 'License' : 'Lizenztext' }}</a></div></details>
     <div class="optoria-actions">
       <button type="button" :aria-pressed="expert" @click="toggleExpert">{{ expert ? labels.expert : labels.student }}</button>
@@ -57,4 +57,5 @@ export default {
 #toolbar .btn-primary.selected,#toolbar-mobile .btn-primary.selected,#toolbar .btn-check:checked + .btn,#toolbar-mobile .btn-check:checked + .btn { background:var(--optoria-apricot);color:var(--optoria-coal); }
 #toolbar .btn:focus-visible,#toolbar-mobile .btn:focus-visible {outline:3px solid var(--optoria-link);outline-offset:-3px;}
 @media(pointer:coarse) { #toolbar .btn,#toolbar-mobile .btn { min-height:44px;min-width:44px; } }
+.optoria-preview {font-size:11px;font-weight:400;border:1px solid currentColor;border-radius:4px;padding:2px 4px;}
 </style>
