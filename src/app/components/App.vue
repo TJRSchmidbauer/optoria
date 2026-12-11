@@ -19,6 +19,7 @@
   <WelcomeMessage />
   <Sidebar />
   <StatusArea />
+  <OptoriaHeader />
   <Toolbar />
   <ObjBar />
   <SimulatorControls />
@@ -44,6 +45,7 @@ import CanvasContainer from './CanvasContainer.vue';
 import WelcomeMessage from './WelcomeMessage.vue';
 import Sidebar from './Sidebar.vue';
 import StatusArea from './StatusArea.vue';
+import OptoriaHeader from './OptoriaHeader.vue';
 import Toolbar from './toolbar/Toolbar.vue';
 import ObjBar from './ObjBar.vue';
 import SimulatorControls from './SimulatorControls.vue';
@@ -64,6 +66,7 @@ export default {
     Sidebar,
     StatusArea,
     Toolbar,
+    OptoriaHeader,
     ObjBar,
     SimulatorControls,
     Footer,
