@@ -2,7 +2,7 @@
 name: Optoria preview
 on:
   push:
-    branches: [optoria-development]
+    branches: [master]
   workflow_dispatch:
 permissions:
   contents: read
