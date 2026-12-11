@@ -1,14 +1,18 @@
-﻿{
-  "name": "Ray Optics Simulation",
-  "short_name": "Ray Optics",
+{
+  "name": "Optoria – Optik-Lernwerkstatt",
+  "short_name": "Optoria",
   "icons": [
     {
-      "src": "/ray-optics/img/icon.png",
-      "sizes": "128x128"
+      "src": "./optoria.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
     }
   ],
-  "start_url": "/ray-optics/simulator/index.html",
+  "start_url": "../index.html",
   "display": "standalone",
-  "theme_color": "white",
-  "background_color": "black"
+  "theme_color": "#FBF4EC",
+  "background_color": "#FBF4EC",
+  "scope": "../",
+  "description": "Independent educational adaptation of Ray Optics Simulation; modified by Tobias Schmidbauer."
 }
