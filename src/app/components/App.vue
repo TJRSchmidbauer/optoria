@@ -1,3 +1,4 @@
+<!-- Modified for Optoria by Tobias Schmidbauer, 2026. AI-assisted development. -->
 <!--
   Copyright 2025 The Ray Optics Simulation authors and contributors
 
