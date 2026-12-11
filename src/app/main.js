@@ -1,3 +1,4 @@
+/* Modified for Optoria by Tobias Schmidbauer: local offline support. */
 /*
  * Copyright 2025 The Ray Optics Simulation authors and contributors
  *
@@ -90,3 +91,7 @@ async function initApp() {
 
 // Start the application
 initApp()
+
+if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('../sw.js').catch(e => console.warn('Optoria offline installation failed',e)));
+}
