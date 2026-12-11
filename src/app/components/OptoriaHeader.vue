@@ -4,23 +4,25 @@
     <span class="optoria-logo" aria-hidden="true">ts<span>.</span></span>
     <strong>Optoria <small class="optoria-preview">{{ english ? 'Preview' : 'Testversion' }}</small></strong>
     <details class="optoria-about"><summary>{{ english ? 'About' : 'Info' }}</summary><div><p>{{ english ? 'Independent educational adaptation of Ray Optics Simulation.' : 'Eigenständige Weiterentwicklung von Ray Optics Simulation für den Unterricht.' }}</p><p>Ray Optics Simulation authors and contributors · Tobias Schmidbauer · Apache-2.0</p><p>DOI: 10.5281/zenodo.6386611</p><a href="../LICENSE" target="_blank" rel="noopener">{{ english ? 'License' : 'Lizenztext' }}</a></div></details>
-    <div class="optoria-actions">
-      <button @click="teacher=!teacher;course=false" :aria-expanded="teacher">{{english?"Teacher":"Lehrermodus"}}</button>
-      <button type="button" :aria-expanded="course" @click="course = !course; teacher=false">{{ english ? "Learn" : "Lernwerkstatt" }}</button>
+    <div class="optoria-actions"><button @click="localTask=!localTask;teacher=false;course=false" :aria-expanded="localTask">{{english?"Task file":"Aufgabendatei"}}</button>
+      <button @click="teacher=!teacher;course=false;localTask=false" :aria-expanded="teacher">{{english?"Teacher":"Lehrermodus"}}</button>
+      <button type="button" :aria-expanded="course" @click="course = !course; teacher=false;localTask=false">{{ english ? "Learn" : "Lernwerkstatt" }}</button>
       <button type="button" :aria-pressed="expert" @click="toggleExpert">{{ expert ? labels.expert : labels.student }}</button>
       <button type="button" :aria-pressed="present" @click="togglePresent">{{ labels.presentation }}</button>
       <button type="button" @click="switchLanguage">{{ english ? 'DE' : 'EN' }}</button>
     </div>
   </header>
+  <OptoriaLocalTask :open="localTask && !present" :en="english" @close="localTask=false" />
   <OptoriaTeacher :open="teacher && !present" :en="english" @close="teacher=false" />
   <OptoriaCourse :open="course && !present" :language="english ? 'en' : 'de'" @close="course = false" />
 </template>
 <script>
+import OptoriaLocalTask from "./OptoriaLocalTask.vue";
 import OptoriaTeacher from "./OptoriaTeacher.vue";
 import OptoriaCourse from "./OptoriaCourse.vue";
 export default {
-  components: { OptoriaCourse, OptoriaTeacher },
-  data() { return { expert: false, present: false, teacher:false, course: new URL(location.href).searchParams.has('task'), english: window.lang === 'en' } },
+  components: { OptoriaCourse, OptoriaTeacher, OptoriaLocalTask },
+  data() { return { expert: false, present: false, teacher:false, localTask:false, course: new URL(location.href).searchParams.has('task'), english: window.lang === 'en' } },
   computed: {
     labels() { return this.english ? {expert:'Expert mode',student:'Student mode',presentation:'Present'} : {expert:'Expertenmodus',student:'Schülermodus',presentation:'Präsentieren'} }
   },
