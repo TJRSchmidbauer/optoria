@@ -51,7 +51,7 @@
       var localeData = { /* LOCALE DATA */ };
 
       var lang = 'de';
-      var url_lang = location.search.substr(1);
+      var url_lang = location.search.substr(1).split('&')[0];
       if ((url_lang === "de" || url_lang === "en") && localeData[url_lang]) {
         lang = url_lang;
       } else if (navigator.language && navigator.language.toLowerCase().startsWith("en")) {
