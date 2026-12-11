@@ -18,19 +18,17 @@
 <html>
   <head>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=0">
-    <meta property="og:title" content="Simulator - Ray Optics Simulation">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta property="og:title" content="Optoria – Optik-Lernwerkstatt">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://phydemo.app/ray-optics/">
-    <meta property="og:image" content="https://phydemo.app/ray-optics/img/image.png">
     <meta property="og:description" content="A free, open-source web app for creating and simulating 2D geometric optical scenes.">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="white">
 
-    <title>Simulator - Ray Optics Simulation</title>
-    <link rel="canonical" href="https://phydemo.app/ray-optics/simulator/">
+    <title>Optoria – Optik-Lernwerkstatt</title>
     <link rel="icon" href="../img/icon.png" type="image/png">
     <link rel="manifest" href="./manifest/manifest.json">
     <link rel="apple-touch-icon" href="../img/icon.png">
@@ -51,33 +49,15 @@
   
       var localeData = { /* LOCALE DATA */ };
 
-      var lang = 'en';
+      var lang = 'de';
       var url_lang = location.search.substr(1);
       if (url_lang && localeData[url_lang]) {
         lang = url_lang;
-      } else if (navigator.language) {
-        var browser_lang = navigator.language
-        if (browser_lang.includes('-')) {
-          browser_lang = browser_lang.split('-')[0].toLowerCase() + '-' + browser_lang.split('-')[1].toUpperCase();
-        } else {
-          browser_lang = browser_lang.toLowerCase();
-        }
-
-        if (browser_lang == 'zh-TW' || browser_lang == 'zh-HK' || browser_lang.startsWith('zh-HANT')) {
-          lang = 'zh-TW';
-        } else {
-          if (localeData[browser_lang]) {
-            lang = browser_lang;
-          } else {
-            for (var key in localeData) {
-              if (browser_lang.startsWith(key.substring(0, 2))) {
-                lang = key;
-                break;
-              }
-            }
-          }
-        }
+      } else if (navigator.language && navigator.language.toLowerCase().startsWith("en")) {
+        lang = "en";
       }
+      if (!localeData[lang]) lang = "en";
+      document.documentElement.lang = lang;
 
       var route = (localeData[lang].route !== undefined) ? localeData[lang].route : '/' + lang;
       document.getElementById("welcome_title").innerHTML = (localeData[lang].welcome && localeData[lang].welcome.title) || localeData.en.welcome.title;
