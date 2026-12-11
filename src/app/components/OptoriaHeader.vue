@@ -5,15 +5,19 @@
     <strong>Optoria <small class="optoria-preview">{{ english ? 'Preview' : 'Testversion' }}</small></strong>
     <details class="optoria-about"><summary>{{ english ? 'About' : 'Info' }}</summary><div><p>{{ english ? 'Independent educational adaptation of Ray Optics Simulation.' : 'Eigenständige Weiterentwicklung von Ray Optics Simulation für den Unterricht.' }}</p><p>Ray Optics Simulation authors and contributors · Tobias Schmidbauer · Apache-2.0</p><p>DOI: 10.5281/zenodo.6386611</p><a href="../LICENSE" target="_blank" rel="noopener">{{ english ? 'License' : 'Lizenztext' }}</a></div></details>
     <div class="optoria-actions">
+      <button type="button" :aria-expanded="course" @click="course = !course">{{ english ? "Learn" : "Lernwerkstatt" }}</button>
       <button type="button" :aria-pressed="expert" @click="toggleExpert">{{ expert ? labels.expert : labels.student }}</button>
       <button type="button" :aria-pressed="present" @click="togglePresent">{{ labels.presentation }}</button>
       <button type="button" @click="switchLanguage">{{ english ? 'DE' : 'EN' }}</button>
     </div>
   </header>
+  <OptoriaCourse :open="course && !present" :language="english ? 'en' : 'de'" @close="course = false" />
 </template>
 <script>
+import OptoriaCourse from "./OptoriaCourse.vue";
 export default {
-  data() { return { expert: false, present: false, english: window.lang === 'en' } },
+  components: { OptoriaCourse },
+  data() { return { expert: false, present: false, course: false, english: window.lang === 'en' } },
   computed: {
     labels() { return this.english ? {expert:'Expert mode',student:'Student mode',presentation:'Present'} : {expert:'Expertenmodus',student:'Schülermodus',presentation:'Präsentieren'} }
   },
