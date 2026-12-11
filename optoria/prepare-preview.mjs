@@ -1,0 +1,19 @@
+/* SPDX-License-Identifier: Apache-2.0. Optoria preview packaging. */
+import fs from 'node:fs';
+import path from 'node:path';
+const policy="default-src 'self'; connect-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; frame-src 'self'; base-uri 'self'; form-action 'self'";
+function walk(dir) {
+  for (const item of fs.readdirSync(dir,{withFileTypes:true})) {
+    const file=path.join(dir,item.name);
+    if(item.isDirectory()) walk(file);
+    else if(file.endsWith('.html')) {
+      let html=fs.readFileSync(file,'utf8');
+      if(!/http-equiv=["']Content-Security-Policy/i.test(html)) html=html.replace(/<head(?:\s[^>]*)?>/i, m=>m+'<meta http-equiv="Content-Security-Policy" content="'+policy+'">');
+      fs.writeFileSync(file,html);
+    }
+  }
+}
+fs.copyFileSync('optoria/preview.html','dist/index.html');
+fs.copyFileSync('optoria/LICENSE-COMPLIANCE.md','dist/OPTORIA-LICENSE-COMPLIANCE.md');
+walk('dist');
+if(!fs.existsSync('dist/simulator/main.js')||!fs.existsSync('dist/LICENSE')) throw Error('Incomplete preview build');
