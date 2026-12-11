@@ -71,7 +71,7 @@
       popoverImage="ArcMirror.svg"
       :layout="layout"
     />
-    <ToolItem
+    <ToolItem class="optoria-expert-tool"
       id="ParabolicMirror"
       :title="$t('main:tools.ParabolicMirror.title')"
       :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.ParabolicMirror.description'), sub: $t('main:tools.ParabolicMirror.instruction')})"
@@ -80,14 +80,14 @@
     />
 
     <li><hr class="dropdown-divider"></li>
-    <ToolItem
+    <ToolItem class="optoria-expert-tool"
       id="IdealMirror"
       :title="$t('main:tools.IdealMirror.title')"
       :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.IdealMirror.description'), sub: $t('main:tools.common.lineInstruction')})"
       popoverImage="IdealMirror.svg"
       :layout="layout"
     />
-    <ToolItem
+    <ToolItem class="optoria-expert-tool"
       id="BeamSplitter"
       :title="$t('main:tools.BeamSplitter.title')"
       :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.BeamSplitter.description'), sub: $t('main:tools.common.lineInstruction')})"
@@ -96,21 +96,21 @@
     />
     <li><hr class="dropdown-divider"></li>
     <MoreToolsCollapsible :layout="layout">
-      <ToolItem
+      <ToolItem class="optoria-expert-tool"
         id="CustomMirror"
         :title="$t('main:tools.CustomMirror.title')"
         :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.CustomMirror.description'), sub: $t('main:tools.common.lineInstruction')})"
         popoverImage="CustomMirror.svg"
         :layout="layout"
       />
-      <ToolItem
+      <ToolItem class="optoria-expert-tool"
         id="ParamMirror"
         :title="$t('main:tools.ParamMirror.title')"
         :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.ParamMirror.description'), sub: $t('main:tools.common.clickInstruction')})"
         :verticalOffset="0"
         :layout="layout"
       />
-      <ToolItem
+      <ToolItem class="optoria-expert-tool"
         id="CurveMirror"
         :title="$t('main:tools.CurveMirror.title')"
         :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.CurveMirror.description'), sub: $t('main:tools.CurveMirror.instruction')})"
@@ -118,7 +118,7 @@
         :layout="layout"
       />
       <li><hr class="dropdown-divider"></li>
-      <ToolItem
+      <ToolItem class="optoria-expert-tool"
         id="ConcaveDiffractionGrating"
         :title="$t('main:tools.ConcaveDiffractionGrating.title')"
         :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.ConcaveDiffractionGrating.description'), sub: $t('main:tools.ArcMirror.instruction')})"
@@ -172,21 +172,21 @@
     />
     <li><hr class="dropdown-divider"></li>
     <MoreToolsCollapsible :layout="layout">
-      <ToolItem
+      <ToolItem class="optoria-expert-tool"
         id="CustomGlass"
         :title="$t('main:tools.CustomGlass.title')"
         :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.CustomGlass.description'), sub: $t('main:tools.common.lineInstruction')})"
         popoverImage="CustomGlass.svg"
         :layout="layout"
       />
-      <ToolItem
+      <ToolItem class="optoria-expert-tool"
         id="ParamGlass"
         :title="$t('main:tools.ParamGlass.title')"
         :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.ParamGlass.description'), sub: $t('main:tools.common.clickInstruction')})"
         :verticalOffset="0"
         :layout="layout"
       />
-      <ToolItem
+      <ToolItem class="optoria-expert-tool"
         id="CurveGlass"
         :title="$t('main:tools.CurveGlass.title')"
         :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.CurveGlass.description'), sub: $t('main:tools.CurveGlass.instruction')})"
@@ -194,28 +194,28 @@
         :layout="layout"
       />
       <li><hr class="dropdown-divider"></li>
-      <ToolItem
+      <ToolItem class="optoria-expert-tool"
         id="CircleGrinGlass"
         :title="$t('main:tools.CircleGrinGlass.title')"
         :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.CircleGrinGlass.description'), sub: $t('main:tools.common.circleInstruction')})"
         popoverImage="CircleGrinGlass.svg"
         :layout="layout"
       />
-      <ToolItem
+      <ToolItem class="optoria-expert-tool"
         id="GrinGlass"
         :title="$t('main:tools.GrinGlass.title')"
         :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.GrinGlass.description'), sub: $t('main:tools.GrinGlass.instruction')}) + '<br>' + $t('main:tools.GrinGlass.warning')"
         popoverImage="GrinGlass.svg"
         :layout="layout"
       />
-      <ToolItem
+      <ToolItem class="optoria-expert-tool"
         id="ParamGrinGlass"
         :title="$t('main:tools.ParamGrinGlass.title')"
         :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.ParamGrinGlass.description'), sub: $t('main:tools.common.clickInstruction')})"
         :verticalOffset="0"
         :layout="layout"
       />
-      <ToolItem
+      <ToolItem class="optoria-expert-tool"
         id="CurveGrinGlass"
         :title="$t('main:tools.CurveGrinGlass.title')"
         :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.CurveGrinGlass.description'), sub: $t('main:tools.CurveGlass.instruction')})"
@@ -253,7 +253,7 @@
       :layout="layout"
     />
     <li><hr class="dropdown-divider"></li>
-    <ToolItem
+    <ToolItem class="optoria-expert-tool"
       id="DiffractionGrating"
       :title="$t('main:tools.DiffractionGrating.title')"
       :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.DiffractionGrating.description'), sub: $t('main:tools.common.lineInstruction')})"
@@ -307,7 +307,7 @@
       :verticalOffset="0"
       :layout="layout"
     />
-    <ToolItem
+    <ToolItem class="optoria-expert-tool"
       id="Drawing"
       :title="$t('main:tools.Drawing.title')"
       :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.Drawing.description'), sub: $t('main:tools.Drawing.instruction')})"
@@ -318,28 +318,28 @@
     <ModuleTools :layout="layout" />
     <li><hr class="dropdown-divider"></li>
     <MoreToolsCollapsible :layout="layout">
-      <ToolItem
+      <ToolItem class="optoria-expert-tool"
         id="CustomSurface"
         :title="$t('main:tools.CustomSurface.title')"
         :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.CustomSurface.description'), sub: $t('main:tools.common.lineInstruction')})"
         :verticalOffset="0"
         :layout="layout"
       />
-      <ToolItem
+      <ToolItem class="optoria-expert-tool"
         id="CustomArcSurface"
         :title="$t('main:tools.CustomArcSurface.title')"
         :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.CustomArcSurface.description'), sub: $t('main:tools.ArcMirror.instruction')})"
         :verticalOffset="0"
         :layout="layout"
       />
-      <ToolItem
+      <ToolItem class="optoria-expert-tool"
         id="CustomParamSurface"
         :title="$t('main:tools.CustomParamSurface.title')"
         :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.CustomParamSurface.description'), sub: $t('main:tools.common.clickInstruction')})"
         :verticalOffset="0"
         :layout="layout"
       />
-      <ToolItem
+      <ToolItem class="optoria-expert-tool"
         id="CustomCurveSurface"
         :title="$t('main:tools.CustomCurveSurface.title')"
         :popoverContent="$t('main:meta.parentheses', {main: $t('main:tools.CustomCurveSurface.description'), sub: $t('main:tools.CurveMirror.instruction')})"
@@ -377,3 +377,7 @@ export default {
   }
 }
 </script>
+
+<style>
+.optoria-student .optoria-expert-tool { display:none !important; }
+</style>
