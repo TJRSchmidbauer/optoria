@@ -30,7 +30,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="white">
 
     <title>Optoria – Optik-Lernwerkstatt</title>
-    <link rel="icon" href="../img/icon.png" type="image/png">
+    <link rel="icon" href="./manifest/optoria.svg" type="image/svg+xml">
     <link rel="manifest" href="./manifest/manifest.json">
     <link rel="apple-touch-icon" href="../img/icon.png">
 
@@ -61,7 +61,7 @@
       document.documentElement.lang = lang;
 
       var route = (localeData[lang].route !== undefined) ? localeData[lang].route : '/' + lang;
-      document.getElementById("welcome_title").innerHTML = (localeData[lang].welcome && localeData[lang].welcome.title) || localeData.en.welcome.title;
+      document.getElementById("welcome_title").textContent = lang === "en" ? "Welcome to Optoria" : "Willkommen bei Optoria";
       document.getElementById("welcome_instruction").innerHTML = ((localeData[lang].welcome && localeData[lang].welcome.instruction) || localeData.en.welcome.instruction).replace('\n', '<br>').replace(/\[([^\]]+)\]\(\/gallery\)/g, function (match, text) {
         return `<a href="..${localeData[lang].gallery ? route : ''}/gallery/" style="color: #1b77ff;">${text}</a>`;
       });
