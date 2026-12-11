@@ -13,6 +13,7 @@
     <p v-if="error" role="alert">{{error}}</p>
     <template v-if="started">
       <h4>{{t.observe}}</h4><p>{{task.activity}}</p>
+      <OptoriaMeasurements :key="id" :task-id="id" :topic="selected.curriculum.topic" :language="language" />
       <label>{{t.result}}<textarea v-model="answer" rows="3" @input="persist"></textarea></label>
       <div v-if="selected.numeric"><label>{{t.numeric}} ({{selected.numeric.unit || t.unitless}})<input v-model="numericAnswer" inputmode="decimal" type="text" @input="numericStatus = ''; persist()" /></label><button @click="checkNumeric">{{t.check}}</button><p v-if="numericStatus" role="status" :class="'numeric-'+numericStatus">{{t.feedback[numericStatus]}}</p></div>
       <button @click="hint = !hint">{{t.hint}}</button><p v-if="hint">{{task.hint}}</p>
@@ -23,6 +24,7 @@
   </section>
 </template>
 <script>
+import OptoriaMeasurements from './OptoriaMeasurements.vue'
 import { checkNumber } from '../optoria/numeric.mjs'
 import { tasks } from '../optoria/tasks.js'
 import { app } from '../services/app.js'
@@ -31,6 +33,7 @@ const strings={
  en:{numeric:'Calculated result',unitless:'dimensionless',check:'Check answer',feedback:{invalid:'Enter a number without a unit.',correct:'The result is correct.',retry:'Check your calculation and unit.'},grade:'Grade',scopes:{core:'Core content',support:'Supporting task',extension:'Extension'},empty:'No matching tasks',level:'Difficulty',all:'All',levels:['Foundation','Intermediate','Advanced'],completed:'completed',share:'Copy task link',export:'Export answers',copied:'Link copied',copyError:'Could not copy link',course:'Learning workshop',close:'Close',task:'Choose task',predict:'1. Prediction',experiment:'2. Load experiment',loading:'Loading …',observe:'3. Investigate',result:'Observation and explanation',hint:'Hint',solution:'Compare model answer',compare:'Compare your explanation with the model answer. This is not automated grading.',draft:'Draft task · saved locally if supported by your browser.',confirm:'The current scene will be replaced. Continue?',error:'Could not load experiment.'}
 }
 export default {
+ components:{OptoriaMeasurements},
  props:{open:Boolean,language:{type:String,default:'de'}},emits:['close'],
  data(){return {tasks,grades:[5,7,8,12],grade:0,level:0,completed:0,message:'',id:tasks[0].id,prediction:'',answer:'',numericAnswer:'',numericStatus:'',started:false,hint:false,solution:false,loading:false,error:''}},
  computed:{filtered(){return tasks.filter(x=>(!this.level||x.level===this.level)&&(!this.grade||x.curriculum.grade===this.grade))},t(){return strings[this.language]||strings.de},selected(){return tasks.find(x=>x.id===this.id)||tasks[0]},task(){return this.selected[this.language]}},
