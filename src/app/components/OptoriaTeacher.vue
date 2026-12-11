@@ -1,0 +1,17 @@
+<!-- SPDX-License-Identifier: Apache-2.0. Optoria local teacher authoring. -->
+<template><section v-if="open" class="teacher"><header><strong>{{en?'Teacher editor':'Lehrereditor'}}</strong><button @click="$emit('close')">×</button></header>
+<p>{{en?'Design a scene in the simulator, then capture it here. Keep the answer key separate.':'Baue einen Versuch im Simulator auf und übernimm ihn hier. Bewahre die Lösungsdatei getrennt auf.'}}</p>
+<label>{{en?'Title':'Titel'}}<input v-model="title"></label><label>{{en?'Prediction':'Vermutung'}}<textarea v-model="prediction"></textarea></label><label>{{en?'Instructions':'Arbeitsauftrag'}}<textarea v-model="activity"></textarea></label><label>{{en?'Hint':'Tipp'}}<textarea v-model="hint"></textarea></label><label>{{en?'Private model answer':'Private Musterlösung'}}<textarea v-model="solution"></textarea></label>
+<button @click="capture">{{en?'Capture current scene':'Aktuellen Aufbau übernehmen'}}</button><p role="status">{{status}}</p>
+<button :disabled="!ready" @click="download(false)">{{en?'Export student task':'Schüleraufgabe exportieren'}}</button><button :disabled="!ready" @click="download(true)">{{en?'Export private answer key':'Private Lösung exportieren'}}</button>
+<button :disabled="!ready" @click="print">{{en?'Print worksheet / PDF':'Arbeitsblatt drucken / PDF'}}</button></section></template>
+<script>
+import {app} from '../services/app.js';
+export default{props:{open:Boolean,en:Boolean},emits:['close'],data(){return {title:'',prediction:'',activity:'',hint:'',solution:'',scene:null,status:''}},computed:{ready(){return this.title.trim()&&this.activity.trim()&&this.scene}},methods:{
+capture(){try{this.scene=JSON.parse(app.editor.lastActionJson);this.status=this.en?'Scene captured':'Aufbau übernommen'}catch{this.status=this.en?'Scene unavailable':'Aufbau nicht verfügbar'}},
+download(privateKey){const data={format:privateKey?'optoria-teacher-key':'optoria-task',version:1,title:this.title,prediction:this.prediction,activity:this.activity,hint:this.hint,scene:this.scene};if(privateKey)data.solution=this.solution;const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=privateKey?'optoria-private-key.json':'optoria-task.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},
+print(){const w=window.open('','_blank');if(!w){this.status=this.en?'Allow popups to print':'Zum Drucken Pop-ups erlauben';return}const d=w.document;d.title=this.title;const h=d.createElement('h1');h.textContent=this.title;d.body.append(h);for(const v of [this.prediction,this.activity,this.hint]){const p=d.createElement('p');p.textContent=v;d.body.append(p);const space=d.createElement('p');space.textContent='________________________________________________';d.body.append(space)}w.print()}
+}}
+</script><style scoped>
+.teacher{position:absolute;top:118px;bottom:40px;right:8px;width:min(380px,calc(100% - 16px));overflow:auto;z-index:19;background:#FBF4EC;color:#2E2A28;border:1px solid #b9a99a;border-radius:12px;padding:16px}header{display:flex;justify-content:space-between}label,input,textarea{display:block;width:100%;margin:8px 0}input,textarea,button{min-height:44px;border:1px solid #9c8b7e;border-radius:8px;padding:8px;color:#2E2A28;background:white;font:inherit}button{background:#F6B48F;margin:4px}button:disabled{opacity:.5}
+</style>
