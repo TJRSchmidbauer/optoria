@@ -1622,7 +1622,16 @@ async function loadOptoriaScene(id) {
   hideWelcome();
 }
 
+function loadOptoriaLocalScene(data) {
+ scene.backgroundImage = null;
+ editor.loadJSON(JSON.stringify(data));
+ editor.onActionComplete();
+ hasUnsavedChange = false;
+ jsonEditorService.updateContent(editor.lastActionJson, null, true);
+ hideWelcome();
+}
 export const app = {
+  loadOptoriaLocalScene,
   loadOptoriaScene,
   initScene,
   initAppService,
