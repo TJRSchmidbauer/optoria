@@ -17,7 +17,7 @@
 import OptoriaCourse from "./OptoriaCourse.vue";
 export default {
   components: { OptoriaCourse },
-  data() { return { expert: false, present: false, course: false, english: window.lang === 'en' } },
+  data() { return { expert: false, present: false, course: new URL(location.href).searchParams.has('task'), english: window.lang === 'en' } },
   computed: {
     labels() { return this.english ? {expert:'Expert mode',student:'Student mode',presentation:'Present'} : {expert:'Expertenmodus',student:'Schülermodus',presentation:'Präsentieren'} }
   },
@@ -34,7 +34,9 @@ export default {
     },
     switchLanguage() {
       const url = new URL(location.href);
+      const task=url.searchParams.get('task');
       url.search = this.english ? '?de' : '?en';
+      if(task)url.searchParams.set('task',task);
       location.assign(url.href);
     }
   }
