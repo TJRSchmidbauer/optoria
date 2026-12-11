@@ -1,0 +1,49 @@
+# Optoria deployment workflow; SPDX-License-Identifier: Apache-2.0
+name: Optoria preview
+on:
+  push:
+    branches: [optoria-development]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: optoria-pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: System dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcairo2-dev libjpeg-dev libpango1.0-dev libgif-dev build-essential g++
+      - name: Install dependencies
+        run: npm ci
+      - name: Build simulator and local galleries
+        run: |
+          npm run build-pages
+          npm run build-scenes
+          npm run build-app
+          node optoria/prepare-preview.mjs
+      - name: Upload preview
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish preview
+        id: deployment
+        uses: actions/deploy-pages@v4
