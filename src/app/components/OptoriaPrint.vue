@@ -56,7 +56,7 @@ export default {
       if (ui.workspace === 'studio' && exportInfo.title) return exportInfo.title;
       if (ui.localTask?.title) return ui.localTask.title;
       const entry = tasks.find(x => x.id === ui.taskId);
-      return entry?.[ui.lang]?.title || exportInfo.title || document.title.split(' - ')[0] || '';
+      return entry?.[ui.lang]?.title || app.scene?.name || '';
     },
   },
   watch: {
@@ -190,12 +190,13 @@ export default {
 .o-print-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--o-accent); }
 .o-print-size { margin: 8px 0; font: 500 14px/20px var(--o-mono, monospace); color: var(--o-text-2); }
 .o-print-error { margin: 8px 0; font-size: 14px; line-height: 20px; color: var(--o-error, #B0382F); }
-.o-print-actions { display: flex; gap: 8px; }
+.o-print-actions { display: flex; gap: 8px; position: sticky; bottom: -16px; margin: 0 -16px -16px; padding: 8px 16px 16px; background: var(--o-bg); border-top: 1px solid var(--o-line); }
 .o-print-actions button { flex: 1; min-height: 44px; border: 1px solid var(--o-line); border-radius: 8px; background: var(--o-raised); color: inherit; font: 500 16px var(--o-font); cursor: pointer; touch-action: manipulation; }
 .o-print-actions .o-print-go { background: var(--o-accent-fill); color: var(--o-on-accent); border-color: transparent; }
 .o-print button:focus-visible, .o-print input:focus-visible, .o-print select:focus-visible, .o-print summary:focus-visible { outline: 2px solid var(--o-accent); outline-offset: 2px; }
 @media (max-width: 699px) {
   .o-print { top: auto; right: 8px; left: 8px; bottom: 8px; width: auto; max-height: 48dvh; padding: 8px 12px 12px; }
+  .o-print-actions { bottom: -12px; margin: 0 -12px -12px; padding: 8px 12px 12px; }
   .o-print-preview, .o-print > .o-print-hint:first-of-type { display: none; }
 }
 /* While the crop frame is edited the upstream property bar (Crop Box Size, Speichern, Abbrechen) is replaced by this dialog */

@@ -1461,7 +1461,9 @@ function openFile(readFile) {
         }
         scene.backgroundImage.onerror = function (e1) {
           scene.backgroundImage = null;
-          error = "openFile: " + i18next.t('simulator:appErrors.invalidFile');
+          error = String(i18next.language).startsWith('de')
+            ? 'Die Datei konnte nicht geöffnet werden: Sie ist weder eine Szene (.json) noch ein Bild. Wähle eine in Optoria gespeicherte Datei oder ein PNG/JPG. Aufgabendateien öffnest du über „Aufgaben".'
+            : "openFile: " + i18next.t('simulator:appErrors.invalidFile');
           updateErrorAndWarning();
         }
       }
