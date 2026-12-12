@@ -1,0 +1,299 @@
+{
+  "version": 5,
+  "objs": [
+    {
+      "type": "Beam",
+      "p1": {
+        "x": 178,
+        "y": 70
+      },
+      "p2": {
+        "x": 142,
+        "y": 70
+      },
+      "wavelength": 460,
+      "brightness": 0.6
+    },
+    {
+      "type": "Beam",
+      "p1": {
+        "x": 178,
+        "y": 70
+      },
+      "p2": {
+        "x": 142,
+        "y": 70
+      },
+      "wavelength": 540,
+      "brightness": 0.6
+    },
+    {
+      "type": "Beam",
+      "p1": {
+        "x": 178,
+        "y": 70
+      },
+      "p2": {
+        "x": 142,
+        "y": 70
+      },
+      "wavelength": 620,
+      "brightness": 0.6
+    },
+    {
+      "type": "Mirror",
+      "p1": {
+        "x": 120,
+        "y": 210
+      },
+      "p2": {
+        "x": 200,
+        "y": 290
+      }
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 300,
+        "y": 200
+      },
+      "p2": {
+        "x": 300,
+        "y": 300
+      }
+    },
+    {
+      "type": "TextLabel",
+      "x": 160,
+      "y": 340,
+      "text": "weißes Papier",
+      "fontSize": 20,
+      "font": "Sans-serif",
+      "alignment": "center"
+    },
+    {
+      "type": "TextLabel",
+      "x": 300,
+      "y": 330,
+      "text": "Auge",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center"
+    },
+    {
+      "type": "Beam",
+      "p1": {
+        "x": 478,
+        "y": 70
+      },
+      "p2": {
+        "x": 442,
+        "y": 70
+      },
+      "wavelength": 460,
+      "brightness": 0.6
+    },
+    {
+      "type": "Beam",
+      "p1": {
+        "x": 478,
+        "y": 70
+      },
+      "p2": {
+        "x": 442,
+        "y": 70
+      },
+      "wavelength": 540,
+      "brightness": 0.6
+    },
+    {
+      "type": "Beam",
+      "p1": {
+        "x": 478,
+        "y": 70
+      },
+      "p2": {
+        "x": 442,
+        "y": 70
+      },
+      "wavelength": 620,
+      "brightness": 0.6
+    },
+    {
+      "type": "Mirror",
+      "p1": {
+        "x": 420,
+        "y": 210
+      },
+      "p2": {
+        "x": 500,
+        "y": 290
+      },
+      "filter": true,
+      "wavelength": 620,
+      "bandwidth": 40
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 416,
+        "y": 214
+      },
+      "p2": {
+        "x": 496,
+        "y": 294
+      }
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 600,
+        "y": 200
+      },
+      "p2": {
+        "x": 600,
+        "y": 300
+      }
+    },
+    {
+      "type": "TextLabel",
+      "x": 460,
+      "y": 340,
+      "text": "rotes Papier",
+      "fontSize": 20,
+      "font": "Sans-serif",
+      "alignment": "center"
+    },
+    {
+      "type": "TextLabel",
+      "x": 600,
+      "y": 330,
+      "text": "Auge",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center"
+    },
+    {
+      "type": "Beam",
+      "p1": {
+        "x": 778,
+        "y": 70
+      },
+      "p2": {
+        "x": 742,
+        "y": 70
+      },
+      "wavelength": 460,
+      "brightness": 0.6
+    },
+    {
+      "type": "Beam",
+      "p1": {
+        "x": 778,
+        "y": 70
+      },
+      "p2": {
+        "x": 742,
+        "y": 70
+      },
+      "wavelength": 540,
+      "brightness": 0.6
+    },
+    {
+      "type": "Beam",
+      "p1": {
+        "x": 778,
+        "y": 70
+      },
+      "p2": {
+        "x": 742,
+        "y": 70
+      },
+      "wavelength": 620,
+      "brightness": 0.6
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 720,
+        "y": 210
+      },
+      "p2": {
+        "x": 800,
+        "y": 290
+      }
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 900,
+        "y": 200
+      },
+      "p2": {
+        "x": 900,
+        "y": 300
+      }
+    },
+    {
+      "type": "TextLabel",
+      "x": 760,
+      "y": 340,
+      "text": "schwarzes Papier",
+      "fontSize": 20,
+      "font": "Sans-serif",
+      "alignment": "center"
+    },
+    {
+      "type": "TextLabel",
+      "x": 900,
+      "y": 330,
+      "text": "Auge",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center"
+    },
+    {
+      "type": "TextLabel",
+      "x": 460,
+      "y": 40,
+      "text": "weißes Licht = rot + grün + blau",
+      "fontSize": 18,
+      "font": "Sans-serif",
+      "alignment": "center"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 420,
+        "y": 430
+      },
+      "p2": {
+        "x": 500,
+        "y": 430
+      },
+      "filter": true,
+      "invert": true,
+      "wavelength": 540,
+      "bandwidth": 40
+    },
+    {
+      "type": "TextLabel",
+      "x": 460,
+      "y": 470,
+      "text": "Grünfilter: in einen Lichtweg ziehen",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center"
+    }
+  ],
+  "width": 1000,
+  "height": 520,
+  "origin": {
+    "x": 20,
+    "y": 0
+  },
+  "scale": 1,
+  "simulateColors": true,
+  "colorMode": "linear",
+  "rayModeDensity": 0.25
+}

@@ -18,7 +18,7 @@ Geprüft wurden die Kompetenzerwartungen und Inhalte am 12.12.2026 anhand der Te
 | Lernbereich | Kern laut Lehrplan | Folge für Optoria |
 | --- | --- | --- |
 | NT5 1.2 | Eigenschaften von Licht ermitteln; Inhalte: Lichtzerlegung, Abbilden mit Linsen (verpflichtend), weitere Anwendungen zur Auswahl | Drei Einstiegsaufgaben ohne Fachbegriffe wie Wellenlänge oder Brechungsindex |
-| NT7 1.2 | Sehvorgang und Schattenbereiche mit einfachem Modell erklären und skizzieren; Farben und Schatten experimentell erkunden; Sicherheitsempfehlungen für Straßenverkehr und intensive Lichtquellen. Inhalte: geradlinige Ausbreitung, Kern-, Halb- und Übergangsschatten, Farben durch Absorption und Reflexion, Mondphasen, Mond- und Sonnenfinsternis | Lernweg von der Lichtausbreitung über Sehen und Schatten zu Mond, Finsternissen und Sicherheit |
+| NT7 1.2 | Sehvorgang und Schattenbereiche mit einfachem Modell erklären und skizzieren; Farben und Schatten experimentell erkunden; Sicherheitsempfehlungen für Straßenverkehr und intensive Lichtquellen. Inhalte: geradlinige Ausbreitung, Kern-, Halb- und Übergangsschatten, Farben durch Absorption und Reflexion, Mondphasen, Mond- und Sonnenfinsternis | Lernweg von der Lichtausbreitung über Sehen, Farben und Schatten zu Mond, Finsternissen und Sicherheit |
 | Ph8 2 | Vermutungen zu Spiegelbildern und Brechung; Reflexionsgesetz und Bild am Spiegel; Schülerexperiment zur Sammellinse planen; Sammellinse mit Simulationssoftware analysieren, Brechungsgesetz nur halbquantitativ, reelle und virtuelle Bilder; Totalreflexion in Technik und Medizin; Risiken bei Sammellinsen und Laserpointern. Inhalte zusätzlich: Auge, Fehlsichtigkeit, Zerstreuungslinsen | Keine Linsengleichung und kein Brechungsgesetz mit Sinus. Sprache „optisch dichter/dünner“ statt Brechungsindex |
 | Ph12 Biophysik 1 | Linsenauge mit geometrischer Optik beschreiben, quantitative Überlegungen zum scharfen Sehen; Sehschwächen im Linse-Schirm-Modell mit der Linsengleichung vergleichen. Inhalte: Linsengleichung, Abbildungsfehler, Akkommodation, Auflösungsvermögen | Hier und nur hier die Rechenaufgaben zu Linsengleichung, Abbildungsmaßstab und Brechkraft |
 
@@ -30,7 +30,7 @@ In der App erscheinen die Aufgaben nach Lernbereich, innerhalb eines Lernbereich
 
 1. **Erst das Phänomen, dann die Regel.** Der geknickte Stift kommt vor dem Brechungsgesetz, die Lupe vor dem virtuellen Bild.
 2. **Erst der Begriff, dann die Übung.** Rechen- und Übungsvarianten stehen hinter der Aufgabe, die den Begriff einführt.
-3. **Reihenfolge des Lehrplans.** In Physik 8 also Spiegel, Brechung, Sammellinse, Auge mit Fehlsichtigkeit und Zerstreuungslinse, Totalreflexion. In NT 7 Lichtausbreitung, Sehen, Schatten, Mond und Finsternisse, Sicherheit.
+3. **Reihenfolge des Lehrplans.** In Physik 8 also Spiegel, Brechung, Sammellinse, Auge mit Fehlsichtigkeit und Zerstreuungslinse, Totalreflexion. In NT 7 Lichtausbreitung, Sehen, Farben, Schatten, Mond und Finsternisse, Sicherheit. Die Farben folgen direkt auf das Sehen: Wer weiß, dass wir Gegenstände durch zurückgeworfenes Licht sehen, kann fragen, welches Licht ein rotes Papier zurückwirft.
 
 Die Einordnung bedeutet:
 - **Kerninhalt:** deckt eine Kompetenzerwartung oder einen Inhalt des Lernbereichs direkt ab.
@@ -58,21 +58,23 @@ Die Tabellen erzeugt `node optoria/curriculum-tables.mjs` aus `src/app/optoria/t
 | 2 | Lichtquelle oder beleuchteter Körper | Licht und Lichtquellen | Grundlagen | Kerninhalt | KE: Sehvorgang mit einfachem Modell der Lichtausbreitung erklären |
 | 3 | Sehen und Lichtweg | Sehen | Grundlagen | Kerninhalt | KE: Sehvorgang mit einfachem Modell der Lichtausbreitung erklären |
 | 4 | Raue Oberflächen | Sehen | Mittel | Kerninhalt | KE: Sehvorgang mit einfachem Modell der Lichtausbreitung erklären |
-| 5 | Kern- und Halbschatten | Schatten | Grundlagen | Kerninhalt | KE: Entstehung von Schattenbereichen erklären und skizzieren; Inhalt: Kern-, Halb- und Übergangsschatten |
-| 6 | Lochkamera | Schatten | Mittel | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
-| 7 | Öffnung und Lichtmenge | Schatten | Mittel | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
-| 8 | Bildgröße der Lochkamera | Schatten | Vertiefung | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
-| 9 | Lochkamera: Bildgröße · 1 | Schatten | Vertiefung | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
-| 10 | Lochkamera: Bildgröße · 2 | Schatten | Vertiefung | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
-| 11 | Lochkamera: Bildgröße · 3 | Schatten | Vertiefung | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
-| 12 | Lochkamera: Bildgröße · 4 | Schatten | Vertiefung | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
-| 13 | Lochkamera: Bildgröße · 5 | Schatten | Vertiefung | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
-| 14 | Lochkamera: Bildgröße · 6 | Schatten | Vertiefung | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
-| 15 | Sonnenfinsternis | Mond und Finsternisse | Grundlagen | Kerninhalt | Inhalt: Mondphasen, Mond- und Sonnenfinsternis |
-| 16 | Mondfinsternis abgrenzen | Mond und Finsternisse | Mittel | Kerninhalt | Inhalt: Mondphasen, Mond- und Sonnenfinsternis |
-| 17 | Mondphasen sind keine Finsternisse | Mond und Finsternisse | Mittel | Kerninhalt | Inhalt: Mondphasen, Mond- und Sonnenfinsternis |
-| 18 | Reflektoren im Straßenverkehr | Sicherheit | Grundlagen | Kerninhalt | KE: physikalische Aspekte in Sicherheitsempfehlungen (Straßenverkehr, intensive Lichtquellen) |
-| 19 | Sicher mit Lichtquellen | Sicherheit | Grundlagen | Kerninhalt | KE: physikalische Aspekte in Sicherheitsempfehlungen (Straßenverkehr, intensive Lichtquellen) |
+| 5 | Warum ist rotes Papier rot? | Farben | Grundlagen | Kerninhalt | Inhalt: Farben durch Absorption und Reflexion; Kompetenzerwartung: Farben erkunden |
+| 6 | Rotes Papier im grünen Licht | Farben | Mittel | Kerninhalt | Inhalt: Farben durch Absorption und Reflexion; Kompetenzerwartung: Farben erkunden |
+| 7 | Kern- und Halbschatten | Schatten | Grundlagen | Kerninhalt | KE: Entstehung von Schattenbereichen erklären und skizzieren; Inhalt: Kern-, Halb- und Übergangsschatten |
+| 8 | Lochkamera | Schatten | Mittel | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
+| 9 | Öffnung und Lichtmenge | Schatten | Mittel | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
+| 10 | Bildgröße der Lochkamera | Schatten | Vertiefung | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
+| 11 | Lochkamera: Bildgröße · 1 | Schatten | Vertiefung | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
+| 12 | Lochkamera: Bildgröße · 2 | Schatten | Vertiefung | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
+| 13 | Lochkamera: Bildgröße · 3 | Schatten | Vertiefung | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
+| 14 | Lochkamera: Bildgröße · 4 | Schatten | Vertiefung | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
+| 15 | Lochkamera: Bildgröße · 5 | Schatten | Vertiefung | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
+| 16 | Lochkamera: Bildgröße · 6 | Schatten | Vertiefung | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
+| 17 | Sonnenfinsternis | Mond und Finsternisse | Grundlagen | Kerninhalt | Inhalt: Mondphasen, Mond- und Sonnenfinsternis |
+| 18 | Mondfinsternis abgrenzen | Mond und Finsternisse | Mittel | Kerninhalt | Inhalt: Mondphasen, Mond- und Sonnenfinsternis |
+| 19 | Mondphasen sind keine Finsternisse | Mond und Finsternisse | Mittel | Kerninhalt | Inhalt: Mondphasen, Mond- und Sonnenfinsternis |
+| 20 | Reflektoren im Straßenverkehr | Sicherheit | Grundlagen | Kerninhalt | KE: physikalische Aspekte in Sicherheitsempfehlungen (Straßenverkehr, intensive Lichtquellen) |
+| 21 | Sicher mit Lichtquellen | Sicherheit | Grundlagen | Kerninhalt | KE: physikalische Aspekte in Sicherheitsempfehlungen (Straßenverkehr, intensive Lichtquellen) |
 
 ### Physik 8 · Optik (Ph8 2)
 
@@ -177,7 +179,7 @@ Die Tabellen erzeugt `node optoria/curriculum-tables.mjs` aus `src/app/optoria/t
 
 ## Lücken
 
-- **NT7, Farben durch Absorption und Reflexion:** Die Galerie von Ray Optics Simulation enthält dazu keine geeignete Szene. Die frühere Aufgabe „Farbe und Beleuchtung“ nutzte die Szene „Black cat becomes white“, die Totalreflexion zeigt; sie ist jetzt als „Die verschwindende Katze“ in Physik 8 eingeordnet. Für Farben wird ein Realexperiment mit Farbfiltern empfohlen, bis eine eigene Szene erstellt ist.
+- **NT7, Farben durch Absorption und Reflexion:** Seit der eigenen Szene „Farben durch Absorption und Reflexion“ (`optoria/scenes/`) abgedeckt. Die Szene ist ein Modell: Papier wirft Licht in der Simulation gerichtet zurück, in Wirklichkeit streut es. Ein Realexperiment mit Farbfiltern bleibt sinnvoll.
 - **NT7, Übergangsschatten:** nur über Kern- und Halbschatten mitbehandelt, keine eigene Aufgabe.
 - **NT7, digitale Fotos als Dokumentation:** liegt beim Realexperiment, nicht in der Simulation.
 - **Ph8, Schülerexperiment zur Sammellinse:** Die Simulation unterstützt die Planung („Versuchsplanung zur Bildweite“), ersetzt das Experiment aber nicht.

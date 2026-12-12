@@ -149,6 +149,8 @@ html.o-present .obj-bar, html.o-present #footer-left { display: none !important;
   background: var(--o-surface); color: var(--o-text); font: 400 16px/22px var(--o-font); }
 textarea.o-field { resize: vertical; min-height: 88px; }
 .o-field::placeholder { color: var(--o-text-3); }
+.o-field::-webkit-search-cancel-button { -webkit-appearance: none; width: 16px; height: 16px; cursor: pointer; background: var(--o-text-2);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M4 4l8 8M12 4l-8 8'/%3E%3C/svg%3E") center / 16px no-repeat; }
 .o-field[aria-invalid="true"] { border-color: var(--o-negative); }
 
 .o-seg { display: flex; gap: 2px; padding: 2px; border-radius: var(--o-r-md); background: var(--o-raised); }

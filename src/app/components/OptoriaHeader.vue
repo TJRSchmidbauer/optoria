@@ -13,7 +13,7 @@
       <button class="o-btn is-icon" type="button" :disabled="!ui.canUndo" :title="L('Rückgängig', 'Undo') + ' (Strg+Z)'" :aria-label="L('Rückgängig', 'Undo')" @click="undo"><OptoriaIcon name="undo" /></button>
       <button class="o-btn is-icon" type="button" :disabled="!ui.canRedo" :title="L('Wiederholen', 'Redo') + ' (Strg+Y)'" :aria-label="L('Wiederholen', 'Redo')" @click="redo"><OptoriaIcon name="redo" /></button>
       <span class="o-header-sep" aria-hidden="true"></span>
-      <button ref="file" class="o-btn" type="button" :aria-expanded="ui.menu === 'file'" aria-haspopup="menu" @click="toggleMenu('file')"><OptoriaIcon name="folder" /><span class="o-hide-narrow">{{ L('Datei', 'File') }}</span></button>
+      <button ref="file" class="o-btn" type="button" :aria-label="L('Datei', 'File')" :aria-expanded="ui.menu === 'file'" aria-haspopup="menu" @click="toggleMenu('file')"><OptoriaIcon name="folder" /><span class="o-hide-narrow">{{ L('Datei', 'File') }}</span></button>
       <button class="o-btn is-icon" type="button" :aria-pressed="ui.sidebarOpen" :title="L('Seitenleiste', 'Side panel')" :aria-label="L('Seitenleiste', 'Side panel')" @click="ui.sidebarOpen = !ui.sidebarOpen"><OptoriaIcon name="panel" /></button>
       <button ref="more" class="o-btn is-icon" type="button" :aria-expanded="ui.menu === 'more'" aria-haspopup="menu" :title="L('Mehr', 'More')" :aria-label="L('Mehr', 'More')" @click="toggleMenu('more')"><OptoriaIcon name="more" /></button>
       <button class="o-btn is-filled" type="button" @click="$emit('library')"><OptoriaIcon name="library" /><span>{{ L('Aufgaben', 'Tasks') }}</span></button>
@@ -50,7 +50,7 @@ export default {
         { sep: true },
         { icon: 'image', label: t('Als Bild exportieren', 'Export as image'), action: () => app.editor?.enterCropMode() },
         { icon: 'link', label: t('Link zum Aufbau kopieren', 'Copy link to setup'), action: () => app.getLink?.() },
-        { icon: 'library', label: t('Beispielsammlung', 'Example gallery'), action: () => app.viewGallery?.() },
+        { icon: 'library', label: t('Beispielsammlung', 'Example gallery'), action: () => openSheet('examples') },
       ];
       if (ui.expert) items.push({ sep: true }, { icon: 'upload', label: t('Formen importieren', 'Import shapes'), action: () => app.startImportShapes?.() });
       return items;

@@ -9,6 +9,7 @@
   <OptoriaToolSheet :open="ui.sheet === 'tools'" @close="ui.sheet = null" />
   <OptoriaTeacher :open="ui.sheet === 'teacher'" @close="ui.sheet = null" />
   <OptoriaInfo :open="ui.sheet === 'info'" @close="ui.sheet = null" />
+  <OptoriaExamples :open="ui.sheet === 'examples'" @close="ui.sheet = null" />
 </template>
 
 <script>
@@ -19,6 +20,7 @@ import OptoriaLibrary from './OptoriaLibrary.vue';
 import OptoriaToolSheet from './OptoriaToolSheet.vue';
 import OptoriaTeacher from './OptoriaTeacher.vue';
 import OptoriaInfo from './OptoriaInfo.vue';
+import OptoriaExamples from './OptoriaExamples.vue';
 import OptoriaIcon from './OptoriaIcon.vue';
 import { ui, t, openSheet, bindEditor } from '../optoria/state.js';
 import { tasks } from '../optoria/tasks.js';
@@ -26,7 +28,7 @@ import { app } from '../services/app.js';
 
 export default {
   name: 'OptoriaShell',
-  components: { OptoriaHeader, OptoriaPanel, OptoriaCapsule, OptoriaLibrary, OptoriaToolSheet, OptoriaTeacher, OptoriaInfo, OptoriaIcon },
+  components: { OptoriaHeader, OptoriaPanel, OptoriaCapsule, OptoriaLibrary, OptoriaToolSheet, OptoriaTeacher, OptoriaInfo, OptoriaExamples, OptoriaIcon },
   data() { return { ui, narrow: false, timer: null, observer: null, mq: null }; },
   watch: {
     'ui.sidebarOpen': 'layout',

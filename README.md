@@ -17,12 +17,12 @@ Optoria ist eine eigenständige Weiterentwicklung von Ray Optics Simulation (sie
 
 ## Aufgaben
 
-Optoria enthält 108 Aufgaben auf Deutsch und Englisch. Sie sind den Lernbereichen des LehrplanPLUS zugeordnet und stehen dort in einer festen Reihenfolge, dem Lernweg:
+Optoria enthält 110 Aufgaben auf Deutsch und Englisch. Sie sind den Lernbereichen des LehrplanPLUS zugeordnet und stehen dort in einer festen Reihenfolge, dem Lernweg:
 
 | Lernweg | Lernbereich | Aufgaben |
 | --- | --- | --- |
 | Natur und Technik 5 · Licht und Farben | NT5 1.2 | 3 |
-| Natur und Technik 7 · Optische Phänomene | NT7 1.2 | 19 |
+| Natur und Technik 7 · Optische Phänomene | NT7 1.2 | 21 |
 | Physik 8 · Optik | Ph8 2 | 40 |
 | Physik 12 · Biophysik: Das Auge | Ph12 Biophysik 1 | 33 |
 | Zusatz · über den Lehrplan hinaus | – | 13 |
@@ -41,9 +41,13 @@ Welche Kompetenzerwartung jede einzelne Aufgabe abdeckt und wo es noch Lücken g
 
 Die Oberfläche ist für die Bedienung mit dem Finger ausgelegt und hat drei feste Bereiche:
 
-- **Kopfleiste oben:** Titel der geöffneten Aufgabe, Rückgängig und Wiederholen, das Menü **Datei** (neuer Aufbau, öffnen, speichern, als Bild exportieren), ein Knopf zum Ein- und Ausblenden der Seitenleiste, das Menü **⋯** und der Knopf **Aufgaben**.
+- **Kopfleiste oben:** Titel der geöffneten Aufgabe, Rückgängig und Wiederholen, das Menü **Datei** (neuer Aufbau, öffnen, speichern, als Bild exportieren, Beispielsammlung), ein Knopf zum Ein- und Ausblenden der Seitenleiste, das Menü **⋯** und der Knopf **Aufgaben**.
 - **Werkzeugleiste unten:** Bewegen, Strahl, Bündel, Lampe, Spiegel, Linse, Glas, Schirm und Winkel, dazu Zoom. Unter **Alle** liegen die übrigen Werkzeuge.
 - **Seitenleiste rechts:** die Bereiche **Aufgabe**, **Messwerte**, **Ansicht** und **Lexikon**.
+
+Die **Beispielsammlung** öffnet die rund 80 Szenen aus der Galerie von Ray Optics Simulation direkt in der App, nach Themen geordnet und mit den Namen ihrer Autorinnen und Autoren.
+
+Im Versuch sind Licht und Bauteile in Optorias Farben gezeichnet: warmes Licht auf dunkler Fläche, Verlängerungen und virtuelle Bilder in Apricot. Szenen mit eigenem Farbschema behalten es.
 
 Um ein Bauteil zu setzen, wählt man ein Werkzeug und tippt oder zieht auf der Fläche. Mit **Bewegen** lassen sich Bauteile verschieben und drehen.
 
