@@ -10,7 +10,7 @@
 
     <template v-else>
       <p class="o-meta o-task-meta">{{ meta }}</p>
-      <h2 class="o-task-title">{{ task.title }}</h2>
+      <h2 class="o-task-title" data-testid="task-title">{{ task.title }}</h2>
 
       <ol class="o-steps" :aria-label="L('Ablauf', 'Steps')">
         <li v-for="(s, i) in steps" :key="i" :class="{ 'is-done': step > i, 'is-current': step === i }">
@@ -93,7 +93,7 @@ import OptoriaDiagram from './OptoriaDiagram.vue';
 import { tasks } from '../optoria/tasks.js';
 import { checkNumber } from '../optoria/numeric.mjs';
 import { sensorPowers, evaluateGoals } from '../optoria/puzzle.js';
-import { ui, t, showPanel, download, centerStageInFreeArea } from '../optoria/state.js';
+import { ui, t, showPanel, download, centerStageInFreeArea, buildUrl } from '../optoria/state.js';
 import { readRecord, writeRecord, levelNames } from '../optoria/progress.js';
 import { app } from '../services/app.js';
 
@@ -176,7 +176,7 @@ export default {
       if (!this.rec.answer.trim()) { e.preventDefault(); this.solutionNote = t('Schreib zuerst deine eigene Erklärung', 'Write your own explanation first'); }
       else this.solutionNote = '';
     },
-    taskUrl() { const u = new URL(location.href); u.search = '?' + ui.lang; u.searchParams.set('task', ui.taskId); u.hash = ''; return u.href; },
+    taskUrl() { const u = buildUrl(p => { p.set('workspace', ui.workspace); p.set('task', ui.taskId); }, { fresh: true }); u.hash = ''; return u.href; },
     async share() {
       const href = this.taskUrl();
       try { await navigator.clipboard.writeText(href); this.message = t('Link kopiert', 'Link copied'); }

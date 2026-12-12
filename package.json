@@ -53,6 +53,7 @@
   },
   "scripts": {
     "test": "npm run test:formula && npm run test:primitive && npm run test:propertyUtils && npm run test:sceneObjs && npm run test:scenes",
+    "test:unit": "npm run test:formula && npm run test:primitive && npm run test:propertyUtils && npm run test:sceneObjs",
     "test:formula": "jest test/formula",
     "test:primitive": "jest test/primitive",
     "test:propertyUtils": "jest test/propertyUtils",

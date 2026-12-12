@@ -1,19 +1,19 @@
 <!-- SPDX-License-Identifier: Apache-2.0. Native project tabs. -->
 <template>
 <nav v-if="ui.workspace==='studio'&&!ui.present" class="o-project-tabs" :aria-label="L('Versuchsregister','Experiment tabs')">
-<button v-for="(tab,i) in tabs" :key="tab.id" :aria-pressed="i===active" @click="switchTab(i)">{{tab.title}}</button>
-<button @click="add(false)" :disabled="tabs.length>=30" :aria-label="L('Neuer Versuch','New experiment')">+</button>
+<button data-testid="project-tab" v-for="(tab,i) in tabs" :key="tab.id" :aria-pressed="i===active" @click="switchTab(i)">{{tab.title}}</button>
+<button data-testid="project-new" @click="add(false)" :disabled="tabs.length>=30" :aria-label="L('Neuer Versuch','New experiment')">+</button>
 <button @click="add(true)" :disabled="tabs.length>=30">{{L('Duplizieren','Duplicate')}}</button>
 <button @click="rename">{{L('Umbenennen','Rename')}}</button>
 <button @click="remove" :disabled="tabs.length===1">{{L('Schließen','Close')}}</button>
-<button @click="save">{{L('Projekt speichern','Save project')}}</button>
+<button data-testid="project-save" @click="save">{{L('Projekt speichern','Save project')}}</button>
 <button @click="$refs.file.click()">{{L('Projekt öffnen','Open project')}}</button>
 <input ref="file" type="file" accept=".optoria,.json" hidden @change="open">
 <span role="status">{{message}}</span>
 </nav>
 </template>
 <script>
-import {ui,t,download,chooseTool} from '../optoria/state.js';
+import {ui,t,download,chooseTool,replaceUrl} from '../optoria/state.js';
 import {app} from '../services/app.js';
 let serial=0;
 const fresh=(title,scene=null)=>({id:++serial,title,scene,history:null});
@@ -23,7 +23,7 @@ methods:{
 L:t,
 ready(){if(!app.editor||app.editor.isConstructing||app.editor.isInCropMode||app.scene?.error){this.message=t('Bearbeitung zuerst abschließen.','Finish the current edit first.');return false}if(app.scene.backgroundImage){this.message=t('Hintergrundbilder zuerst separat sichern und entfernen.','Save and remove background images first.');return false}return true},
 snapshot(){const e=app.editor,tab=this.tabs[this.active];tab.scene=JSON.parse(app.scene.toJSON());tab.history={undoData:e.undoData.slice(),undoIndex:e.undoIndex,undoLBound:e.undoLBound,undoUBound:e.undoUBound,lastActionJson:e.lastActionJson,lastActionTime:e.lastActionTime};},
-load(i){const e=app.editor,tab=this.tabs[i];this.active=i;ui.taskId='';ui.localTask=null;ui.autoload='';const u=new URL(location.href);u.searchParams.delete('task');u.hash='';history.replaceState(history.state,'',u.href);e.endPositioning();chooseTool('');app.loadOptoriaLocalScene(tab.scene||{version:5,objs:[]});const json=app.scene.toJSON();if(tab.history)Object.assign(e,{...tab.history,undoData:tab.history.undoData.slice()});else{e.undoData=[];e.undoData[0]=json;e.undoIndex=e.undoLBound=e.undoUBound=0;e.lastActionJson=json;e.lastActionTime=0}ui.canUndo=e.undoIndex!==e.undoLBound;ui.canRedo=e.undoIndex!==e.undoUBound;app.setHasUnsavedChange(true);this.message=''},
+load(i){const e=app.editor,tab=this.tabs[i];this.active=i;ui.taskId='';ui.localTask=null;ui.autoload='';replaceUrl(p=>p.delete('task'),{clearHash:true});e.endPositioning();chooseTool('');app.loadOptoriaLocalScene(tab.scene||{version:5,objs:[]});const json=app.scene.toJSON();if(tab.history)Object.assign(e,{...tab.history,undoData:tab.history.undoData.slice()});else{e.undoData=[];e.undoData[0]=json;e.undoIndex=e.undoLBound=e.undoUBound=0;e.lastActionJson=json;e.lastActionTime=0}ui.canUndo=e.undoIndex!==e.undoLBound;ui.canRedo=e.undoIndex!==e.undoUBound;app.setHasUnsavedChange(true);this.message=''},
 switchTab(i){if(i===this.active||!this.ready())return;this.snapshot();this.load(i)},
 add(copy){if(!this.ready()||this.tabs.length>=30)return;this.snapshot();const old=this.tabs[this.active];this.tabs.push(fresh(copy?old.title+' – '+t('Kopie','copy'):t('Versuch','Experiment')+' '+(this.tabs.length+1),copy?JSON.parse(JSON.stringify(old.scene)):null));this.load(this.tabs.length-1)},
 rename(){const tab=this.tabs[this.active],v=prompt(t('Name des Versuchs','Experiment name'),tab.title);if(v?.trim())tab.title=v.trim().slice(0,100)},

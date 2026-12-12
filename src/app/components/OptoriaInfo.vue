@@ -15,11 +15,12 @@
         <p>{{ L('Entwicklungsstand: Vorschau, noch nicht für den Unterricht freigegeben. Alle Aufgaben sind vor dem Einsatz zu prüfen.', 'Status: preview, not yet approved for classroom use. Check every task before using it.') }}</p>
         <p>{{ L('Datenschutz: Optoria lädt nichts von fremden Servern, legt keine Konten an und speichert Antworten nur in diesem Browser.', 'Privacy: Optoria loads nothing from other servers, creates no accounts and keeps answers in this browser only.') }}</p>
       </section>
+      <OptoriaOffline />
       <section>
         <h3 class="o-group-title">{{ L('Lizenz und Quellen', 'License and sources') }}</h3>
         <ul class="o-info-links o-card">
           <li class="o-row"><span>Ray Optics Simulation · © The Ray Optics Simulation authors and contributors</span></li>
-          <li class="o-row"><span>{{ L('Software unter der', 'Software under the') }} Apache License 2.0</span><a class="o-btn is-quiet" href="../LICENSE" target="_blank" rel="noopener">{{ L('Lizenztext', 'License text') }}</a></li>
+          <li class="o-row"><span>{{ L('Software unter der', 'Software under the') }} Apache License 2.0</span><a class="o-btn is-quiet" href="../LICENSE.txt" target="_blank" rel="noopener">{{ L('Lizenztext', 'License text') }}</a></li>
           <li class="o-row"><span>{{ L('Zitieren', 'Cite') }}: <span class="o-meta">doi.org/10.5281/zenodo.6386611</span></span></li>
           <li class="o-row"><span>{{ L('Originalprojekt', 'Original project') }}: <span class="o-meta">github.com/ricktu288/ray-optics</span></span></li>
           <li class="o-row"><span>{{ L('Schriften', 'Fonts') }}: Space Grotesk, Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono · SIL Open Font License 1.1</span><a class="o-btn is-quiet" href="../thirdparty/optoria/fonts-OFL.txt" target="_blank" rel="noopener">{{ L('Lizenzen', 'Licenses') }}</a></li>
@@ -34,11 +35,12 @@
 
 <script>
 import OptoriaSheet from './OptoriaSheet.vue';
+import OptoriaOffline from './OptoriaOffline.vue';
 import { t } from '../optoria/state.js';
 
 export default {
   name: 'OptoriaInfo',
-  components: { OptoriaSheet },
+  components: { OptoriaSheet, OptoriaOffline },
   props: { open: Boolean },
   emits: ['close'],
   data() {

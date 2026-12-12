@@ -111,4 +111,16 @@ export function download(name, blob) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function switchWorkspace(name){if(!['studio','lab','learn'].includes(name))return;ui.workspace=name;ui.menu=false;ui.present=false;const u=new URL(location.href);u.searchParams.set('workspace',name);history.replaceState(history.state,'',u.href);if(name==='learn'){showPanel('task');openSheet('library')}else if(name==='studio'){showPanel('view');openSheet('construction')}else{ui.sheet=null;showPanel('view')}}
+/** Central URL rewriting: keeps the language as the first bare `?de`/`?en` token, applies `mutate` to the other parameters. */
+export function buildUrl(mutate, { fresh = false, clearHash = false, lang = ui.lang } = {}) {
+  const u = new URL(location.href);
+  const p = fresh ? new URLSearchParams() : u.searchParams;
+  mutate(p);
+  p.delete('de'); p.delete('en'); p.delete('lang');
+  if (clearHash) u.hash = '';
+  const rest = p.toString();
+  u.search = '?' + (lang === 'en' ? 'en' : 'de') + (rest ? '&' + rest : '');
+  return u;
+}
+export function replaceUrl(mutate, opts) { history.replaceState(history.state, '', buildUrl(mutate, opts).href); }
+export function switchWorkspace(name){if(!['studio','lab','learn'].includes(name))return;ui.workspace=name;ui.menu=false;ui.present=false;replaceUrl(p=>p.set('workspace',name));if(name==='learn'){showPanel('task');openSheet('library')}else if(name==='studio'){showPanel('view');openSheet('construction')}else{ui.sheet=null;showPanel('view')}}
