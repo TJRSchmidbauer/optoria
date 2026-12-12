@@ -18,12 +18,13 @@
       <section>
         <h3 class="o-group-title">{{ L('Lizenz und Quellen', 'License and sources') }}</h3>
         <ul class="o-info-links o-card">
-          <li class="o-row"><span>Ray Optics Simulation · © The Ray Optics Simulation authors and contributors</span></li>
+          <li class="o-row"><span>{{ L('Optoria ist eine bearbeitete Fassung von', 'Optoria is a modified version of') }} Ray Optics Simulation · © The Ray Optics Simulation authors and contributors</span></li>
           <li class="o-row"><span>{{ L('Software unter der', 'Software under the') }} Apache License 2.0</span><a class="o-btn is-quiet" href="../LICENSE" target="_blank" rel="noopener">{{ L('Lizenztext', 'License text') }}</a></li>
           <li class="o-row"><span>{{ L('Zitieren', 'Cite') }}: <span class="o-meta">doi.org/10.5281/zenodo.6386611</span></span></li>
           <li class="o-row"><span>{{ L('Originalprojekt', 'Original project') }}: <span class="o-meta">github.com/ricktu288/ray-optics</span></span></li>
           <li class="o-row"><span>{{ L('Schriften', 'Fonts') }}: Space Grotesk, Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono · SIL Open Font License 1.1</span><a class="o-btn is-quiet" href="../thirdparty/optoria/fonts-OFL.txt" target="_blank" rel="noopener">{{ L('Lizenzen', 'Licenses') }}</a></li>
           <li class="o-row"><span>QR-Code: qrcode-generator 1.4.4 · MIT</span><a class="o-btn is-quiet" href="../thirdparty/optoria/qrcode-LICENSE.txt" target="_blank" rel="noopener">{{ L('Lizenz', 'License') }}</a></li>
+          <li class="o-row"><span>{{ L('Weitere Bibliotheken (jQuery, Vue, MathJax u. a.)', 'Other libraries (jQuery, Vue, MathJax and others)') }}</span><a class="o-btn is-quiet" href="../OPTORIA-THIRD-PARTY-LICENSES.txt" target="_blank" rel="noopener">{{ L('Lizenzen', 'Licenses') }}</a></li>
           <li class="o-row"><span>{{ L('Lizenzprüfung', 'License compliance') }}</span><a class="o-btn is-quiet" href="../OPTORIA-LICENSE-COMPLIANCE.md" target="_blank" rel="noopener">{{ L('Hinweise', 'Notes') }}</a></li>
         </ul>
         <p class="o-meta">{{ L('Externe Adressen sind nur als Text angegeben und werden nie automatisch aufgerufen.', 'External addresses are given as text only and never opened automatically.') }}</p>

@@ -1,4 +1,7 @@
+<!-- Modified for Optoria by Tobias Schmidbauer. -->
 # Citation
+
+Optoria is a modified version of Ray Optics Simulation by Yi-Ting Tu and contributors (Apache License 2.0). It is not an official product of the original project. If you use Optoria in research, cite the original software as described below (Zenodo record: https://doi.org/10.5281/zenodo.6386611) and name the use of Optoria, e.g. "Optoria (modified version of Ray Optics Simulation), https://tjrschmidbauer.github.io/optoria/, accessed <date>". Optoria itself has no Zenodo record. The text below is the unchanged citation guidance of the original project.
 
 If you use Ray Optics Simulation in your research, please cite it according to the following instruction depending on the version you are using.
 

@@ -1,3 +1,4 @@
+<!-- Modified for Optoria by Tobias Schmidbauer. The original README is kept unchanged in README.upstream.md. -->
 # Optoria – Optik-Lernwerkstatt
 
 Optoria ist ein Optik-Simulator für den Physikunterricht am bayerischen Gymnasium. Schülerinnen und Schüler bauen Versuche mit Lichtquellen, Spiegeln, Linsen und Prismen auf und sehen sofort, wie das Licht verläuft. Optoria läuft im Browser, ist für Tablets gemacht und funktioniert auch offline.
@@ -164,11 +165,12 @@ Wo was liegt:
 
 ## Herkunft und Lizenz
 
-Optoria baut auf [Ray Optics Simulation](https://github.com/ricktu288/ray-optics) auf, Copyright 2016–2026 The Ray Optics Simulation authors and contributors. Die Weiterentwicklung stammt von Tobias Schmidbauer, mit KI-gestützter Entwicklung. Optoria ist kein offizielles Produkt des Originalprojekts.
+Optoria baut auf [Ray Optics Simulation](https://github.com/ricktu288/ray-optics) auf, Copyright 2016–2026 The Ray Optics Simulation authors and contributors. Die Weiterentwicklung stammt von Tobias Schmidbauer, mit KI-gestützter Entwicklung. Optoria ist kein offizielles Produkt des Originalprojekts und wird von diesem nicht empfohlen oder unterstützt. „Ray Optics Simulation“ nennt hier nur die Herkunft.
 
-- **Software:** Apache License 2.0, Lizenztext in [LICENSE](LICENSE). Die Copyright- und Lizenzhinweise des Originalprojekts sind erhalten, geänderte Originaldateien tragen einen Änderungshinweis.
+- **Software:** Apache License 2.0, Lizenztext in [LICENSE](LICENSE). Die Copyright- und Lizenzhinweise des Originalprojekts sind erhalten, geänderte Originaldateien tragen einen Änderungshinweis (`Modified for Optoria by Tobias Schmidbauer`). Das Originalprojekt liefert keine NOTICE-Datei.
 - **Schriften:** Space Grotesk sowie Atkinson Hyperlegible Next und Mono, SIL Open Font License 1.1. Die Lizenztexte liegen in `src/app/optoria/fonts/`.
 - **QR-Code-Erzeugung:** qrcode-generator 1.4.4, MIT-Lizenz.
+- **Weitere Bibliotheken:** Die Lizenztexte aller ausgelieferten Pakete stehen in `OPTORIA-THIRD-PARTY-LICENSES.txt` (erzeugt von `optoria/third-party-licenses.mjs`).
 - **Einzelheiten:** [optoria/LICENSE-COMPLIANCE.md](optoria/LICENSE-COMPLIANCE.md)
 
 Wer Ray Optics Simulation in einer Arbeit zitiert, nutzt den Zenodo-Eintrag: https://doi.org/10.5281/zenodo.6386611

@@ -1,3 +1,4 @@
+/* Modified for Optoria by Tobias Schmidbauer. */
 /*
  * Copyright 2024 The Ray Optics Simulation authors and contributors
  *
