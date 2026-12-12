@@ -13,6 +13,7 @@
   </div>
 </template>
 <script>
+import {markRaw} from 'vue';
 import {ui,t} from '../optoria/state.js';
 import {app} from '../services/app.js';
 export default {
@@ -21,13 +22,13 @@ export default {
  beforeUnmount(){this.finish();clearInterval(this.timer)},
  methods:{
  L:t,
- selected(){const e=app.editor,i=e?.selectedObjIndex,o=app.scene?.objs?.[i];return o&&i>=0&&!e.isObjLocked(i)&&!e.isConstructing&&ui.tool===''&&o.getDefaultCenter?.()?{e,i,o}:null},
+ selected(){const e=app.editor,i=e?.selectedObjIndex,o=app.scene?.objs?.[i];return o&&i>=0&&!e.isObjLocked(i)&&!e.isConstructing&&!e.isInCropMode&&ui.tool===''&&o.getDefaultCenter?.()?{e,i,o}:null},
  sync(){const s=this.selected();this.available=!!s;if(!s){this.handle=null;return}const c=s.o.getDefaultCenter(),sc=app.scene,rect=document.getElementById('canvasAboveLight')?.getBoundingClientRect();if(!rect||!Number.isFinite(c.x)||!Number.isFinite(c.y)){this.handle=null;return}const x=rect.left+sc.origin.x+c.x*sc.scale,y=rect.top+sc.origin.y+c.y*sc.scale;const right=innerWidth-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--o-side-w'))||0),bottom=document.querySelector('.o-capsule')?.getBoundingClientRect().top||innerHeight;const hx=x+58,hy=y-58;this.handle=hx>24&&hx<right-24&&hy>100&&hy<bottom-24?{x:hx,y:hy,cx:x,cy:y}:null},
- begin(ev){const s=this.selected();if(!s||!this.handle)return;const {cx,cy}=this.handle;this.gesture={id:ev.pointerId,i:s.i,obj:s.o,cx,cy,last:Math.atan2(ev.clientY-cy,ev.clientX-cx),total:0};ev.currentTarget.setPointerCapture(ev.pointerId)},
+ begin(ev){const s=this.selected();if(!s||!this.handle)return;const {cx,cy}=this.handle;this.gesture={id:ev.pointerId,i:s.i,obj:markRaw(s.o),cx,cy,last:Math.atan2(ev.clientY-cy,ev.clientX-cx),total:0};ev.currentTarget.setPointerCapture(ev.pointerId)},
  dragRotate(ev){const g=this.gesture,s=this.selected();if(!g||ev.pointerId!==g.id||!s||s.o!==g.obj)return;const a=Math.atan2(ev.clientY-g.cy,ev.clientX-g.cx),delta=Math.atan2(Math.sin(a-g.last),Math.cos(a-g.last));g.last=a;if(Math.abs(delta)<1e-6)return;if(s.o.rotate(delta)){g.total+=delta;app.simulator?.updateSimulation(!s.o.constructor.isOptical,true)}},
- finish(){const g=this.gesture;if(!g)return;this.gesture=null;const s=this.selected();if(s&&s.o===g.obj&&Math.abs(g.total)>1e-6){s.e.selectObj(s.i);s.e.onActionComplete()}this.sync()},
+ finish(){const g=this.gesture;if(!g)return;this.gesture=null;const s=this.selected();if(s&&s.o===g.obj&&Math.abs(g.total)>1e-6){s.e.selectObj(s.i);s.e.onActionComplete(false,true)}this.sync()},
  cancel(){const g=this.gesture;this.gesture=null;const s=this.selected();if(g&&s&&s.o===g.obj&&Math.abs(g.total)>1e-6){s.o.rotate(-g.total);app.simulator?.updateSimulation(!s.o.constructor.isOptical,true);s.e.selectObj(s.i)}this.sync()},
- apply(fn){const s=this.selected();if(!s)return;const {e,i,o}=s;if(!fn(o))return;app.simulator?.updateSimulation(!o.constructor.isOptical,true);e.selectObj(i);e.onActionComplete()},
+ apply(fn){const s=this.selected();if(!s)return;const {e,i,o}=s;if(!fn(o))return;app.simulator?.updateSimulation(!o.constructor.isOptical,true);e.selectObj(i);e.onActionComplete(false,true)},
  rotate(a){if(typeof a!=='number'||!Number.isFinite(a)||Math.abs(a)>360||a===0)return;this.apply(o=>o.rotate(a*Math.PI/180))},
  move(x,y){const s=app.scene;if(!s)return;const step=s.snapToGrid?s.gridSize:Math.max(1,s.lengthScale||1);this.apply(o=>o.move(x*step,y*step))}
  }
