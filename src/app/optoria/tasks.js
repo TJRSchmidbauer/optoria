@@ -3331,5 +3331,34 @@ export const tasks = [
       "hint": "The retina already processes signals biologically.",
       "solution": "The retina contains different receptors and neural circuits; a technical sensor works differently."
     }
+  },
+  {
+    "id": "lens-compare",
+    "scene": "concave-lens",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "core",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Sammel- und Zerstreuungslinse vergleichen",
+      "prediction": "Wie unterscheiden sich die austretenden Bündel?",
+      "activity": "Vergleiche die Szene mit einer selbst aufgebauten idealen Sammellinse. Skizziere für beide drei achsenparallele Strahlen.",
+      "hint": "Verlängere die divergierenden Strahlen rückwärts.",
+      "solution": "Eine ideale Sammellinse bündelt parallele Strahlen im reellen Brennpunkt; bei einer Zerstreuungslinse scheinen sie vom virtuellen Brennpunkt auszugehen."
+    },
+    "en": {
+      "title": "Compare converging and diverging lenses",
+      "prediction": "How do the emerging beams differ?",
+      "activity": "Compare the scene with an ideal converging lens you construct. Sketch three axial parallel rays for each.",
+      "hint": "Extend diverging rays backwards.",
+      "solution": "An ideal converging lens focuses parallel rays at a real focus; a diverging lens makes them appear to originate from a virtual focus."
+    }
   }
 ];
