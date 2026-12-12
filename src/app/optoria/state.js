@@ -5,16 +5,18 @@ import { app } from '../services/app.js';
 const narrow = () => window.matchMedia('(max-width: 899px)').matches;
 const params = new URL(location.href).searchParams;
 
+const workspace = ['studio','lab','learn'].includes(params.get('workspace')) ? params.get('workspace') : 'lab';
 export const ui = reactive({
+  workspace,
   lang: window.lang === 'en' ? 'en' : 'de',
   /** Right-hand panel (bottom sheet on narrow screens). */
   sidebarOpen: !narrow() || params.has('task'),
-  panel: 'task',
+  panel: workspace==='learn'||params.has('task')?'task':'view',
   /** Modal sheet: null | 'library' | 'examples' | 'construction' | 'tools' | 'teacher' | 'info' */
-  sheet: null,
+  sheet: params.has('task')?null:workspace==='learn'?'library':workspace==='studio'?'construction':null,
   menu: false,
   present: false,
-  expert: localStorage.getItem('optoria-expert') === '1',
+  expert: false,
   taskId: params.get('task') || '',
   /** Task id whose setup should load right away (teacher shortcut from the library). */
   autoload: '',
@@ -108,3 +110,5 @@ export function download(name, blob) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+export function switchWorkspace(name){if(!['studio','lab','learn'].includes(name))return;ui.workspace=name;ui.menu=false;ui.present=false;const u=new URL(location.href);u.searchParams.set('workspace',name);history.replaceState(history.state,'',u.href);if(name==='learn'){showPanel('task');openSheet('library')}else if(name==='studio'){showPanel('view');openSheet('construction')}else{ui.sheet=null;showPanel('view')}}
