@@ -43,7 +43,7 @@
 </template>
 
 <script>
-const topics = { light: 'source', shadow: 'shadow', vision: 'eye', reflection: 'reflection', refraction: 'refraction', tir: 'tir', lens: 'lens', eye: 'eye', safety: 'source' };
+const topics = { light: 'source', shadow: 'shadow', moon: 'shadow', colour: 'prism', vision: 'diffuse', reflection: 'reflection', refraction: 'refraction', tir: 'tir', lens: 'lens', eye: 'eye', safety: 'source' };
 export default {
   name: 'OptoriaDiagram',
   props: { kind: String, topic: String },

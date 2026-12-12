@@ -17,17 +17,25 @@ Optoria ist eine eigenständige Weiterentwicklung von Ray Optics Simulation (sie
 
 ## Aufgaben
 
-Optoria enthält 108 Aufgaben für die Jahrgangsstufen 5, 7, 8 und 12, jeweils auf Deutsch und Englisch. Sie sind nach Themen geordnet:
+Optoria enthält 108 Aufgaben auf Deutsch und Englisch. Sie sind den Lernbereichen des LehrplanPLUS zugeordnet und stehen dort in einer festen Reihenfolge, dem Lernweg:
 
-Licht und Lichtquellen · Schatten und Finsternisse · Sehen · Sicherheit · Reflexion · Brechung · Totalreflexion · Linsen und Abbildung · Auge und Sehhilfen
+| Lernweg | Lernbereich | Aufgaben |
+| --- | --- | --- |
+| Natur und Technik 5 · Licht und Farben | NT5 1.2 | 3 |
+| Natur und Technik 7 · Optische Phänomene | NT7 1.2 | 19 |
+| Physik 8 · Optik | Ph8 2 | 40 |
+| Physik 12 · Biophysik: Das Auge | Ph12 Biophysik 1 | 33 |
+| Zusatz · über den Lehrplan hinaus | – | 13 |
 
-Jede Aufgabe hat eines von drei Niveaus (Grundlagen, Mittel, Vertiefung) und führt in drei Schritten durch den Versuch:
+Innerhalb eines Lernwegs kommt zuerst das Phänomen, dann die Regel, dann die Übung. In Physik 8 etwa: Spiegel, Brechung, Sammellinse, Auge und Sehhilfen, Totalreflexion. Die Aufgaben sind durchnummeriert und haben eines von drei Niveaus (Grundlagen, Mittel, Vertiefung).
+
+Jede Aufgabe führt in drei Schritten durch den Versuch:
 
 1. **Vermuten:** Bevor der Versuch erscheint, schreiben die Schülerinnen und Schüler auf, was sie erwarten.
 2. **Versuch:** Optoria lädt den passenden Aufbau. Ein Arbeitsauftrag sagt, was untersucht werden soll, ein Tipp hilft bei Bedarf weiter. Messwerte lassen sich direkt in eine Tabelle eintragen.
 3. **Auswerten:** Die Schülerinnen und Schüler formulieren ihre Antwort. Rechenaufgaben prüft Optoria automatisch. Die Musterlösung lässt sich erst nach einer eigenen Antwort aufklappen.
 
-Die Zuordnung zum Lehrplan steht in [optoria/CURRICULUM.md](optoria/CURRICULUM.md).
+Welche Kompetenzerwartung jede einzelne Aufgabe abdeckt und wo es noch Lücken gibt, steht in [optoria/CURRICULUM.md](optoria/CURRICULUM.md).
 
 ## Bedienung
 
@@ -41,7 +49,7 @@ Um ein Bauteil zu setzen, wählt man ein Werkzeug und tippt oder zieht auf der F
 
 | Aufgaben | Alle Werkzeuge |
 | --- | --- |
-| ![Fenster „Aufgaben“ mit Suche, Filtern nach Jahrgangsstufe und Niveau und Aufgabenkarten nach Themen](optoria/screenshots/bibliothek.png) | ![Fenster „Werkzeuge“ mit Lichtquellen, Spiegeln, Gläsern und Linsen, Absorbern und Messwerkzeugen](optoria/screenshots/werkzeuge.png) |
+| ![Fenster „Aufgaben“ mit Suche, Filtern nach Jahrgangsstufe und Niveau und den Aufgaben eines Lernwegs](optoria/screenshots/bibliothek.png) | ![Fenster „Werkzeuge“ mit Lichtquellen, Spiegeln, Gläsern und Linsen, Absorbern und Messwerkzeugen](optoria/screenshots/werkzeuge.png) |
 
 Im Hochformat wird die Seitenleiste zu einem Fenster am unteren Rand. Der Versuch wird automatisch in die freie Fläche darüber eingepasst. Die Oberfläche folgt dem hellen oder dunklen Modus des Geräts.
 

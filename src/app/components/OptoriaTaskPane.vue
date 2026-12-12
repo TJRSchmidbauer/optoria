@@ -106,7 +106,8 @@ export default {
     meta() {
       if (this.local) return t('Aufgabendatei', 'Task file');
       const c = this.entry.curriculum;
-      return t('Jgst.', 'Grade') + ' ' + c.grade + ' · ' + levelNames[ui.lang][this.entry.level - 1];
+      const level = levelNames[ui.lang][this.entry.level - 1];
+      return (c.grade ? t('Jgst.', 'Grade') + ' ' + c.grade : t('Zusatz', 'Extra')) + ' · ' + level;
     },
     steps() { return [t('Vermuten', 'Predict'), t('Versuch', 'Experiment'), t('Auswerten', 'Evaluate')]; },
     step() { return !this.rec.started ? 0 : !this.rec.answer.trim() ? 1 : (this.numeric && checkNumber(this.rec.numericAnswer, this.numeric) !== 'correct') ? 2 : 3; },
