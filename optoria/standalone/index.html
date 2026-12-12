@@ -1,0 +1,1390 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Optoria · Erprobung 0.4</title><style>
+:root{--bg:#FBF4EC;--ink:#2E2A28;--accent:#F6B48F;--line:#cfc4b9;--panel:#fffaf4;--link:#A0502C;--muted:#665d56;color-scheme:light}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;min-height:44px;background:var(--panel);padding:8px 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px}button:hover{border-color:var(--link)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--link);outline-offset:2px}button[aria-pressed=true],.primary{background:var(--accent);color:#2E2A28;border-color:transparent}button:disabled{opacity:.45;cursor:default}input,select{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:8px;min-height:44px;max-width:100%}header{height:56px;display:flex;align-items:center;gap:8px;padding:4px 16px;border-bottom:1px solid var(--line);background:var(--bg)}.brand{display:flex;align-items:center;gap:8px;white-space:nowrap;font-weight:650}.logo{width:32px;height:32px;border-radius:7px;background:var(--accent);display:grid;place-items:center;color:#2E2A28;font-size:17px;font-weight:500;letter-spacing:-.7px}.logo b{color:#E8836B;font-weight:500}.spacer{flex:1}.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.toolbar{display:flex;gap:4px;align-items:center}.toolbar button{border:0;background:transparent;padding:6px 8px}.toolbar .primary{background:var(--accent)}.tabs{display:flex;overflow:auto;gap:4px;padding:4px 16px;border-bottom:1px solid var(--line)}.tabs button{white-space:nowrap;font-size:14px;min-height:40px}.tabs .close{font-size:18px;padding:0 6px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;height:calc(100dvh - 145px);min-height:380px}.workspace{position:relative;display:flex;flex-direction:column;min-width:0;background:#fff;overflow:hidden}.canvas{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}.canvas svg{width:100%;height:100%;touch-action:none;user-select:none}.capsule{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;margin:8px auto 12px;max-width:95%}.capsule button{border:0;background:transparent;min-width:52px;font-size:12px;flex-direction:column;padding:4px}.capsule button[aria-pressed=true]{background:var(--accent)}aside{border-left:1px solid var(--line);overflow:auto;padding:16px;background:var(--bg)}h1,h2,h3{line-height:1.2;font-weight:650;margin:0 0 12px}h1{font-size:28px}h2{font-size:22px}h3{font-size:18px}.seg{display:flex;gap:4px;margin-bottom:16px}.seg button{flex:1;font-size:14px;padding:6px}.field{display:grid;grid-template-columns:1fr 105px;align-items:center;gap:8px;margin:8px 0}.field label{font-size:14px}.field input{width:100%}.section{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}.small{font-size:14px;color:var(--muted)}.obj{display:flex;align-items:center;gap:8px;width:100%;justify-content:flex-start;margin:4px 0}.check{display:flex;gap:8px;align-items:center;min-height:44px}.check input{min-height:0;width:20px;height:20px;accent-color:var(--link)}.status{height:40px;display:flex;align-items:center;gap:16px;padding:4px 16px;font-size:13px;border-top:1px solid var(--line);overflow:hidden;white-space:nowrap}.status span:first-child{overflow:hidden;text-overflow:ellipsis}.notice{padding:8px;border-left:3px solid #86600A;font-size:14px;margin:8px 0}.overlay{position:fixed;inset:0;background:#2e2a2855;display:grid;place-items:center;z-index:10;padding:16px}.overlay[hidden]{display:none}.dialog{width:min(900px,100%);max-height:90dvh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:24px}.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:8px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.tile{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px;display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:8px}.tile svg{width:100%;height:90px;background:white;border-radius:8px}.tile strong{font-size:16px}.tile span{font-size:13px;color:var(--muted)}.exportgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.preview{background:white;border:1px solid var(--line);border-radius:8px;padding:8px}.preview svg{width:100%;height:auto}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.present .tabs,.present aside,.present .capsule,.present .status,.present .toolbar .hidepresent{display:none}.present .layout{display:block;height:calc(100dvh - 56px)}.present .workspace{height:100%}.present header{background:#fff;color:#222}.present .brand{color:#222}.present .toolbar button{color:#222}.error{color:#B0382F}.good{color:#3F7350}footer{font-size:12px;padding:8px 16px;color:var(--muted)}@media(prefers-color-scheme:dark){:root{--bg:#2E2A28;--ink:#FBF4EC;--panel:#383330;--line:#655b56;--link:#F6B48F;--muted:#d0c3ba;color-scheme:dark}.good{color:#8FC79B}.error{color:#F08A7E}}@media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr) 270px}.toolbar .label{display:none}header{padding:4px 8px}.field{grid-template-columns:1fr 90px}}@media(max-width:620px){.layout{display:flex;flex-direction:column;height:auto;min-height:0}.workspace{height:48dvh;min-height:280px}.canvas{min-height:0}aside{border-left:0;border-top:1px solid var(--line);max-height:none}.toolbar{gap:0}.toolbar button{padding:4px}.brand{font-size:14px}.brand .version{display:none}.capsule{margin:4px auto;gap:1px}.capsule button{min-width:44px;font-size:10px}.exportgrid{grid-template-columns:1fr}.dialog{padding:16px}.status{font-size:12px}.present .workspace{height:calc(100dvh - 56px)}}
+
+html{overflow-x:hidden}body{min-width:0}header{min-height:56px;height:auto;flex-wrap:wrap}.toolbar button{min-width:44px}.toolbar{min-width:0}.tabs{scrollbar-width:thin}.capsule{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:calc(100% - 16px)}.capsule button{flex-shrink:0}.canvas svg{touch-action:pan-y}.canvas.drawing svg{touch-action:none}.status{white-space:normal;height:auto;min-height:40px}.dialog{max-height:85vh;max-height:85dvh}.field input{font-size:16px}.field label{overflow-wrap:anywhere}.mobilehint{display:none}.paramstep{display:flex;gap:4px;align-items:center}.paramstep button{min-width:44px;padding:4px}.paramstep input{min-width:0}.field.paramfield{grid-template-columns:1fr;gap:4px}.paramstep input{flex:1}.paramstep button{flex-shrink:0}.help-link{color:var(--link)}
+@media(max-width:620px){header{display:grid;grid-template-columns:1fr;padding:6px 8px;gap:2px}.brand{font-size:16px}header>.spacer{display:none}.toolbar{display:flex;overflow-x:auto;justify-content:space-between;width:100%;gap:0}.toolbar button{flex:1 0 44px;min-height:44px}.toolbar .label{display:none}.layout{height:auto}.workspace{height:44vh;height:44dvh;min-height:240px}.mobilehint{display:block;font-size:12px;padding:4px 12px;color:var(--muted)}aside{padding:12px}.dialog{padding:12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-width:0;padding:8px}.tile svg{height:70px}.present header{display:flex}.present .toolbar{width:auto}.present .toolbar button{flex:none}.present .workspace{height:calc(100dvh - 56px)}}
+@media(max-width:350px){.cards{grid-template-columns:1fr}.toolbar{justify-content:flex-start}}
+[hidden]{display:none!important}.portalhead{display:flex;align-items:center;gap:12px;padding:8px 16px;min-height:56px;border-bottom:1px solid var(--line);flex-wrap:wrap}.portalhead nav{display:flex;gap:4px;flex-wrap:wrap}.portalhead nav button{border:0}.portalbody{max-width:1180px;margin:auto;padding:24px 16px}.hero{max-width:780px;margin:16px 0 24px}.portalgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}.portalcard{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel)}.portalcard svg{width:100%;height:130px}.portalcard button{margin:4px 0}.portalcard h2{margin-top:8px}.portalbody textarea{display:block;width:100%;min-height:90px;font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px}.portalbody label{display:block;margin:8px 0}.portalbody .field{grid-template-columns:1fr minmax(100px,160px)}.worklearn{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(270px,1fr);gap:16px}.learnsvg{background:white;border:1px solid var(--line);border-radius:12px;min-height:220px;display:grid;place-items:center}.learnsvg svg{width:100%;max-height:55vh}.portalbody table{border-collapse:collapse;width:100%}.portalbody td,.portalbody th{padding:8px;border-bottom:1px solid var(--line);text-align:left}.tag{font-size:13px;color:var(--muted)}.portalbody .actions{margin:12px 0}.portalbody input[type=search]{width:100%}.portalbody a{color:var(--link)}@media(max-width:700px){.worklearn{grid-template-columns:1fr}.portalbody{padding:16px 12px}.portalhead{gap:4px}.portalhead nav button{padding:6px 9px}.portalcard svg{height:110px}}</style></head><body><noscript><div style="padding:24px">Diese Anwendung benötigt JavaScript. Auf iPhone und iPad bitte über einen HTTPS-Webserver in Safari öffnen, nicht in der Dateivorschau.</div></noscript><div id="studioArea" hidden><header><button id="backhome" aria-label="Zur Startseite">‹</button><div class="brand"><div class="logo"><span>ts<b>.</b></span></div>Optoria Studio <small class="version" style="font-weight:400;font-size:12px">Erprobung 0.4</small></div><div class="spacer"></div><div class="toolbar" id="top"></div></header><div class="mobilehint">Versuch oben · Eigenschaften darunter · seitlich wischen für weitere Werkzeuge.</div><nav class="tabs" id="tabs" aria-label="Versuche"></nav><main class="layout"><section class="workspace"><div class="canvas" id="canvas"></div><nav class="capsule" id="tools" aria-label="Werkzeuge"></nav></section><aside id="inspector"></aside></main><div class="status"><span id="status" role="status">Bereit</span><span class="spacer"></span><span id="status2"></span></div><footer>Konzeptprototyp · lokal, ohne Netzwerkzugriffe · privates Angebot, nicht im Auftrag einer Schule. KI-gestützter Entwurf. Keine Ray-Optics-Engine enthalten.</footer></div><main id="portal"></main><input type="file" id="taskfile" accept=".optask,.json" hidden><input type="file" id="openfile" accept=".optoria,.json" hidden><input type="file" id="photofile" accept="image/png,image/jpeg,image/webp" hidden><div class="overlay" id="overlay" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogtitle" id="dialog"></section></div>
+<script>
+'use strict';
+const QRLocal=(()=>{const modules={"./QR8bitByte":function(require,module,exports){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},"./QRBitBuffer":function(require,module,exports){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},"./QRErrorCorrectLevel":function(require,module,exports){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},"./QRMaskPattern":function(require,module,exports){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},"./QRMath":function(require,module,exports){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},"./QRMode":function(require,module,exports){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},"./QRPolynomial":function(require,module,exports){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},"./QRRSBlock":function(require,module,exports){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},"./QRUtil":function(require,module,exports){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},"./index":function(require,module,exports){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}},cache={};function require(k){if(cache[k])return cache[k].exports;const m={exports:{}};cache[k]=m;modules[k](require,m,m.exports);return m.exports}return {QR:require("./index"),level:require("./QRErrorCorrectLevel")};})();
+
+const $=id=>document.getElementById(id), clone=o=>JSON.parse(JSON.stringify(o)), esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x])), fmt=n=>Number.isFinite(n)?Number(n.toFixed(3)).toLocaleString('de-DE'):'∞';
+const icons={help:'M12 17v.1M9 8a3 3 0 1 1 5 2c-2 1-2 2-2 4M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',new:'M12 5v14M5 12h14',open:'M3 7h7l2 2h9l-3 11H3zM3 7V4h7l2 3h7v2',save:'M4 3h14l3 3v15H3V3zM7 3v7h10V3M7 21v-7h10v7',undo:'M9 5l-6 6 6 6M3 11h11a6 6 0 0 1 6 6',redo:'M15 5l6 6-6 6M21 11H10a6 6 0 0 0-6 6',present:'M3 3h18v13H3zM12 16v5M7 22l5-3 5 3',export:'M12 3v12M7 8l5-5 5 5M4 13v8h16v-8',move:'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3',line:'M4 20L20 4',arrow:'M4 20L20 4M13 4h7v7',text:'M4 5h16M12 5v15M8 20h8',measure:'M3 8h18v8H3zM7 8v4M11 8v3M15 8v4',grid:'M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18',close:'M5 5l14 14M19 5L5 19',copy:'M8 8h13v13H8zM16 8V3H3v13h5',photo:'M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M16 8h.1'};
+const icon=k=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[k]||icons.new}"/></svg>`;
+const refs=[
+{id:'reflection',name:'Reflexion am ebenen Spiegel',kind:'Konstruktion',desc:'Lot, Einfalls- und Reflexionswinkel',params:{angle:35},fields:[['angle','Einfallswinkel','°',0,85,1]]},
+{id:'mirror',name:'Spiegelbild',kind:'Konstruktion',desc:'Virtuelles Bild, Hilfsstrahlen',params:{g:8,h:4},fields:[['g','Gegenstandsabstand','L',2,14,.5],['h','Gegenstandshöhe','L',1,7,.5]]},
+{id:'refraction',name:'Brechung',kind:'Simulation',desc:'Brechungsgesetz und Totalreflexion',params:{angle:45,n1:1,n2:1.5},fields:[['angle','Einfallswinkel','°',0,85,1],['n1','Brechungsindex 1','',1,2.5,.01],['n2','Brechungsindex 2','',1,2.5,.01]]},
+{id:'converging',name:'Sammellinse',kind:'Konstruktion',desc:'Hauptstrahlen, reelles und virtuelles Bild',params:{f:5,g:10,h:3},fields:[['f','Brennweite','L',1,15,.5],['g','Gegenstandsweite','L',1,30,.5],['h','Gegenstandshöhe','L',.5,8,.5]]},
+{id:'diverging',name:'Zerstreuungslinse',kind:'Konstruktion',desc:'Virtueller Bildort, Strahlverlängerung',params:{f:-5,g:10,h:3},fields:[['f','Brennweite','L',-15,-1,.5],['g','Gegenstandsweite','L',1,30,.5],['h','Gegenstandshöhe','L',.5,8,.5]]},
+{id:'eye',name:'Auge und Fehlsichtigkeit',kind:'Optische Bank',desc:'Vereinfachtes Augenmodell mit Korrektur',params:{f:2.1,retina:2.4,corr:0,d:1},fields:[['f','Augenbrennweite','L',1.5,3.5,.05],['retina','Netzhautabstand','L',1.8,3.5,.05],['corr','Korrekturlinse','dpt',-20,20,.25],['d','Brillenabstand','L',0,2,.1]]},
+{id:'pinhole',name:'Lochkamera und Schatten',kind:'Konstruktion',desc:'Lochblende, Bildgröße und Schatten',params:{g:12,b:8,h:5,ap:0},fields:[['g','Gegenstandsweite','L',3,25,.5],['b','Schirmabstand','L',2,20,.5],['h','Gegenstandshöhe','L',1,8,.5],['ap','Öffnungsbreite (0 = ideal)','L',0,2,.1]]},
+{id:'multi',name:'Mehrlinsensystem',kind:'Optische Bank',desc:'Zwei dünne Linsen, paraxiale Strahlverfolgung',params:{f1:5,f2:4,d:12,g:15,h:2},fields:[['f1','Brennweite Linse 1','L',1,15,.5],['f2','Brennweite Linse 2','L',-15,15,.5],['d','Linsenabstand','L',2,25,.5],['g','Gegenstandsweite','L',2,30,.5],['h','Gegenstandshöhe','L',.5,5,.5]]}
+];
+let project={format:'optoria-studio-prototype',version:1,title:'Optikprojekt',tabs:[]}, active=0, panel='objects', tool='move', selected=-1, draft=null, present=false, consent=false, modal='', exportSettings={width:12,dpi:300,mode:'size',ratio:1,transparent:false}, history=new Map(), idCounter=0, previousProfile='book';
+const layers=['Raster','Achse / Lot','Brennpunkte','Hauptstrahlen','Bild / Ergebnis','Hilfslinien','Beschriftungen','Maßlinien','Annotationen','Foto'];
+function make(id){let r=refs.find(x=>x.id===id);return {uid:'t'+Date.now()+'-'+(++idCounter),ref:id,title:r.name,kind:r.kind,params:clone(r.params),unit:'cm',profile:'book',view:'solution',layers:layers.filter(x=>x!=='Raster'&&x!=='Maßlinien'),annotations:[],photo:null,zoom:1,snap:false,step:3}}
+const current=()=>project.tabs[active], ref=()=>refs.find(r=>r.id===current().ref);
+function notify(s){$('status').textContent=s}function hist(){let t=current();if(!history.has(t.uid))history.set(t.uid,{undo:[],redo:[]});return history.get(t.uid)}function commit(){let h=hist();h.undo.push(clone(current()));if(h.undo.length>80)h.undo.shift();h.redo=[]}function undo(redo=false){let h=hist(),a=redo?h.redo:h.undo,b=redo?h.undo:h.redo;if(!a.length)return;b.push(clone(current()));project.tabs[active]=a.pop();render();notify(redo?'Wiederholt':'Rückgängig gemacht')}function store(){if(consent)try{localStorage.setItem('optoria-studio-prototype',JSON.stringify(project))}catch{notify('Lokaler Speicher nicht verfügbar')}}
+function addTab(id){project.tabs.push(make(id));active=project.tabs.length-1;selected=-1;render();closeDialog();notify('Vorlage geöffnet: '+current().title)}
+function btn(k,label,action,cl=''){return `<button class="${cl}" title="${esc(label)}" aria-label="${esc(label)}" data-action="${action}">${icon(k)}<span class="label">${esc(label)}</span></button>`}
+function renderTop(){$('top').innerHTML=btn('new','Vorlagen','new','hidepresent')+btn('open','Öffnen','open','hidepresent')+btn('save','Sichern','save','hidepresent')+btn('undo','Rückgängig','undo','hidepresent')+btn('redo','Wiederholen','redo','hidepresent')+btn('present',present?'Beenden':'Beamer','present')+btn('export','Export','export','primary hidepresent')+btn('help','Hilfe','help','hidepresent');$('top').querySelector('[data-action=undo]').disabled=!hist().undo.length;$('top').querySelector('[data-action=redo]').disabled=!hist().redo.length;}
+function renderTabs(){$('tabs').innerHTML=project.tabs.map((t,i)=>`<button data-tab="${i}" aria-pressed="${i===active}">${esc(t.title)}<span class="close" data-close="${i}" aria-label="Tab schließen">×</span></button>`).join('')+`<button data-action="new" aria-label="Neuer Tab">${icon('new')}</button><button data-action="duplicate">${icon('copy')} Duplizieren</button>`}
+function renderTools(){$('canvas').classList.toggle('drawing',tool!=='move');$('tools').innerHTML=[['move','Auswahl'],['line','Linie'],['arrow','Pfeil'],['measure','Maßlinie'],['text','Text'],['grid','Raster'],['photo','Foto']].map(([k,l])=>`<button data-tool="${k}" aria-pressed="${tool===k}" title="${l}">${icon(k)}${l}</button>`).join('')}
+const unitFactor=t=>t.unit==='mm'?10:t.unit==='m'?.01:1;
+function result(t){let p=t.params;switch(t.ref){case'reflection':return `Reflexionswinkel β = ${fmt(p.angle)}°`;case'mirror':return `Bildabstand = ${fmt(p.g*unitFactor(t))} ${t.unit} · virtuell, aufrecht`;case'refraction':{let v=p.n1/p.n2*Math.sin(p.angle*Math.PI/180);return v>1+1e-10?'Totalreflexion (kein gebrochener Strahl)':`Brechungswinkel β = ${fmt(Math.asin(Math.min(1,v))*180/Math.PI)}°`;}case'converging':case'diverging':{let b=p.f*p.g/(p.g-p.f);return Math.abs(p.g-p.f)<1e-9?'Kein endliches Bild (g = f)':`b = ${fmt(b*unitFactor(t))} ${t.unit} · B = ${fmt(Math.abs(b/p.g*p.h)*unitFactor(t))} ${t.unit} · ${b>0?'reell, umgekehrt':'virtuell, aufrecht'}`;}case'eye':{let k=p.corr/100,q=1-p.d*k,u=-k-q/p.f,x=Math.abs(u)<1e-10?Infinity:-q/u;return `Fokus ab Augenlinse: ${fmt(x*unitFactor(t))} ${t.unit} · ${Math.abs(x-p.retina)<.03?'nahe Netzhaut':x>0&&x<p.retina?'vor Netzhaut':x>p.retina?'hinter Netzhaut':'virtuell / kein endlicher Fokus'}`;}case'pinhole':return `Ideale Bildhöhe B = ${fmt(p.b/p.g*p.h*unitFactor(t))} ${t.unit}${p.ap>0?' · geometrische Unschärfe':''}`;case'multi':{if(Math.abs(p.f2)<.01)return'Brennweite 0 ist unzulässig';let y=p.h,u=0;y+=u*0;u-=y/p.f1;y+=p.d*u;u-=y/p.f2;let y2=0,u2=-p.h/p.g;y2+=p.d*u2;u2-=y2/p.f2;let x=(y2-y)/(u-u2);return `Bildabstand ab Linse 2: ${fmt(x*unitFactor(t))} ${t.unit} · ${Number.isFinite(x)?x>0?'reell hinter Linse 2':'virtueller Schnittpunkt':'afokal / parallele Strahlen'}`;}}}
+function draw(t,opt={}){const p=t.params, prof=opt.profile||t.profile, dark=prof==='dark', mono=prof==='mono', beam=prof==='beamer', ink=dark?'#f8f2e9':'#222', ray=dark?'#ffe177':mono?'#111':'#B0382F', aux=dark?'#b8c5ce':'#59656d', blue=dark?'#8BBBE0':mono?'#222':'#265a80', bg=dark?'#252527':'#fff', lw=beam?.13:.065, fs=beam?.85:.5, visible=l=>t.layers.includes(l), sol=opt.view?opt.view==='solution':t.view==='solution', show=l=>visible(l)&&sol, max=40;let a=[], minX=-18,maxX=18,minY=-12,maxY=12;
+const add=s=>a.push(s), xy=(x,y)=>`${x} ${-y}`, line=(x,y,X,Y,c=ink,d='',w=lw)=>{if([x,y,X,Y].every(Number.isFinite))add(`<path d="M${xy(x,y)}L${xy(X,Y)}" fill="none" stroke="${c}" stroke-width="${w}" ${d?'stroke-dasharray="'+d+'"':''} stroke-linecap="round"/>`)}, text=(x,y,s,c=ink)=>{if(visible('Beschriftungen'))add(`<text x="${x}" y="${-y}" fill="${c}" font-size="${fs}" font-family="system-ui,sans-serif">${esc(s)}</text>`)}, point=(x,y,c=ink)=>add(`<circle cx="${x}" cy="${-y}" r="${beam?.16:.09}" fill="${c}"/>`), arr=(x,y,X,Y,c=ink,d='')=>{line(x,y,X,Y,c,d,lw*1.35);let z=Math.atan2(Y-y,X-x),h=.5;line(X,Y,X-h*Math.cos(z-.5),Y-h*Math.sin(z-.5),c,d);line(X,Y,X-h*Math.cos(z+.5),Y-h*Math.sin(z+.5),c,d)}, lens=(x,f,H=6)=>{let w=.65;add(`<path d="${f>0?`M${x} ${-H}Q${x+w*2} 0 ${x} ${H}Q${x-w*2} 0 ${x} ${-H}Z`:`M${x-w} ${-H}H${x+w}Q${x-w*.5} 0 ${x+w} ${H}H${x-w}Q${x+w*.5} 0 ${x-w} ${-H}Z`}" fill="${mono?'#eee':'#bdd9e7'}" fill-opacity=".35" stroke="${ink}" stroke-width="${lw}"/>`);text(x+.8,H-.3,f>0?'Sammellinse':'Zerstreuungslinse')}, axis=()=>{if(visible('Achse / Lot'))line(minX,0,maxX,0,aux,'.25 .2')}, focus=(x,label='F')=>{if(visible('Brennpunkte')){point(x,0);text(x+.15,-.6,label)}}, dim=(x,X,y,label)=>{if(!visible('Maßlinien'))return;line(x,y,X,y,aux);line(x,y-.2,x,y+.2,aux);line(X,y-.2,X,y+.2,aux);text((x+X)/2,y+.15,label,aux)};
+function bounds(x0,x1,y0,y1){minX=Math.min(-10,x0);maxX=Math.max(10,x1);minY=Math.min(-7,y0);maxY=Math.max(7,y1)}
+if(['converging','diverging'].includes(t.ref)){let {f,g,h}=p,b=f*g/(g-f),B=-b*h/g,finite=Math.abs(g-f)>1e-9&&Math.abs(b)<10000;bounds(-g-3,finite?Math.min(150,Math.max(14,b+3)):20,finite?Math.max(-80,Math.min(-8,B-2)):-10,Math.max(8,h+2,finite?Math.min(80,B+2):0));if(finite&&b<0)minX=Math.min(minX,Math.max(-150,b-3));axis();lens(0,f,Math.max(5,h+1));arr(-g,0,-g,h);text(-g,h+.6,'G');focus(-Math.abs(f),'F');focus(Math.abs(f),'F′');if(show('Hauptstrahlen')){line(-g,h,0,h,ray);line(0,h,maxX,h-maxX*h/f,ray);line(-g,h,maxX,-maxX*h/g,ray,mono?'.4 .2':'');if(t.step>=3&&Math.abs(g-f)>1e-9){let y=h*f/(f-g);line(-g,h,0,y,ray);line(0,y,maxX,y,ray,mono?'.15 .15':'')}if(b<0&&finite&&visible('Hilfslinien')){line(0,h,b,B,aux,'.3 .2');line(0,0,b,B,aux,'.3 .2')}}if(show('Bild / Ergebnis')&&finite){arr(b,0,b,B,blue,b<0?'.3 .2':'');text(b,B+(B>0?.5:-.6),'B',blue)}dim(-g,0,minY+1,'g');if(sol&&finite)dim(0,b,minY+1,'b');}
+else if(t.ref==='reflection'||t.ref==='refraction'){let A=p.angle*Math.PI/180, L=11;bounds(-15,15,-11,11);line(-14,0,14,0,ink,'',lw*2);if(t.ref==='reflection'){for(let x=-13;x<14;x+=1)line(x,0,x-.4,-.5,aux)}else{add(`<rect x="-14" y="0" width="28" height="10" fill="#8bbbe0" fill-opacity=".15"/>`);text(-13,9,`n₁ = ${fmt(p.n1)}`);text(-13,-9,`n₂ = ${fmt(p.n2)}`)}if(visible('Achse / Lot'))line(0,-10,0,10,aux,'.3 .25');arr(-L*Math.sin(A),L*Math.cos(A),0,0,ray);if(show('Hauptstrahlen'))arr(0,0,L*Math.sin(A),L*Math.cos(A),ray,mono?'.3 .15':'');if(t.ref==='refraction'&&show('Hauptstrahlen')){let s=p.n1/p.n2*Math.sin(A);if(s<=1+1e-10){let B=Math.asin(Math.min(1,s));arr(0,0,L*Math.sin(B),-L*Math.cos(B),blue);text(4,-4,`β = ${fmt(B*180/Math.PI)}°`,blue)}else text(1,-2,'Totalreflexion',blue)}text(-5,5,`α = ${fmt(p.angle)}°`);if(sol&&t.ref==='reflection')text(2,5,`β = ${fmt(p.angle)}°`);if(visible('Hilfslinien')){const r=2.5;add(`<path d="M0 ${-r} A${r} ${r} 0 0 0 ${-r*Math.sin(A)} ${-r*Math.cos(A)}" stroke="${aux}" stroke-width="${lw}" fill="none"/>`);if(sol)add(`<path d="M0 ${-r} A${r} ${r} 0 0 1 ${r*Math.sin(A)} ${-r*Math.cos(A)}" stroke="${aux}" stroke-width="${lw}" fill="none"/>`)}}
+else if(t.ref==='mirror'){let {g,h}=p;bounds(-g-4,g+4,-8,h+5);line(0,-7,0,8,ink,'',lw*2);for(let y=-7;y<8;y+=.8)line(0,y,.5,y-.4,aux);arr(-g,0,-g,h);text(-g,h+.5,'G');if(show('Hauptstrahlen'))for(let k of [-2,3]){line(-g,h,0,k,ray);line(0,k,-g-3,k+(k-h)*(g+3)/g,ray);if(visible('Hilfslinien'))line(0,k,g,h,aux,'.3 .2')}if(show('Bild / Ergebnis')){arr(g,0,g,h,blue,'.3 .2');text(g,h+.5,'B (virtuell)',blue)}dim(-g,0,-6,'g');if(sol)dim(0,g,-6,'g′');}
+else if(t.ref==='pinhole'){let {g,b,h,ap}=p,B=-h*b/g;bounds(-g-3,b+3,Math.min(-8,B-2),h+3);axis();arr(-g,0,-g,h);text(-g,h+.5,'G');line(0,minY,0,-ap/2,ink,'',lw*3);line(0,ap/2,0,maxY,ink,'',lw*3);line(b,minY,b,maxY,ink,'',lw*2);text(b+.3,maxY-.5,'Schirm');if(show('Hauptstrahlen'))for(let q of ap>0?[-ap/2,ap/2]:[0]){line(-g,h,0,q,ray);line(0,q,b,q+(q-h)*b/g,ray);line(-g,0,0,q,ray);line(0,q,b,q+q*b/g,ray)}if(show('Bild / Ergebnis')){arr(b,0,b,B,blue);text(b+.3,B,'B',blue)}dim(-g,0,minY+1,'g');dim(0,b,minY+1,'b');}
+else if(t.ref==='eye'){let {f,retina,corr,d}=p,k=corr/100;bounds(-8,8,-4,4);minX=-8;maxX=8;minY=-4;maxY=4;axis();add(`<ellipse cx="${retina/2}" cy="0" rx="${retina/2+.5}" ry="1.7" fill="none" stroke="${ink}" stroke-width="${lw}"/>`);lens(0,f,1.3);line(retina,-1.3,retina,1.3,blue,'',lw*2);text(retina+.3,1.8,'Netzhaut',blue);if(corr!==0)lens(-d,corr,1.4);if(show('Hauptstrahlen'))for(let y of [-.65,.65]){let u=-k*y,at=y+d*u,u2=u-at/f;line(-7,y,-d,y,ray);line(-d,y,0,at,ray);line(0,at,retina,at+retina*u2,ray);if(visible('Hilfslinien'))line(retina,at+retina*u2,5,at+5*u2,aux,'.2 .2')}if(show('Bild / Ergebnis'))text(-7,-2.5,result(t),blue);}
+else if(t.ref==='multi'){let {f1,f2,d,g,h}=p;bounds(-g-3,d+22,-12,12);axis();lens(0,f1,5);lens(d,f2||1,5);arr(-g,0,-g,h);text(-g,h+.5,'G');focus(-f1);focus(f1,'F′');if(Math.abs(f2)>.01){focus(d-Math.abs(f2));focus(d+Math.abs(f2),'F′');if(show('Hauptstrahlen')){for(let u0 of [0,-h/g]){let y=h+g*u0,u=u0-y/f1,Y=y+d*u,U=u-Y/f2;line(-g,h,0,y,ray);line(0,y,d,Y,ray);line(d,Y,maxX,Y+(maxX-d)*U,ray)}}}dim(0,d,minY+1,'d')}
+let W=maxX-minX,H=maxY-minY; // coordinates in centimetres, independent of display units
+if(t.photo&&visible('Foto')&&/^data:image\/(png|jpeg|webp);base64,/.test(t.photo))a.unshift(`<image href="${t.photo}" x="${minX}" y="${-maxY}" width="${W}" height="${H}" opacity=".28" preserveAspectRatio="xMidYMid meet"/>`);
+if(visible('Raster')&&!beam){let gr=[];for(let x=Math.ceil(minX);x<=maxX;x++)gr.push(`M${x} ${-maxY}V${-minY}`);for(let y=Math.ceil(minY);y<=maxY;y++)gr.push(`M${minX} ${-y}H${maxX}`);a.unshift(`<path d="${gr.join(' ')}" stroke="${dark?'#444':'#e5e5e5'}" stroke-width=".025"/>`)}
+if(visible('Annotationen'))for(let i=0;i<t.annotations.length;i++){let o=t.annotations[i];if(o.kind==='text')add(`<text x="${o.x}" y="${-o.y}" font-size="${fs}" fill="${ink}" data-ann="${i}">${esc(o.text)}</text>`);else{let c=i===selected&&!opt.export?'#A0502C':ink;line(o.x,o.y,o.X,o.Y,c,o.kind==='measure'?'.2 .15':'');if(o.kind==='arrow')arr(o.x,o.y,o.X,o.Y,c);if(o.kind==='measure')text((o.x+o.X)/2,(o.y+o.Y)/2+.3,fmt(Math.hypot(o.X-o.x,o.Y-o.y)*unitFactor(t))+' '+t.unit);if(!opt.export)add(`<path d="M${xy(o.x,o.y)}L${xy(o.X,o.Y)}" stroke="transparent" stroke-width=".8" fill="none" data-ann="${i}"/>`)}}
+let box=[minX,-maxY,W,H];if(t.zoom!==1&&!opt.export){let z=t.zoom;box=[minX+W*(1-1/z)/2,-maxY+H*(1-1/z)/2,W/z,H/z]}
+let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(' ')}" ${opt.width?`width="${opt.width}cm" height="${opt.width*H/W}cm"`:''} role="img" aria-label="${esc(t.title)}"><title>${esc(t.title)}</title>${opt.transparent?'':`<rect x="${minX}" y="${-maxY}" width="${W}" height="${H}" fill="${bg}"/>`}${a.join('')}</svg>`;return {svg,W,H};}
+function renderCanvas(){let t=current();$('canvas').innerHTML=draw(t).svg;$('status2').textContent=`${t.kind} · ${t.unit} · ${Math.round(t.zoom*100)} %`;}
+function renderInspector(){let t=current(),r=ref(),fac=unitFactor(t);$('inspector').innerHTML=`<div class="seg">${[['objects','Objekte'],['view','Ansicht'],['task','Aufgabe']].map(([v,l])=>`<button data-panel="${v}" aria-pressed="${panel===v}">${l}</button>`).join('')}</div>`+(panel==='objects'?`<h2>${esc(r.name)}</h2><p class="small">${esc(r.desc)} · ${esc(t.kind)}</p><label class="small" for="titleinput">Tab-Titel</label><input id="titleinput" value="${esc(t.title)}" style="width:100%"><div class="section"><h3>Eigenschaften</h3>${r.fields.map(([k,l,u,min,max,step])=>{let f=u==='L'?fac:1;return `<div class="field paramfield"><label for="param-${k}">${l} ${u==='L'?'('+t.unit+')':u?'('+u+')':''}</label><div class="paramstep"><button data-step="${k}" data-dir="-1" aria-label="${l} verringern">−</button><input id="param-${k}" data-param="${k}" type="number" step="${step*f}" min="${min*f}" max="${max*f}" value="${+(t.params[k]*f).toFixed(6)}"><button data-step="${k}" data-dir="1" aria-label="${l} erhöhen">+</button></div></div>`}).join('')}</div><div class="section"><h3>Modellergebnis</h3><div id="result">${t.view==='solution'?esc(result(t)):'In der Schüleransicht ausgeblendet.'}</div><p class="small">Idealisiertes geometrisches Modell. Keine reale Messung.</p></div><div class="section"><h3>Grafische Elemente</h3>${t.annotations.map((o,i)=>`<button class="obj" data-ann-select="${i}" aria-pressed="${selected===i}">${icon(o.kind)}${esc(o.kind==='text'?o.text:'Element '+(i+1))}</button>`).join('')||'<p class="small">Mit der Werkzeugkapsel Linien, Pfeile, Texte und Maße ergänzen.</p>'}${selected>=0?'<button data-action="deleteAnn">Element löschen</button>':''}<label class="check"><input type="checkbox" id="snap" ${t.snap?'checked':''}> Rasterfang (1 cm)</label></div>`:panel==='view'?`<h2>Darstellung</h2><div class="seg"><button data-view="student" aria-pressed="${t.view==='student'}">Schüler</button><button data-view="solution" aria-pressed="${t.view==='solution'}">Lösung</button></div><label class="small">Profil</label><select id="profile" style="width:100%">${[['book','Schulbuch'],['dark','Labor'],['beamer','Beamer'],['mono','Schwarz-Weiß']].map(([v,l])=>`<option value="${v}" ${v===t.profile?'selected':''}>${l}</option>`).join('')}</select><div class="field"><label>Einheit</label><select id="unit">${['mm','cm','m'].map(u=>`<option ${u===t.unit?'selected':''}>${u}</option>`).join('')}</select></div><div class="field"><label>Zoom</label><select id="zoom">${[.75,1,1.25,1.5,2].map(z=>`<option value="${z}" ${z===t.zoom?'selected':''}>${z*100}%</option>`).join('')}</select></div><div class="section"><h3>Zeichnungsebenen</h3>${layers.map(l=>`<label class="check"><input data-layer="${esc(l)}" type="checkbox" ${t.layers.includes(l)?'checked':''}>${esc(l)}</label>`).join('')}</div><p class="small">Schüleransicht ist eine Darstellungsvariante, kein Zugriffsschutz.</p>`:`<h2>Aufgabe vorbereiten</h2><p class="small">Lokale Schülerdatei ohne Ergebnisdaten. Demonstriert das zukünftige Austauschformat, nicht den produktiven Lernwelt-Import.</p><label class="small">Arbeitsauftrag</label><textarea id="tasktext" rows="5" style="width:100%;font:inherit;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--panel);color:var(--ink)">${esc(t.tasktext||'Untersuche den Aufbau. Beschreibe deine Beobachtung und begründe sie.')}</textarea><div class="section"><h3>Freigaben</h3>${r.fields.map(([k,l])=>`<label class="check"><input type="checkbox" data-allow="${k}" ${(t.allowed||[]).includes(k)?'checked':''}>${l} verändern</label>`).join('')}</div><button data-action="taskpreview">Schülervorschau</button> <button data-action="taskexport" class="primary">Aufgabendatei</button>`);}
+function render(){renderTop();renderTabs();renderTools();renderCanvas();renderInspector();store()}
+function dialog(title,body){$('dialog').innerHTML=`<div class="dialoghead"><h2 id="dialogtitle">${esc(title)}</h2><button data-action="close" aria-label="Schließen">${icon('close')}</button></div>${body}`;$('overlay').hidden=false;$('dialog').querySelector('button').focus()}function closeDialog(){$('overlay').hidden=true;modal='';}
+function templates(){modal='templates';dialog('Neues Projekt / neuer Versuch',`<p class="small">Acht Referenzaufbauten. Alle arbeiten mit idealisierten Modellen; die vollständige Engine und reale Linsenmodelle folgen in der produktiven Umsetzung.</p><div class="cards">${refs.map(r=>`<button class="tile" data-template="${r.id}">${draw(make(r.id),{export:true}).svg}<strong>${r.name}</strong><span>${r.kind} · ${r.desc}</span></button>`).join('')}</div>`)}
+function download(data,name,type){let url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function exportDialog(){modal='export';let t=current(),d=draw(t,{export:true}),s=exportSettings,w=s.mode==='scale'?d.W*s.ratio:s.width,h=w*d.H/d.W;dialog('Einzelgrafik exportieren',`<div class="exportgrid"><div><label class="small">Ausgabe</label><select id="emode" style="width:100%"><option value="size" ${s.mode==='size'?'selected':''}>Feste Breite, proportional</option><option value="scale" ${s.mode==='scale'?'selected':''}>Physikalischer Maßstab</option></select><div class="field"><label>${s.mode==='scale'?'Maßstabsfaktor':'Breite (cm)'}</label><input id="evalue" type="number" min=".01" max="100" step=".1" value="${s.mode==='scale'?s.ratio:s.width}"></div><div class="field"><label>Auflösung</label><select id="edpi">${[150,300,600].map(n=>`<option ${n===s.dpi?'selected':''}>${n}</option>`).join('')}</select></div><label class="check"><input type="checkbox" id="etrans" ${s.transparent?'checked':''}>Transparenter Hintergrund</label><div class="seg"><button data-eview="student" aria-pressed="${t.view==='student'}">Schüler</button><button data-eview="solution" aria-pressed="${t.view==='solution'}">Lösung</button></div><p id="exportdim"><b>${fmt(w)} × ${fmt(h)} cm</b><br>${Math.round(w/2.54*s.dpi)} × ${Math.round(h/2.54*s.dpi)} Pixel</p><p class="small">SVG mit cm-Abmessungen. PNG mit pHYs-Auflösungsmetadaten. Importprogramme können die physische Größe dennoch ändern.</p></div><div class="preview" id="exportpreview">${draw(t,{export:true,transparent:s.transparent,width:w}).svg.replace(/width="[^"]+cm" height="[^"]+cm"/,'')}</div></div><div class="actions"><button data-action="svg" class="primary">SVG speichern</button><button data-action="png">PNG speichern</button><button data-action="clipboard">PNG kopieren</button><button data-action="pair">Schüler + Lösung (SVG)</button></div><p class="small" id="exportstatus" role="status"></p>`)}
+function pngDpi(bytes,dpi){let b=new Uint8Array(bytes), ppm=Math.round(dpi/.0254),data=new Uint8Array(9),v=new DataView(data.buffer);v.setUint32(0,ppm);v.setUint32(4,ppm);data[8]=1;let type=new TextEncoder().encode('pHYs'),crc=0xffffffff;for(let x of [...type,...data]){crc^=x;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}let chunk=new Uint8Array(21),cv=new DataView(chunk.buffer);cv.setUint32(0,9);chunk.set(type,4);chunk.set(data,8);cv.setUint32(17,(crc^0xffffffff)>>>0);let parts=[b.slice(0,8)],pos=8;while(pos<b.length){let n=new DataView(b.buffer,b.byteOffset+pos,4).getUint32(0),name=String.fromCharCode(...b.slice(pos+4,pos+8));if(name==='IDAT'&&!parts.includes(chunk))parts.push(chunk);if(name!=='pHYs')parts.push(b.slice(pos,pos+n+12));pos+=n+12}return new Blob(parts,{type:'image/png'})}
+async function exportFile(kind){let t=current(),s=exportSettings,d=draw(t,{export:true}),w=s.mode==='scale'?d.W*s.ratio:s.width,h=w*d.H/d.W;if(!(w>0&&h>0&&Number.isFinite(w)))throw Error('Ungültige Ausgabegröße');let name=t.title.replace(/[^\p{L}\p{N}-]+/gu,'-');let svg=draw(t,{export:true,width:w,transparent:s.transparent}).svg;if(kind==='svg'){download(svg,name+'.svg','image/svg+xml');return}if(kind==='pair'){for(let view of ['student','solution'])download(draw(t,{export:true,width:w,transparent:s.transparent,view}).svg,name+'-'+view+'.svg','image/svg+xml');return}let W=Math.round(w/2.54*s.dpi),H=Math.round(h/2.54*s.dpi);if(W<1||H<1||W*H>30000000||W>10000||H>10000)throw Error('Rastergröße außerhalb der Prototypgrenzen');let image=new Image(),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));try{await new Promise((ok,no)=>{image.onload=ok;image.onerror=no;image.src=url});let c=document.createElement('canvas');c.width=W;c.height=H;c.getContext('2d').drawImage(image,0,0,W,H);let raw=await new Promise(ok=>c.toBlob(ok,'image/png'));if(!raw)throw Error('PNG konnte nicht erzeugt werden');let blob=pngDpi(await raw.arrayBuffer(),s.dpi);if(kind==='clipboard'){if(!navigator.clipboard||!window.ClipboardItem)throw Error('Zwischenablage hier nicht verfügbar. PNG speichern verwenden.');await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);}else{let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}}finally{URL.revokeObjectURL(url)}}
+function taskData(){let t=current();return {format:'optoria-task-prototype',version:1,title:t.title,ref:t.ref,parameters:clone(t.params),allowed:t.allowed||[],instruction:t.tasktext||'Untersuche den Aufbau. Beschreibe deine Beobachtung und begründe sie.',view:'student'}}
+function validateProject(p){if(!p||p.format!=='optoria-studio-prototype'||p.version!==1||!Array.isArray(p.tabs)||!p.tabs.length||p.tabs.length>30)throw Error('Unbekanntes Projektformat');let out={format:p.format,version:1,title:String(p.title||'Optikprojekt').slice(0,100),tabs:[]};for(let src of p.tabs){let r=refs.find(r=>r.id===src.ref);if(!r)throw Error('Unbekannte Vorlage');let t=make(r.id);for(let [k,l,u,min,max] of r.fields){let v=src.params?.[k];if(typeof v!=='number'||!Number.isFinite(v)||v<min||v>max||(k==='f2'&&Math.abs(v)<.01))throw Error('Ungültiger Parameter: '+l);t.params[k]=v}t.title=String(src.title||r.name).slice(0,100);for(let [k,allowed] of [['unit',['mm','cm','m']],['profile',['book','dark','beamer','mono']],['view',['student','solution']]])if(allowed.includes(src[k]))t[k]=src[k];if(Array.isArray(src.layers))t.layers=layers.filter(l=>src.layers.includes(l));if(Array.isArray(src.annotations))t.annotations=src.annotations.slice(0,500).filter(o=>['line','arrow','measure','text'].includes(o.kind)&&[o.x,o.y,...(o.kind==='text'?[]:[o.X,o.Y])].every(v=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<10000)).map(o=>({...o,text:String(o.text||'').slice(0,200)}));if(typeof src.photo==='string'&&src.photo.length<7000000&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(src.photo))t.photo=src.photo;t.zoom=[.75,1,1.25,1.5,2].includes(src.zoom)?src.zoom:1;t.snap=!!src.snap;t.tasktext=String(src.tasktext||'').slice(0,5000);t.allowed=r.fields.map(f=>f[0]).filter(k=>Array.isArray(src.allowed)&&src.allowed.includes(k));out.tabs.push(t)}return out}
+async function action(a){let t=current();switch(a){case'help':dialog('Kurzanleitung und Erprobung',`<p><b>1.</b> Vorlage öffnen. <b>2.</b> Eigenschaften mit +/− oder Zahlen ändern. <b>3.</b> Ansicht und Ebenen wählen. <b>4.</b> Exportieren.</p><p>Auf dem Smartphone befinden sich Eigenschaften unter der Zeichnung. Für komfortable Konstruktionen empfehlen wir Tablet oder Desktop.</p><p>Dieser Prototyp enthält acht idealisierte Referenzmodelle, nicht die vollständige Ray-Optics-Engine. Bitte keine ungeprüften Zeichnungen für Prüfungen übernehmen.</p><p>Lokale Speicherung: ${consent?'erlaubt':'nicht erlaubt'}. Änderungen der Einwilligung sind jederzeit möglich.</p><div class="actions"><button data-action="privacy">Speichereinstellung</button><button data-action="close">Schließen</button></div>`);break;case'privacy':storageDialog();break;case'new':templates();break;case'open':$('openfile').click();break;case'save':download(JSON.stringify(project,null,2),'Optoria-Projekt.optoria','application/json');notify('Projektdatei erzeugt');break;case'undo':undo();break;case'redo':undo(true);break;case'duplicate':{let n=clone(t);n.uid=make(t.ref).uid;n.title+=' – Kopie';project.tabs.push(n);active=project.tabs.length-1;selected=-1;render();break}case'present':present=!present;document.body.classList.toggle('present',present);if(present){previousProfile=t.profile;t.profile='beamer'}else t.profile=previousProfile;render();break;case'export':exportDialog();break;case'close':closeDialog();break;case'deleteAnn':if(selected>=0){commit();t.annotations.splice(selected,1);selected=-1;render()}break;case'taskpreview':{let d=taskData();dialog('Schülervorschau',`<h3>${esc(d.title)}</h3><p>${esc(d.instruction)}</p><div class="preview">${draw(t,{view:'student',export:true}).svg}</div><p>Veränderbar: ${esc(d.allowed.map(k=>ref().fields.find(f=>f[0]===k)[1]).join(', ')||'keine Parameter')}</p><p class="small">Vorschau der Sichtbarkeit; die Lernwelt-Interaktion ist noch nicht implementiert.</p>`);break}case'taskexport':download(JSON.stringify(taskData(),null,2),'Optoria-Aufgabe.optask','application/json');notify('Lokale Aufgaben-Prototypdatei erzeugt');break;case'svg':case'png':case'clipboard':case'pair':try{await exportFile(a);if($('exportstatus'))$('exportstatus').textContent=a==='clipboard'?'Bild kopiert.':'Datei(en) erzeugt.'}catch(e){if($('exportstatus'))$('exportstatus').textContent=e.message||'Export fehlgeschlagen'}break;case'consentYes':consent=true;try{let old=localStorage.getItem('optoria-studio-prototype');if(old)project=validateProject(JSON.parse(old))}catch{}active=0;closeDialog();render();break;case'consentNo':consent=false;try{localStorage.removeItem('optoria-studio-prototype')}catch{}closeDialog();render();break;}}
+document.addEventListener('click',e=>{let b=e.target.closest('button,[data-close]');if(!b)return;let d=b.dataset;if(d.close!==undefined){e.stopPropagation();if(project.tabs.length===1){notify('Mindestens ein Tab bleibt geöffnet');return}if(!confirm('Tab schließen? Nicht exportierte Änderungen gehen verloren.'))return;project.tabs.splice(+d.close,1);active=Math.min(active,project.tabs.length-1);selected=-1;render();return}if(d.step){const f=ref().fields.find(x=>x[0]===d.step),t=current();let n=Math.max(f[3],Math.min(f[4],t.params[d.step]+Number(d.dir)*f[5]));if(d.step==='f2'&&Math.abs(n)<.01)n=Number(d.dir)*f[5];commit();t.params[d.step]=Number(n.toFixed(8));render();return}if(d.action){action(d.action);return}if(d.template){addTab(d.template);return}if(d.tab!==undefined){active=+d.tab;selected=-1;draft=null;render();return}if(d.panel){panel=d.panel;renderInspector();return}if(d.tool){if(d.tool==='photo'){$('photofile').click();return}if(d.tool==='grid'){commit();let t=current();t.layers=t.layers.includes('Raster')?t.layers.filter(x=>x!=='Raster'):[...t.layers,'Raster'];render();return}tool=d.tool;draft=null;renderTools();notify(tool==='move'?'Element auswählen oder verschieben':tool==='text'?'Position für Text antippen':'Start- und Endpunkt antippen');return}if(d.view||d.eview){commit();current().view=d.view||d.eview;render();if(d.eview)exportDialog();return}if(d.annSelect!==undefined){selected=+d.annSelect;render();}});
+document.addEventListener('change',e=>{let el=e.target,t=current(),d=el.dataset;if(d.param){let field=ref().fields.find(f=>f[0]===d.param),fac=field[2]==='L'?unitFactor(t):1,n=Number(el.value)/fac;if(el.value===''||!Number.isFinite(n)||n<field[3]-1e-8||n>field[4]+1e-8||(d.param==='f2'&&Math.abs(n)<.01)){notify('Ungültiger Wert – zulässigen Bereich beachten');renderInspector();return}commit();t.params[d.param]=n;render();return}if(d.layer){commit();t.layers=el.checked?[...t.layers,d.layer]:t.layers.filter(l=>l!==d.layer);render();return}if(d.allow){commit();t.allowed=el.checked?[...(t.allowed||[]),d.allow]:(t.allowed||[]).filter(k=>k!==d.allow);store();return}switch(el.id){case'titleinput':commit();t.title=el.value.trim().slice(0,100)||ref().name;render();break;case'profile':case'unit':case'zoom':commit();t[el.id]=el.id==='zoom'?Number(el.value):el.value;render();break;case'snap':commit();t.snap=el.checked;store();break;case'tasktext':commit();t.tasktext=el.value.slice(0,5000);store();break;case'emode':exportSettings.mode=el.value;exportDialog();break;case'evalue':if(el.value!==''&&Number(el.value)>0&&Number(el.value)<=100){exportSettings[exportSettings.mode==='scale'?'ratio':'width']=Number(el.value)}exportDialog();break;case'edpi':exportSettings.dpi=Number(el.value);exportDialog();break;case'etrans':exportSettings.transparent=el.checked;exportDialog();break}});
+$('openfile').addEventListener('change',async e=>{try{let f=e.target.files[0];if(!f)return;if(f.size>15000000)throw Error('Datei zu groß');let p=validateProject(JSON.parse(await f.text()));if(!confirm('Aktuelles Projekt ersetzen?'))return;project=p;active=0;history.clear();selected=-1;render();notify('Projekt geöffnet')}catch(err){notify(err.message)}finally{e.target.value=''}});
+$('photofile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;if(f.size>5000000||!['image/png','image/jpeg','image/webp'].includes(f.type)){notify('Nur PNG/JPEG/WebP bis 5 MB');return}let r=new FileReader();r.onload=()=>{commit();current().photo=r.result;render();notify('Foto als unkalibrierte Vergleichsebene eingeblendet')};r.readAsDataURL(f);e.target.value=''});
+function coords(e){let svg=$('canvas').querySelector('svg'),m=svg.getScreenCTM();if(!m)return null;let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse()),t=current();return {x:t.snap?Math.round(p.x):p.x,y:t.snap?Math.round(-p.y):-p.y}}
+let drag=null;$('canvas').addEventListener('pointerdown',e=>{if(present)return;let p=coords(e);if(!p)return;let t=current();if(tool==='move'){let n=e.target.closest('[data-ann]');if(n){selected=+n.dataset.ann;commit();drag={p,original:clone(t.annotations[selected]),i:selected};$('canvas').setPointerCapture(e.pointerId)}else{selected=-1;renderInspector()}return}if(tool==='text'){let s=prompt('Beschriftung (max. 200 Zeichen)');if(s){commit();t.annotations.push({kind:'text',...p,text:s.slice(0,200)});render()}return}if(!draft){draft=p;notify('Endpunkt antippen')}else{commit();t.annotations.push({kind:tool,...draft,X:p.x,Y:p.y});draft=null;render();notify('Grafisches Element hinzugefügt')}});$('canvas').addEventListener('pointermove',e=>{if(!drag)return;let p=coords(e),o=drag.original;if(!p)return;let dx=p.x-drag.p.x,dy=p.y-drag.p.y;current().annotations[drag.i]={...o,x:o.x+dx,y:o.y+dy,...(o.kind==='text'?{}:{X:o.X+dx,Y:o.Y+dy})};renderCanvas()});$('canvas').addEventListener('pointerup',()=>{if(drag){drag=null;render()}});$('canvas').addEventListener('pointercancel',()=>{if(drag){drag=null;render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('overlay').hidden)closeDialog();else if(present)action('present');else{draft=null;tool='move';renderTools()}return}if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;if(e.ctrlKey||e.metaKey){if(e.key.toLowerCase()==='z'){e.preventDefault();undo(e.shiftKey)}if(e.key.toLowerCase()==='s'){e.preventDefault();action('save')}}});
+function storageDialog(){dialog('Lokale Speicherung',`<p>Wir können das Projekt auf diesem Gerät im Browserspeicher behalten. Ohne Zustimmung bleibt es nur im Arbeitsspeicher; Projektdateien können jederzeit manuell gespeichert werden.</p><p class="small">Es werden keine fremden Server aufgerufen. Dieser Prototyp enthält alle Ressourcen in einer HTML-Datei.</p><div class="actions"><button data-action="consentNo">Ablehnen</button><button data-action="consentYes">Erlauben</button></div>`);$('dialog').querySelector('[data-action=close]').hidden=true;}
+project.tabs.push(make('converging'));render();
+// Independent portal and learning workflows; all data processed locally.
+const content=[
+['reflection','8','Entdecken','Reflexionsgesetz','Verändere den Einfallswinkel auf 20°, 35° und 60°. Vergleiche die Winkel zum Lot.','Miss zum Lot, nicht zur Oberfläche.','Einfallswinkel und Reflexionswinkel sind gleich groß.'],
+['reflection','8','Konstruieren','Spiegelstrahl ergänzen','Stelle 40° ein. Zeichne den reflektierten Strahl auf Papier, bevor du die Lösung einblendest.','Spiegele die Richtung am Lot.','Der reflektierte Strahl schließt 40° mit dem Lot ein.'],
+['reflection','8','Rätsel','Strahl zum Ziel','Stelle den Spiegelversuch so ein, dass der Reflexionswinkel 55° beträgt. Begründe die Einstellung.','Einfallswinkel und Reflexionswinkel vergleichen.','55° Einfallswinkel ergibt 55° Reflexionswinkel.','angle',55,0.5],
+['mirror','8','Forschen','Abstand des Spiegelbilds','Variiere den Gegenstandsabstand. Erfasse drei Wertepaare aus Gegenstands- und Bildabstand.','Das Spiegelbild liegt scheinbar hinter dem Spiegel.','Die Beträge der beiden Abstände sind gleich.'],
+['mirror','8','Konstruieren','Virtuelles Spiegelbild','Wähle 6 cm Abstand und 3 cm Höhe. Zeichne das Bild und zwei rückwärtige Verlängerungen.','Spiegele den Gegenstand an der Spiegelebene.','Das aufrechte virtuelle Bild liegt 6 cm hinter dem Spiegel und ist 3 cm hoch.'],
+['mirror','7','Fehler finden','Kann ein Spiegelbild auf einen Schirm fallen?','Untersuche die Strahlen vor und hinter dem Spiegel. Erkläre, weshalb ein Schirm hinter dem Spiegel kein Bild auffängt.','Unterscheide reale Strahlen von Verlängerungen.','Die Strahlen treffen hinter dem Spiegel nicht tatsächlich zusammen.'],
+['refraction','8','Entdecken','Luft zu Glas','Stelle n₁=1 und n₂=1,5 ein. Vergleiche Einfalls- und Brechungswinkel bei 30° und 60°.','Achte auf die Winkel zum Lot.','Der gebrochene Strahl wird zum Lot hin abgelenkt.'],
+['refraction','8','Forschen','Totalreflexion','Stelle n₁=1,5 und n₂=1 ein. Suche die Grenze zwischen Brechung und Totalreflexion.','Erhöhe den Einfallswinkel schrittweise.','Der Grenzwinkel beträgt etwa 41,8°. Darüber tritt Totalreflexion auf.'],
+['refraction','12','Üben','Brechungswinkel berechnen','Berechne für n₁=1, n₂=1,5 und 45° den Brechungswinkel. Vergleiche mit dem Modell.','n₁ sin α = n₂ sin β.','β ≈ 28,13°.'],
+['refraction','8','Rätsel','Totalreflexion erzeugen','Erzeuge Totalreflexion durch Wahl der Medien und des Einfallswinkels. Erkläre die Bedingungen.','Licht muss vom höheren zum niedrigeren Brechungsindex laufen.','Totalreflexion tritt oberhalb des Grenzwinkels bei n₁>n₂ auf.','tir',1,0],
+['converging','8','Entdecken','Reelles Bild','Stelle f=5 cm ein. Vergleiche g=15 cm, 10 cm und 7 cm. Beschreibe Bildlage und Größe.','Vergleiche g mit f und 2f.','Bei g>f entsteht ein reelles, umgekehrtes Bild; nahe f wächst die Bildweite.'],
+['converging','8','Konstruieren','Hauptstrahlen','Wähle f=6 cm, g=10 cm und G=3 cm. Konstruiere das Bild im Heft.','Parallelstrahl und Mittelpunktstrahl reichen zur Bildortbestimmung.','b=15 cm, Bildhöhe 4,5 cm, umgekehrt.'],
+['converging','8','Rätsel','Bild auf dem Schirm','Erzeuge bei f=5 cm ein reelles Bild in 10 cm Abstand.','Bei g=2f gilt b=2f.','g=10 cm ergibt b=10 cm.','image',10,.15],
+['converging','8','Fehler finden','Bild verschwindet','Stelle g=f ein. Erkläre, warum es keinen endlichen Bildort gibt.','Die austretenden Hauptstrahlen verlaufen parallel.','Bei g=f entsteht kein endliches Bild.'],
+['converging','12','Forschen','Linsengleichung','Halte f=5 cm konstant. Erfasse b für g=8,10,15,20,25 cm und untersuche 1/b gegen 1/g.','Forme 1/f=1/g+1/b um.','1/b=1/f−1/g; die Gerade besitzt Steigung −1.'],
+['converging','8','Transfer','Lupe','Stelle g kleiner als f ein. Beschreibe das Bild und erkläre die Lupenwirkung.','Verlängere die auslaufenden Strahlen rückwärts.','Das Bild ist virtuell, aufrecht und vergrößert.'],
+['diverging','8','Entdecken','Zerstreuungslinse','Variiere f zwischen −3 und −10 cm. Beschreibe das Bild bei g=10 cm.','Achte auf die rückwärtigen Strahlverlängerungen.','Das Bild ist virtuell, aufrecht und verkleinert.'],
+['diverging','8','Konstruieren','Virtuellen Bildort zeichnen','Wähle f=−5 cm, g=10 cm und G=3 cm. Zeichne zwei Hauptstrahlen.','Der Parallelstrahl scheint vom vorderen Brennpunkt zu kommen.','b≈−3,33 cm; Bildhöhe 1 cm.'],
+['eye','8','Entdecken','Kurzsichtigkeit','Stelle Netzhautabstand 2,4 cm und Augenbrennweite 2,1 cm ein. Untersuche die Fokuslage ohne Brille.','Vergleiche Fokus und Netzhaut.','Der Fokus liegt vor der Netzhaut.'],
+['eye','8','Rätsel','Kurzsichtigkeit korrigieren','Stelle eine geeignete Korrekturlinse ein, sodass der Fokus ungefähr auf der Netzhaut liegt.','Eine negative Brechkraft hilft bei zu kurzem Fokusabstand.','Eine Zerstreuungslinse kann den Fokus nach hinten verschieben.','eye',0,.045],
+['eye','8','Transfer','Weitsichtigkeit','Stelle f=2,8 cm, Netzhautabstand 2,4 cm und keine Korrektur ein. Untersuche, welche Linsenart hilft.','Die Brechkraft muss erhöht werden.','Eine positive Korrekturlinse kann den Fokus nach vorne verschieben.'],
+['pinhole','7','Forschen','Lochkamera: Bildgröße','Halte Gegenstandsweite und Höhe konstant. Verändere den Schirmabstand und erfasse drei Wertepaare.','Vergleiche ähnliche Dreiecke.','Die Bildhöhe wächst proportional zum Schirmabstand.'],
+['pinhole','7','Entdecken','Öffnung und Unschärfe','Vergrößere die Öffnung. Vergleiche die Strahlen von einem Gegenstandspunkt.','Durch eine größere Öffnung gelangen mehr Strahlen.','Geometrische Unschärfe nimmt zu; Beugung ist hier nicht modelliert.'],
+['pinhole','7','Konstruieren','Umgekehrtes Bild','Wähle g=12 cm, b=8 cm, G=5 cm und ideale Öffnung. Zeichne den Strahlengang.','Die Strahlen kreuzen sich im Loch.','Das Bild ist umgekehrt und etwa 3,33 cm hoch.'],
+['multi','12','Forschen','Zwei Linsen','Verändere den Linsenabstand bei festen Brennweiten und Gegenstandsweite. Beschreibe die Änderung des endgültigen Bildortes.','Die zweite Linse verarbeitet die von der ersten kommenden Strahlen.','Der endgültige Bildort hängt von beiden Brechkräften und ihrem Abstand ab.'],
+['multi','12','Transfer','Optisches Instrument','Untersuche zwei Sammellinsen und ersetze die zweite durch eine Zerstreuungslinse. Vergleiche austretende Strahlen.','Betrachte die Steigungen der Strahlen vor und nach Linse 2.','Die zweite Linse verändert die Strahlneigungen entsprechend ihrer Brechkraft.']
+].map((r,i)=>({id:'OP-'+String(i+1).padStart(3,'0'),ref:r[0],grade:r[1],type:r[2],title:r[3],instruction:r[4],hint:r[5],solution:r[6],check:r[7],target:r[8],tol:r[9]}));
+const glossary=[['Lichtstrahl','Light ray','Modell einer Ausbreitungsrichtung von Licht.','reflection'],['Lot','Normal','Senkrechte auf die Grenzfläche am Auftreffpunkt.','reflection'],['Reflexion','Reflection','Zurückwerfen von Licht; Einfallswinkel und Reflexionswinkel zum Lot sind gleich.','reflection'],['Virtuelles Bild','Virtual image','Scheinbarer Bildort, an dem rückwärtige Strahlverlängerungen zusammentreffen.','mirror'],['Brechung','Refraction','Richtungsänderung beim schrägen Übergang zwischen Medien mit unterschiedlichem Brechungsindex.','refraction'],['Brechungsindex','Refractive index','Verhältnis c₀/v der Vakuumlichtgeschwindigkeit zur Phasengeschwindigkeit im Medium.','refraction'],['Totalreflexion','Total internal reflection','Beim Übergang zum kleineren Brechungsindex oberhalb des Grenzwinkels gibt es keinen propagierenden gebrochenen Strahl.','refraction'],['Grenzwinkel','Critical angle','Einfallswinkel, bei dem der Brechungswinkel 90° erreicht.','refraction'],['Sammellinse','Converging lens','Positive Brechkraft; achsenparallele Strahlen werden im idealen Modell gebündelt.','converging'],['Zerstreuungslinse','Diverging lens','Negative Brechkraft; parallele Strahlen laufen nach der Linse auseinander.','diverging'],['Brennpunkt','Focal point','Schnittpunkt achsenparalleler Strahlen nach einer idealen Sammellinse oder ihrer Verlängerungen bei einer Zerstreuungslinse.','converging'],['Brennweite','Focal length','Abstand zwischen Hauptebene und Brennpunkt; Vorzeichen nach Modellkonvention.','converging'],['Reelles Bild','Real image','Bildort, an dem Strahlen tatsächlich zusammenlaufen.','converging'],['Gegenstandsweite','Object distance','Abstand zwischen Gegenstand und Hauptebene.','converging'],['Bildweite','Image distance','Abstand des Bildortes von der Hauptebene mit Vorzeichen gemäß Konvention.','converging'],['Abbildungsmaßstab','Magnification','Verhältnis von Bildhöhe zu Gegenstandshöhe.','converging'],['Netzhaut','Retina','Lichtempfindliche Gewebeschicht des Auges.','eye'],['Kurzsichtigkeit','Myopia','Beim entspannten Auge liegt der Fokus ferner Objekte vor der Netzhaut.','eye'],['Weitsichtigkeit','Hyperopia','Beim entspannten Auge läge der Fokus ferner Objekte hinter der Netzhaut.','eye'],['Brechkraft','Optical power','Kehrwert der Brennweite in Metern; Einheit dpt.','eye'],['Lochkamera','Pinhole camera','Geometrische Abbildung durch eine kleine Öffnung.','pinhole'],['Optische Achse','Optical axis','Symmetrieachse eines zentrierten optischen Systems.','multi'],['Modellgrenze','Model limitation','Ein Modell bildet reale Vorgänge nur unter bestimmten Annahmen ab.','multi']];
+let formatFilter="";let route='home', task=null, lt=null, hintOpen=false, answerOpen=false, observations='', rows=[], taskFilter='', gradeFilter='', labMode='converging', labTab=null, labRows=[];
+const topic=r=>refs.find(x=>x.id===r).name;
+function navigate(r){location.hash=r; if(location.hash==='#'+r)renderPortal();}
+function headerPortal(){return `<div class="portalhead"><div class="brand"><div class="logo"><span>ts<b>.</b></span></div>Optoria <small class="tag">0.4</small></div><div class="spacer"></div><nav>${[['home','Start'],['studio','Studio'],['lab','Labor'],['learn','Lernwelt'],['lex','Lexikon'],['guide','Handbuch']].map(([r,n])=>`<button data-go="${r}" aria-pressed="${route===r}">${n}</button>`).join('')}</nav></div>`}
+function portalShell(h){$('portal').innerHTML=headerPortal()+`<div class="portalbody">${h}</div><footer>Privates Angebot von Tobias Schmidbauer · KI-gestützter Erprobungsentwurf · keine Schulträgerschaft · keine fremden Server · <button data-go="privacy">Datenschutz</button></footer>`}
+function renderPortal(){let h=location.hash.slice(1)||'home';if(h.startsWith('task/')){let t=content.find(t=>t.id===h.slice(5));if(t&&task?.id!==t.id)startTask(t,false);route=t?'task':'learn'}else route=['home','studio','lab','learn','lex','guide','privacy','task','free','sequence'].includes(h)?h:'home';if(route==='task'&&!task)route='learn';$('studioArea').hidden=route!=='studio';$('portal').hidden=route==='studio';if(route==='studio'){render();return}if(route==='home')portalShell(`<div class="hero"><p class="tag">Digitale Optikwerkstatt · Erprobung</p><h1>Konstruieren. Experimentieren. Verstehen.</h1><p>Drei Arbeitsbereiche für den Physikunterricht. Wir arbeiten direkt im Browser, ohne Konto.</p></div><div class="portalgrid">${[['studio','Studio','Präzise Zeichnungen, Vorlagen und Einzelgrafiken.','converging'],['lab','Labor','Optische Modelle verändern und Messreihen untersuchen.','refraction'],['learn','Lernwelt','Rätsel, Konstruktionen und Forschungsaufgaben.','mirror']].map(([r,n,d,m])=>`<article class="portalcard">${draw(make(m),{export:true}).svg}<h2>${n}</h2><p>${d}</p><button class="primary" data-go="${r}">${n} öffnen</button></article>`).join('')}</div><div class="actions"><button data-importtask>Eigene Aufgabe öffnen</button><button data-go="lex">Fachbegriffe</button><button data-go="guide">Lehrerhandbuch</button></div><p class="notice">Erprobung: acht idealisierte Modelle; noch keine vollständige Ray-Optics-Engine. Nicht als fachlich abschließend geprüftes Unterrichtsmaterial verwenden.</p>`);else if(route==='learn')renderLearn();else if(route==='task')renderTask();else if(route==='lab')renderLab();else if(route==='free')renderFree();else if(route==='sequence')renderSequences();else if(route==='lex')renderLex();else if(route==='guide')renderGuide();else portalShell(`<h1>Datenschutz und Speicherung</h1><p>Diese Datei verarbeitet alle Daten im Browser. Keine Konten, Analysewerkzeuge oder externen Bibliotheken. Bei Bereitstellung im Web erhält der eigene Server gewöhnliche Zugriffsanfragen. Das Studio speichert Projekte nur nach Zustimmung.</p><button data-action="privacy">Studio-Speicherung einstellen</button><p>Schülerantworten bleiben bis zum Ergebnisexport im Arbeitsspeicher. Ein Neuladen kann sie löschen.</p>`)}
+function renderLearn(){const a=content.filter(t=>(!gradeFilter||t.grade===gradeFilter)&&(!taskFilter||t.ref===taskFilter)&&(!formatFilter||t.type===formatFilter));portalShell(`<h1>Lernwelt</h1><p>Wähle ein Thema oder eine Jahrgangsstufe. ${content.length} Aufgabenentwürfe mit gestuften Lernhandlungen.</p><div class="actions"><select id="topicFilter" aria-label="Thema"><option value="">Alle Themen</option>${refs.map(r=>`<option value="${r.id}" ${r.id===taskFilter?'selected':''}>${r.name}</option>`).join('')}</select><select id="gradeFilter" aria-label="Jahrgangsstufe"><option value="">Alle Jahrgangsstufen</option>${['7','8','12','13'].map(g=>`<option ${g===gradeFilter?'selected':''}>${g}</option>`).join('')}</select><button data-importtask>Aufgabendatei öffnen</button><button data-go="sequence">Lernsequenzen</button><select id="formatFilter" aria-label="Aufgabenformat"><option value="">Alle Formate</option>${[...new Set(content.map(t=>t.type))].map(x=>`<option ${x===formatFilter?'selected':''}>${x}</option>`).join('')}</select></div><div class="portalgrid">${a.map(t=>`<article class="portalcard"><p class="tag">${t.id} · Jgst. ${t.grade} · ${t.type}</p><h3>${t.title}</h3><p>${topic(t.ref)}</p><button class="primary" data-task="${t.id}">Aufgabe starten</button></article>`).join('')}</div><p class="tag">Jahrgangsstufen sind vorläufige didaktische Zuordnungen, keine geprüfte LehrplanPLUS-Matrix.</p>`)}
+function startTask(t,go=true){task=t;lt=make(t.ref);if(t.parameters)lt.params=clone(t.parameters);lt.view='solution';if(t.id==='OP-013')lt.params.g=15;if(t.id==='OP-020'){lt.params.f=2.1;lt.params.retina=2.4;lt.params.corr=0}hintOpen=false;answerOpen=false;observations='';rows=[];if(go)navigate(t.custom?'task':'task/'+t.id)}
+function fieldsHTML(t,prefix,allowed){return refs.find(r=>r.id===t.ref).fields.map(([k,l,u,min,max,step])=>`<div class="field"><label for="${prefix}-${k}">${l} ${u==='L'?'(cm)':u}</label><input id="${prefix}-${k}" data-${prefix}="${k}" type="number" min="${min}" max="${max}" step="${step}" value="${t.params[k]}" ${allowed&&!allowed.includes(k)?'disabled':''}></div>`).join('')}
+function measurement(t){let p=t.params,v=NaN,label='';if(['converging','diverging'].includes(t.ref)){v=p.f*p.g/(p.g-p.f);label='b (cm)'}else if(t.ref==='reflection'){v=p.angle;label='β (°)'}else if(t.ref==='mirror'){v=p.g;label='Bildabstand (cm)'}else if(t.ref==='refraction'){v=Math.asin(p.n1/p.n2*Math.sin(p.angle*Math.PI/180))*180/Math.PI;label='β (°)'}else if(t.ref==='pinhole'){v=p.h*p.b/p.g;label='B (cm)'}else if(t.ref==='eye'){let k=p.corr/100,q=1-p.d*k;v=q/(k+q/p.f);label='Fokus (cm)'}return {v,label}}
+function checkTask(){let p=lt.params;if(task.check==='angle')return Math.abs(p.angle-task.target)<=task.tol;if(task.check==='tir')return p.n1/p.n2*Math.sin(p.angle*Math.PI/180)>1;if(task.check==='image')return Math.abs(p.f-5)<1e-8&&Math.abs(measurement(lt).v-task.target)<=task.tol;if(task.check==='eye')return Math.abs(measurement(lt).v-p.retina)<=task.tol;return null}
+function tableRows(a){return a.length?`<table><thead><tr><th>Parameter (cm/°/dpt bzw. einheitenlos)</th><th>Modellwert</th></tr></thead><tbody>${a.map(r=>`<tr><td>${esc(r.inputs)}</td><td>${esc(r.value)}</td></tr>`).join('')}</tbody></table>`:'<p class="tag">Noch keine Werte übernommen.</p>'}
+function renderTask(){const t=task,ok=checkTask();portalShell(`<button data-go="learn">‹ Aufgabenbibliothek</button><p class="tag">${esc(t.id)} · ${esc(t.type||'Eigene Aufgabe')} · ${esc(t.grade||'')}</p><h1>${esc(t.title)}</h1><p>${esc(t.instruction)}</p><div class="worklearn"><div><div class="learnsvg" id="learnDrawing">${draw(lt).svg}</div><div class="actions"><button data-taskview> ${lt.view==='student'?'Strahlengänge zeigen':'Lösungsstrahlen ausblenden'}</button><button data-reset-task>Zurücksetzen</button>${t.custom?'':'<button data-copylink>Aufgabenlink kopieren</button><button data-qr>QR-Code</button>'}</div><p id="modelresult">${lt.view==='student'?'Berechnung ausgeblendet':esc(result(lt))}</p>${ok===null?'':`<p class="${ok?'good':''}" role="status">${ok?'Ziel erreicht. Begründe dein Ergebnis.':'Ziel noch nicht erreicht.'}</p>`}</div><section class="portalcard"><h2>Versuch verändern</h2>${fieldsHTML(lt,'lp',t.custom?t.allowed:null)}<button data-take>Modellwert übernehmen</button><h3>Messwerttabelle</h3>${tableRows(rows)}<label for="obs">Beobachtung und Erklärung</label><textarea id="obs">${esc(observations)}</textarea>${t.hint?`<button data-hint> ${hintOpen===2?'Tipps schließen':hintOpen?'Zweiten Tipp anzeigen':'Tipp anzeigen'}</button>${hintOpen?`<p>${esc(t.hint)}</p>${hintOpen===2?`<p><b>Vorgehen:</b> ${esc(scaffold(t))}</p>`:''}`:''}`:''}${t.solution?`<button data-answer ${!observations.trim()?'disabled':''}>Musterlösung ${answerOpen?'ausblenden':'vergleichen'}</button>${answerOpen?`<p>${esc(t.solution)}</p>`:''}`:''}<div class="actions"><button class="primary" data-result>Ergebnisdatei speichern</button><button data-csv>CSV speichern</button></div></section></div>`)}
+function renderLab(){if(!labTab)labTab=make(labMode);portalShell(`<h1>Labor</h1><p>Wir untersuchen optische Modelle frei. Die vollständige freie Bauteilkombination aus Ray Optics ist noch nicht integriert.</p><div class="actions"><select id="labSelect" aria-label="Versuch">${refs.map(r=>`<option value="${r.id}" ${r.id===labMode?'selected':''}>${r.name}</option>`).join('')}</select><button data-labreset>Zurücksetzen</button><button data-go="free">Freier Bauteilversuch</button><button data-labstudio>Im Studio weiterbearbeiten</button></div><div class="worklearn"><div class="learnsvg">${draw(labTab,{profile:'dark'}).svg}</div><section class="portalcard"><h2>Eigenschaften</h2>${fieldsHTML(labTab,'labp')}<p>${esc(result(labTab))}</p><button data-labtake>Modellwert übernehmen</button><p class="tag">Vorschlag: Verändere jeweils nur einen Parameter und vergleiche die Wirkung.</p></section></div><h2>Messreihe</h2>${plotRows(labRows)}${tableRows(labRows)}<div class="actions"><button data-labcsv>CSV speichern</button><button data-labclear>Messreihe löschen</button></div>`)}
+function renderLex(q=''){portalShell(`<h1>Fachbegriffslexikon</h1><input type="search" id="lexSearch" placeholder="Deutsch oder Englisch suchen" value="${esc(q)}"><div class="portalgrid" id="lexList">${lexCards(q)}</div>`)}
+function lexCards(q){return glossary.filter(g=>g.slice(0,3).join(' ').toLowerCase().includes(q.toLowerCase())).map(([de,en,d,r])=>`<article class="portalcard">${draw(make(r),{export:true}).svg}<h3>${de}</h3><p class="tag">${en}</p><p>${d}</p><button data-labref="${r}">Im Labor untersuchen</button></article>`).join('')}
+function renderGuide(){portalShell(`<h1>Lehrerhandbuch</h1><p>Modulare Begleitung nach Aufgabenkennung. Alle Musterlösungen dieser öffentlichen Bibliothek sind auch im Programmcode verfügbar.</p><h2>Unterricht vorbereiten</h2><p>Studio: Vorlage wählen, Parameter festlegen, Schüler- oder Lösungsansicht auswählen, Grafik exportieren. Für eigene digitale Aufgaben die Registerkarte Aufgabe verwenden und die Datei über mebis oder ByCS verteilen.</p><h2>Didaktische Hinweise</h2><p>Modelle mit realen Experimenten vergleichen. Winkel zum Lot messen, Einheiten dokumentieren und Modellannahmen ausdrücklich besprechen. Bei Rätseln die physikalische Erklärung einfordern.</p><button data-guidefile>Handbuch als HTML speichern</button><h2>Aufgaben und Erwartungshorizonte</h2>${content.map(t=>`<details class="portalcard"><summary>${t.id} · ${t.title}</summary><p>${t.type} · Jgst. ${t.grade} · ${topic(t.ref)}</p><p><b>Auftrag:</b> ${t.instruction}</p><p><b>Impuls:</b> ${t.hint}</p><p><b>Erwartung:</b> ${t.solution}</p><p><b>Lehrerfrage:</b> Welche Beobachtung stützt deine Erklärung? Welche Größen blieben konstant?</p><button data-task="${t.id}">Aufgabe öffnen</button></details>`).join('')}`)}
+function csvRows(a){download('Parameter;Modellwert\r\n'+a.map(r=>[r.inputs,r.value].map(s=>'"'+String(s).replaceAll('"','""')+'"').join(';')).join('\r\n'),'Optoria-Messreihe.csv','text/csv')}
+function capture(t,a){const m=measurement(t);a.push({inputs:Object.entries(t.params).map(([k,v])=>k+'='+v).join(', '),numeric:Number.isFinite(m.v)?m.v:null,x:Object.values(t.params)[0],value:Number.isFinite(m.v)?fmt(m.v)+' '+m.label:result(t)})}
+function guideHTML(){return '<!doctype html><meta charset="utf-8"><title>Optoria Lehrerhandbuch</title><style>body{font:16px/1.5 system-ui;max-width:800px;margin:32px auto}article{break-inside:avoid;border-top:1px solid #aaa}</style><h1>Optoria – Lehrerhandbuch 0.4</h1><p>Erprobungsentwurf. Modellwerte und Lehrplanzuordnungen vor Verwendung überprüfen.</p>'+content.map(t=>`<article><h2>${t.id} · ${t.title}</h2><p>Jgst. ${t.grade} · ${t.type}</p><p><b>Auftrag:</b> ${t.instruction}</p><p><b>Impuls:</b> ${t.hint}</p><p><b>Erwartung:</b> ${t.solution}</p><p>Lehrerfrage: Welche Beobachtung stützt die Erklärung? Welche Modellannahme ist relevant?</p></article>`).join('')}
+window.addEventListener('hashchange',renderPortal);$('backhome').onclick=()=>navigate('home');
+$('portal').addEventListener('click',async e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(d.go){navigate(d.go);return}if(d.task){startTask(content.find(t=>t.id===d.task));return}if('importtask'in d){$('taskfile').click();return}if('taskview'in d){lt.view=lt.view==='student'?'solution':'student';renderTask()}if('resetTask'in d){startTask(task,false);renderTask()}if('hint'in d){hintOpen=(Number(hintOpen)+1)%3;renderTask()}if('answer'in d){answerOpen=!answerOpen;renderTask()}if('take'in d){capture(lt,rows);renderTask()}if('csv'in d)csvRows(rows);if('result'in d)download(JSON.stringify({format:'optoria-result',version:1,task:task.id,title:task.title,params:lt.params,observations,measurements:rows},null,2),'Optoria-Ergebnis.opresult','application/json');if('qr'in d){showQR();return}if('copylink'in d){try{await navigator.clipboard.writeText(location.href)}catch{prompt('Aufgabenlink',location.href)}}if('labref'in d){labMode=d.labref;labTab=make(labMode);labRows=[];navigate('lab')}if('labreset'in d){labTab=make(labMode);labRows=[];renderLab()}if('labtake'in d){capture(labTab,labRows);renderLab()}if('labclear'in d){labRows=[];renderLab()}if('labcsv'in d)csvRows(labRows);if('labstudio'in d){project.tabs.push(clone(labTab));active=project.tabs.length-1;navigate('studio')}if('guidefile'in d)download(guideHTML(),'Optoria-Lehrerhandbuch.html','text/html')});
+$('portal').addEventListener('input',e=>{if(e.target.id==='obs'){observations=e.target.value;let b=$('portal').querySelector('[data-answer]');if(b)b.disabled=!observations.trim()}if(e.target.id==='lexSearch')$('lexList').innerHTML=lexCards(e.target.value)});
+$('portal').addEventListener('change',e=>{let x=e.target;if(x.id==='formatFilter'){formatFilter=x.value;renderLearn()}if(x.id==='topicFilter'){taskFilter=x.value;renderLearn()}if(x.id==='gradeFilter'){gradeFilter=x.value;renderLearn()}if(x.id==='labSelect'){labMode=x.value;labTab=make(labMode);labRows=[];renderLab()}for(let [key,t,fn] of [['lp',lt,renderTask],['labp',labTab,renderLab]])if(x.dataset[key]&&t){let k=x.dataset[key],f=refs.find(r=>r.id===t.ref).fields.find(f=>f[0]===k),v=Number(x.value);if(x.value!==''&&Number.isFinite(v)&&v>=f[3]&&v<=f[4]&&!(k==='f2'&&Math.abs(v)<.01))t.params[k]=v;fn()}});
+$('taskfile').addEventListener('change',async e=>{try{let f=e.target.files[0];if(!f)return;if(f.size>1000000)throw Error('Datei zu groß');let a=JSON.parse(await f.text()),r=refs.find(r=>r.id===a.ref);if(a.format!=='optoria-task-prototype'||a.version!==1||!r||typeof a.instruction!=='string')throw Error('Unbekanntes Aufgabenformat');let p=make(r.id);for(let [k,l,u,min,max] of r.fields){let v=a.parameters?.[k];if(!Number.isFinite(v)||v<min||v>max||(k==='f2'&&Math.abs(v)<.01))throw Error('Ungültiger Parameter');p.params[k]=v}startTask({id:'local',custom:true,ref:r.id,title:String(a.title).slice(0,100),instruction:a.instruction.slice(0,5000),parameters:p.params,allowed:r.fields.map(f=>f[0]).filter(k=>Array.isArray(a.allowed)&&a.allowed.includes(k))});}catch(err){alert(err.message)}finally{e.target.value=''}});
+
+function scaffold(t){return ({reflection:'Zeichne das Lot und vergleiche die Winkel auf beiden Seiten.',mirror:'Spiegele zwei Punkte an der Spiegelebene und verlängere die reflektierten Strahlen rückwärts.',refraction:'Notiere n₁ und n₂; variiere den Einfallswinkel in kleinen Schritten.',converging:'Markiere f und 2f. Verändere g und vergleiche Bildort und Orientierung.',diverging:'Verlängere die auslaufenden Strahlen gestrichelt zurück.',eye:'Vergleiche den Fokus mit der Netzhaut und verändere die Brechkraft.',pinhole:'Zeichne die ähnlichen Dreiecke links und rechts der Öffnung.',multi:'Verfolge jeden Strahl getrennt durch beide Linsen.'})[t.ref]||'Verändere nur eine Größe und dokumentiere die Wirkung.'}
+function showQR(){if(!/^https?:$/.test(location.protocol)){alert('QR-Codes benötigen eine öffentliche Webadresse. Bitte auf dem eigenen Server öffnen.');return}const url=location.href;const qr=new QRLocal.QR(-1,QRLocal.level.M);qr.addData(url);qr.make();const n=qr.getModuleCount();let path='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))path+=`M${x+4} ${y+4}h1v1h-1z`;const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+8} ${n+8}" width="300" height="300"><rect width="100%" height="100%" fill="white"/><path d="${path}" fill="black"/></svg>`;dialog('Aufgaben-QR-Code',`<div style="max-width:300px;margin:auto">${svg}</div><p style="overflow-wrap:anywhere">${esc(url)}</p><button id="saveQR">SVG speichern</button>`);$('saveQR').onclick=()=>download(svg,'Optoria-'+task.id+'-QR.svg','image/svg+xml')}
+function plotRows(a){const pts=a.filter(x=>Number.isFinite(x.numeric)&&Number.isFinite(x.x));if(!pts.length)return '';const lo=Math.min(...pts.map(x=>x.x)),hi=Math.max(...pts.map(x=>x.x)),ylo=Math.min(...pts.map(x=>x.numeric)),yhi=Math.max(...pts.map(x=>x.numeric));return `<div class="portalcard"><h3>Messdiagramm</h3><svg viewBox="0 0 360 200" style="width:100%;max-height:250px"><path d="M40 15V170H345" fill="none" stroke="currentColor"/>${pts.map(r=>`<circle cx="${45+290*(r.x-lo)/(hi-lo||1)}" cy="${165-145*(r.numeric-ylo)/(yhi-ylo||1)}" r="4" fill="#33658A"/>`).join('')}<text x="40" y="190" fill="currentColor" font-size="11">${fmt(lo)}</text><text x="310" y="190" fill="currentColor" font-size="11">${fmt(hi)}</text><text x="2" y="20" fill="currentColor" font-size="11">${fmt(yhi)}</text><text x="2" y="170" fill="currentColor" font-size="11">${fmt(ylo)}</text></svg><p class="tag">x: erster Modellparameter · y: Modellwert. Nur Werte derselben Versuchsreihe vergleichen.</p></div>`}
+function renderSequences(){portalShell(`<h1>Lernsequenzen</h1><p>Zusammenhängende Lernwege; Dauer und Auswahl können an den Unterricht angepasst werden.</p>${[['Spiegel und Reflexion',['OP-001','OP-002','OP-003','OP-004','OP-005']],['Brechung und Totalreflexion',['OP-007','OP-008','OP-010','OP-009']],['Linsen und Bilder',['OP-011','OP-012','OP-013','OP-014','OP-016','OP-017','OP-018']],['Auge und Sehhilfen',['OP-019','OP-020','OP-021']],['Lochkamera',['OP-022','OP-023','OP-024']],['Vertiefung',['OP-015','OP-025','OP-026']]].map(([name,ids])=>`<section class="portalcard"><h2>${name}</h2>${ids.map(id=>{let t=content.find(t=>t.id===id);return `<p><button data-task="${id}">${esc(t.title)}</button></p>`}).join('')}</section>`).join('')}`)}
+
+// Independent ideal 2D ray model: segment mirrors, blockers and paraxial thin lenses.
+let freeObjects=[{id:1,type:'mirror',x:10,y:0,a:45,f:5}],freeId=1,freeSelection=1,freeHistory=[],freeRedo=[],freeSource={x:-12,y:0,a:0},freeBundle=3;
+function freeSnapshot(){return clone({objects:freeObjects,source:freeSource,bundle:freeBundle})}function freeCommit(){freeHistory.push(freeSnapshot());if(freeHistory.length>100)freeHistory.shift();freeRedo=[]}function freeRestore(s){freeObjects=s.objects;freeSource=s.source;freeBundle=s.bundle;freeSelection=freeObjects[0]?.id||0;renderFree()}
+const rad=a=>a*Math.PI/180, cross=(a,b)=>a.x*b.y-a.y*b.x, dot=(a,b)=>a.x*b.x+a.y*b.y, norm=v=>{let l=Math.hypot(v.x,v.y);return{x:v.x/l,y:v.y/l}};
+function traceFree(origin,d){let paths=[],p={...origin};for(let k=0;k<32;k++){let hit=null;for(let o of freeObjects){let t={x:Math.cos(rad(o.a)),y:Math.sin(rad(o.a))},rel={x:o.x-p.x,y:o.y-p.y},den=cross(d,t);if(Math.abs(den)<1e-8)continue;let dist=cross(rel,t)/den,u=cross(rel,d)/den;if(dist>1e-5&&Math.abs(u)<=4&&(!hit||dist<hit.dist))hit={o,t,dist,u}}if(!hit){paths.push([p,{x:p.x+d.x*80,y:p.y+d.y*80}]);break}let q={x:p.x+d.x*hit.dist,y:p.y+d.y*hit.dist};paths.push([p,q]);let {o,t,u}=hit;if(o.type==='blocker'||o.type==='screen')break;let n={x:-t.y,y:t.x};if(o.type==='mirror'){let c=dot(d,n);d={x:d.x-2*c*n.x,y:d.y-2*c*n.y}}else{if(dot(d,n)<0)n={x:-n.x,y:-n.y};let dn=dot(d,n);if(dn<.05)break;let slope=dot(d,t)/dn-u/o.f;d=norm({x:n.x+slope*t.x,y:n.y+slope*t.y})}p={x:q.x+d.x*1e-4,y:q.y+d.y*1e-4}}return paths}
+function freeSVG(){let d={x:Math.cos(rad(freeSource.a)),y:Math.sin(rad(freeSource.a))},rays=[];for(let i=0;i<freeBundle;i++){let offset=(i-(freeBundle-1)/2)*.7;rays.push(...traceFree({x:freeSource.x-d.y*offset,y:freeSource.y+d.x*offset},d))}return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -12 40 24" style="background:#252527;display:block;width:100%;touch-action:none" aria-label="Freie optische Szene"><rect x="-20" y="-12" width="40" height="24" fill="#252527"/>${Array.from({length:39},(_,i)=>`<path d="M${i-19} -12V12" stroke="#444" stroke-width=".025"/>`).join('')}${rays.map(([p,q])=>`<path d="M${p.x} ${-p.y}L${q.x} ${-q.y}" stroke="#ffe177" stroke-width=".09" fill="none"/>`).join('')}<circle cx="${freeSource.x}" cy="${-freeSource.y}" r=".65" fill="#F6B48F"/>${freeObjects.map(o=>`<g transform="translate(${o.x} ${-o.y}) rotate(${-o.a})" data-free-object="${o.id}"><path d="M-4 0H4" stroke="transparent" stroke-width="1.7"/><path d="${o.type==='lens'?'M-4 0Q0 -1.3 4 0Q0 1.3 -4 0Z':'M-4 0H4'}" fill="${o.type==='lens'?'#33658A':'none'}" stroke="${o.id===freeSelection?'#F6B48F':'#eee'}" stroke-width=".14"/><text x="0" y="-.7" font-size=".65" fill="#fff" text-anchor="middle">${o.id}</text></g>`).join('')}</svg>`}
+function renderFree(){let o=freeObjects.find(o=>o.id===freeSelection);portalShell(`<h1>Freier Bauteilversuch</h1><p>Wir kombinieren Spiegel, ideale dünne Linsen und Schirme beliebig. Dieses eigenständige Modell nutzt geometrische Reflexion und paraxiale Linsenbrechung; kein Ersatz für die vollständige Ray-Optics-Engine.</p><div class="actions">${[['mirror','Spiegel'],['lens','Linse'],['screen','Schirm'],['blocker','Hindernis']].map(([k,l])=>`<button data-freeadd="${k}">+ ${l}</button>`).join('')}<button data-freeundo ${!freeHistory.length?'disabled':''}>Rückgängig</button><button data-freeredo ${!freeRedo.length?'disabled':''}>Wiederholen</button><button data-freeexport>SVG speichern</button></div><div class="worklearn"><div id="freeCanvas" class="learnsvg">${freeSVG()}</div><section class="portalcard"><h2>Lichtquelle</h2>${[['x','x (cm)',-19,19],['y','y (cm)',-11,11],['a','Richtung (°)',-180,180]].map(([k,l,min,max])=>`<label class="field">${l}<input data-freesource="${k}" type="number" min="${min}" max="${max}" step=".5" value="${freeSource[k]}"></label>`).join('')}<label class="field">Strahlanzahl<input id="freeBundle" type="number" min="1" max="15" value="${freeBundle}"></label><h2>Bauteile</h2>${freeObjects.map(v=>`<button data-freeselect="${v.id}" aria-pressed="${v.id===freeSelection}">${v.id} · ${ {mirror:'Spiegel',lens:'Linse',screen:'Schirm',blocker:'Hindernis'}[v.type]}</button>`).join('')}${o?`<h3>Eigenschaften</h3>${[['x','x (cm)',-19,19],['y','y (cm)',-11,11],['a','Drehung (°)',-180,180],...(o.type==='lens'?[['f','Brennweite (cm)',-30,30]]:[])].map(([k,l,min,max])=>`<label class="field">${l}<input data-freeparam="${k}" type="number" min="${min}" max="${max}" step=".5" value="${o[k]}"></label>`).join('')}<button data-freedelete>Bauteil entfernen</button>`:''}</section></div><p class="tag">Bauteile in der Zeichnung antippen und ziehen oder exakt über die Zahlenfelder positionieren. Ein Strahl wird nach maximal 32 Wechselwirkungen abgebrochen.</p>`);let c=$('freeCanvas');let drag=null;c.onpointerdown=e=>{let g=e.target.closest('[data-free-object]');if(!g)return;freeSelection=+g.dataset.freeObject;freeCommit();drag=freeSelection;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(drag===null)return;let svg=c.querySelector('svg'),m=svg.getScreenCTM();if(!m)return;let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse()),v=freeObjects.find(o=>o.id===drag);v.x=Math.max(-19,Math.min(19,Math.round(p.x*2)/2));v.y=Math.max(-11,Math.min(11,Math.round(-p.y*2)/2));c.innerHTML=freeSVG()};c.onpointerup=c.onpointercancel=()=>{if(drag!==null){drag=null;renderFree()}}}
+$('portal').addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(d.freeadd){if(freeObjects.length>=50)return;freeCommit();freeSelection=++freeId;freeObjects.push({id:freeId,type:d.freeadd,x:0,y:0,a:90,f:5});renderFree()}if(d.freeselect){freeSelection=+d.freeselect;renderFree()}if('freedelete'in d){freeCommit();freeObjects=freeObjects.filter(o=>o.id!==freeSelection);freeSelection=freeObjects[0]?.id||0;renderFree()}if('freeundo'in d&&freeHistory.length){freeRedo.push(freeSnapshot());freeRestore(freeHistory.pop())}if('freeredo'in d&&freeRedo.length){freeHistory.push(freeSnapshot());freeRestore(freeRedo.pop())}if('freeexport'in d)download(freeSVG(),'Optoria-Labor.svg','image/svg+xml')});
+$('portal').addEventListener('change',e=>{let x=e.target,d=x.dataset;if(!d.freeparam&&!d.freesource&&x.id!=='freeBundle')return;let n=Number(x.value);if(x.value===''||!Number.isFinite(n)||n<Number(x.min)||n>Number(x.max)||(d.freeparam==='f'&&Math.abs(n)<.5)){renderFree();return}freeCommit();if(d.freeparam)freeObjects.find(o=>o.id===freeSelection)[d.freeparam]=n;if(d.freesource)freeSource[d.freesource]=n;if(x.id==='freeBundle')freeBundle=Math.round(n);renderFree()});
+
+renderPortal();
+</script></body></html>
