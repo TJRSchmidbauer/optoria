@@ -15,6 +15,10 @@
     "contribution": {
       "title": "Beitrag",
       "description": "Beiträge zur obigen Liste sind willkommen. Um ein Modul beizutragen, siehe [Contributing modules](/contributing/modules)."
+    },
+    "customization": {
+      "title": "Anpassung",
+      "description": "Module lassen sich direkt in der Seitenleiste der Web-App erstellen oder anpassen (siehe Einstellungen -> JSON-Editor anzeigen). Änderungen an importierten Modulen wirken sich nur auf die aktuelle Szene aus. Mit „Aus Datei importieren“ unten können Sie eigene Module aus einer anderen Szene übernehmen."
     }
   },
   "moduleData": {
@@ -23,10 +27,104 @@
       "point1": "Der erste Endpunkt der Linse",
       "point2": "Der zweite Endpunkt der Linse",
       "Nslice": "Anzahl an Slices",
-      "refIndex": "Der Brechungsindex der Linse"
+      "refIndex": "Der Brechungsindex der Linse",
+      "description": "Eine Fresnel-Linse aus einem halbkreisförmigen Glasstück. Modulversion von [diesem Galerie-Beispiel](/gallery/fresnel-lens)."
     },
     "ContSpectrum": {
-      "title": "Lichtquelle mit kontinuierlichem Spektrum"
+      "title": "Lichtquelle mit kontinuierlichem Spektrum",
+      "description": "Eine Lichtquelle mit gleichmäßigem, kontinuierlichem Spektrum, das mit einer festen Schrittweite diskretisiert wird. Funktioniert nur, wenn „Farben simulieren“ aktiv ist.",
+      "point1": "Der Ursprung der Strahlen",
+      "point2": "Legt die Richtung der Strahlen fest",
+      "min": "Die kleinste Wellenlänge",
+      "step": "Die Schrittweite der Wellenlänge",
+      "max": "Die größte Wellenlänge",
+      "brightness": "Die Gesamthelligkeit"
+    },
+    "RainbowPointSource": {
+      "title": "Regenbogen-Punktquelle",
+      "description": "Punktlichtquelle mit 360° Abstrahlwinkel, die ein Farbspektrum aussendet. Funktioniert nur, wenn „Farben simulieren“ aktiv ist.",
+      "point1": "Die Quelle",
+      "N": "Die Anzahl der Strahlen",
+      "brightness": "Die Gesamthelligkeit",
+      "angle": "Der Emissionswinkel",
+      "lambdaMin": "Die kleinste Wellenlänge",
+      "lambdaMax": "Die größte Wellenlänge"
+    },
+    "CoatedLens": {
+      "title": "Vergütete Kugellinse",
+      "description": "Eine sphärische Linse mit einschichtiger Vergütung auf beiden Seiten. Das eingebettete Modul `ArcCoating` stellt eine einzelne dünne Schicht dar; liegt sie auf der Oberfläche eines Glases, wirkt sie als dessen Vergütung.",
+      "point1": "Der Mittelpunkt der Linse",
+      "h": "Die Höhe der Linse",
+      "d": "Die Dicke der Linse",
+      "R1": "Der Krümmungsradius der Vorderfläche",
+      "R2": "Der Krümmungsradius der Rückfläche",
+      "A": "Der Cauchy-Koeffizient \\(A\\) des Glases",
+      "B": "Der Cauchy-Koeffizient \\(B\\) des Glases in Quadratmikrometern",
+      "dc": "Die Dicke der Vergütungsschicht in Nanometern",
+      "Ac": "Der Cauchy-Koeffizient \\(A\\) des Vergütungsmaterials",
+      "Bc": "Der Cauchy-Koeffizient \\(B\\) des Vergütungsmaterials in Quadratmikrometern"
+    },
+    "CircleSource": {
+      "title": "Kreisförmige Lichtquelle",
+      "description": "Ein Kreis, auf dessen Umfang gleichmäßig verteilt Punktquellen mit 180° Abstrahlwinkel sitzen.",
+      "point1": "Der Mittelpunkt des Kreises",
+      "r": "Der Radius des Kreises",
+      "N": "Die Anzahl der Punktquellen",
+      "brightness": "Die Gesamthelligkeit"
+    },
+    "EllipticalMirror": {
+      "title": "Ellipsenspiegel",
+      "description": "Ein elliptischer Spiegel, festgelegt durch die beiden Brennpunkte und die Länge der großen Halbachse.",
+      "point1": "Der erste Brennpunkt",
+      "point2": "Der zweite Brennpunkt",
+      "a": "Die Länge der großen Halbachse",
+      "tMin": "Der kleinste Winkel der Kurve",
+      "tMax": "Der größte Winkel der Kurve",
+      "tStep": "Die Winkelschrittweite der Kurve"
+    },
+    "Chaff": {
+      "title": "Düppel (Chaff)",
+      "description": "Eine rechteckige Wolke aus zufällig angeordneten Spiegelstückchen (Düppel). Modulversion von [diesem Galerie-Beispiel](/gallery/chaff-countermeasure).",
+      "point1": "Die obere linke Ecke der Düppelwolke",
+      "point2": "Die untere rechte Ecke der Düppelwolke",
+      "N": "Die Anzahl der Spiegelstückchen",
+      "L": "Die Länge der Spiegelstückchen"
+    },
+    "BeamExpander": {
+      "title": "Strahlaufweiter",
+      "description": "Zwei ideale Linsen, deren Abstand gleich der Summe ihrer Brennweiten ist. Sie weiten den Durchmesser eines parallelen Lichtbündels auf oder verkleinern ihn. Modulversion von [diesem Galerie-Beispiel](/gallery/beam-expanders).",
+      "point1": "Der Mittelpunkt der ersten Linse",
+      "point2": "Der zweite Punkt der zweiten Linse",
+      "point3": "Legt den gemeinsamen Brennpunkt der Linsen fest"
+    },
+    "RayRelay": {
+      "title": "Strahlführung (Linsenkette)",
+      "description": "Eine Reihe identischer idealer Linsen mit Brennweite \\(f\\) und Abstand \\(d\\) zwischen den Linsen. Der Strahlverlauf bleibt genau dann nicht divergent, wenn \\(d\\leq 4f\\) gilt. Modulversion von [diesem Galerie-Beispiel](/gallery/ray-relaying).",
+      "point1": "Der erste Endpunkt der ersten Linse",
+      "point2": "Der zweite Endpunkt der ersten Linse (sollte dasselbe \\(x\\) wie der erste Punkt haben)",
+      "f": "Die Brennweite der Linsen",
+      "d": "Der Abstand zwischen den Linsen",
+      "N": "Die Anzahl der Linsen"
+    },
+    "OpticalFiber": {
+      "title": "Lichtleiter (Glasfaser)",
+      "description": "Ein linienförmiger Lichtleiter mit vorgegebener Kern- und Mantelstärke sowie vorgegebenen Brechungsindizes.",
+      "point1": "Der erste Endpunkt des Lichtleiters",
+      "point2": "Der zweite Endpunkt des Lichtleiters",
+      "X": "Die Dicke des Kerns",
+      "Y": "Die Dicke des Mantels",
+      "n1": "Der Brechungsindex des Kerns",
+      "n2": "Der Brechungsindex des Mantels"
+    },
+    "CubeBeamSplitter": {
+      "title": "Würfel-Strahlteiler",
+      "description": "Der Würfel-Strahlteiler ist ein häufig eingesetztes optisches Bauteil. Dieses Modul lässt sich in Größe und Winkel anpassen.",
+      "point1": "Der Mittelpunkt des Würfels (Quadrats)",
+      "size": "Die Größe des Würfels",
+      "angle": "Der Drehwinkel des Würfels in Grad",
+      "refIndex": "Der Brechungsindex des Würfels (bzw. der Cauchy-Koeffizient \\(A\\), wenn „Farben simulieren“ aktiv ist)",
+      "cauchyB": "Der Cauchy-Koeffizient \\(B\\) des Würfels in Quadratmikrometern",
+      "splitRatio": "Das Transmissionsverhältnis des diagonalen Strahlteilers"
     }
   }
 }

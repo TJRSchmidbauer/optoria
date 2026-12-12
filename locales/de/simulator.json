@@ -11,7 +11,8 @@
     "closeButton": "Schließen",
     "reloadToTakeEffect": "Bitte Seite neu laden, um Änderungen zu sehen.",
     "customOption": "Benutzerdefiniert",
-    "resetButton": "Zurücksetzen"
+    "resetButton": "Zurücksetzen",
+    "legacyOption": "Veraltet"
   },
   "file": {
     "title": "Datei",
@@ -35,28 +36,34 @@
       "title": "Als PNG/SVG exportieren…"
     },
     "copyLink": {
-      "title": "Teilbaren Link kopieren"
+      "title": "Teilbaren Link kopieren",
+      "description": "Kopiert die direkte URL der aktuellen Szene und öffnet sie. Mit ihr lässt sich die Szene teilen (gegebenenfalls über einen URL-Kürzer). Siehe auch Einstellungen -> URL automatisch synchronisieren."
     },
     "viewGallery": {
       "title": "Galerie ansehen",
       "description": "Zur Galerie-Seite wechseln und ein Beispiel laden."
     },
     "importShapes": {
-      "title": "Formen importieren…"
+      "title": "Formen importieren…",
+      "description": "Importiert Formen aus einer SVG- oder DXF-Datei als optische Bauteile (Spiegel, Glas usw.)."
     }
   },
   "settings": {
     "title": "Einstellungen",
     "rayDensity": {
-      "title": "Strahl-Anzahldichte"
+      "title": "Strahl-Anzahldichte",
+      "description": "Legt fest, wie viele Strahlen von Bündeln und Punktquellen ausgesendet werden. Das beeinflusst auch die Genauigkeit der Bilderkennung und der Farbdarstellung."
     },
     "layoutAids": {
       "showGrid": "Raster",
       "snapToGrid": "Anrasten",
-      "lockObjs": "Objekte sperren"
+      "lockObjs": "Objekte sperren",
+      "title": "Hilfen zum Anordnen"
     },
     "correctBrightness": {
-      "title": "Helligkeit korrigieren"
+      "title": "Helligkeit korrigieren",
+      "description": "Standardmäßig gibt die Helligkeit auf dem Bildschirm die Helligkeit der Strahlen nicht durchgängig richtig wieder. Diese Option behebt das mit einem eigenen Renderer, kann aber auf manchen Geräten die Leistung verringern. (Auf anderen Geräten verbessert sie die Leistung sogar.)",
+      "error": "„Helligkeit korrigieren“ konnte nicht aktiviert werden. Ihr Browser unterstützt möglicherweise keine WebGL-Gleitkommatexturen."
     },
     "gridSize": {
       "title": "Rastergröße"
@@ -65,26 +72,32 @@
       "title": "Zoom"
     },
     "colorMode": {
-      "title": "Farbmodus"
+      "title": "Farbmodus",
+      "description": "Legt fest, wie die Helligkeiten (und, bei aktivem „Farben simulieren“, die Farben) der Strahlen oder Bilder auf die Bildschirmfarben abgebildet werden. Nur einstellbar, wenn „Helligkeit korrigieren“ aktiv ist."
     },
     "language": {
-      "title": "Sprache"
+      "title": "Sprache",
+      "lowFraction": "Diese Sprache ist erst zu {{fraction}} übersetzt. Sie können helfen, sie [auf Weblate](/weblate) zu vervollständigen."
     },
     "showSidebar": {
-      "title": "JSON-Editor anzeigen"
+      "title": "JSON-Editor anzeigen",
+      "description": "Zeigt die Seitenleiste mit Objektliste, Modul-Editor, JSON-Code-Editor und KI-Assistent."
     },
     "showStatusBox": {
-      "title": "Statusbox anzeigen"
+      "title": "Statusbox anzeigen",
+      "description": "Zeigt die Statusbox mit Mauskoordinaten, Leistungsangaben und der abgeschnittenen Helligkeit (der gesamten Helligkeit der Strahlen, die in der unendlichen Reihe der Mehrfachreflexionen abgeschnitten wurden)."
     },
     "showHelpPopups": {
-      "title": "Hilfe-Popups anzeigen"
+      "title": "Hilfe-Popups anzeigen",
+      "description": "Legt fest, ob beim Überfahren von Schaltflächen Hilfe-Popups erscheinen."
     },
     "more": "Mehr",
     "showRayArrows": {
       "title": "Strahlpfeile anzeigen"
     },
     "lengthScale": {
-      "title": "Längenskala"
+      "title": "Längenskala",
+      "description": "Wenn die Standard-Längeneinheit für ein physikalisches System zu klein oder zu groß ist (etwa wenn sie als Millimeter gedeutet wird), lässt sich mit diesem Faktor die Darstellung (z. B. Linienstärken) in der Szene skalieren."
     },
     "showAdvancedSettings": {
       "title": "Weitere Szeneneinstellungen"
@@ -93,17 +106,47 @@
       "title": "Thema"
     },
     "redWavelength": {
-      "title": "Rote Wellenlänge"
+      "title": "Rote Wellenlänge",
+      "description": "Die Wellenlänge, die bei aktivem „Farben simulieren“ als Rot dargestellt wird. Nützlich, um nicht sichtbares Licht in einem Falschfarbenspektrum sichtbar zu machen."
     },
     "violetWavelength": {
-      "title": "Violette Wellenlänge"
+      "title": "Violette Wellenlänge",
+      "description": "Die Wellenlänge, die bei aktivem „Farben simulieren“ als Violett dargestellt wird. Nützlich, um nicht sichtbares Licht in einem Falschfarbenspektrum sichtbar zu machen."
     },
     "maxRayDepth": {
-      "title": "Maximale Strahltiefe"
+      "title": "Maximale Strahltiefe",
+      "description": "Maximale Anzahl an Wechselwirkungen zwischen Strahl und Objekten, bevor der Strahl abgeschnitten wird. „inf“ bedeutet keine Begrenzung."
     },
     "showSimulatorControls": {
-      "title": "Simulator-Steuerelemente anzeigen"
-    }
+      "title": "Simulator-Steuerelemente anzeigen",
+      "description": "Ermöglicht die manuelle Steuerung des Simulators. Nützlich, wenn eine Szene lange rechnet, langsam aus JSON geladen wird oder Zufallselemente enthält."
+    },
+    "observerSize": {
+      "title": "Größe des Beobachters"
+    },
+    "rayPowerCutoff": {
+      "title": "Minimale Strahlleistung",
+      "description": "Strahlen, die schwächer als dieser Schwellenwert sind, werden stichprobenartig behalten oder abgeschnitten. Bei 0 ist die Behandlung schwacher Strahlen ausgeschaltet. Nur einstellbar, wenn „Helligkeit korrigieren“ aktiv ist."
+    },
+    "rayPowerSampling": {
+      "title": "Schwache Strahlen stichprobenartig behalten",
+      "description": "Erhält die Leistung schwacher Strahlen im Erwartungswert, indem eine repräsentative Auswahl behalten und verstärkt wird. Nur einstellbar, wenn „Helligkeit korrigieren“ aktiv ist."
+    },
+    "keepNonVisibleLight": {
+      "title": "Nicht sichtbares Licht beibehalten",
+      "description": "Wenn aktiviert, werden auch Strahlen mit Wellenlängen außerhalb des sichtbaren Bereichs weiterverfolgt und dargestellt."
+    },
+    "simulationEngine": {
+      "title": "Rechenkern",
+      "description": "Wählen Sie den Rechenkern (CPU/GPU), der die Strahlverfolgung berechnet. Für besonders schnelle Simulationen können Sie die experimentellen Rechenkerne ausprobieren.",
+      "legacyWarning": "Diese Simulation scheint etwas langsam zu sein. Probieren Sie die [experimentellen Hochleistungs-Rechenkerne](#simulationEngineModal) aus.",
+      "performanceWarning": "Die GPU-Leistung hängt stark von Plattform und Anwendungsfall ab. Teilen Sie uns daher gern Ihre Erfahrungen per E-Mail an [ray-optics@phydemo.app](/email) mit."
+    },
+    "autoSyncUrl": {
+      "title": "URL automatisch synchronisieren",
+      "description": "Wenn aktiviert, wird die URL automatisch mit der aktuellen Szene aktualisiert, sodass Sie die Szene nicht immer wieder von Hand speichern müssen. Den Titel legen Sie unter Datei -> Speichern -> Umbenennen fest."
+    },
+    "advancedHelp": "Weitere Hilfe finden Sie über das Hilfe-Symbol unten rechts."
   },
   "objBar": {
     "showAdvanced": {
@@ -119,7 +162,8 @@
       "title": "Löschen"
     },
     "unselect": {
-      "title": "Abwählen"
+      "title": "Abwählen",
+      "description": "Hebt die Auswahl dieses Objekts auf. (Ein Rechtsklick auf die freie Fläche hat dieselbe Wirkung.)"
     }
   },
   "sceneObjs": {
@@ -131,7 +175,13 @@
       "focalLength": "Brennweite",
       "eqnInfo": {
         "constants": "Unterstützte Konstanten",
-        "functions": "Unterstützte Funktionen"
+        "functions": "Unterstützte Funktionen",
+        "operators": "Unterstützte Operatoren",
+        "naturalLog": "natürlich",
+        "curveStepSize": "Schrittweite beim Abtasten der Kurve in Pixeln (Längeneinheit der Szene multipliziert mit der Einstellung „Längenskala“)",
+        "module": "Für eigene Parameter oder komplizierte Gleichungen verwenden Sie Werkzeuge -> Andere -> Modul erstellen und verschieben dieses Objekt in das Modul.",
+        "mathjs": "Es werden nur die folgenden math.js-Operationen unterstützt: ",
+        "customFunctions": "Sie können eigene Funktionen verwenden, die im Abschnitt „Variablen“ des Modul-Editors definiert sind. Ihre Definitionen müssen sich aber letztlich aus unterstützten Operationen zusammensetzen."
       },
       "lambert": "Lambertisch",
       "coordOrigin": "Ursprung",
@@ -144,7 +194,16 @@
       "styleBlue": "Blau",
       "styleAlpha": "Alpha",
       "styleWidth": "Breite",
-      "pointN": "Punkt {{i}}"
+      "pointN": "Punkt {{i}}",
+      "lengthUnitInfo": "Die in diesem Simulator verwendete Längeneinheit (außer bei Wellenlängen) ist eine beliebige Einheit. Sie lässt sich als jede physikalische Einheit (z. B. Millimeter) deuten, solange sie in der gesamten Simulation einheitlich bleibt. Wirkt die Einheit zu klein oder zu groß, passen Sie Einstellungen -> Längenskala an.",
+      "brightnessInfo": {
+        "rayDensity": "Wirkt nur, wenn die „Strahl-Anzahldichte“ hoch genug ist.",
+        "rayDensitySlider": "Um die Zahl der ausgesendeten Strahlen zu steuern, passen Sie stattdessen den globalen Regler „Strahl-Anzahldichte“ an.",
+        "newColorModes": "Bei aktivem „Helligkeit korrigieren“ verhält sich die Darstellung bei niedriger „Strahl-Anzahldichte“ anders als standardmäßig. Zur Einheit siehe das Infofeld eines ausgewählten Detektors."
+      },
+      "curveStepSize": "Schrittweite",
+      "imageDetectionWarning": "Dieses Bauteil unterstützt keine Bilderkennung.",
+      "nonSimulateColorsWarning": "Dieses Bauteil funktioniert nur, wenn „Farben simulieren“ aktiv ist."
     },
     "AngleSource": {
       "symmetric": "symmetrisch"
@@ -164,7 +223,8 @@
       "refIndex": "Brechungsindex",
       "refIndexInfo": {
         "relative": "relativ, wenn Glaskörper überlappen",
-        "effective": "Wird dieses Objekt mit (absolutem) Brechungsindex n₁ simuliert, aber innerhalb eines anderen Glaskörpers mit Brechungsindex n₀ platziert, sollten Sie den Brechungsindex auf n₁/n₀ setzen. In komplizierten Fällen, bei denen mehrere Glaskörper überlappen, ergibt sich der effective Brechungsindex der überlappenden Region als Produkt der einzelnen Brechungsindizes."
+        "effective": "Wird dieses Objekt mit (absolutem) Brechungsindex n₁ simuliert, aber innerhalb eines anderen Glaskörpers mit Brechungsindex n₀ platziert, sollten Sie den Brechungsindex auf n₁/n₀ setzen. In komplizierten Fällen, bei denen mehrere Glaskörper überlappen, ergibt sich der effective Brechungsindex der überlappenden Region als Produkt der einzelnen Brechungsindizes.",
+        "dualMeaning": "Bei aktivem „Farben simulieren“ gilt der Wert stattdessen als Cauchy-Koeffizient A."
       },
       "cauchyCoeff": "Cauchy Koeffizient",
       "partialReflect": "Teilreflexionen simulieren"
@@ -178,22 +238,44 @@
     },
     "CircleGrinGlass": {
       "epsInfo": {
-        "units": "Einheiten - [Länge]^2."
+        "units": "Einheiten - [Länge]^2.",
+        "functions": "Diese numerische Toleranz wird in den Funktionen „isOutsideGlass“, „isInsideGlass“ und „isOnBoundary“ in der Datei „CircleGrinGlass.js“ verwendet."
       }
     },
     "GrinGlass": {
       "epsInfo": {
-        "units": "Einheiten - [Länge]."
+        "units": "Einheiten - [Länge].",
+        "functions": "Diese numerische Toleranz wird in den Funktionen „isOnBoundary“ und „countIntersections“ in der Datei „GrinGlass.js“ verwendet."
       }
     },
     "Aperture": {
       "diameter": "Durchmesser"
     },
     "DiffractionGrating": {
-      "mirrored": "Gespiegelt"
+      "mirrored": "Gespiegelt",
+      "lineDensity": "Linien/{{lengthUnit}}",
+      "customBrightness": "Eigene Helligkeiten",
+      "customBrightnessInfo": "Wenn aktiv, werden die Helligkeiten der gebeugten Strahlen durch eine Zahlenreihe für m = 0, 1, -1, 2, -2, … festgelegt. Die Zahlen beziehen sich auf die Helligkeit des einfallenden Strahls. Werte, die nicht in der Reihe stehen, werden auf 0 gesetzt. Beispiel: „1, 0.5, 0.5“ bedeutet, dass der Strahl mit m=0 so hell ist wie der einfallende Strahl, die Strahlen mit m=1 und m=-1 halb so hell sind und alle übrigen Strahlen ignoriert werden.",
+      "brightnesses": "Helligkeiten",
+      "brightness": "Helligkeit",
+      "slitRatio": "Spaltbreite / Linienabstand"
     },
     "Detector": {
-      "exportData": "Daten exportieren"
+      "exportData": "Daten exportieren",
+      "info": {
+        "P": "P: Die Rate des Energieflusses (Strahlungsfluss) in B/s (siehe unten).",
+        "Fperp": "F⊥: Die Rate des senkrechten Impulsflusses in (B/s)/c.",
+        "Fpar": "F∥: Die Rate des parallelen Impulsflusses in (B/s)/c.",
+        "irradiance": "Die Bestrahlungsstärke im exportierten CSV steht in (B/s)/L.",
+        "length": "L ist die in diesem Simulator verwendete beliebige Längeneinheit.",
+        "B": "B ist eine beliebige Einheit für den Strahlungs- oder Lichtstrom. Die Einheit der Option „Helligkeit“ ist damit B/L bei nicht-lambertschen Bündeln und 500B/360° bei Punktquellen.",
+        "s": "Der dimensionslose Faktor s ist die „Helligkeitsskala“ unter Einstellungen -> Statusbox anzeigen. Sie ist 1, wenn die „Strahl-Anzahldichte“ über einem Schwellenwert liegt, und sonst proportional zur „Strahl-Anzahldichte“.",
+        "sNewColorModes": "Bei aktivem „Helligkeit korrigieren“ ist der dimensionslose Faktor s immer 1.",
+        "truncation": "Werden einzelne Strahlen in der unendlichen Reihe der Mehrfachreflexionen abgeschnitten, erscheint die gesamte Abschneidung als Fehlerabschätzung."
+      },
+      "twoSided": "Beidseitig",
+      "irradMap": "Bestrahlungsstärke-Karte",
+      "binSize": "Klassenbreite"
     },
     "TextLabel": {
       "fontSize": "Schriftgröße",
@@ -203,7 +285,9 @@
         "normal": "Normal",
         "bold": "Fett",
         "italic": "Kursiv",
-        "boldItalic": "Fett kursiv"
+        "boldItalic": "Fett kursiv",
+        "oblique": "Schräg",
+        "boldOblique": "Fett schräg"
       },
       "alignment": "Ausrichtung",
       "alignments": {
@@ -211,23 +295,55 @@
         "center": "Zentriert",
         "right": "Rechtsbündig"
       },
-      "angle": "Winkel"
+      "angle": "Winkel",
+      "text": "Text",
+      "textHere": "Text hier",
+      "moduleInfo": "In einem Modul kann der Text math.js-Formeln in Backticks enthalten, die im Kontext des Moduls ausgewertet werden. Beispiel: „es gibt \\`a+1\\` Elemente“ wird zu „es gibt 3 Elemente“, wenn `a` den Wert 2 hat.",
+      "fonts": "Serif: Serif\nArial: Arial\nHelvetica: Helvetica\nTimes New Roman: Times New Roman\nGeorgia: Georgia\nCourier New: Courier New\nVerdana: Verdana\nTahoma: Tahoma\nTrebuchet MS: Trebuchet MS\nImpact: Impact\nLucida Sans: Lucida Sans",
+      "fontNote": "Ist die gewählte Schriftart auf Ihrem System nicht installiert, wird eine Ersatzschrift verwendet.",
+      "enterFontName": "Schriftartname eingeben…",
+      "smallCaps": "Kapitälchen"
     },
     "ModuleObj": {
-      "module": "Modul"
+      "module": "Modul",
+      "editModule": "Modul bearbeiten",
+      "demodulize": "Modul auflösen",
+      "loopVariableTooLarge": "Die Länge der Schleifenvariable „{{name}}“ ist zu groß. Bitte setzen Sie maxLoopLength auf einen größeren Wert.",
+      "loopTooLarge": "Die Länge der Schleife ist zu groß. Bitte setzen Sie maxLoopLength auf einen größeren Wert.",
+      "variableRangeError": "Fehler beim Auswerten des Variablenbereichs „{{str}}“ mit den Parametern {{params}}: {{error}}",
+      "stringExpansionError": "Fehler beim Auflösen der Zeichenkette „{{str}}“ mit den Parametern {{params}}: {{error}}",
+      "objectExpansionError": "Fehler beim Auflösen des Objekts {{obj}} in der Liste mit den Parametern {{params}}: {{error}}",
+      "variableDefinitionError": "Fehler beim Auswerten der Variablendefinitionen mit den Parametern {{params}}: {{error}}",
+      "unclosedMathBlock": "Nicht geschlossener Formelblock: {{str}}",
+      "inExpandedObjects": "In den aufgelösten Objekten:"
     },
     "Handle": {
       "transformation": "Transformation",
       "transformations": {
         "rotation": "Drehung",
-        "scaling": "Skalierung"
+        "scaling": "Skalierung",
+        "translation": "Verschiebung",
+        "xTranslation": "Verschiebung in x-Richtung",
+        "yTranslation": "Verschiebung in y-Richtung"
       },
-      "step": "Schritt"
+      "step": "Schritt",
+      "handle": "Anfasser",
+      "handlePoint": "Position des Anfassers",
+      "rotationScalingCenter": "Zentrum für Drehen und Skalieren",
+      "transformationWarning": "Die Anwendung von „{{transformation}}“ auf „{{obj}}“ kann unerwartete Ergebnisse liefern.",
+      "placeOnCanvasHint": "Klicken Sie auf die freie Fläche, um den Anfasser zu platzieren.",
+      "convertToModule": "In Modul…"
     },
     "CropBox": {
       "title": "Exportieren",
       "width": "Breite",
-      "svgWarning": "Export als SVG-Datei. Farbmischungen und relative Brechungsindizes kleiner 1 sind nicht unterstützt."
+      "svgWarning": "Export als SVG-Datei. Farbmischungen und relative Brechungsindizes kleiner 1 sind nicht unterstützt.",
+      "label": "Zuschneidebereich",
+      "cropBoxSize": "Größe des Zuschneidebereichs",
+      "format": "Format",
+      "rayCountLimit": "Obergrenze für die Strahlenzahl",
+      "transparent": "Transparenter Hintergrund",
+      "rayCountWarning": "Die aktuelle Strahlenzahl in der Szene liegt über der Obergrenze. Erhöhen Sie gegebenenfalls die Obergrenze in den Optionen des Zuschneidebereichs."
     },
     "LineObjMixin": {
       "endpoint1": "1. Endpunkt",
@@ -236,7 +352,8 @@
       "directionPoint": "Richtungspunkt"
     },
     "CircleObjMixin": {
-      "radiusPoint": "Punkt auf Kreis"
+      "radiusPoint": "Punkt auf Kreis",
+      "center": "Mittelpunkt"
     },
     "ParamCurveObjMixin": {
       "pieces": "Stücke",
@@ -246,7 +363,22 @@
       "error": {
         "invalidStepSize": "Ungültige Schrittweite: {{step}}",
         "invalidRange": "Ungültiger Parameterbereich: tMin ({{tMin}}) >= tMax ({{tMax}})",
-        "pieceError": "Fehler bei Stück {{pieceIndex}}, t={{t}}: {{error}}"
+        "pieceError": "Fehler bei Stück {{pieceIndex}}, t={{t}}: {{error}}",
+        "nonFiniteCoords": "Nicht endliche Koordinaten: ({{x}}, {{y}})"
+      },
+      "curveType": "Kurventyp",
+      "curveTypes": {
+        "polygonal": "Polygonzug",
+        "smoothNormal": "Geglättete Normale",
+        "cubicBezier": "Kubische Bézier-Kurve"
+      },
+      "curveTypeDescriptions": {
+        "polygonal": "Gerade Strecken zwischen den Abtastpunkten.",
+        "smoothNormal": "Gleiche Form wie der Polygonzug, aber die Normalenvektoren werden zwischen den Teilstücken interpoliert, ähnlich wie beim Phong-Shading. (Standard)",
+        "cubicBezier": "Aufeinanderfolgende Abtastpunkte werden durch eine kubische Bézier-Kurve verbunden, die an den Enden Lage und Ableitung trifft. Manche Funktionen arbeiten mit diesem Kurventyp nicht richtig."
+      },
+      "warning": {
+        "piecesNotJoined": "Das Ende von Teilstück {{endPiece}} trifft nicht den Anfang von Teilstück {{startPiece}}."
       }
     },
     "ArcMirror": {
@@ -259,19 +391,142 @@
       "vertices": "Scheitelpunkte",
       "vertex": "Scheitelpunkt",
       "arc": "Kreisbogen"
+    },
+    "Beam": {
+      "imageDetectionWarning": "Die Bilderkennung funktioniert bei divergenten oder zufälligen Bündeln möglicherweise nicht."
+    },
+    "CustomGlass": {
+      "curveGenerationError": "Fehler beim Erzeugen der Kurve: f(x) > g(x) bei x = {{x}}"
+    },
+    "ParamGlass": {
+      "eqnInfo": {
+        "closedAndPositivelyOriented": "Die Kurve muss geschlossen und positiv orientiert sein (im Uhrzeigersinn in der Konvention der Computergrafik, bei der die y-Achse nach unten zeigt)."
+      },
+      "warning": {
+        "notClosed": "Die Kurve ist nicht geschlossen.",
+        "notPositivelyOriented": "Die Kurve ist nicht positiv orientiert."
+      }
+    },
+    "BaseGrinGlass": {
+      "refIndexFnInfo": {
+        "lambda": "Um die Dispersion (Farbzerlegung) zu simulieren, verwenden Sie den Parameter {{lambda}} für die Vakuumwellenlänge in Nanometern.",
+        "diff": "Es werden nur differenzierbare Funktionen unterstützt.",
+        "origin": "Der Ursprung von n(x,y) liegt in den absoluten Koordinaten und bewegt sich nicht mit dem Objekt. Durch Doppelklick auf einen Kontrollpunkt können Sie dessen absolute Koordinaten ansehen.",
+        "accuracy": "Für eine genauere Simulation siehe „Weitere Optionen“"
+      },
+      "absorptionFnInfo": {
+        "absorption": "Die Absorptionsrate des Glases in der Einheit 1/[Länge]."
+      },
+      "plotFns": "n und α darstellen",
+      "stepSize": "Schrittweite des numerischen Lösers",
+      "stepSizeInfo": "Schrittweite des Euler-Verfahrens zur Lösung der Eikonal-Strahlgleichung. Näheres steht in der Funktion „step“ und der Dokumentation in der Datei „BaseGrinGlass.js“.",
+      "intersectTol": "Toleranz beim Schnittpunkt",
+      "intersectTolPrimitiveEngineInfo": "Diese Eigenschaft wird nicht verwendet, wenn ein primitivenbasierter Rechenkern gewählt ist. Die Toleranz wird dann automatisch bestimmt.",
+      "symbolicBodyMerging": "Symbolisches Zusammenführen von Körpern",
+      "symbolicBodyMergingInfo": {
+        "all": "Dieser Schalter gilt für alle GRIN-Objekte der Simulation.",
+        "impl": "Dieser Simulator besitzt derzeit zwei Implementierungen für die Lichtausbreitung zwischen verschiedenen Medien bei GRIN-Objekten: eine numerische und eine symbolische (siehe die Funktionen „multRefIndex“ und „devRefIndex“ in „BaseGrinGlass.js“).",
+        "implNote": "Die numerische Implementierung ist schneller, funktioniert aber nicht in jedem Fall zuverlässig, wenn mehr als ein GRIN-Objekt beteiligt ist und mindestens eines davon eine Brechungsindex-Funktion hat, die nicht in der ganzen Ebene definiert ist. Die symbolische Implementierung ist langsamer, aber robust gegenüber solchen Problemen."
+      }
+    },
+    "ParamGrinGlass": {
+      "epsInfo": {
+        "units": "Einheit: [Länge].",
+        "functions": "Diese numerische Toleranz wird in der Funktion „isOnBoundary“ in der Datei „ParamCurveObjMixin.js“ verwendet."
+      }
+    },
+    "CurveGrinGlass": {
+      "epsInfo": {
+        "units": "Einheit: [Länge]^2.",
+        "functions": "Diese numerische Toleranz wird in der Funktion „isOnBoundary“ in der Datei „CurveGrinGlass.js“ verwendet."
+      }
+    },
+    "Ruler": {
+      "zeroPoint": "Nullpunkt",
+      "scaleInterval": "Skalenabstand"
+    },
+    "Protractor": {
+      "zeroPoint": "Nullpunkt"
+    },
+    "LineArrow": {
+      "arrow": "Pfeil vorwärts",
+      "backArrow": "Pfeil rückwärts"
+    },
+    "Drawing": {
+      "finishDrawing": "Zeichnen beenden"
+    },
+    "BaseCustomSurface": {
+      "info": {
+        "angles": "{{theta_0}} und {{theta_j}} sind die Winkel des einfallenden bzw. des j-ten austretenden Strahls im Bogenmaß, jeweils relativ zur Normalenrichtung.",
+        "brightnesses": "{{P_0}} und {{P_j}} sind die Helligkeiten des einfallenden bzw. des j-ten austretenden Strahls, in derselben Einheit wie beim Detektor-Werkzeug.",
+        "previousFormulas": "Eine Formel kann auf das Ergebnis vorheriger Formeln zugreifen. Liefert eine Formel einen ungültigen Wert, wird der zugehörige austretende Strahl ignoriert und seine Helligkeit als 0 behandelt.",
+        "otherParams": "Weitere Größen des einfallenden Strahls, die verwendet werden können, sind {{lambda}} (Wellenlänge in nm) und {{p}} (0 für s-polarisiert, 1 für p-polarisiert). Sie bleiben für die austretenden Strahlen gleich.",
+        "coating": "Dieses Objekt kann als Vergütung von Glasobjekten wirken, wenn es deren Oberflächen überlappt. In diesem Fall muss auch die Brechung selbst über die Formeln dieses Objekts behandelt werden. Die Brechungsindizes des Materials auf der gleichen bzw. der gegenüberliegenden Seite des einfallenden Strahls lassen sich als {{n_0}} bzw. {{n_1}} ansprechen. Liegt dieses Objekt in einem Glasobjekt, sind die Werte relativ zu diesem.",
+        "twoSides": "Sollen die beiden Seiten dieser Fläche unterschiedliche Formeln haben, können Sie zwei einseitige Flächen mit entgegengesetzter Orientierung übereinanderlegen.",
+        "module": "Für eigene Parameter, komplizierte Formeln oder sehr viele austretende Strahlen verwenden Sie Werkzeuge -> Andere -> Modul erstellen und verschieben dieses Objekt in das Modul."
+      },
+      "twoSided": "Beidseitig",
+      "outgoingRays": "Austretende Strahlen",
+      "addOutgoingRay": "Austretenden Strahl hinzufügen",
+      "removeOutgoingRay": "Austretenden Strahl entfernen"
+    },
+    "CustomSurface": {
+      "info": {
+        "incidentPos": "Die Position des Auftreffpunkts lässt sich als {{t}} ansprechen. Der Wert wächst linear von -1 bis 1 zwischen den beiden Endpunkten der Strecke."
+      }
+    },
+    "CustomArcSurface": {
+      "info": {
+        "incidentPos": "Die Position des Auftreffpunkts lässt sich als {{t}} ansprechen. Der Wert wächst (bezogen auf den Winkel) gleichmäßig von -1 bis 1 zwischen den beiden Endpunkten des Kreisbogens."
+      }
+    },
+    "CustomParamSurface": {
+      "info": {
+        "incidentPos": "Die Position des Auftreffpunkts im Parameterraum der Kurve lässt sich als {{t}} ansprechen."
+      }
+    },
+    "CustomCurveSurface": {
+      "info": {
+        "incidentPos": "Die Position des Auftreffpunkts lässt sich als {{t}} ansprechen. Es gilt der natürliche Parameter der Bézier-Kurvenfolge: Die Position s im i-ten Teilstück hat {{t}} = i + s."
+      }
     }
   },
   "saveModal": {
     "title": "Speichern",
     "fileName": "Name",
-    "rename": "Umbenennen"
+    "rename": "Umbenennen",
+    "description": {
+      "autoSync": "Statt in eine Datei zu speichern, können Sie auch Einstellungen -> URL automatisch synchronisieren verwenden.",
+      "rename": "Klicken Sie auf „Umbenennen“, um den Titel zu ändern, ohne in eine Datei zu speichern.",
+      "contribute": "Vielleicht möchten Sie [ein neues Beispiel beitragen](/contributing/gallery) für die [Galerie](/gallery)."
+    }
   },
   "moduleModal": {
-    "title": "Module importieren"
+    "title": "Module importieren",
+    "makeCustomModules": "Eigene Module erstellen",
+    "conflict": "In der aktuellen Szene gibt es bereits ein anderes Modul mit demselben Namen. Sie können einen neuen Namen eingeben oder den Namen beibehalten, um das vorhandene Modul zu überschreiben.",
+    "importFromFile": {
+      "title": "Aus Datei importieren",
+      "description": "Importiert alle Module, die in einer Szenen-JSON-Datei enthalten sind.",
+      "error": "Die Datei enthält keine gültigen Module."
+    }
   },
   "colorModeModal": {
     "linear": {
-      "title": "Linearer Wert"
+      "title": "Linearer Wert",
+      "description": "Der Wert V im HSV-Farbraum entspricht der Gesamthelligkeit der Strahlen, wenn „Farben simulieren“ aus ist und bei monochromatischem Licht zwischen 420 und 620 nm. V wird bei 1 gekappt, wobei H und S erhalten bleiben. Die Farbe ist gammakorrigiert."
+    },
+    "linearRGB": {
+      "title": "Linear RGB",
+      "description": "Ähnlich wie „Linearer Wert“, aber jede Komponente des RGB-Farbraums wird unabhängig bei 1 gekappt."
+    },
+    "reinhard": {
+      "title": "Reinhard",
+      "description": "Die Reinhard-Tonwertabbildung, angewendet auf die gesamte relative Leuchtdichte. Im Grenzfall niedriger Helligkeit stimmt die Farbe mit „Linearer Wert“ überein."
+    },
+    "colorizedIntensity": {
+      "title": "Farbcodierte Intensität",
+      "description": "Die Gesamthelligkeiten 100, 10, …, 10⁻⁵ werden durch Rot, Orange, Gelb, Grün, Cyan, Blau, Violett bzw. Schwarz dargestellt und dazwischen auf einer logarithmischen Skala gleichmäßig interpoliert."
     }
   },
   "languageModal": {
@@ -280,13 +535,33 @@
     "helpTranslate": "Helfen beim Übersetzen"
   },
   "generalWarnings": {
-    "shareLinkTooLong": "Die URL ist zu lang für einige Platformen. Es kann nötig sein die Datei zu \"Speichern\" und zu teilen."
+    "shareLinkTooLong": "Die URL ist zu lang für einige Platformen. Es kann nötig sein die Datei zu \"Speichern\" und zu teilen.",
+    "autoSyncUrlTooLarge": "Die Szene ist zu groß, um sie mit der URL zu synchronisieren. Bitte speichern Sie sie von Hand.",
+    "identicalObjects": "In der Szene liegen zwei identische optische Elemente deckungsgleich übereinander. Das kann zu unerwartetem Verhalten führen.",
+    "brightnessInconsistent": "Die Helligkeiten von zwei oder mehr Lichtquellen sättigen mit unterschiedlichen Verhältnissen. Das kann zu falschen Detektorwerten und Farbdarstellungen führen. Bitte erhöhen Sie die Strahl-Anzahldichte oder verringern Sie die Helligkeiten der Lichtquellen.",
+    "primitiveMergeConflict": "Konflikt beim Zusammenführen der Flächen zwischen den Kurven {{curveId}} und {{conflictingCurveId}}. Bitte verschieben Sie die Objekte oder die Lichtquelle etwas, damit sich das Verhalten eindeutig bestimmen lässt.",
+    "primitiveOrientationConflict": "Konflikt bei der Orientierung der Berandung zwischen den Kurven {{curveId}} und {{conflictingCurveId}}. Bitte vermeiden Sie überlappende Randstücke mit gleicher Orientierung im selben Bereich.",
+    "primitiveNormalConflict": "Konflikt der Normalenvektoren zwischen den Kurven {{curveId}} und {{conflictingCurveId}}. Bitte verschieben Sie die Lichtquelle etwas, damit sich das Verhalten eindeutig bestimmen lässt.",
+    "blackBecomesTransparent": "Bei „Helligkeit korrigieren“ mit nicht schwarzem Hintergrund wird der schwarze Anteil der Lichtfarbe wegen der additiven Farbmischung transparent. Bitte setzen Sie alle Farben des Lichts im Farbschema auf den HSV-Wert 1, um das zu vermeiden.",
+    "undefinedBehaviorOverlapping": "Das Zusammenführen von Flächen wird bei der Überlappung von „{{involvedObj1}}“ und „{{involvedObj2}}“ nicht unterstützt; das Verhalten ist dadurch undefiniert. Bitte verschieben Sie die Objekte etwas auseinander (oder die Lichtquelle), damit sich das Verhalten eindeutig bestimmen lässt.",
+    "undefinedBehaviorSingle": "Am Objekt „{{involvedObj}}“ tritt undefiniertes Verhalten auf. Bitte verschieben Sie das Objekt oder die Lichtquelle etwas, damit sich das Verhalten eindeutig bestimmen lässt."
   },
   "appErrors": {
-    "jsError": "JavaScript-Fehler: {{msg}} bei {{url}}"
+    "jsError": "JavaScript-Fehler: {{msg}} bei {{url}}",
+    "httpStatusError": "HTTP-Anfragefehler: {{status}}",
+    "httpError": "HTTP-Anfragefehler",
+    "httpTimeout": "Zeitüberschreitung bei der HTTP-Anfrage",
+    "invalidFile": "Die Datei ist weder eine gültige JSON-Szene noch eine Bilddatei."
   },
   "statusBox": {
-    "mouseCoordinates": "Mauskoordinaten"
+    "mouseCoordinates": "Mauskoordinaten",
+    "engine": "Rechenkern",
+    "engineFallback": "{{engine}} (Ersatz)",
+    "rayCount": "Anzahl der Strahlsegmente",
+    "totalTruncation": "Abgeschnittene Helligkeit",
+    "brightnessScale": "Helligkeitsskala",
+    "timeElapsed": "Verstrichene Zeit",
+    "forceStopped": "Zwangsweise gestoppt."
   },
   "simulatorControls": {
     "refreshScene": {
@@ -294,23 +569,64 @@
     },
     "refreshSimulation": {
       "title": "Simulation auffrischen"
+    },
+    "autoRefresh": {
+      "title": "Automatisch auffrischen"
     }
   },
   "footer": {
     "processing": "In Bearbeitung… Hier klicken, um zu stoppen.",
     "helpPopup": {
       "groupRotateScale": {
-        "title": "Objekte gruppieren, drehen und skalieren"
+        "title": "Objekte gruppieren, drehen und skalieren",
+        "description": "Halten Sie Strg gedrückt, klicken Sie auf ein oder mehrere Objekte (oder einzelne Kontrollpunkte, z. B. Endpunkte) und dann auf die freie Fläche, um sie zu gruppieren und einen Anfasser (Pfeilsymbol) zu erzeugen. Wählen Sie zum Transformieren die gewünschte Art und Schrittweite und ziehen Sie dann am Anfasser. Beim Drehen und Skalieren legen Sie mit dem „+“ das Zentrum fest. Klicken Sie auf den Anfasser und drücken Sie Strg+D, um die Gruppe zu duplizieren; mit Entf heben Sie die Gruppierung auf."
       },
       "editCoordinates": {
-        "title": "Koordinaten direkt bearbeiten"
+        "title": "Koordinaten direkt bearbeiten",
+        "description": "Doppelklicken oder rechtsklicken Sie auf den Kontrollpunkt (z. B. Endpunkt) des Objekts, bearbeiten Sie die Koordinaten (x,y) und drücken Sie die Eingabetaste."
       },
       "runLocally": {
-        "title": "Lokal ausführen"
+        "title": "Lokal ausführen",
+        "description": "Wie Sie dieses Projekt unabhängig von der Online-Version auf dem eigenen Rechner ausführen, steht in [dieser Anleitung](/run-locally)."
       },
       "integrations": {
-        "title": "Integrationen mit Programmiersprachen"
+        "title": "Integrationen mit Programmiersprachen",
+        "description": "Mit den [Integrationswerkzeugen](/integrations) können Sie den Simulator aus Programmiersprachen wie Python oder Julia aufrufen."
+      },
+      "constrainedDragging": {
+        "title": "Eingeschränktes Ziehen",
+        "description": "Beim Ziehen eines Objekts schränkt die Umschalttaste die Bewegung auf horizontal/vertikal ein; mit gedrückter Strg-Taste wird das Objekt geklont. Beim Erzeugen eines linienförmigen Objekts oder Ziehen seiner Endpunkte fixiert die Umschalttaste den Winkel bzw. rastet bei 0°, 45° und 90° ein; mit gedrückter Strg-Taste wird um den Mittelpunkt gedreht bzw. skaliert."
+      },
+      "arrayFormula": {
+        "title": "Listen und Objekte aus Formeln",
+        "description": "Um Listen von Objekten (z. B. ein Gitter aus Spiegeln mit einstellbarem Abstand) oder Objekte aus Formeln (z. B. ein trapezförmiges Prisma mit einstellbaren Winkeln) zu definieren, siehe Werkzeuge -> Andere -> Modul erstellen."
+      },
+      "keyboardShortcuts": {
+        "title": "Tastenkürzel",
+        "description": "Ist ein Objekt ausgewählt (durch Anklicken), bewegen die Pfeiltasten das Objekt, +/- dreht es, Strg+D dupliziert es und die Entf-Taste löscht es."
+      },
+      "contactUs": {
+        "title": "Kontakt",
+        "description": "Am besten wenden Sie sich an die [Diskussionen](/github/discussions) oder [Issues](/github/issues) auf GitHub. Falls Sie GitHub nicht nutzen, können Sie uns auch per E-Mail an [ray-optics@phydemo.app](/email) schreiben.",
+        "contribute": "Direkte Beiträge sind ebenfalls willkommen (siehe [die Anleitung zum Mitwirken](/contributing))."
       }
+    },
+    "copyStatusMessage": {
+      "title": "Meldung kopieren",
+      "copied": "Kopiert"
+    },
+    "jsonFold": {
+      "expand": "Meldung ausklappen"
+    },
+    "primitiveCurveReference": {
+      "highlight": "Primitive Kurve {{curveId}} hervorheben"
+    },
+    "betaFeatures": {
+      "title": "Beta-Funktionen",
+      "description": "Sie verwenden die folgenden Beta-Funktionen:",
+      "details": "Beta-Funktionen können instabil sein und sich ohne Rückwärtskompatibilität ändern. Fehler melden Sie bitte unter [Issues](/github/issues) auf GitHub oder per E-Mail an [ray-optics@phydemo.app](/email).",
+      "sceneFromBeta": "Diese Szene wurde aus einem Beta-Beispiel der Galerie importiert (zum Aktualisieren erneut importieren).",
+      "moduleFromBeta": "Das Modul `{{moduleId}}` wurde aus einem Beta-Eintrag der Modulliste importiert (zum Aktualisieren erneut importieren)."
     }
   },
   "importShapesModal": {
@@ -321,18 +637,426 @@
     },
     "title": "Formen importieren",
     "stats_one": "{{total}} Pfad — {{closed}} geschlossen / {{open}} offen",
-    "stats_other": "{{total}} Pfade — {{closed}} geschlossen / {{open}} offen"
+    "stats_other": "{{total}} Pfade — {{closed}} geschlossen / {{open}} offen",
+    "strokeHeading": "Jede Strichfarbe behandeln als:",
+    "outlineHeading": "Jede Farbe geschlossener Umrisse behandeln als:",
+    "unpainted": "Keine Farbe",
+    "fillHeading": "Jede Füllfarbe behandeln als:",
+    "offsetPair": "Versatz",
+    "centerButton": "Zentrieren",
+    "centerTooltip": "Im sichtbaren Bereich zentrieren",
+    "tolerance": "Kurventoleranz",
+    "toleranceInfo": "Kurventoleranz in Szeneneinheiten. Sie wird verwendet, um elliptische Bögen anzunähern und aufeinanderfolgende dichte kubische Bézier-Segmente zusammenzufassen.",
+    "groupInHandle": "Importierte Objekte an einen Anfasser binden"
   },
   "simulationEngineModal": {
     "configuration": {
       "fields": {
         "workgroupSize": {
-          "title": "Arbeitsgruppengröße"
+          "title": "Arbeitsgruppengröße",
+          "description": "Anzahl der WebGPU-Aufrufe in jeder Arbeitsgruppe. Ein größerer Wert kann die Leistung verbessern, wenn die GPU genug Ressourcen hat, kann aber die Hardwaregrenzen überschreiten oder die Leistung verringern."
+        },
+        "maxLocalIterations": {
+          "title": "Maximale lokale Wechselwirkungen",
+          "description": "Maximale Anzahl an Wechselwirkungen zwischen Strahl und Objekt, die entlang der Hauptfortsetzung jedes Strahls ohne Unterbrechung verfolgt werden, bevor er pausiert. Weitere Verzweigungen kommen in die stabile Warteschlange und werden später bearbeitet. Ein größerer Wert zeigt in der ersten Vorschau nach einer Änderung der Szene oft mehr wichtige Strahlen, kann aber die Gesamtleistung verringern."
+        },
+        "maxPingPongsPerSubmission": {
+          "title": "Ping-Pongs pro Übergabe",
+          "description": "Anzahl der abwechselnden Megakernel- und Stable-Compaction-Zyklen, die in eine GPU-Übergabe codiert werden, bevor Steuer- und Detektorzustand zurückgelesen werden. Ein größerer Wert zeigt in der ersten Vorschau nach einer Änderung der Szene oft mehr Strahlverzweigungen höherer Ordnung, macht den Simulator aber träger."
+        },
+        "timeBudgetMs": {
+          "title": "Zeitbudget für CPU-Aktualisierung (ms)",
+          "description": "Maximale CPU-Rechenzeit für die Strahlverfolgung, bevor pausiert und die Vorschau aktualisiert wird. Größere Werte zeigen in der ersten Vorschau nach einer Änderung der Szene mehr Strahlen, machen den Simulator aber träger."
+        },
+        "maxBatchRayEvents": {
+          "title": "Maximale Strahlereignisse pro Stapel",
+          "description": "Maximale Kapazität an Strahlereignissen, nach der die WebGPU-Strahlpuffer bemessen und ein Übergabestapel begrenzt werden. Größere Werte unterstützen komplexere Strahlverzweigungen, benötigen aber mehr GPU-Speicher."
+        },
+        "maxReadyGeometryRecords": {
+          "title": "Maximale Anzahl bereiter Geometrieeinträge",
+          "description": "Maximale Anzahl an Zeichendatensätzen für Linien, Pfeile und Punkte, die sich in einer WebGPU-Übergabe ansammeln dürfen."
+        },
+        "atomicFixedPointScale": {
+          "title": "Skala der atomaren Festkommadarstellung",
+          "description": "Anzahl der ganzzahligen Einheiten pro Einheitswert bei der WebGPU-Darstellung und den Detektormesswerten. Größere Werte verbessern die Auflösung, verkleinern aber den Bereich vor einem Ganzzahlüberlauf. Das Maximum ist 16.777.216."
         }
       },
       "sections": {
         "primitiveCpu": {
           "title": "CPU"
+        },
+        "webgpuScheduling": {
+          "title": "WebGPU-Ablaufsteuerung"
+        },
+        "webgpuMemory": {
+          "title": "WebGPU-Speichergrenzen"
+        },
+        "webgpuNumerics": {
+          "title": "WebGPU-Atomakkumulation"
+        }
+      },
+      "title": "Erweiterte Einstellungen des Rechenkerns",
+      "description": "Feineinstellungen für den gewählten Rechenkern. Sie werden nicht in Szenendateien gespeichert.",
+      "backToDefaults": "Auf Standardwerte zurücksetzen"
+    },
+    "default": {
+      "title": "Standard (veraltet)",
+      "shortTitle": "Standard",
+      "description": "Der ursprüngliche Rechenkern. Er wird in einer künftigen Version entfernt."
+    },
+    "webgpu": {
+      "title": "WebGPU",
+      "shortTitle": "WebGPU",
+      "description": "Der schnellste Rechenkern für Szenen mit hoher Strahl-Anzahldichte; oft 10- bis 1000-mal schneller als der Standard-Rechenkern. Bei niedriger Strahl-Anzahldichte ist er aber oft langsamer als die CPU und kann auf manchen Plattformen ruckeln oder instabil laufen. Er rechnet mit geringerer numerischer Genauigkeit (float32).",
+      "unavailable": "WebGPU konnte nicht initialisiert werden: {{message}}",
+      "fallback": "WebGPU konnte diese Szene nicht berechnen, daher wurde die Simulation auf der CPU neu gestartet: {{message}}"
+    },
+    "primitiveCpu": {
+      "title": "Primitivenbasierte CPU",
+      "shortTitle": "Prim. CPU",
+      "description": "Dieser Rechenkern soll künftig der Standard werden. Wählen Sie ihn, wenn numerische Genauigkeit (float64) wichtig ist."
+    },
+    "automatic": {
+      "title": "Automatisch CPU/GPU",
+      "shortTitle": "Auto CPU/GPU",
+      "description": "Probiert automatisch den CPU- und den GPU-Rechenkern aus und verwendet für die Szene den schnelleren. Das kann zusätzliche Arbeit im Hintergrund verursachen. Der aktuell verwendete Rechenkern steht in der Statusbox."
+    }
+  },
+  "editor": {
+    "objectBodyHint": "Zum Drehen, Gruppieren usw. siehe das Hilfe-Symbol unten rechts.",
+    "coordinatesHint": "Zum Transformieren von Objekten, für Koordinaten aus Formeln usw. siehe das Hilfe-Symbol unten rechts.",
+    "handleHint": "Um mehrere Objekte gemeinsam zu bewegen, klicken Sie auf die freie Fläche, um einen Anfasser zu erzeugen.",
+    "handleArrowHint": "Um zwischen Verschieben (horizontal/vertikal), Drehen und Skalieren zu wechseln, klicken Sie auf den Anfasser (Pfeil) und ändern oben die Option „Transformation“."
+  },
+  "themeModal": {
+    "title": "Farbschema-Stile",
+    "background": {
+      "title": "Hintergrundfarbe"
+    },
+    "ray": {
+      "title": "Standard-Strahl"
+    },
+    "colorRay": {
+      "title": "Farbiger Strahl"
+    },
+    "extendedRay": {
+      "title": "Standard-Rückwärtsverlängerung"
+    },
+    "colorExtendedRay": {
+      "title": "Farbige Rückwärtsverlängerung"
+    },
+    "forwardExtendedRay": {
+      "title": "Standard-Vorwärtsverlängerung"
+    },
+    "colorForwardExtendedRay": {
+      "title": "Farbige Vorwärtsverlängerung"
+    },
+    "observedRay": {
+      "title": "Standard-Strahl (beobachtet)"
+    },
+    "colorObservedRay": {
+      "title": "Farbiger Strahl (beobachtet)"
+    },
+    "realImage": {
+      "title": "Standard-Bild (reell)"
+    },
+    "colorRealImage": {
+      "title": "Farbiges Bild (reell)"
+    },
+    "virtualImage": {
+      "title": "Standard-Bild (virtuell)"
+    },
+    "colorVirtualImage": {
+      "title": "Farbiges Bild (virtuell)"
+    },
+    "virtualObject": {
+      "title": "Standard-Gegenstand (virtuell)"
+    },
+    "colorVirtualObject": {
+      "title": "Farbiger Gegenstand (virtuell)"
+    },
+    "grid": {
+      "title": "Rasterlinien"
+    },
+    "observer": {
+      "title": "Füllung des Beobachters"
+    },
+    "sourcePoint": {
+      "title": "Kontrollpunkt der Quelle"
+    },
+    "directionPoint": {
+      "title": "Kontrollpunkt der Richtung"
+    },
+    "centerPoint": {
+      "title": "Kontrollpunkt des Mittelpunkts"
+    },
+    "lightSource": {
+      "title": "Standard-Fläche der Lichtquelle"
+    },
+    "beamShield": {
+      "title": "Abschirmung der Bündelquelle"
+    },
+    "colorSourceCenter": {
+      "title": "Mitte der farbigen Lichtquelle"
+    },
+    "mirror": {
+      "title": "Spiegelfläche"
+    },
+    "beamSplitter": {
+      "title": "Fläche des Strahlteilers"
+    },
+    "idealCurveCenter": {
+      "title": "Mitte der idealen Kurve"
+    },
+    "idealCurveArrow": {
+      "title": "Pfeil der idealen Kurve"
+    },
+    "glass": {
+      "title": "Darstellung des Brechungsindex"
+    },
+    "glassAbsorption": {
+      "title": "Darstellung der Absorptionsrate"
+    },
+    "grinGlass": {
+      "title": "Standardfüllung für GRIN-Material"
+    },
+    "blocker": {
+      "title": "Fläche des Absorbers"
+    },
+    "diffractionGrating": {
+      "title": "Fläche des Beugungsgitters"
+    },
+    "detector": {
+      "title": "Fläche des Detektors"
+    },
+    "detectorText": {
+      "title": "Text des Detektors"
+    },
+    "irradMap": {
+      "title": "Füllung der Bestrahlungsstärke-Karte"
+    },
+    "irradMapBorder": {
+      "title": "Rand der Bestrahlungsstärke-Karte"
+    },
+    "ruler": {
+      "title": "Skalenstriche des Lineals"
+    },
+    "rulerText": {
+      "title": "Text des Lineals"
+    },
+    "decoration": {
+      "title": "Stil der Verzierungen"
+    },
+    "handlePoint": {
+      "title": "Kontrollpunkt des Moduls"
+    },
+    "handleArrow": {
+      "title": "Pfeil des Anfassers"
+    },
+    "customSurface": {
+      "title": "Stil der benutzerdefinierten Fläche"
+    },
+    "import": {
+      "title": "Importieren",
+      "description": "Importiert ein Farbschema aus einer Szenen-JSON-Datei.",
+      "error": "Die Datei enthält kein Farbschema."
+    }
+  },
+  "generalErrors": {
+    "newerVersion": "Die Version der Szene ist neuer als die aktuelle Version des Simulators.",
+    "unknownObjectType": "Unbekannter Objekttyp in der Szene: „{{type}}“.",
+    "unknownSceneKey": "Unbekannter Schlüssel in der Szene: „{{key}}“.",
+    "unknownPropertyValue": "Unbekannter Wert „{{value}}“ für die Eigenschaft „{{property}}“.",
+    "unknownObjectKey": "Unbekannter Schlüssel „{{key}}“ in einem Objekt vom Typ „{{type}}“.",
+    "unknownModuleKey": "Unbekannter Schlüssel „{{key}}“ im Modul „{{module}}“.",
+    "unknownModule": "Unbekanntes Modul: „{{module}}“."
+  },
+  "sidebar": {
+    "usingAI": "KI verwenden",
+    "tabs": {
+      "visual": "Visuell",
+      "code": "Code"
+    },
+    "ai": {
+      "errors": {
+        "loading": "Der Simulator lädt noch.",
+        "unsyncedCode": "Klären Sie zuerst die offenen Änderungen im Reiter „Code“.",
+        "sceneChanged": "Die Szene hat sich geändert, während die KI gearbeitet hat. Wiederholen Sie die Anfrage.",
+        "unsupportedScene": "Das Modell hat keine unterstützte Szene geliefert.",
+        "emptyReply": "Das Modell hat eine leere Antwort geliefert.",
+        "loadPuter": "Puter konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+        "readImage": "Das angehängte Bild konnte nicht gelesen werden.",
+        "imageUnsupported": "Wählen Sie ein Modell, das Bilder verarbeitet, oder entfernen Sie den Anhang.",
+        "unexpectedEdit": "Das Modell hat eine unerwartete Änderungsanfrage geliefert. Bitten Sie nur um eine Änderung auf einmal.",
+        "missingScene": "Das Modell hat keine Szenen-JSON geliefert.",
+        "insufficientCredit": "Diese Anfrage übersteigt Ihr verfügbares Puter-Guthaben. Wählen Sie ein günstigeres Modell oder verwalten Sie die Abrechnung bei Puter.",
+        "puterReply": "Puter konnte nicht antworten. Bitte versuchen Sie es erneut.",
+        "modelUnavailable": "Das gewählte Modell ist nicht verfügbar. Wählen Sie in den KI-Einstellungen ein anderes Modell.",
+        "connectPuter": "Die Verbindung zu Puter ist fehlgeschlagen."
+      },
+      "connect": {
+        "title": "Szene mit KI bearbeiten",
+        "description": "Dieser KI-Assistent verbindet sich über Puter mit KI-Modellen. Bis zu einem monatlichen Limit können Sie ihn kostenlos nutzen.",
+        "button": "Mit Puter verbinden",
+        "signInHint": "Melden Sie sich mit Google oder einem anderen unterstützten Konto an.",
+        "continueSignIn": "Puter ist bereit. Klicken Sie erneut auf „Mit Puter verbinden“, um sich anzumelden.",
+        "manageBilling": "Abrechnung bei Puter verwalten",
+        "externalChatbot": "Oder einen externen Chatbot verwenden",
+        "sendReminder": "Wenn Sie eine Anfrage senden, werden Ihre aktuelle Szene, Ihre Nachricht und Anhänge über Puter an den KI-Anbieter weitergegeben."
+      },
+      "newChat": "Neuer Chat",
+      "account": {
+        "quota": "Verbleibendes Kontingent",
+        "settings": "KI-Einstellungen",
+        "remaining": "Verbleibendes Monatskontingent",
+        "allowanceAmount": "{{remaining}} von {{total}}",
+        "allowanceCredits": "{{remaining}} von {{total}} Puter-Guthaben",
+        "purchasedCredits": "Zusätzlich separat erworbenes Guthaben wird erst verbraucht, wenn Ihr Monatskontingent aufgebraucht ist.",
+        "checking": "Monatskontingent wird geprüft…",
+        "unavailable": "Monatskontingent nicht verfügbar",
+        "refresh": "Verbrauch aktualisieren",
+        "title": "Puter-Konto",
+        "switchAccount": "Konto wechseln",
+        "signOut": "Abmelden",
+        "model": "Modell",
+        "chooseModel": "Modell wählen",
+        "resetModel": "Auf Standard zurücksetzen",
+        "expensiveModelHint": "Dieses Modell kann Ihr Monatskontingent schnell aufbrauchen.",
+        "inputPriceHint": "Eingabekosten im Verhältnis zum Standardmodell.",
+        "catalogUnavailable": "Der Puter-Modellkatalog konnte nicht geladen werden.",
+        "retry": "Erneut versuchen",
+        "noticeTitle": "Hinweis zum Puter-Guthaben",
+        "notice": "Ihr monatliches Puter-Kontingent teilen sich dieser Assistent und alle weiteren Apps, die Sie mit Ihrem Puter-Konto verbinden. Wir empfehlen, Ihren Puter-Verbrauch regelmäßig zu prüfen, falls ein Softwarefehler zu unbeabsichtigtem Verbrauch führt.",
+        "dismiss": "Ausblenden"
+      },
+      "signOutError": "Die Abmeldung bei Puter ist fehlgeschlagen.",
+      "starters": {
+        "heading": "Beispielanfragen",
+        "concrete": {
+          "pointSourceGrid": "Erstelle ein Modul für ein Gitter aus Punktquellen",
+          "regularPolygonalMirror": "Erstelle ein Modul für einen regelmäßigen Polygonspiegel"
+        },
+        "groupObjects": "Mache aus {{slot}} ein Modul",
+        "objectsSlot": "Objekten der Szene",
+        "addParameter": "Füge dem Modul {{module}} {{slot}} hinzu",
+        "parameterSlot": "einen Parameter",
+        "propertySlot": "Eigenschaft",
+        "parameterReplacement": "einen Parameter für {{property}}",
+        "image": "Baue das in {{slot}} gezeigte optische System nach",
+        "imageSlot": "einem Bild",
+        "imagePrompt": "Baue das im angehängten Bild gezeigte optische System nach"
+      },
+      "chat": {
+        "you": "Sie",
+        "assistant": "KI",
+        "restoreAndEdit": "Wiederherstellen und bearbeiten",
+        "confirmRestore": "Die Szene auf den Stand vor dieser Nachricht zurücksetzen?",
+        "repairRequest": "Szenenfehler beheben",
+        "invalidScene": "Ungültige Szene",
+        "sceneEdited": "Szene bearbeitet",
+        "thinking": "Denkt nach"
+      },
+      "composer": {
+        "largeSceneHint": "Die aktuelle Szene ist groß. KI-Änderungen verbrauchen möglicherweise mehr Puter-Guthaben. Wenn Sie ein eigenständiges Modul erstellen, beginnen Sie besser in einer neuen Szene und importieren das Modul danach hierher.",
+        "proposalRepairHint": "Die KI hat eine ungültige Szene geliefert. Klicken Sie auf „Senden“, damit sie das Ergebnis korrigiert.",
+        "repairHint": "Klicken Sie auf „Senden“, um eine Korrektur des Szenenfehlers anzufordern.",
+        "message": "Nachricht",
+        "placeholder": "Änderung der Szene anfordern",
+        "attachImages": "Bilder anhängen",
+        "removeImage": "Bild entfernen: {{name}}",
+        "cancelSend": "Anfrage abbrechen",
+        "send": "Senden",
+        "textOnly": "Dieses Modell verarbeitet nur Text.",
+        "invalidImage": "Wählen Sie Bilder im Format PNG, JPEG, WebP oder GIF mit höchstens 5 MB je Bild."
+      }
+    },
+    "visual": {
+      "tabs": {
+        "scene": "Szene",
+        "createModule": "Modul erstellen",
+        "createModuleInfo": "Mit Modulen lassen sich neue Bauteile aus vorhandenen Bauteilen zusammensetzen. Beispiele finden Sie unter Werkzeuge -> Andere -> Module importieren."
+      },
+      "sceneObjects": {
+        "title": "Objekte",
+        "info": "Liste der Objekte, die direkt in der Szene liegen. Um sie zu parametrisieren (mit eigenen Variablen, Listen usw.), müssen Sie sie in ein Modul verschieben. Objekte in Modulen werden hier nicht einzeln aufgeführt; jede Instanz eines Moduls erscheint als ein Objekt.",
+        "bindToHandle": "Binden an",
+        "createHandle": "Neuen Anfasser erstellen",
+        "unbindHandle": "Lösen",
+        "moveIntoModule": "Verschieben nach",
+        "createModule": "Neues Modul erstellen",
+        "emptyHint": "Um ein Objekt zu erzeugen, wählen Sie in der Werkzeugleiste ein Werkzeug und erzeugen es auf der Zeichenfläche.",
+        "lockLocked": "Gesperrt (immer). Klicken zum Ändern",
+        "lockUnlocked": "Entsperrt (immer). Klicken zum Ändern",
+        "lockDefault": "Folgt der Szenensperre. Klicken zum Ändern",
+        "unnamedObject": "Unbenanntes Objekt",
+        "unknownType": "Unbekannter Typ",
+        "collapse": "Eigenschaften einklappen",
+        "showAllProperties": "Alle Eigenschaften anzeigen",
+        "expand": "Ausklappen, um Eigenschaften anzuzeigen",
+        "hideDefaultProperties": "Standardeigenschaften ausblenden",
+        "newItem": "Neuer Eintrag",
+        "formulaRequiresModule": "Um eine Formel zu verwenden, müssen Sie das Objekt zuerst in ein Modul verschieben.",
+        "invalidPointFormat": "Ein Punkt muss genau zwei durch ein Komma getrennte Koordinaten haben.",
+        "unsupportedVisualValue": "Dieser Wert wird vom visuellen Editor nicht unterstützt. Wechseln Sie zum Reiter „Code“, um diese Eigenschaft zu bearbeiten.",
+        "latexConversionFailed": "Der Ausdruck konnte nicht in das interne Format umgewandelt werden. Bitte prüfen Sie die Syntax.",
+        "handleBadge": "Anfasser {{n}}",
+        "noModulesHint": "Verschieben Sie Objekte in ein Modul, um sie zu parametrisieren oder Listen zu erzeugen.",
+        "noHandlesHint": "Binden Sie Objekte an einen Anfasser, um sie als Gruppe zu verschieben, zu drehen oder zu skalieren."
+      },
+      "moduleEditor": {
+        "new": {
+          "promptNewName": "Name des neuen Moduls: (üblicherweise in PascalCase)",
+          "errorEmptyName": "Der Modulname darf nicht leer sein.",
+          "errorComma": "Der Modulname darf keine Kommas enthalten.",
+          "errorNameExists": "Ein Modul mit dem Namen „{{name}}“ existiert bereits."
+        },
+        "noInstances": "Von diesem Modul gibt es derzeit keine Instanz in der Szene. Um eine Instanz zu erzeugen, wählen Sie Werkzeuge -> Andere -> {{name}} und klicken auf der Zeichenfläche an die gewünschten Stellen, passend zur Reihenfolge der Kontrollpunkte.",
+        "emptyModuleExamplesHint": "Beispiele für Module finden Sie unter Werkzeuge -> Andere -> Module importieren",
+        "controlPoints": {
+          "title": "Kontrollpunkte",
+          "newItem": "Neuer Kontrollpunkt",
+          "info": "Punkte des Moduls, die sich auf der Zeichenfläche ziehen lassen. Die Koordinaten (`x_1`, `y_1` usw.) können in allen Formeln unten verwendet werden."
+        },
+        "parameters": {
+          "title": "Parameter",
+          "newItem": "Neuer Parameter",
+          "min": "min",
+          "max": "max",
+          "step": "Schritt",
+          "default": "Standard",
+          "info": "Parameter des Moduls, die als Regler in der Objektleiste erscheinen. Die Namen (`a`, `foo` usw.) können in allen Formeln unten verwendet werden."
+        },
+        "variables": {
+          "title": "Variablen",
+          "newItem": "Neue Variable",
+          "info": "Benannte Werte (z. B. `b` = `a+1`) oder Funktionen (z. B. `f(x)` = `x^2+b`). Die Definitionen sind [math.js-Formeln](/mathjs/syntax) und werden der Reihe nach ausgewertet."
+        },
+        "objects": {
+          "info": "Objekte in diesem Modul. Ihre Eigenschaften lassen sich auf [math.js-Formeln](/mathjs/syntax) setzen, die oben definierte Namen verwenden. Um zum Beispiel einen Punkt auf den Mittelwert zweier oben erzeugter Kontrollpunkte zu setzen, geben Sie als Koordinaten `(x_1+x_2)/2, (y_1+y_2)/2` ein. Um eine Liste von Objekten zu erzeugen, klappen Sie die Eigenschaft aus und klicken auf „Liste und Bedingung erstellen“.",
+          "moveOut": "Herausnehmen",
+          "moveInHint": "Um ein Objekt zu diesem Modul hinzuzufügen, erzeugen Sie es zuerst mit der Werkzeugleiste oder wählen ein vorhandenes Objekt auf der Zeichenfläche aus.",
+          "moveIntoModule": "„{{name}}“ in dieses Modul verschieben",
+          "templateLockInfo": "Damit sich Objekte im Modul bewegen lassen, erzeugen Sie zuerst oben einige Kontrollpunkte. Klicken Sie dann auf ▸, um das Objekt auszuklappen, und ersetzen Sie die Zahlenkoordinaten durch Kontrollpunkte wie `x_1,y_1` oder durch Formeln wie `(x_1+x_2)/2, (y_1+y_2)/2`.",
+          "arrayAndConditional": {
+            "info": "Erzeugt mehrere Kopien dieses Objekts und/oder berücksichtigt es nur, wenn eine Bedingung erfüllt ist. Um das Objekt zum Beispiel fünfmal horizontal im Abstand von 10 Einheiten zu kopieren, erzeugen Sie eine Schleifenvariable `i` von 1 bis 5 und setzen die Punktkoordinaten auf `x_1+i*10, y_1` usw. Um das Objekt nur zu zeigen, wenn eine Variable `a` größer als 0 ist, tragen Sie im Feld „mit der Bedingung“ `a > 0` ein.",
+            "create": "Liste und Bedingung erstellen",
+            "remove": "Liste und Bedingung entfernen",
+            "arrayBadge": "Liste",
+            "conditionalBadge": "Bedingung",
+            "repeatFor": "Wiederholen für",
+            "withCondition": "mit der Bedingung",
+            "forFrom": "von",
+            "forTo": "bis",
+            "forStep": "Schritt",
+            "newLoopVariable": "Neue Schleifenvariable"
+          }
+        },
+        "settings": {
+          "title": "Einstellungen",
+          "maxLoopLength": "Maximale Schleifenlänge",
+          "renameButton": "Umbenennen",
+          "removeButton": "Modul entfernen",
+          "confirmRemove": "Modul „{{name}}“ entfernen?"
         }
       }
     }

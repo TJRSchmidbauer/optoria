@@ -152,6 +152,77 @@
     "ParamGlass": {
       "title": "Parametrisierte Kurve",
       "description": "Glas definiert durch Parametergleichungen."
+    },
+    "CurveGlass": {
+      "title": "Bézier-Kurven",
+      "description": "Glaskörper, der von kubischen Bézier-Kurven begrenzt wird.",
+      "instruction": "Klicken, um ein Teilstück zu erzeugen; zum Abschluss auf den Startpunkt klicken. Danach durch Ziehen an den Quadraten die Kontrollpunkte verschieben, um die Kurve zu verändern."
+    },
+    "CircleGrinGlass": {
+      "title": "GRIN-Kreis",
+      "description": "Material mit frei wählbarer Brechungsindex-Funktion n(x,y) und kreisförmiger Begrenzung."
+    },
+    "GrinGlass": {
+      "title": "GRIN-Polygon",
+      "description": "Material mit frei wählbarer Brechungsindex-Funktion n(x,y) und polygonaler Begrenzung.",
+      "instruction": "Klicken, um ein Liniensegment zu erzeugen; zum Abschluss auf den Startpunkt klicken.",
+      "warning": "ACHTUNG: Es werden nur Polygone ohne Selbstüberschneidung unterstützt, sonst ist das Verhalten unvorhersehbar."
+    },
+    "ParamGrinGlass": {
+      "title": "GRIN-Parameterkurve",
+      "description": "Gradientenindex-Material, dessen Begrenzung durch frei wählbare Parametergleichungen festgelegt ist."
+    },
+    "CurveGrinGlass": {
+      "title": "GRIN-Bézier-Kurven",
+      "description": "Gradientenindex-Material, das von kubischen Bézier-Kurven begrenzt wird."
+    },
+    "otherGrinGlass": {
+      "title": "Gradientenindex-Material",
+      "description": "Material mit frei wählbarer Brechungsindex-Funktion n(x,y)."
+    },
+    "Aperture": {
+      "title": "Blende",
+      "description": "Zwei Absorber, die einfallende Strahlen verschlucken. Die Größe der Öffnung lässt sich symmetrisch einstellen.",
+      "instruction": "Die beiden Endpunkte ziehen oder anklicken, um die Blende zu erzeugen."
+    },
+    "DiffractionGrating": {
+      "title": "Beugungsgitter",
+      "description": "Ein Beugungsgitter, das Licht je nach Wellenlänge in verschiedene Richtungen aufspaltet.",
+      "warning": "Achtung: Die Intensitäten der gebeugten Strahlen sind möglicherweise nicht genau."
+    },
+    "LineArrow": {
+      "title": "Linie / Pfeil",
+      "description": "Eine Strecke oder ein Pfeil."
+    },
+    "Drawing": {
+      "title": "Zeichnung",
+      "description": "Ein Werkzeug zum freihändigen Zeichnen.",
+      "instruction": "Zum Zeichnen ziehen."
+    },
+    "CustomSurface": {
+      "title": "Benutzerdefinierte Linienfläche",
+      "description": "Eine benutzerdefinierte Fläche in Form einer Strecke. Winkel (θ) und Helligkeiten (P) der austretenden Strahlen (bei Strahleinfall) werden durch eigene Gleichungen festgelegt."
+    },
+    "CustomArcSurface": {
+      "title": "Benutzerdefinierte Kreisbogenfläche",
+      "description": "Eine benutzerdefinierte Fläche in Form eines Kreisbogens."
+    },
+    "CustomParamSurface": {
+      "title": "Benutzerdefinierte Parameterkurve",
+      "description": "Eine benutzerdefinierte Fläche, deren Form durch Parametergleichungen festgelegt ist."
+    },
+    "CustomCurveSurface": {
+      "title": "Benutzerdefinierte Bézier-Kurven",
+      "description": "Eine benutzerdefinierte Fläche, deren Form durch kubische Bézier-Kurven festgelegt ist."
+    },
+    "modules": {
+      "import": "Module importieren…",
+      "createModule": "Modul erstellen…",
+      "description": "Neue Bauteile entstehen, indem vorhandene Bauteile kombiniert werden. Beispiele finden Sie unter „Module importieren“.",
+      "remove": "Modul entfernen"
+    },
+    "moreTools": {
+      "title": "Weitere Werkzeuge"
     }
   },
   "view": {
@@ -175,10 +246,14 @@
       "description": "In dieser Ansicht werden die Strahlen und Bilder von der Beobachterperspektive angezeigt. Der blaue Punkt ist der Beobachter. Alle Strahlen, die ihn kreuzen, gelten als \"wird beobachtet\". Der Beobachter weiß nicht, wo die Strahlen tatsächlich beginnen, 'denkt' aber, dass sie an einem Punkt beginnen, an dem sie sich schneiden. Die Strahlen sind blau und die Punkte gelb (real) oder orange (virtuell) dargestellt.",
       "simulateColorsNote": "Wenn 'Farben simulieren' aktiv ist, werden die Strahlen mit den Quellfarben dargestellt.",
       "instruction": "Ziehen Sie den großen blauen Kreis um den Beobachter zu bewegen."
-    }
+    },
+    "customThemeNote": "Hinweis: Diese Szene verwendet ein eigenes Farbschema."
   },
   "simulateColors": {
-    "title": "Farben simulieren"
+    "title": "Farben simulieren",
+    "description": "Simuliert die Farben (Wellenlängen) von Lichtquellen, die Mischung von Farben, die Farbfilterung durch Absorber und Spiegel sowie die Dispersion (Farbzerlegung) in Gläsern.",
+    "instruction": "Diese Parameter lassen sich einstellen, sobald das jeweilige Objekt ausgewählt ist. Um Farbspektren zu simulieren, lassen Sie Strahlen unterschiedlicher Wellenlänge überlappen.",
+    "warning": "Die Farbmischung ist ungenau, solange „Helligkeit korrigieren“ nicht aktiviert ist."
   },
   "aboutPage": {
     "cite": "Dieses Projekt zitieren",
@@ -189,8 +264,12 @@
       "gallery": "Galerie",
       "module": "Modul",
       "translations_one": "{{languages}} Übersetzung",
-      "translations_other": "{{languages}} Übersetzungen"
-    }
+      "translations_other": "{{languages}} Übersetzungen",
+      "uiDesign": "Oberflächengestaltung"
+    },
+    "description": "Dieses Projekt einschließlich der Galerie-Inhalte steht unter der [Apache License 2.0](/license) und wird offiziell auf der Website [PhyDemo (phydemo.app)](/phydemo) gehostet (früher auf ricktu288.github.io). Der Quellcode ist [auf GitHub verfügbar](/github), Beiträge sind [willkommen](/contributing). Bei Fragen oder Vorschlägen können Sie auf GitHub [Issues](/github/issues) oder [Diskussionen](/github/discussions) eröffnen oder, falls Sie GitHub nicht nutzen, eine E-Mail an [ray-optics@phydemo.app](/email) schreiben.",
+    "contributors": "Mitwirkende",
+    "contributorSorting": "Zuerst GitHub-Mitwirkende, danach die übrigen in zeitlicher Reihenfolge."
   },
   "languageDropdown": {
     "title": "Sprache: {{language}}",
