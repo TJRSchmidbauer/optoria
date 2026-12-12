@@ -12,16 +12,18 @@
       <button type="button" @click="switchLanguage">{{ english ? 'DE' : 'EN' }}</button>
     </div>
   </header>
+  <OptoriaCapsule v-if="!present && !course && !teacher && !localTask" :en="english" />
   <OptoriaLocalTask :open="localTask && !present" :en="english" @close="localTask=false" />
   <OptoriaTeacher :open="teacher && !present" :en="english" @close="teacher=false" />
   <OptoriaCourse :open="course && !present" :language="english ? 'en' : 'de'" @close="course = false" />
 </template>
 <script>
+import OptoriaCapsule from "./OptoriaCapsule.vue";
 import OptoriaLocalTask from "./OptoriaLocalTask.vue";
 import OptoriaTeacher from "./OptoriaTeacher.vue";
 import OptoriaCourse from "./OptoriaCourse.vue";
 export default {
-  components: { OptoriaCourse, OptoriaTeacher, OptoriaLocalTask },
+  components: { OptoriaCourse, OptoriaTeacher, OptoriaLocalTask, OptoriaCapsule },
   data() { return { expert: false, present: false, teacher:false, localTask:false, course: new URL(location.href).searchParams.has('task'), english: window.lang === 'en' } },
   computed: {
     labels() { return this.english ? {expert:'Expert mode',student:'Student mode',presentation:'Present'} : {expert:'Expertenmodus',student:'Schülermodus',presentation:'Präsentieren'} }
@@ -69,4 +71,14 @@ export default {
 #toolbar .btn:focus-visible,#toolbar-mobile .btn:focus-visible {outline:3px solid var(--optoria-link);outline-offset:-3px;}
 @media(pointer:coarse) { #toolbar .btn,#toolbar-mobile .btn { min-height:44px;min-width:44px; } }
 .optoria-preview {font-size:11px;font-weight:400;border:1px solid currentColor;border-radius:4px;padding:2px 4px;}
+
+:root{--optoria-surface:#FBF4EC;--optoria-text:#2E2A28;--optoria-border:#d5c9be}
+.optoria-header{padding:4px 12px;gap:8px;min-height:56px}
+.optoria-actions button{border-color:transparent;background:transparent}
+.optoria-actions button[aria-expanded=true]{background:#F6B48F;color:#2E2A28}
+.optoria-actions button:hover{border-color:var(--optoria-border)}
+.optoria-course,.teacher,.local-task{background:var(--optoria-surface)!important;color:var(--optoria-text)!important;border-color:var(--optoria-border)!important}
+@media(prefers-color-scheme:dark){:root{--optoria-surface:#2E2A28;--optoria-text:#FBF4EC;--optoria-border:#655b56}}
+@media(max-width:760px){.optoria-actions{gap:2px}.optoria-actions button{padding:4px 6px;font-size:12px}.optoria-preview{display:none}}
+.optoria-student .optoria-expert-module{display:none!important}
 </style>
