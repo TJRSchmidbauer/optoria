@@ -1620,6 +1620,7 @@ async function loadOptoriaScene(id) {
   hasUnsavedChange = false;
   jsonEditorService.updateContent(editor.lastActionJson, null, true);
   hideWelcome();
+  return JSON.parse(json);
 }
 
 function loadOptoriaLocalScene(data) {
@@ -1629,6 +1630,7 @@ function loadOptoriaLocalScene(data) {
  hasUnsavedChange = false;
  jsonEditorService.updateContent(editor.lastActionJson, null, true);
  hideWelcome();
+ return data;
 }
 export const app = {
   loadOptoriaLocalScene,

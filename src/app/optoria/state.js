@@ -71,18 +71,30 @@ export function bindEditor() {
   sync();
 }
 
-/** After loading a scene, shift the view so it is centred in the part of the stage the panel leaves free. */
-export function centerStageInFreeArea() {
+/**
+ * After loading a scene, fit the area it was authored for into the part of the stage
+ * that header, panel and tool capsule leave free. Upstream fits it into the whole
+ * viewport, anchored top left, which hides it behind the panel on tablets.
+ * @param {object} json - The scene data as loaded (needs width, height, scale, origin).
+ */
+export function centerStageInFreeArea(json) {
   const scene = app.scene;
-  if (!scene?.origin) return;
+  if (!scene?.origin || !json?.origin || !json.width || !json.height || !json.scale) return;
   const css = getComputedStyle(document.documentElement);
-  const side = parseFloat(css.getPropertyValue('--o-side-w')) || 0;
-  const sheet = document.querySelector('.o-panel.is-open') && window.matchMedia('(max-width: 899px)').matches
-    ? document.querySelector('.o-panel').getBoundingClientRect().height : 0;
-  const header = parseFloat(css.getPropertyValue('--o-header')) || 0;
-  scene.origin.x -= side / 2;
-  scene.origin.y += sheet ? -(sheet - header) / 2 : header / 2;
-  app.simulator?.updateSimulation(true, true);
+  const W = window.innerWidth, H = window.innerHeight;
+  const narrow = window.matchMedia('(max-width: 899px)').matches;
+  const open = !!document.querySelector('.o-panel.is-open');
+  const side = open && !narrow ? parseFloat(css.getPropertyValue('--o-side-w')) || 0 : 0;
+  const sheet = open && narrow ? H * 0.46 : 0;
+  const header = ui.present ? 0 : parseFloat(css.getPropertyValue('--o-header')) || 0;
+  const capsule = (document.querySelector('.o-capsule')?.offsetHeight || 0) + 24;
+  const fw = Math.max(W - side, 200), fh = Math.max(H - header - sheet - capsule, 160);
+  const factor = Math.max(json.width / fw, json.height / fh);
+  scene.scale = json.scale / factor;
+  scene.origin.x = json.origin.x / factor + (fw - json.width / factor) / 2;
+  scene.origin.y = json.origin.y / factor + header + (fh - json.height / factor) / 2;
+  app.editor?.emit?.('scaleChange');
+  app.simulator?.updateSimulation();
 }
 
 export function download(name, blob) {

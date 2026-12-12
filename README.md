@@ -1,13 +1,72 @@
 # Optoria – Optik-Lernwerkstatt
 
-Independent educational adaptation of Ray Optics Simulation by Tobias Schmidbauer, with AI-assisted development. The original software and Optoria code modifications are distributed under Apache-2.0. Original attribution and license notices are retained. This is not an official upstream product.
+Optoria ist ein Optik-Simulator für den Physikunterricht am bayerischen Gymnasium. Schülerinnen und Schüler bauen Versuche mit Lichtquellen, Spiegeln, Linsen und Prismen auf und sehen sofort, wie das Licht läuft. 108 Aufgaben von Jahrgangsstufe 5 bis 12 führen durch die Themen, jeweils in drei Schritten: vermuten, ausprobieren, auswerten.
 
-Original project: https://github.com/ricktu288/ray-optics
-Citation: https://doi.org/10.5281/zenodo.6386611
+Optoria ist eine eigenständige Weiterentwicklung von [Ray Optics Simulation](https://github.com/ricktu288/ray-optics) durch Tobias Schmidbauer, mit KI-gestützter Entwicklung. Kein offizielles Produkt des Originalprojekts.
 
-Development status: experimental; not yet approved for classroom use.
+Entwicklungsstand: Vorschau, noch nicht für den regulären Unterricht freigegeben.
+
+![Aufgabe „Dispersion“: weißes Licht wird im Prisma in Farben zerlegt, rechts die Aufgabe mit den Schritten Vermuten, Versuch, Auswerten](optoria/screenshots/aufgabe.png)
+
+## Was Optoria kann
+
+- **Aufgaben mit Lernweg:** 108 zweisprachige Aufgaben zu Licht und Lichtquellen, Schatten, Sehen, Augenschutz, Reflexion, Brechung, Totalreflexion, Linsen und Auge. Jede Aufgabe lädt ihren Versuch, fragt zuerst nach einer Vermutung und gibt die Musterlösung erst nach einer eigenen Antwort frei.
+- **Messwerte:** Tabelle pro Aufgabe mit passenden Spalten, Export als CSV.
+- **Lexikon:** Fachbegriffe mit kleinen Strahlengängen.
+- **Für Lehrkräfte:** eigene Aufgaben aus dem aktuellen Aufbau erstellen, als Datei weitergeben, Arbeitsblatt drucken, Aufgabenlink und QR-Code teilen.
+- **Präsentationsmodus** für Beamer und Tafel.
+- **Offline und datensparsam:** läuft als installierbare Web-App ohne Konto, ohne Tracking und ohne Anfragen an fremde Server. Antworten bleiben im Browser des Geräts.
+- **Expertenmodus:** schaltet den vollen Funktionsumfang von Ray Optics Simulation frei, etwa Gleichungsflächen, Gradientenglas und Gitter.
+
+## Bedienung auf dem Tablet
+
+Die Oberfläche ist für Fingerbedienung gebaut. Oben liegt eine Kopfleiste mit Aufgabentitel, Rückgängig, Datei und dem Knopf **Aufgaben**. Unten schwebt die Werkzeugleiste mit den neun häufigsten Werkzeugen, rechts die Seitenleiste mit Aufgabe, Messwerten, Ansicht und Lexikon.
+
+| Aufgabensammlung | Alle Werkzeuge |
+| --- | --- |
+| ![Aufgabensammlung mit Suche, Filtern nach Jahrgangsstufe und Niveau und Aufgabenkarten nach Themen](optoria/screenshots/bibliothek.png) | ![Werkzeugübersicht mit Lichtquellen, Spiegeln, Linsen, Absorbern und Messwerkzeugen](optoria/screenshots/werkzeuge.png) |
+
+Im Hochformat wird die Seitenleiste zu einem Fenster, das von unten hereinkommt. Der Versuch wird automatisch in die freie Fläche darüber eingepasst. Die Oberfläche folgt dem hellen oder dunklen Modus des Geräts.
+
+| Hochformat | Dunkler Modus, Ansicht |
+| --- | --- |
+| ![Hochformat: Sammellinse bündelt parallele Strahlen, unten die Aufgabe](optoria/screenshots/hochformat.png) | ![Dunkler Modus: Bildentstehung an der Linse, rechts die Ansichtsoptionen](optoria/screenshots/dunkel.png) |
+
+## Lokal starten
+
+```bash
+npm ci
+npm run build-pages && npm run build-scenes && npm run build-app
+npm install --prefix optoria/qr-build --no-audit --no-fund --ignore-scripts qrcode-generator@1.4.4
+node optoria/prepare-preview.mjs
+```
+
+Danach liegt die fertige App in `dist/`, der Simulator unter `dist/simulator/`. Zum Ausprobieren reicht ein beliebiger statischer Webserver, zum Beispiel `npx http-server dist`. Für die Entwicklung startet `npm start` den Simulator mit automatischem Neuladen.
+
+Tests:
+
+```bash
+node --test optoria/regression.test.mjs
+npm test
+```
+
+Bei jedem Push auf `master` baut GitHub Actions die Vorschau und veröffentlicht sie über GitHub Pages. Die Lehrerbegleithefte mit allen Lösungen entstehen dabei als separater Build-Download und werden nicht öffentlich ausgeliefert.
+
+Weitere Unterlagen in [`optoria/`](optoria/): Anforderungen, Lehrplanbezug der Aufgaben und Hinweise zur Lizenzeinhaltung.
+
+## Lizenz und Herkunft
+
+- Software: Apache-2.0, siehe [LICENSE](LICENSE). Die Copyright- und Lizenzhinweise von Ray Optics Simulation bleiben erhalten. Geänderte Originaldateien tragen einen Änderungshinweis.
+- Originalprojekt: https://github.com/ricktu288/ray-optics, Zitation: https://doi.org/10.5281/zenodo.6386611
+- Schriften: Space Grotesk, Atkinson Hyperlegible Next und Mono unter der SIL Open Font License 1.1, Lizenztexte in `src/app/optoria/fonts/`.
+- QR-Code-Erzeugung: qrcode-generator 1.4.4, MIT-Lizenz.
+- Details: [optoria/LICENSE-COMPLIANCE.md](optoria/LICENSE-COMPLIANCE.md)
 
 ---
+
+## Upstream: Ray Optics Simulation
+
+Der folgende Abschnitt ist die README des Originalprojekts. Die Links darin führen zum Original, nicht zu Optoria.
 
 ![Example figure](https://raw.githubusercontent.com/ricktu288/ray-optics/master/src/img/spherical-lens-and-mirror.jpg)
 
