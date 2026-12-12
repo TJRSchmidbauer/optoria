@@ -36,7 +36,7 @@
 
   <script defer src="../thirdparty/optoria/qrcode.js"></script>
   </head>
-  <body style="background-color: black; margin: 0;">
+  <body style="background-color: #2E2A28; margin: 0;">
     <!-- The temporary welcome message wrapper. The welcome element will be moved into the vue component when ready. -->
     <div id="welcome-wrapper">
       <div id="welcome" style="position:absolute; top: calc(50% + 34px); left: 0; width: 100%; transform: translate(0%, -50%); z-index: -3; color:rgba(255,255,255,0.5); font-size:12pt; text-align:center; line-height:2; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';">
@@ -62,10 +62,8 @@
       document.documentElement.lang = lang;
 
       var route = (localeData[lang].route !== undefined) ? localeData[lang].route : '/' + lang;
-      document.getElementById("welcome_title").textContent = lang === "en" ? "Welcome to Optoria" : "Willkommen bei Optoria";
-      document.getElementById("welcome_instruction").innerHTML = ((localeData[lang].welcome && localeData[lang].welcome.instruction) || localeData.en.welcome.instruction).replace('\n', '<br>').replace(/\[([^\]]+)\]\(\/gallery\)/g, function (match, text) {
-        return `<a href="..${localeData[lang].gallery ? route : ''}/gallery/" style="color: #1b77ff;">${text}</a>`;
-      });
+      document.getElementById("welcome_title").textContent = lang === "en" ? "No setup yet" : "Noch kein Aufbau";
+      document.getElementById("welcome_instruction").textContent = lang === "en" ? "Choose a tool below and tap the stage, or open a task above." : "Wähle unten ein Werkzeug und tippe auf die Fläche oder öffne oben eine Aufgabe.";
       document.getElementById("welcome_loading").innerHTML = (localeData[lang].welcome && localeData[lang].welcome.loading) || localeData.en.welcome.loading;
       
       if (location.hash) {

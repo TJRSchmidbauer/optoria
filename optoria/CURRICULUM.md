@@ -11,7 +11,7 @@ Stand 11.12.2026. Eigene Paraphrasen der offiziellen Kompetenzerwartungen; keine
 - Ph12 Biophysik, 1: https://www.lehrplanplus.bayern.de/fachlehrplan/gymnasium/12/physik/grundlegend-bio – geometrisches Augenmodell, quantitative Linsenabbildung, Sehschwächen, Modellgrenzen.
 
 ## Aufgabenbestand
-25 zweisprachige Entwürfe mit grade/scope/topic/competencies in src/app/optoria/tasks.js. E=Erkenntnisgewinnung, K=Kommunikation, B=Bewertung. Zuordnung ist didaktische Einschätzung, keine amtliche Zertifizierung. Klasse 12 bezeichnet beim Augenmodul die Biophysik-Variante. Kerninhalt bezeichnet den thematischen Bezug, nicht vollständige Erfüllung einer Kompetenzerwartung.
+108 zweisprachige Entwürfe mit grade/scope/topic/competencies in src/app/optoria/tasks.js. E=Erkenntnisgewinnung, K=Kommunikation, B=Bewertung. Zuordnung ist didaktische Einschätzung, keine amtliche Zertifizierung. Klasse 12 bezeichnet beim Augenmodul die Biophysik-Variante. Kerninhalt bezeichnet den thematischen Bezug, nicht vollständige Erfüllung einer Kompetenzerwartung.
 
 ## Offene Abdeckung
 NT7: Farbabsorption, Sehvorgang, beleuchtete Körper, Mondphasen/Mondfinsternis, Verkehrssicherheit, intensive Lichtquellen. Ph8: einzelne ebene Spiegelszene, Fehlsichtigkeit/Korrektur, Quellenvergleich zum Auge, vollständige Messprotokolle, Zeichnungen, weitere Sicherheitsbewertung. Biophysik: quantitative Linsengleichung, Sehfehler, Grenzen und Messunsicherheit. Ph11/12 Wellenoptik: Grenzen des Strahlmodells ausdrücklich kennzeichnen; keine vorgetäuschte vollständige Wellenphysik. Jahrgänge ohne einschlägigen Optikbereich nicht künstlich mit Pflichtstoff belegen.

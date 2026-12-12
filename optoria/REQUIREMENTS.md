@@ -1,6 +1,6 @@
 # Optoria – verbindliche Anforderungen
 
-Stand: 2026-12-11. Basis: Ray Optics Simulation (Apache-2.0); ursprüngliche Copyright- und Lizenzhinweise erhalten.
+Stand: 2026-12-12. Umsetzungsstand: neue Tablet-Oberfläche (Kopfleiste, Werkzeugkapsel, Seitenleiste mit Aufgabe/Messwerte/Ansicht/Lexikon, Aufgabenbibliothek als Sheet, Schriften lokal gebündelt). Basis: Ray Optics Simulation (Apache-2.0); ursprüngliche Copyright- und Lizenzhinweise erhalten.
 
 ## Produkt
 - Schülergerechter reduzierter Modus und vollständiger Expertenmodus; gemeinsame Simulationsengine.

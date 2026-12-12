@@ -1,20 +1,84 @@
-<!-- SPDX-License-Identifier: Apache-2.0. Independent Optoria UI. -->
-<template><nav class="optoria-capsule" :aria-label="en?'Quick tools':'Schnellwerkzeuge'">
-<button v-for="tool in tools" :key="tool.id" :title="en?tool.en:tool.de" :aria-label="en?tool.en:tool.de" :aria-pressed="active===tool.id" @click="choose(tool.id)">
-<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="tool.path"/></svg><span>{{en?tool.en:tool.de}}</span></button></nav></template>
+<!-- SPDX-License-Identifier: Apache-2.0. Optoria tool capsule: the most used tools at thumb reach, the rest one tap away. -->
+<template>
+  <nav class="o-capsule" :aria-label="L('Werkzeuge', 'Tools')">
+    <div class="o-capsule-tools" role="radiogroup" :aria-label="L('Werkzeug', 'Tool')">
+      <button v-for="tool in tools" :key="tool.id" type="button" role="radio" :aria-checked="active === tool.id" :title="L(tool.de, tool.en)" @click="pick(tool.id)">
+        <OptoriaIcon :name="tool.icon" />
+        <span>{{ L(tool.de, tool.en) }}</span>
+      </button>
+      <button type="button" :aria-pressed="otherActive" :title="L('Alle Werkzeuge', 'All tools')" @click="$emit('all')">
+        <OptoriaIcon name="tools" />
+        <span>{{ otherActive ? otherLabel : L('Alle', 'All') }}</span>
+      </button>
+    </div>
+    <span class="o-capsule-sep" aria-hidden="true"></span>
+    <button type="button" class="o-capsule-icon" :title="L('Verkleinern', 'Zoom out')" :aria-label="L('Verkleinern', 'Zoom out')" @click="zoom(1 / 1.25)"><OptoriaIcon name="minus" /></button>
+    <button type="button" class="o-capsule-icon" :title="L('Vergrößern', 'Zoom in')" :aria-label="L('Vergrößern', 'Zoom in')" @click="zoom(1.25)"><OptoriaIcon name="plus" /></button>
+  </nav>
+</template>
+
 <script>
-import {app} from '../services/app.js';
-export default{props:{en:Boolean},data(){return {active:'',timer:null,tools:[
-{id:'',de:'Bewegen',en:'Move',path:'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3'},
-{id:'SingleRay',de:'Strahl',en:'Ray',path:'M3 19L21 5M14 5h7v7'},
-{id:'Beam',de:'Bündel',en:'Beam',path:'M3 6h18M3 12h18M3 18h18M17 3l4 3-4 3M17 9l4 3-4 3M17 15l4 3-4 3'},
-{id:'PointSource',de:'Lichtpunkt',en:'Point source',path:'M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6'},
-{id:'Mirror',de:'Spiegel',en:'Mirror',path:'M5 20L19 4M8 21l4-1M12 17l4-1M16 13l4-1'},
-{id:'IdealLens',de:'Linse',en:'Lens',path:'M12 3Q22 12 12 21Q2 12 12 3Z M3 12h18'},
-{id:'PlaneGlass',de:'Grenzfläche',en:'Interface',path:'M12 2v20M3 5l9 7 9 4M17 13l4 3-5 1'},
-{id:'Blocker',de:'Blende',en:'Blocker',path:'M12 3v18M15 5l4-2M15 10l4-2M15 15l4-2M15 20l4-2'},
-{id:'Ruler',de:'Messen',en:'Measure',path:'M3 8h18v8H3zM7 8v4M11 8v3M15 8v4M19 8v3'}]}},mounted(){this.timer=setInterval(()=>{this.active=app.editor?.addingObjType||''},200)},beforeUnmount(){clearInterval(this.timer)},methods:{choose(id){const suffix=window.matchMedia('(min-width:992px)').matches?'':'_mobile';const input=document.getElementById('tool_'+id+suffix);if(!input)return;input.checked=true;input.dispatchEvent(new Event('change',{bubbles:true}));this.active=id;}}}
+import i18next from 'i18next';
+import OptoriaIcon from './OptoriaIcon.vue';
+import { ui, t, chooseTool } from '../optoria/state.js';
+import { reactive } from 'vue';
+import { useSceneStore } from '../store/scene';
+
+const tools = [
+  { id: '', icon: 'move', de: 'Bewegen', en: 'Move' },
+  { id: 'SingleRay', icon: 'ray', de: 'Strahl', en: 'Ray' },
+  { id: 'Beam', icon: 'beam', de: 'Bündel', en: 'Beam' },
+  { id: 'PointSource', icon: 'point', de: 'Lampe', en: 'Lamp' },
+  { id: 'Mirror', icon: 'mirror', de: 'Spiegel', en: 'Mirror' },
+  { id: 'IdealLens', icon: 'lens', de: 'Linse', en: 'Lens' },
+  { id: 'PlaneGlass', icon: 'glass', de: 'Glas', en: 'Glass' },
+  { id: 'Blocker', icon: 'blocker', de: 'Schirm', en: 'Screen' },
+  { id: 'Protractor', icon: 'protractor', de: 'Winkel', en: 'Angle' },
+];
+
+export default {
+  name: 'OptoriaCapsule',
+  components: { OptoriaIcon },
+  emits: ['all'],
+  setup() { return { scene: reactive(useSceneStore()) }; },
+  data() { return { tools }; },
+  computed: {
+    active() { return ui.tool; },
+    otherActive() { return !!ui.tool && !tools.some(x => x.id === ui.tool); },
+    otherLabel() {
+      const key = 'main:tools.' + (ui.tool === 'AngleSource' ? 'PointSource' : ui.tool) + '.title';
+      const label = i18next.exists(key) ? i18next.t(key) : ui.tool;
+      return label.length > 12 ? label.slice(0, 11) + '…' : label;
+    },
+  },
+  methods: {
+    L: t,
+    pick(id) { chooseTool(id); },
+    zoom(f) { this.scene.zoom = Math.min(50, Math.max(0.05, this.scene.zoom * f)); },
+  },
+};
 </script>
-<style scoped>
-.optoria-capsule{position:fixed;bottom:calc(32px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:16;display:flex;gap:2px;max-width:calc(100vw - 24px);overflow-x:auto;background:var(--optoria-surface,#FBF4EC);color:var(--optoria-text,#2E2A28);border:1px solid var(--optoria-border,#d5c9be);border-radius:16px;padding:4px}.optoria-capsule button{min-width:58px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:8px;background:transparent;color:inherit;font:11px system-ui}.optoria-capsule button[aria-pressed=true]{background:#F6B48F;color:#2E2A28}.optoria-capsule button:focus-visible{outline:3px solid #A0502C;outline-offset:-3px}@media(max-width:500px){.optoria-capsule button{min-width:44px}.optoria-capsule button span{font-size:10px}}
+
+<style>
+.o-capsule { position: fixed; z-index: 30; left: calc((100% - var(--o-side-w)) / 2); bottom: calc(16px + var(--o-sheet-h, 0px) + env(safe-area-inset-bottom));
+  transform: translateX(-50%); display: flex; align-items: center; gap: 4px; max-width: calc(100% - var(--o-side-w) - 24px); padding: 4px;
+  background: var(--o-bg); color: var(--o-text); border: 1px solid var(--o-line); border-radius: var(--o-r-xl); box-shadow: var(--o-shadow-float);
+  transition: bottom var(--o-slow) var(--o-ease); }
+.o-capsule-tools { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.o-capsule-tools::-webkit-scrollbar { display: none; }
+.o-capsule-tools button, .o-capsule-icon { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; flex-shrink: 0;
+  min-width: 60px; height: 56px; padding: 0 4px; border: 0; border-radius: 16px; background: transparent; color: var(--o-text-2);
+  font: 500 12px/16px var(--o-font); cursor: pointer; touch-action: manipulation;
+  transition: background-color var(--o-fast) var(--o-ease), color var(--o-fast) var(--o-ease), transform var(--o-fast) var(--o-ease); }
+.o-capsule-icon { min-width: 48px; }
+.o-capsule-tools button:hover, .o-capsule-icon:hover { background: var(--o-fill); color: var(--o-text); }
+.o-capsule-tools button:active, .o-capsule-icon:active { transform: scale(0.96); }
+.o-capsule-tools button[aria-checked="true"], .o-capsule-tools button[aria-pressed="true"] { background: var(--o-accent-fill); color: var(--o-on-accent); }
+.o-capsule-tools button:focus-visible, .o-capsule-icon:focus-visible { outline: 2px solid var(--o-accent); outline-offset: -2px; }
+.o-capsule-sep { width: 1px; height: 32px; margin: 0 4px; background: var(--o-line); flex-shrink: 0; }
+@media (max-width: 699px) {
+  .o-capsule-tools button { min-width: 52px; }
+  .o-capsule-icon { display: none; }
+  .o-capsule-sep { display: none; }
+}
 </style>

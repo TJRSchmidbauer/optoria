@@ -1,17 +1,48 @@
-<!-- SPDX-License-Identifier: Apache-2.0. Original scientific pictograms. -->
-<template><section v-if="open" class="optoria-glossary"><header><strong>{{en?'Glossary':'Fachbegriffslexikon'}}</strong><button @click="$emit('close')">{{en?'Close':'Schließen'}}</button></header><label>{{en?'Search terms':'Begriffe suchen'}}<input v-model="query" type="search"></label><p>{{filtered.length}} / {{glossary.length}}</p><article v-for="item in filtered" :key="item.de.term"><svg viewBox="0 0 120 64" aria-hidden="true">
-<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-<template v-if="['reflection','diffuse'].includes(item.diagram)"><path d="M10 48H110M60 4V60" stroke-dasharray="3 3"/><path d="M15 8L60 48 105 8" stroke="#E8836B"/></template>
-<template v-else-if="['refraction','tir'].includes(item.diagram)"><path d="M8 32H112M60 2V62" stroke-dasharray="3 3"/><path d="M12 5L60 32" stroke="#E8836B"/><path :d="item.diagram==='tir'?'M60 32L108 5':'M60 32L78 61'" stroke="#E8836B"/></template>
-<template v-else-if="['lens','image','virtual','diverge'].includes(item.diagram)"><path d="M5 32H115" stroke-dasharray="3 3"/><path :d="item.diagram==='diverge'?'M53 5H67Q57 32 67 59H53Q63 32 53 5Z':'M60 4Q81 32 60 60Q39 32 60 4Z'" fill="#F6B48F" fill-opacity=".4"/><path v-if="item.diagram==='diverge'" d="M5 19H60L115 5M5 45H60L115 59" stroke="#E8836B"/><path v-else d="M5 19H60L100 32 115 37M5 45H60L100 32 115 27" stroke="#E8836B"/></template>
-<template v-else-if="item.diagram==='prism'"><path d="M60 6L34 55H86Z"/><path d="M5 27H49L72 37 115 45" stroke="#E8836B"/><path d="M72 37L115 51" stroke="#33658A"/></template>
-<template v-else-if="item.diagram==='eye'"><ellipse cx="70" cy="32" rx="35" ry="27"/><path d="M42 12Q58 32 42 52M98 14Q108 32 98 50"/><path d="M5 19H46L100 32M5 45H46L100 32" stroke="#E8836B"/></template>
-<template v-else-if="['shadow','camera'].includes(item.diagram)"><path d="M8 10V54M60 5V24M60 40V59M110 5V59"/><path d="M8 10L60 32 110 54M8 54L60 32 110 10" stroke="#E8836B"/></template>
-<template v-else><circle v-if="item.diagram==='source'" cx="12" cy="32" r="6" fill="#F6B48F"/><path d="M20 32H110M102 25l8 7-8 7" stroke="#E8836B"/><path v-if="item.diagram==='beam'" d="M20 16H110M20 48H110" stroke="#E8836B"/></template>
-</g></svg><div><h3>{{item[lang].term}}</h3><p>{{item[lang].definition}}</p></div></article></section></template>
+<!-- SPDX-License-Identifier: Apache-2.0. Optoria glossary: original bilingual entries with ray diagrams. -->
+<template>
+  <div class="o-glossary">
+    <label class="o-lib-search">
+      <OptoriaIcon name="search" />
+      <input v-model="query" class="o-field" type="search" :placeholder="L('Begriff suchen', 'Search terms')" :aria-label="L('Begriff suchen', 'Search terms')" />
+    </label>
+    <p class="o-meta o-glossary-count">{{ filtered.length }} {{ L('von', 'of') }} {{ glossary.length }}</p>
+    <article v-for="item in filtered" :key="item.de.term" class="o-glossary-item">
+      <OptoriaDiagram :kind="item.diagram" />
+      <div>
+        <h3>{{ item[lang].term }}</h3>
+        <p>{{ item[lang].definition }}</p>
+      </div>
+    </article>
+  </div>
+</template>
+
 <script>
-import {glossary} from '../optoria/glossary.js';
-export default{props:{open:Boolean,en:Boolean},emits:['close'],data(){return {glossary,query:''}},computed:{lang(){return this.en?'en':'de'},filtered(){const q=this.query.trim().toLocaleLowerCase(this.lang);return glossary.filter(x=>(x[this.lang].term+' '+x[this.lang].definition).toLocaleLowerCase(this.lang).includes(q)).sort((a,b)=>a[this.lang].term.localeCompare(b[this.lang].term,this.lang))}}}
-</script><style scoped>
-.optoria-glossary{position:absolute;right:8px;top:118px;bottom:40px;width:min(440px,calc(100% - 16px));overflow:auto;z-index:19;background:var(--optoria-surface,#FBF4EC);color:var(--optoria-text,#2E2A28);border:1px solid var(--optoria-border,#d5c9be);border-radius:12px;padding:16px}header{display:flex;align-items:center;justify-content:space-between}input{display:block;width:100%;margin:8px 0;padding:8px;min-height:44px;border:1px solid #9c8b7e;border-radius:8px}label{width:100%;margin-top:8px}article{display:flex;align-items:flex-start;gap:12px;border-top:1px solid var(--optoria-border);padding:12px 0}article svg{width:100px;flex-shrink:0}h3{font-size:17px;margin:0 0 4px}p{font-size:14px;margin:0 0 8px}button{min-height:44px;padding:8px;border:1px solid #9c8b7e;border-radius:8px;background:#F6B48F;color:#2E2A28}
+import OptoriaIcon from './OptoriaIcon.vue';
+import OptoriaDiagram from './OptoriaDiagram.vue';
+import { glossary } from '../optoria/glossary.js';
+import { ui, t } from '../optoria/state.js';
+
+export default {
+  name: 'OptoriaGlossary',
+  components: { OptoriaIcon, OptoriaDiagram },
+  data() { return { glossary, query: '' }; },
+  computed: {
+    lang() { return ui.lang; },
+    filtered() {
+      const q = this.query.trim().toLocaleLowerCase(this.lang);
+      return glossary
+        .filter(x => (x[this.lang].term + ' ' + x[this.lang].definition).toLocaleLowerCase(this.lang).includes(q))
+        .sort((a, b) => a[this.lang].term.localeCompare(b[this.lang].term, this.lang));
+    },
+  },
+  methods: { L: t },
+};
+</script>
+
+<style>
+.o-glossary-count { margin: 8px 0 4px !important; }
+.o-glossary-item { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid var(--o-line); }
+.o-glossary-item .o-diagram { padding: 4px; box-sizing: border-box; border-radius: var(--o-r-sm); background: var(--o-surface); border: 1px solid var(--o-line); }
+.o-glossary-item h3 { margin: 0 0 4px; font: 500 16px/22px var(--o-font); }
+.o-glossary-item p { margin: 0 !important; font-size: 15px !important; line-height: 22px !important; color: var(--o-text-2); }
 </style>

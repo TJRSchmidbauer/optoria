@@ -1,0 +1,217 @@
+<!-- SPDX-License-Identifier: Apache-2.0. Optoria task flow: predict, run the experiment, evaluate. Answers stay in this browser. -->
+<template>
+  <div class="o-task">
+    <div v-if="!task" class="o-task-empty">
+      <OptoriaDiagram kind="lens" />
+      <h2>{{ L('Noch keine Aufgabe', 'No task yet') }}</h2>
+      <p>{{ L('Wähle eine Aufgabe aus der Sammlung. Du kannst auch ohne Aufgabe frei experimentieren: Werkzeug wählen und auf die dunkle Fläche tippen.', 'Pick a task from the library. You can also experiment freely: choose a tool and tap the dark stage.') }}</p>
+      <button class="o-btn is-filled" type="button" @click="$emit('library')"><OptoriaIcon name="library" />{{ L('Aufgaben öffnen', 'Open tasks') }}</button>
+    </div>
+
+    <template v-else>
+      <p class="o-meta o-task-meta">{{ meta }}</p>
+      <h2 class="o-task-title">{{ task.title }}</h2>
+
+      <ol class="o-steps" :aria-label="L('Ablauf', 'Steps')">
+        <li v-for="(s, i) in steps" :key="i" :class="{ 'is-done': step > i, 'is-current': step === i }">
+          <span class="o-step-dot"><OptoriaIcon v-if="step > i" name="check" :size="14" /><template v-else>{{ i + 1 }}</template></span>
+          <span>{{ s }}</span>
+        </li>
+      </ol>
+
+      <section class="o-task-step">
+        <label class="o-label" :for="'o-pred-' + key">{{ task.prediction }}</label>
+        <textarea :id="'o-pred-' + key" v-model="rec.prediction" class="o-field" rows="3" :placeholder="L('Deine Vermutung', 'Your prediction')" @input="save"></textarea>
+        <button class="o-btn is-filled o-task-load" type="button" :disabled="!rec.prediction.trim() || loading" @click="load">
+          <OptoriaIcon name="eye" />{{ loading ? L('Lädt', 'Loading') : rec.started ? L('Versuch neu laden', 'Reload experiment') : L('Versuch laden', 'Load experiment') }}
+        </button>
+        <p v-if="error" class="o-task-error" role="alert">{{ error }}</p>
+      </section>
+
+      <template v-if="rec.started">
+        <section class="o-task-step">
+          <h3>{{ L('Untersuchen', 'Investigate') }}</h3>
+          <p>{{ task.activity }}</p>
+          <details class="o-disclose">
+            <summary>{{ L('Tipp anzeigen', 'Show hint') }}</summary>
+            <p>{{ task.hint }}</p>
+          </details>
+          <button class="o-btn is-tinted" type="button" @click="openPanel('measure')"><OptoriaIcon name="table" />{{ L('Messwerte notieren', 'Record data') }}</button>
+        </section>
+
+        <section class="o-task-step">
+          <h3>{{ L('Auswerten', 'Evaluate') }}</h3>
+          <label class="o-label" :for="'o-ans-' + key">{{ L('Beobachtung und Erklärung', 'Observation and explanation') }}</label>
+          <textarea :id="'o-ans-' + key" v-model="rec.answer" class="o-field" rows="4" @input="save"></textarea>
+
+          <div v-if="numeric" class="o-task-numeric">
+            <label class="o-label" :for="'o-num-' + key">{{ L('Rechenergebnis', 'Calculated result') }} <span class="o-meta">{{ numeric.unit || L('ohne Einheit', 'no unit') }}</span></label>
+            <div class="o-task-numeric-row">
+              <input :id="'o-num-' + key" v-model="rec.numericAnswer" class="o-field" inputmode="decimal" type="text" autocomplete="off" @input="numericStatus = ''; save()" />
+              <button class="o-btn is-tinted" type="button" @click="check">{{ L('Prüfen', 'Check') }}</button>
+            </div>
+            <p v-if="numericStatus" class="o-task-feedback" :class="'is-' + numericStatus" role="status">{{ feedback }}</p>
+          </div>
+
+          <details v-if="solution" class="o-disclose" :class="{ 'is-locked': !rec.answer.trim() }">
+            <summary @click="guardSolution">{{ L('Musterlösung vergleichen', 'Compare model answer') }}</summary>
+            <p>{{ solution }}</p>
+            <p class="o-meta">{{ L('Vergleiche selbst. Das ist keine Bewertung.', 'Compare yourself. This is not a grade.') }}</p>
+          </details>
+          <p v-if="solutionNote" class="o-meta" role="status">{{ solutionNote }}</p>
+        </section>
+      </template>
+
+      <footer class="o-task-actions">
+        <template v-if="!local">
+          <button class="o-btn is-tinted" type="button" @click="share"><OptoriaIcon name="link" />{{ L('Link', 'Link') }}</button>
+          <button class="o-btn is-tinted" type="button" @click="toggleQR"><OptoriaIcon name="qr" />{{ L('QR-Code', 'QR code') }}</button>
+        </template>
+        <button class="o-btn is-tinted" type="button" @click="exportAnswers"><OptoriaIcon name="download" />{{ L('Antworten sichern', 'Save answers') }}</button>
+      </footer>
+      <div v-if="qr" class="o-task-qr o-card">
+        <canvas ref="qrCanvas" width="232" height="232" role="img" :aria-label="L('QR-Code zur Aufgabe', 'Task QR code')"></canvas>
+        <button class="o-btn is-quiet" type="button" @click="downloadQR">{{ L('Als Bild sichern', 'Save as image') }}</button>
+      </div>
+      <p v-if="message" class="o-meta" role="status">{{ message }}</p>
+      <p class="o-meta o-task-note">{{ L('Antworten werden nur in diesem Browser gespeichert', 'Answers are stored in this browser only') }}</p>
+    </template>
+  </div>
+</template>
+
+<script>
+import OptoriaIcon from './OptoriaIcon.vue';
+import OptoriaDiagram from './OptoriaDiagram.vue';
+import { tasks } from '../optoria/tasks.js';
+import { checkNumber } from '../optoria/numeric.mjs';
+import { ui, t, showPanel, download, centerStageInFreeArea } from '../optoria/state.js';
+import { readRecord, writeRecord, levelNames } from '../optoria/progress.js';
+import { app } from '../services/app.js';
+
+export default {
+  name: 'OptoriaTaskPane',
+  components: { OptoriaIcon, OptoriaDiagram },
+  emits: ['library'],
+  data() { return { rec: readRecord(''), loading: false, error: '', numericStatus: '', qr: false, message: '', solutionNote: '' }; },
+  computed: {
+    local() { return !!ui.localTask; },
+    entry() { return ui.localTask ? null : tasks.find(x => x.id === ui.taskId) || null; },
+    key() { return this.local ? 'local' : ui.taskId; },
+    task() {
+      if (ui.localTask) return ui.localTask;
+      return this.entry ? this.entry[ui.lang] : null;
+    },
+    numeric() { return this.entry?.numeric || null; },
+    solution() { return this.entry ? this.entry[ui.lang].solution : ''; },
+    meta() {
+      if (this.local) return t('Aufgabendatei', 'Task file');
+      const c = this.entry.curriculum;
+      return t('Jgst.', 'Grade') + ' ' + c.grade + ' · ' + levelNames[ui.lang][this.entry.level - 1];
+    },
+    steps() { return [t('Vermuten', 'Predict'), t('Versuch', 'Experiment'), t('Auswerten', 'Evaluate')]; },
+    step() { return !this.rec.started ? 0 : !this.rec.answer.trim() ? 1 : (this.numeric && checkNumber(this.rec.numericAnswer, this.numeric) !== 'correct') ? 2 : 3; },
+    feedback() {
+      return { invalid: t('Gib eine Zahl ohne Einheit ein', 'Enter a number without a unit'), correct: t('Das Ergebnis stimmt', 'The result is correct'), retry: t('Prüfe Rechenweg und Einheit', 'Check your working and the unit') }[this.numericStatus];
+    },
+  },
+  watch: {
+    key: { immediate: true, handler() { this.restore(); } },
+  },
+  methods: {
+    L: t,
+    openPanel(p) { showPanel(p); },
+    restore() {
+      this.rec = this.local ? { prediction: '', answer: '', numericAnswer: '', started: false } : readRecord(ui.taskId);
+      this.error = ''; this.numericStatus = ''; this.qr = false; this.message = ''; this.solutionNote = '';
+    },
+    save() { if (!this.local && !writeRecord(ui.taskId, this.rec)) this.message = t('Speichern im Browser ist nicht möglich. Sichere deine Antworten als Datei.', 'Browser storage is unavailable. Save your answers as a file.'); },
+    async load() {
+      if (app.scene?.objs?.length && !confirm(t('Der aktuelle Aufbau wird ersetzt', 'The current setup will be replaced'))) return;
+      this.loading = true; this.error = '';
+      try {
+        if (this.local) app.loadOptoriaLocalScene(ui.localTask.scene);
+        else await app.loadOptoriaScene(this.entry.scene);
+        centerStageInFreeArea();
+        this.rec.started = true;
+        this.save();
+      } catch {
+        this.error = t('Der Versuch konnte nicht geladen werden', 'The experiment could not be loaded');
+      } finally {
+        this.loading = false;
+      }
+    },
+    check() { this.numericStatus = checkNumber(this.rec.numericAnswer, this.numeric); this.save(); },
+    guardSolution(e) {
+      if (!this.rec.answer.trim()) { e.preventDefault(); this.solutionNote = t('Schreib zuerst deine eigene Erklärung', 'Write your own explanation first'); }
+      else this.solutionNote = '';
+    },
+    taskUrl() { const u = new URL(location.href); u.search = '?' + ui.lang; u.searchParams.set('task', ui.taskId); u.hash = ''; return u.href; },
+    async share() {
+      const href = this.taskUrl();
+      try { await navigator.clipboard.writeText(href); this.message = t('Link kopiert', 'Link copied'); }
+      catch { this.message = href; }
+    },
+    async toggleQR() {
+      if (this.qr) { this.qr = false; return; }
+      try {
+        const code = window.qrcode(0, 'M');
+        code.addData(this.taskUrl());
+        code.make();
+        this.qr = true;
+        await this.$nextTick();
+        const c = this.$refs.qrCanvas, n = code.getModuleCount(), s = Math.max(1, Math.floor(232 / (n + 8)));
+        c.width = c.height = (n + 8) * s;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.fillStyle = '#000';
+        for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (code.isDark(y, x)) ctx.fillRect((x + 4) * s, (y + 4) * s, s, s);
+      } catch {
+        this.qr = false; this.message = t('QR-Code konnte nicht erstellt werden', 'Could not create the QR code');
+      }
+    },
+    downloadQR() { this.$refs.qrCanvas?.toBlob(b => b && download('optoria-' + ui.taskId + '-qr.png', b)); },
+    exportAnswers() {
+      const data = this.local
+        ? { format: 'optoria-local-answer', version: 1, title: ui.localTask.title, prediction: this.rec.prediction, answer: this.rec.answer }
+        : { format: 'optoria-answers', version: 1, answers: tasks.map(x => { const r = readRecord(x.id); return { id: x.id, title: x[ui.lang].title, prediction: r.prediction, answer: r.answer, numericAnswer: r.numericAnswer }; }).filter(x => x.prediction || x.answer || x.numericAnswer) };
+      download(this.local ? 'optoria-answer.json' : 'optoria-answers.json', new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    },
+  },
+};
+</script>
+
+<style>
+.o-task-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-top: 8px; }
+.o-task-empty .o-diagram { width: 160px; padding: 12px; box-sizing: content-box; border-radius: var(--o-r-lg); background: var(--o-canvas); --o-text-3: rgba(251, 244, 236, 0.4); --o-ray: #F6B48F; --o-glass: rgba(246, 180, 143, 0.18); }
+.o-task-empty h2, .o-task-title { margin: 0; font: 500 22px/28px var(--o-display); }
+.o-task-empty p { color: var(--o-text-2); }
+.o-task-meta { margin: 0 0 4px !important; }
+.o-steps { list-style: none; display: flex; gap: 4px; margin: 16px 0 20px; padding: 0; }
+.o-steps li { flex: 1; display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 0; border-top: 2px solid var(--o-line); color: var(--o-text-3); font: 500 14px/18px var(--o-font); }
+.o-steps li.is-current { border-color: var(--o-accent-fill); color: var(--o-text); }
+.o-steps li.is-done { border-color: var(--o-accent); color: var(--o-text-2); }
+.o-step-dot { display: grid; place-items: center; flex-shrink: 0; width: 24px; height: 24px; border-radius: 12px; background: var(--o-raised); font: 500 13px/1 var(--o-mono); }
+.o-steps li.is-current .o-step-dot { background: var(--o-accent-fill); color: var(--o-on-accent); }
+.o-steps li.is-done .o-step-dot { background: var(--o-accent); color: var(--o-bg); }
+.o-task-step { padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--o-line); display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+.o-task-step h3 { margin: 0; font: 500 17px/24px var(--o-display); }
+.o-task-step .o-label { margin: 0; font-size: 16px; line-height: 24px; color: var(--o-text); font-weight: 400; }
+.o-task-step > .o-btn { align-self: flex-start; }
+.o-task-error { color: var(--o-negative); }
+.o-disclose { border: 1px solid var(--o-line); border-radius: var(--o-r-md); background: var(--o-surface); }
+.o-disclose summary { display: flex; align-items: center; min-height: var(--o-touch); padding: 0 12px; cursor: pointer; font: 500 15px/20px var(--o-font); color: var(--o-accent); list-style: none; }
+.o-disclose summary::-webkit-details-marker { display: none; }
+.o-disclose summary::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform var(--o-fast) var(--o-ease); }
+.o-disclose[open] summary::after { transform: rotate(225deg) translateY(-2px); }
+.o-disclose > p { margin: 0 12px 12px !important; }
+.o-disclose.is-locked summary { color: var(--o-text-3); }
+.o-task-numeric-row { display: flex; gap: 8px; }
+.o-task-numeric-row .o-field { font-family: var(--o-mono); font-variant-numeric: tabular-nums; }
+.o-task-numeric .o-label { margin-bottom: 8px !important; display: flex; justify-content: space-between; align-items: baseline; }
+.o-task-feedback { margin: 8px 0 0 !important; font-weight: 500; }
+.o-task-feedback.is-correct { color: var(--o-positive); }
+.o-task-feedback.is-retry, .o-task-feedback.is-invalid { color: var(--o-negative); }
+.o-task-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.o-task-qr { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px; margin-bottom: 12px; }
+.o-task-qr canvas { width: 200px; height: 200px; image-rendering: pixelated; border-radius: var(--o-r-sm); }
+.o-task-note { margin-top: 8px !important; }
+</style>

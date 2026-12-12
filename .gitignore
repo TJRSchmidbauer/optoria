@@ -4,3 +4,4 @@
 /dist-integrations
 /.local-test-output/
 .hintrc
+/optoria/qr-build/

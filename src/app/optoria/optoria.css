@@ -1,0 +1,176 @@
+/* SPDX-License-Identifier: Apache-2.0. Optoria design tokens and global integration with the Ray Optics Simulation UI.
+   Fonts: Space Grotesk, Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono, SIL Open Font License 1.1 (see optoria/fonts/OFL-*.txt). */
+
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-display: swap; font-weight: 300 700;
+  src: url('./fonts/space-grotesk-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Space Grotesk'; font-style: normal; font-display: swap; font-weight: 300 700;
+  src: url('./fonts/space-grotesk-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Atkinson Hyperlegible Next'; font-style: normal; font-display: swap; font-weight: 200 800;
+  src: url('./fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Atkinson Hyperlegible Next'; font-style: normal; font-display: swap; font-weight: 200 800;
+  src: url('./fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: 'Atkinson Hyperlegible Mono'; font-style: normal; font-display: swap; font-weight: 200 800;
+  src: url('./fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2') format('woff2-variations'); }
+
+/* ── Tokens: schmidbauer.io brand (Creme, Kohle, Apricot, Ziegelrot), same roles as Plotoria ── */
+:root {
+  --o-font: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --o-display: 'Space Grotesk', var(--o-font);
+  --o-mono: 'Atkinson Hyperlegible Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --o-bg: #FBF4EC;            /* Creme: bars and panels */
+  --o-surface: #FFFFFF;       /* cards, inputs */
+  --o-raised: #F3E9DD;        /* segmented track, active rows */
+  --o-fill: rgba(46, 42, 40, 0.06);
+  --o-line: rgba(46, 42, 40, 0.12);
+  --o-text: #2E2A28;          /* Kohle */
+  --o-text-2: rgba(46, 42, 40, 0.74);
+  --o-text-3: rgba(46, 42, 40, 0.58);
+  --o-accent: #A0502C;        /* accent as ink: 5.2:1 on Creme */
+  --o-accent-fill: #F6B48F;   /* Apricot fill, Kohle text on it */
+  --o-on-accent: #2E2A28;
+  --o-accent-tint: rgba(232, 131, 107, 0.14);
+  --o-positive: #2F7A4C;
+  --o-negative: #B0382F;
+  --o-canvas: #2E2A28;        /* the light box: rays are the only bright thing */
+  --o-ray: #E8836B;           /* Ziegelrot: light in diagrams */
+  --o-ray-2: #33658A;
+  --o-glass: rgba(246, 180, 143, 0.28);
+  --o-scrim: rgba(46, 42, 40, 0.36);
+  --o-shadow-float: 0 8px 24px rgba(46, 42, 40, 0.12), 0 1px 2px rgba(46, 42, 40, 0.08);
+  --o-shadow-sheet: 0 24px 64px rgba(46, 42, 40, 0.22);
+
+  --o-r-sm: 8px; --o-r-md: 10px; --o-r-lg: 14px; --o-r-xl: 20px;
+  --o-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --o-fast: 150ms; --o-med: 200ms; --o-slow: 360ms;
+
+  --o-header: 56px;
+  --o-side-w: 0px;            /* set by the shell when the panel is docked */
+  --o-touch: 44px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --o-bg: #36312E;
+    --o-surface: #403A36;
+    --o-raised: #4A433F;
+    --o-fill: rgba(251, 244, 236, 0.08);
+    --o-line: rgba(251, 244, 236, 0.12);
+    --o-text: #FBF4EC;
+    --o-text-2: rgba(251, 244, 236, 0.76);
+    --o-text-3: rgba(251, 244, 236, 0.58);
+    --o-accent: #F6B48F;
+    --o-accent-tint: rgba(246, 180, 143, 0.16);
+    --o-positive: #6CC18F;
+    --o-negative: #F08A80;
+    --o-canvas: #2E2A28;
+    --o-ray: #F6B48F;
+    --o-ray-2: #8FBCDB;
+    --o-glass: rgba(246, 180, 143, 0.16);
+    --o-scrim: rgba(0, 0, 0, 0.5);
+    --o-shadow-float: 0 8px 24px rgba(0, 0, 0, 0.36);
+    --o-shadow-sheet: 0 24px 64px rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ── Stage: dark Kohle instead of pure black. The scene theme stays black, so the physics
+      (colour subtraction, ruler contrast, exports) is unchanged; only the on-screen backdrop differs. ── */
+html, body { background-color: var(--o-canvas) !important; }
+html.o-stage-default #canvasBelowLight { background-color: var(--o-canvas) !important; }
+body { font-family: var(--o-font); -webkit-tap-highlight-color: transparent; }
+
+/* ── The Ray Optics toolbar, footer and loading bar are replaced by the Optoria shell.
+      They stay mounted (hidden) because the upstream app service binds to their elements. ── */
+#toolbar, #toolbar-mobile-collapse, #toolbar-loading, #footer-right { display: none !important; }
+
+/* Welcome text on the stage */
+#welcome { width: calc(100% - var(--o-side-w)) !important; top: calc(50% - var(--o-sheet-h, 0px) / 2) !important; font-family: var(--o-font) !important; color: rgba(251, 244, 236, 0.62) !important; font-size: 16px !important; line-height: 24px !important;
+  padding: 0 24px; box-sizing: border-box; }
+#welcome_title { font-family: var(--o-display); font-weight: 500; font-size: 28px !important; line-height: 36px; color: #FBF4EC; margin-bottom: 8px; }
+#welcome_instruction a { color: #F6B48F !important; }
+
+/* Object property bar: a quiet floating strip under the header */
+.obj-bar { background: var(--o-bg) !important; color: var(--o-text) !important; border: 1px solid var(--o-line);
+  border-radius: var(--o-r-lg) !important; box-shadow: var(--o-shadow-float); backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  font-family: var(--o-font) !important; font-size: 15px !important; padding: 4px 8px 4px 16px !important; margin: 12px auto 0 !important;
+  max-width: calc(100% - var(--o-side-w) - 24px) !important; transform: translateX(calc(var(--o-side-w) / -2)); z-index: 5 !important; }
+.obj-bar .btn, .obj-bar label.btn { color: var(--o-text) !important; min-height: 40px; min-width: 40px; border-radius: var(--o-r-sm); }
+.obj-bar .btn:hover { background: var(--o-fill); }
+.obj-bar input[type="text"], .obj-bar input[type="number"], .obj-bar .form-control, .obj-bar select {
+  background: var(--o-surface) !important; color: var(--o-text) !important; border: 1px solid var(--o-line) !important; border-radius: var(--o-r-sm) !important; min-height: 36px; font-family: var(--o-mono); }
+.obj-bar .form-range::-webkit-slider-thumb { background: var(--o-accent-fill) !important; border: 1px solid var(--o-text-3) !important; }
+.obj-bar .form-range::-moz-range-thumb { background: var(--o-accent-fill) !important; border: 1px solid var(--o-text-3) !important; }
+.obj-bar .obj-bar-more-options { color: var(--o-accent); }
+.obj-bar .beta-label-sup { color: var(--o-text-3); }
+.obj-bar .form-range::-webkit-slider-runnable-track { background: var(--o-raised); border: 1px solid var(--o-line); border-radius: 4px; height: 8px; }
+.obj-bar .form-range::-moz-range-track { background: var(--o-raised); border: 1px solid var(--o-line); border-radius: 4px; height: 8px; }
+@media (pointer: coarse) { .obj-bar .form-range { width: 160px; } }
+
+/* Status messages sit above the tool capsule, left of the panel */
+#footer-left { left: 12px !important; bottom: calc(96px + env(safe-area-inset-bottom)) !important; font-family: var(--o-font); }
+#simulator_controls { bottom: calc(96px + env(safe-area-inset-bottom)) !important; right: calc(var(--o-side-w) + 12px) !important; }
+
+/* Upstream JSON sidebar only appears in expert mode */
+html:not(.o-expert) #sidebar { display: none !important; }
+
+/* Upstream modals and popovers adopt the palette */
+.modal-content { background: var(--o-bg); color: var(--o-text); border: 1px solid var(--o-line); border-radius: var(--o-r-xl); font-family: var(--o-font); }
+.modal-header, .modal-footer { border-color: var(--o-line); }
+.modal .btn-primary { background: var(--o-accent-fill); border-color: transparent; color: var(--o-on-accent); }
+.modal .btn-secondary { background: var(--o-raised); border-color: var(--o-line); color: var(--o-text); }
+.popover { font-family: var(--o-font); border-radius: var(--o-r-md); }
+
+/* Presentation: only the stage and one exit control */
+html.o-present .obj-bar, html.o-present #footer-left { display: none !important; }
+
+/* ── Shared Optoria controls (used by all shell components) ── */
+.o-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--o-touch); min-width: var(--o-touch);
+  padding: 0 12px; border: 1px solid transparent; border-radius: var(--o-r-md); background: transparent; color: var(--o-text);
+  font: 500 15px/20px var(--o-font); cursor: pointer; white-space: nowrap; touch-action: manipulation;
+  transition: background-color var(--o-fast) var(--o-ease), color var(--o-fast) var(--o-ease), border-color var(--o-fast) var(--o-ease), transform var(--o-fast) var(--o-ease); }
+.o-btn:hover { background: var(--o-fill); }
+.o-btn:active { transform: scale(0.97); }
+.o-btn:disabled { opacity: 0.4; pointer-events: none; }
+.o-btn:focus-visible, .o-field:focus-visible, .o-seg button:focus-visible, .o-row:focus-visible { outline: 2px solid var(--o-accent); outline-offset: 2px; }
+.o-btn.is-icon { padding: 0; }
+.o-btn.is-filled { background: var(--o-accent-fill); color: var(--o-on-accent); }
+.o-btn.is-filled:hover { background: #F2A67C; }
+.o-btn.is-tinted { background: var(--o-raised); }
+.o-btn.is-tinted:hover { background: var(--o-fill); border-color: var(--o-line); }
+.o-btn.is-quiet { color: var(--o-accent); padding: 0 8px; }
+.o-btn .o-icon { flex-shrink: 0; color: var(--o-text-2); }
+.o-btn.is-filled .o-icon { color: inherit; }
+
+.o-field { box-sizing: border-box; width: 100%; min-height: var(--o-touch); padding: 10px 12px; border: 1px solid var(--o-line); border-radius: var(--o-r-md);
+  background: var(--o-surface); color: var(--o-text); font: 400 16px/22px var(--o-font); }
+textarea.o-field { resize: vertical; min-height: 88px; }
+.o-field::placeholder { color: var(--o-text-3); }
+.o-field[aria-invalid="true"] { border-color: var(--o-negative); }
+
+.o-seg { display: flex; gap: 2px; padding: 2px; border-radius: var(--o-r-md); background: var(--o-raised); }
+.o-seg button { flex: 1 1 0; min-height: 40px; padding: 0 10px; border: 0; border-radius: var(--o-r-sm); background: transparent; color: var(--o-text-2);
+  font: 500 14px/18px var(--o-font); cursor: pointer; white-space: nowrap; touch-action: manipulation; transition: background-color var(--o-fast) var(--o-ease), color var(--o-fast) var(--o-ease); }
+.o-seg button[aria-selected="true"], .o-seg button[aria-checked="true"] { background: var(--o-surface); color: var(--o-text); box-shadow: 0 1px 2px rgba(46, 42, 40, 0.12); }
+
+.o-label { display: block; margin: 0 0 8px; font: 500 14px/20px var(--o-font); color: var(--o-text-2); }
+.o-meta { font: 400 13px/18px var(--o-mono); color: var(--o-text-3); font-variant-numeric: tabular-nums; }
+.o-group-title { margin: 24px 0 8px; font: 500 14px/20px var(--o-font); color: var(--o-text-2); }
+
+.o-switch { appearance: none; -webkit-appearance: none; position: relative; flex-shrink: 0; width: 44px; height: 28px; margin: 0; border-radius: 14px;
+  background: var(--o-fill); border: 1px solid var(--o-line); cursor: pointer; transition: background-color var(--o-fast) var(--o-ease); }
+.o-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 11px; background: var(--o-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); transition: transform var(--o-fast) var(--o-ease); }
+.o-switch:checked { background: var(--o-accent-fill); }
+.o-switch:checked::after { transform: translateX(16px); }
+.o-switch:focus-visible { outline: 2px solid var(--o-accent); outline-offset: 2px; }
+
+.o-row { display: flex; align-items: center; gap: 12px; min-height: var(--o-touch); padding: 0 12px; }
+.o-card { background: var(--o-surface); border: 1px solid var(--o-line); border-radius: var(--o-r-lg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .o-btn, .o-seg button, .o-switch, .o-switch::after { transition: none; }
+}

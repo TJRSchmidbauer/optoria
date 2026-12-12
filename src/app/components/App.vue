@@ -1,4 +1,4 @@
-<!-- Modified for Optoria by Tobias Schmidbauer, 2026. AI-assisted development. -->
+<!-- Modified for Optoria by Tobias Schmidbauer, 2026: Optoria shell replaces the toolbar UI (toolbar stays mounted, hidden). AI-assisted development. -->
 <!--
   Copyright 2025 The Ray Optics Simulation authors and contributors
 
@@ -20,7 +20,7 @@
   <WelcomeMessage />
   <Sidebar />
   <StatusArea />
-  <OptoriaHeader />
+  <OptoriaShell />
   <Toolbar />
   <ObjBar />
   <SimulatorControls />
@@ -46,7 +46,7 @@ import CanvasContainer from './CanvasContainer.vue';
 import WelcomeMessage from './WelcomeMessage.vue';
 import Sidebar from './Sidebar.vue';
 import StatusArea from './StatusArea.vue';
-import OptoriaHeader from './OptoriaHeader.vue';
+import OptoriaShell from './OptoriaShell.vue';
 import Toolbar from './toolbar/Toolbar.vue';
 import ObjBar from './ObjBar.vue';
 import SimulatorControls from './SimulatorControls.vue';
@@ -67,7 +67,7 @@ export default {
     Sidebar,
     StatusArea,
     Toolbar,
-    OptoriaHeader,
+    OptoriaShell,
     ObjBar,
     SimulatorControls,
     Footer,

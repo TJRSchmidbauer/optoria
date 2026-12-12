@@ -19,4 +19,5 @@ walk('dist');
 if(!fs.existsSync('dist/simulator/main.js')||!fs.existsSync('dist/LICENSE')) throw Error('Incomplete preview build');
 
 await import('./qr-license.mjs');
+await import('./font-license.mjs');
 await import('./offline.mjs');

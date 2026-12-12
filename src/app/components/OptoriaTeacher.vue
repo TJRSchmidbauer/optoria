@@ -1,17 +1,90 @@
-<!-- SPDX-License-Identifier: Apache-2.0. Optoria local teacher authoring. -->
-<template><section v-if="open" class="teacher"><header><strong>{{en?'Teacher editor':'Lehrereditor'}}</strong><button @click="$emit('close')">×</button></header>
-<p>{{en?'Design a scene in the simulator, then capture it here. Keep the answer key separate.':'Baue einen Versuch im Simulator auf und übernimm ihn hier. Bewahre die Lösungsdatei getrennt auf.'}}</p>
-<label>{{en?'Title':'Titel'}}<input v-model="title"></label><label>{{en?'Prediction':'Vermutung'}}<textarea v-model="prediction"></textarea></label><label>{{en?'Instructions':'Arbeitsauftrag'}}<textarea v-model="activity"></textarea></label><label>{{en?'Hint':'Tipp'}}<textarea v-model="hint"></textarea></label><label>{{en?'Private model answer':'Private Musterlösung'}}<textarea v-model="solution"></textarea></label>
-<button @click="capture">{{en?'Capture current scene':'Aktuellen Aufbau übernehmen'}}</button><p role="status">{{status}}</p>
-<button :disabled="!ready" @click="download(false)">{{en?'Export student task':'Schüleraufgabe exportieren'}}</button><button :disabled="!ready" @click="download(true)">{{en?'Export private answer key':'Private Lösung exportieren'}}</button>
-<button :disabled="!ready" @click="print">{{en?'Print worksheet / PDF':'Arbeitsblatt drucken / PDF'}}</button></section></template>
+<!-- SPDX-License-Identifier: Apache-2.0. Optoria task editor for teachers: capture the current setup, export student task and private answer key separately. -->
+<template>
+  <OptoriaSheet :open="open" :title="L('Aufgabe erstellen', 'Create task')" @close="$emit('close')">
+    <template #meta>{{ L('Lehrkräfte', 'Teachers') }}</template>
+    <div class="o-teacher">
+      <ol class="o-teacher-steps">
+        <li>{{ L('Versuch auf der Fläche aufbauen', 'Build the setup on the stage') }}</li>
+        <li>{{ L('Texte eintragen und Aufbau übernehmen', 'Enter the texts and capture the setup') }}</li>
+        <li>{{ L('Schüleraufgabe verteilen, Lösung getrennt behalten', 'Hand out the student task, keep the answer key separate') }}</li>
+      </ol>
+      <label class="o-label" for="o-t-title">{{ L('Titel', 'Title') }}</label>
+      <input id="o-t-title" v-model="title" class="o-field" maxlength="200" />
+      <label class="o-label" for="o-t-pred">{{ L('Frage zur Vermutung', 'Prediction question') }}</label>
+      <textarea id="o-t-pred" v-model="prediction" class="o-field" rows="2"></textarea>
+      <label class="o-label" for="o-t-act">{{ L('Arbeitsauftrag', 'Instructions') }}</label>
+      <textarea id="o-t-act" v-model="activity" class="o-field" rows="3"></textarea>
+      <label class="o-label" for="o-t-hint">{{ L('Tipp', 'Hint') }}</label>
+      <textarea id="o-t-hint" v-model="hint" class="o-field" rows="2"></textarea>
+      <label class="o-label" for="o-t-sol">{{ L('Musterlösung, nur in der Lösungsdatei', 'Model answer, answer key only') }}</label>
+      <textarea id="o-t-sol" v-model="solution" class="o-field" rows="3"></textarea>
+
+      <div class="o-teacher-capture o-card">
+        <OptoriaIcon :name="scene ? 'check' : 'image'" />
+        <span>{{ scene ? L('Aufbau übernommen', 'Setup captured') + ' · ' + scene.objs.length + ' ' + L('Bauteile', 'objects') : L('Noch kein Aufbau übernommen', 'No setup captured yet') }}</span>
+        <button class="o-btn is-tinted" type="button" @click="capture">{{ scene ? L('Erneut übernehmen', 'Capture again') : L('Aufbau übernehmen', 'Capture setup') }}</button>
+      </div>
+      <p v-if="status" class="o-meta" role="status">{{ status }}</p>
+
+      <div class="o-teacher-actions">
+        <button class="o-btn is-filled" type="button" :disabled="!ready" @click="save(false)"><OptoriaIcon name="download" />{{ L('Schüleraufgabe', 'Student task') }}</button>
+        <button class="o-btn is-tinted" type="button" :disabled="!ready" @click="save(true)"><OptoriaIcon name="download" />{{ L('Lösungsdatei', 'Answer key') }}</button>
+        <button class="o-btn is-tinted" type="button" :disabled="!ready" @click="print"><OptoriaIcon name="file" />{{ L('Arbeitsblatt drucken', 'Print worksheet') }}</button>
+      </div>
+      <p class="o-meta">{{ L('Die Lösungsdatei ist kein Zugriffsschutz. Gib sie nicht an Schülerinnen und Schüler weiter.', 'The answer key is not access protection. Do not hand it to students.') }}</p>
+    </div>
+  </OptoriaSheet>
+</template>
+
 <script>
-import {app} from '../services/app.js';
-export default{props:{open:Boolean,en:Boolean},emits:['close'],data(){return {title:'',prediction:'',activity:'',hint:'',solution:'',scene:null,status:''}},computed:{ready(){return this.title.trim()&&this.activity.trim()&&this.scene}},methods:{
-capture(){try{this.scene=JSON.parse(app.editor.lastActionJson);this.status=this.en?'Scene captured':'Aufbau übernommen'}catch{this.status=this.en?'Scene unavailable':'Aufbau nicht verfügbar'}},
-download(privateKey){const data={format:privateKey?'optoria-teacher-key':'optoria-task',version:1,title:this.title,prediction:this.prediction,activity:this.activity,hint:this.hint,scene:this.scene};if(privateKey)data.solution=this.solution;const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=privateKey?'optoria-private-key.json':'optoria-task.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},
-print(){const w=window.open('','_blank');if(!w){this.status=this.en?'Allow popups to print':'Zum Drucken Pop-ups erlauben';return}const d=w.document;d.title=this.title;const h=d.createElement('h1');h.textContent=this.title;d.body.append(h);for(const v of [this.prediction,this.activity,this.hint]){const p=d.createElement('p');p.textContent=v;d.body.append(p);const space=d.createElement('p');space.textContent='________________________________________________';d.body.append(space)}w.print()}
-}}
-</script><style scoped>
-.teacher{position:absolute;top:118px;bottom:40px;right:8px;width:min(380px,calc(100% - 16px));overflow:auto;z-index:19;background:#FBF4EC;color:#2E2A28;border:1px solid #b9a99a;border-radius:12px;padding:16px}header{display:flex;justify-content:space-between}label,input,textarea{display:block;width:100%;margin:8px 0}input,textarea,button{min-height:44px;border:1px solid #9c8b7e;border-radius:8px;padding:8px;color:#2E2A28;background:white;font:inherit}button{background:#F6B48F;margin:4px}button:disabled{opacity:.5}
+import OptoriaSheet from './OptoriaSheet.vue';
+import OptoriaIcon from './OptoriaIcon.vue';
+import { app } from '../services/app.js';
+import { t, download } from '../optoria/state.js';
+
+export default {
+  name: 'OptoriaTeacher',
+  components: { OptoriaSheet, OptoriaIcon },
+  props: { open: Boolean },
+  emits: ['close'],
+  data() { return { title: '', prediction: '', activity: '', hint: '', solution: '', scene: null, status: '' }; },
+  computed: { ready() { return this.title.trim() && this.activity.trim() && this.scene; } },
+  methods: {
+    L: t,
+    capture() {
+      try { this.scene = JSON.parse(app.editor.lastActionJson); this.status = ''; }
+      catch { this.status = t('Der Aufbau ist gerade nicht verfügbar', 'The setup is not available right now'); }
+    },
+    save(key) {
+      const data = { format: key ? 'optoria-teacher-key' : 'optoria-task', version: 1, title: this.title, prediction: this.prediction, activity: this.activity, hint: this.hint, scene: this.scene };
+      if (key) data.solution = this.solution;
+      download(key ? 'optoria-loesung.json' : 'optoria-aufgabe.json', new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    },
+    print() {
+      const w = window.open('', '_blank');
+      if (!w) { this.status = t('Zum Drucken Pop-ups erlauben', 'Allow pop-ups to print'); return; }
+      const d = w.document;
+      d.title = this.title;
+      const style = d.createElement('style');
+      style.textContent = 'body{font:16px/1.5 system-ui,sans-serif;max-width:680px;margin:40px auto;color:#2E2A28}h1{font-weight:500}p.line{border-bottom:1px solid #999;height:32px}';
+      d.head.append(style);
+      const h = d.createElement('h1'); h.textContent = this.title; d.body.append(h);
+      for (const v of [this.prediction, this.activity, this.hint].filter(x => x.trim())) {
+        const p = d.createElement('p'); p.textContent = v; d.body.append(p);
+        for (let i = 0; i < 3; i++) { const l = d.createElement('p'); l.className = 'line'; d.body.append(l); }
+      }
+      w.print();
+    },
+  },
+};
+</script>
+
+<style>
+.o-teacher { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; }
+.o-teacher .o-label { margin-top: 16px; }
+.o-teacher-steps { margin: 16px 0 8px; padding-left: 20px; color: var(--o-text-2); line-height: 24px; }
+.o-teacher-capture { display: flex; align-items: center; gap: 12px; margin-top: 24px; padding: 12px 12px 12px 16px; }
+.o-teacher-capture span { flex: 1; }
+.o-teacher-capture .o-icon { color: var(--o-text-2); }
+.o-teacher-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 12px; }
 </style>

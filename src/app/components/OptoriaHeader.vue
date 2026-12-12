@@ -1,88 +1,112 @@
-<!-- Modified for Optoria by Tobias Schmidbauer, 2026. AI-assisted development. SPDX-License-Identifier: Apache-2.0. -->
+<!-- SPDX-License-Identifier: Apache-2.0. Optoria header: brand, context, history, file and the one primary action. Replaces the Ray Optics Simulation toolbar. -->
 <template>
-  <header class="optoria-header">
-    <span class="optoria-logo" aria-hidden="true">ts<span>.</span></span>
-    <strong>Optoria <small class="optoria-preview">{{ english ? 'Preview' : 'Testversion' }}</small></strong>
-    <details class="optoria-about"><summary>{{ english ? 'About' : 'Info' }}</summary><div><p>{{ english ? 'Independent educational adaptation of Ray Optics Simulation.' : 'Eigenständige Weiterentwicklung von Ray Optics Simulation für den Unterricht.' }}</p><p>Ray Optics Simulation authors and contributors · Tobias Schmidbauer · Apache-2.0</p><p>DOI: 10.5281/zenodo.6386611</p><a href="../LICENSE" target="_blank" rel="noopener">{{ english ? 'License' : 'Lizenztext' }}</a></div></details>
-    <div class="optoria-actions"><button @click="glossary=!glossary;teacher=false;course=false;localTask=false" :aria-expanded="glossary"><OptoriaIcon name="glossary"/><span>{{english?"Glossary":"Lexikon"}}</span></button><button @click="localTask=!localTask;teacher=false;course=false;glossary=false" :aria-expanded="localTask"><OptoriaIcon name="file"/><span>{{english?"Task file":"Aufgabendatei"}}</span></button>
-      <button @click="teacher=!teacher;course=false;localTask=false;glossary=false" :aria-expanded="teacher"><OptoriaIcon name="teacher"/><span>{{english?"Teacher":"Lehrermodus"}}</span></button>
-      <button type="button" :aria-expanded="course" @click="course = !course; teacher=false;localTask=false;glossary=false"><OptoriaIcon name="book"/><span>{{ english ? "Learn" : "Lernwerkstatt" }}</span></button>
-      <button type="button" :aria-pressed="expert" @click="toggleExpert"><OptoriaIcon name="expert"/><span>{{ expert ? labels.expert : labels.student }}</span></button>
-      <button type="button" :aria-pressed="present" @click="togglePresent"><OptoriaIcon name="present"/><span>{{ labels.presentation }}</span></button>
-      <button type="button" @click="switchLanguage">{{ english ? 'DE' : 'EN' }}</button>
+  <header class="o-header">
+    <div class="o-brand">
+      <span class="o-mark" aria-hidden="true">ts<span>.</span></span>
+      <span class="o-brand-name">Optoria</span>
+      <span class="o-meta o-brand-tag">{{ L('Vorschau', 'Preview') }}</span>
+    </div>
+    <button v-if="context" class="o-context" type="button" :title="context" @click="showTask">{{ context }}</button>
+    <span v-else class="o-context-spacer"></span>
+
+    <div class="o-header-actions">
+      <button class="o-btn is-icon" type="button" :disabled="!ui.canUndo" :title="L('Rückgängig', 'Undo') + ' (Strg+Z)'" :aria-label="L('Rückgängig', 'Undo')" @click="undo"><OptoriaIcon name="undo" /></button>
+      <button class="o-btn is-icon" type="button" :disabled="!ui.canRedo" :title="L('Wiederholen', 'Redo') + ' (Strg+Y)'" :aria-label="L('Wiederholen', 'Redo')" @click="redo"><OptoriaIcon name="redo" /></button>
+      <span class="o-header-sep" aria-hidden="true"></span>
+      <button ref="file" class="o-btn" type="button" :aria-expanded="ui.menu === 'file'" aria-haspopup="menu" @click="toggleMenu('file')"><OptoriaIcon name="folder" /><span class="o-hide-narrow">{{ L('Datei', 'File') }}</span></button>
+      <button class="o-btn is-icon" type="button" :aria-pressed="ui.sidebarOpen" :title="L('Seitenleiste', 'Side panel')" :aria-label="L('Seitenleiste', 'Side panel')" @click="ui.sidebarOpen = !ui.sidebarOpen"><OptoriaIcon name="panel" /></button>
+      <button ref="more" class="o-btn is-icon" type="button" :aria-expanded="ui.menu === 'more'" aria-haspopup="menu" :title="L('Mehr', 'More')" :aria-label="L('Mehr', 'More')" @click="toggleMenu('more')"><OptoriaIcon name="more" /></button>
+      <button class="o-btn is-filled" type="button" @click="$emit('library')"><OptoriaIcon name="library" /><span>{{ L('Aufgaben', 'Tasks') }}</span></button>
     </div>
   </header>
-  <OptoriaCapsule v-if="!present && !course && !teacher && !localTask && !glossary" :en="english" />
-  <OptoriaGlossary :open="glossary && !present" :en="english" @close="glossary=false"/>
-  <OptoriaLocalTask :open="localTask && !present" :en="english" @close="localTask=false" />
-  <OptoriaTeacher :open="teacher && !present" :en="english" @close="teacher=false" />
-  <OptoriaCourse :open="course && !present" :language="english ? 'en' : 'de'" @close="course = false" />
+  <OptoriaMenu :open="ui.menu === 'file'" :items="fileItems" :right="fileRight" @close="ui.menu = false" />
+  <OptoriaMenu :open="ui.menu === 'more'" :items="moreItems" :right="moreRight" @close="ui.menu = false" />
 </template>
-<script>
-import OptoriaGlossary from "./OptoriaGlossary.vue";
-import OptoriaIcon from "./OptoriaIcon.vue";
-import OptoriaCapsule from "./OptoriaCapsule.vue";
-import OptoriaLocalTask from "./OptoriaLocalTask.vue";
-import OptoriaTeacher from "./OptoriaTeacher.vue";
-import OptoriaCourse from "./OptoriaCourse.vue";
-export default {
-  components: { OptoriaGlossary, OptoriaIcon, OptoriaCourse, OptoriaTeacher, OptoriaLocalTask, OptoriaCapsule },
-  data() { return { expert: false, present: false, teacher:false, localTask:false, glossary:false, course: new URL(location.href).searchParams.has('task'), english: window.lang === 'en' } },
-  computed: {
-    labels() { return this.english ? {expert:'Expert mode',student:'Student mode',presentation:'Present'} : {expert:'Expertenmodus',student:'Schülermodus',presentation:'Präsentieren'} }
-  },
-  mounted() { document.documentElement.classList.add('optoria-student') },
-  beforeUnmount() { document.documentElement.classList.remove('optoria-student','optoria-present') },
-  methods: {
-    toggleExpert() {
-      this.expert = !this.expert;
-      document.documentElement.classList.toggle('optoria-student', !this.expert);
-    },
-    togglePresent() {
-      this.present = !this.present;
-      document.documentElement.classList.toggle('optoria-present', this.present);
-    },
-    switchLanguage() {
-      const url = new URL(location.href);
-      const task=url.searchParams.get('task');
-      url.search = this.english ? '?de' : '?en';
-      if(task)url.searchParams.set('task',task);
-      location.assign(url.href);
-    }
-  }
-}
-</script>
-<style>
-:root { --optoria-cream:#FBF4EC; --optoria-coal:#2E2A28; --optoria-apricot:#F6B48F; --optoria-brick:#E8836B; --optoria-link:#A0502C; }
-.optoria-header { box-sizing:border-box; display:flex; align-items:center; gap:8px; min-height:56px; padding: 4px 8px; background:var(--optoria-cream); color:var(--optoria-coal); border-bottom:1px solid #d5c9be; z-index:20; flex-shrink:0; font-family:system-ui,sans-serif; }
-.optoria-logo { width:32px;height:32px;display:grid;place-content:center; border-radius:7px; background:var(--optoria-apricot); font-size:17px;font-weight:600;white-space:nowrap; display:flex;align-items:center;justify-content:center; }
-.optoria-logo span { color:var(--optoria-brick); }
-.optoria-actions { margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end; }
-.optoria-actions button { min-height:44px;min-width:44px;padding:4px 8px;border:1px solid #9c8b7e;border-radius:8px;background:var(--optoria-cream);color:var(--optoria-coal);font-size:14px; }
-.optoria-actions button[aria-pressed="true"] { background:var(--optoria-apricot); }
-.optoria-actions button:focus-visible { outline:3px solid var(--optoria-link);outline-offset:2px; }
-.optoria-present #toolbar,.optoria-present #toolbar-mobile-collapse { visibility:hidden; pointer-events:none; }
-@media(prefers-color-scheme:dark) { .optoria-header,.optoria-actions button {background:var(--optoria-coal);color:var(--optoria-cream)} .optoria-actions button[aria-pressed="true"] {background:var(--optoria-apricot);color:var(--optoria-coal)} }
-@media(max-width:440px) { .optoria-header {flex-wrap:wrap;} .optoria-actions {gap:4px;} .optoria-actions button {font-size:12px;} }
-.optoria-about { position:relative;font-size:14px; }
-.optoria-about summary { cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 8px; }
-.optoria-about > div { position:absolute;top:100%;left:0;width:min(300px,80vw);padding:16px;background:var(--optoria-cream);color:var(--optoria-coal);border:1px solid #9c8b7e;border-radius:8px;z-index:50; }
-.optoria-about a { color:var(--optoria-link); }
-#toolbar,#toolbar-mobile { background:var(--optoria-cream) !important; color:var(--optoria-coal); }
-#toolbar .btn-primary,#toolbar-mobile .btn-primary { background:var(--optoria-cream);color:var(--optoria-coal);border-color:#b9a99a;box-shadow:none; }
-#toolbar .btn-primary.selected,#toolbar-mobile .btn-primary.selected,#toolbar .btn-check:checked + .btn,#toolbar-mobile .btn-check:checked + .btn { background:var(--optoria-apricot);color:var(--optoria-coal); }
-#toolbar .btn:focus-visible,#toolbar-mobile .btn:focus-visible {outline:3px solid var(--optoria-link);outline-offset:-3px;}
-@media(pointer:coarse) { #toolbar .btn,#toolbar-mobile .btn { min-height:44px;min-width:44px; } }
-.optoria-preview {font-size:11px;font-weight:400;border:1px solid currentColor;border-radius:4px;padding:2px 4px;}
 
-:root{--optoria-surface:#FBF4EC;--optoria-text:#2E2A28;--optoria-border:#d5c9be}
-.optoria-header{padding:4px 12px;gap:8px;min-height:56px}
-.optoria-actions button{border-color:transparent;background:transparent}
-.optoria-actions button[aria-expanded=true]{background:#F6B48F;color:#2E2A28}
-.optoria-actions button:hover{border-color:var(--optoria-border)}
-.optoria-course,.teacher,.local-task{background:var(--optoria-surface)!important;color:var(--optoria-text)!important;border-color:var(--optoria-border)!important}
-@media(prefers-color-scheme:dark){:root{--optoria-surface:#2E2A28;--optoria-text:#FBF4EC;--optoria-border:#655b56}}
-@media(max-width:760px){.optoria-actions{gap:2px}.optoria-actions button{padding:4px 6px;font-size:12px}.optoria-preview{display:none}}
-.optoria-student .optoria-expert-module{display:none!important}
-.optoria-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px}.optoria-actions svg{flex-shrink:0;width:20px;height:20px}@media(max-width:600px){.optoria-actions button span{font-size:11px}.optoria-actions{justify-content:flex-start;margin-left:0}.optoria-header{flex-wrap:wrap}}
+<script>
+import OptoriaIcon from './OptoriaIcon.vue';
+import OptoriaMenu from './OptoriaMenu.vue';
+import { app } from '../services/app.js';
+import { jsonEditorService } from '../services/jsonEditor.js';
+import { tasks } from '../optoria/tasks.js';
+import { ui, t, showPanel, clickUpstream, openSheet } from '../optoria/state.js';
+
+export default {
+  name: 'OptoriaHeader',
+  components: { OptoriaIcon, OptoriaMenu },
+  emits: ['library'],
+  data() { return { ui, fileRight: 12, moreRight: 12 }; },
+  computed: {
+    context() {
+      if (ui.localTask) return ui.localTask.title;
+      const entry = tasks.find(x => x.id === ui.taskId);
+      return entry ? entry[ui.lang].title : '';
+    },
+    fileItems() {
+      const items = [
+        { icon: 'file', label: t('Neuer Aufbau', 'New setup'), action: () => app.reset?.() },
+        { icon: 'folder', label: t('Öffnen', 'Open'), action: () => app.openFile?.() },
+        { icon: 'save', label: t('Speichern', 'Save'), action: () => clickUpstream('save') },
+        { sep: true },
+        { icon: 'image', label: t('Als Bild exportieren', 'Export as image'), action: () => app.editor?.enterCropMode() },
+        { icon: 'link', label: t('Link zum Aufbau kopieren', 'Copy link to setup'), action: () => app.getLink?.() },
+        { icon: 'library', label: t('Beispielsammlung', 'Example gallery'), action: () => app.viewGallery?.() },
+      ];
+      if (ui.expert) items.push({ sep: true }, { icon: 'upload', label: t('Formen importieren', 'Import shapes'), action: () => app.startImportShapes?.() });
+      return items;
+    },
+    moreItems() {
+      return [
+        { icon: 'help', label: t('Hilfe und Info', 'Help and info'), action: () => openSheet('info') },
+        { icon: 'present', label: t('Präsentieren', 'Present'), action: () => { ui.present = true; } },
+        { icon: 'teacher', label: t('Aufgabe erstellen', 'Create task'), meta: t('Lehrkräfte', 'Teachers'), action: () => openSheet('teacher') },
+        { sep: true },
+        { icon: 'globe', label: ui.lang === 'en' ? 'Deutsch' : 'English', action: () => this.switchLanguage() },
+        { icon: 'expert', label: t('Expertenmodus', 'Expert mode'), toggle: true, value: ui.expert, action: () => { ui.expert = !ui.expert; } },
+      ];
+    },
+  },
+  methods: {
+    L: t,
+    showTask() { showPanel('task'); },
+    anchor(ref) { const r = this.$refs[ref]?.getBoundingClientRect(); return r ? Math.max(12, Math.round(window.innerWidth - r.right)) : 12; },
+    toggleMenu(name) {
+      if (name === 'file') this.fileRight = this.anchor('file');
+      else this.moreRight = this.anchor('more');
+      ui.menu = ui.menu === name ? false : name;
+    },
+    undo() { if (jsonEditorService.isSynced || !jsonEditorService.aceEditor) app.editor.undo(); else jsonEditorService.aceEditor.undo(); },
+    redo() { if (jsonEditorService.isSynced || !jsonEditorService.aceEditor) app.editor.redo(); else jsonEditorService.aceEditor.redo(); },
+    switchLanguage() {
+      const u = new URL(location.href);
+      const task = u.searchParams.get('task');
+      u.search = ui.lang === 'en' ? '?de' : '?en';
+      if (task) u.searchParams.set('task', task);
+      location.assign(u.href);
+    },
+  },
+};
+</script>
+
+<style>
+.o-header { position: relative; z-index: 40; flex-shrink: 0; box-sizing: border-box; display: flex; align-items: center; gap: 12px; height: var(--o-header);
+  padding: 0 12px 0 16px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right));
+  background: var(--o-bg); color: var(--o-text); border-bottom: 1px solid var(--o-line); font-family: var(--o-font); }
+.o-brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.o-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--o-accent-fill); color: #2E2A28;
+  font: 600 14px/1 var(--o-display); letter-spacing: 0; }
+.o-mark span { color: #E8836B; }
+.o-brand-name { font: 500 18px/1 var(--o-display); }
+.o-brand-tag { padding-top: 2px; }
+.o-context { min-width: 0; max-width: 360px; min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--o-r-md); background: var(--o-raised);
+  color: var(--o-text-2); font: 400 15px/20px var(--o-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.o-context:hover { color: var(--o-text); }
+.o-context:focus-visible { outline: 2px solid var(--o-accent); outline-offset: 2px; }
+.o-context-spacer { flex: 1; }
+.o-header-actions { display: flex; align-items: center; gap: 4px; margin-left: auto; flex-shrink: 0; }
+.o-header-sep { width: 1px; height: 24px; margin: 0 4px; background: var(--o-line); }
+.o-header .o-btn[aria-pressed="true"], .o-header .o-btn[aria-expanded="true"]:not(.is-filled) { background: var(--o-raised); }
+.o-header .o-btn[aria-pressed="true"] .o-icon { color: var(--o-text); }
+@media (max-width: 899px) { .o-hide-narrow { display: none; } .o-context { max-width: 200px; } }
+@media (max-width: 699px) { .o-brand-tag, .o-context, .o-header-sep { display: none; } .o-header { gap: 4px; } }
 </style>

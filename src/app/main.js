@@ -1,4 +1,4 @@
-/* Modified for Optoria by Tobias Schmidbauer: local offline support. */
+/* Modified for Optoria by Tobias Schmidbauer: local offline support, Optoria design tokens and fonts. */
 /*
  * Copyright 2025 The Ray Optics Simulation authors and contributors
  *
@@ -31,6 +31,7 @@ import i18next from 'i18next'
 import HttpBackend from 'i18next-http-backend'
 import { mapURL, parseLinks } from './utils/links.js'
 import { app } from './services/app'
+import './optoria/optoria.css'
 
 const isDevelopment = process.env.NODE_ENV === 'development'
 

@@ -1,20 +1,95 @@
-<!-- Optoria measurement notebook; SPDX-License-Identifier: Apache-2.0. -->
+<!-- SPDX-License-Identifier: Apache-2.0. Optoria measurement table per task, local only, CSV export. -->
 <template>
- <details class="measurement"><summary>{{t.title}}</summary>
- <p>{{t.intro}}</p>
- <div class="scroll"><table><thead><tr><th scope="col">#</th><th v-for="(c,i) in columns" :key="i" scope="col">{{c}}</th><th scope="col">{{t.actions}}</th></tr></thead>
- <tbody><tr v-for="(row,i) in rows" :key="i"><th scope="row">{{i+1}}</th><td v-for="(v,j) in row" :key="j"><input v-model="rows[i][j]" :aria-label="columns[j]+' '+(i+1)" inputmode="decimal" :aria-invalid="v.trim()!==''&&parseNumber(v)===null" @input="save"></td><td><button :aria-label="t.remove+' '+(i+1)" @click="remove(i)">×</button></td></tr></tbody></table></div>
- <button @click="add" :disabled="rows.length>=100">{{t.add}}</button><button @click="download">{{t.export}}</button><button @click="clear">{{t.clear}}</button>
- <p v-if="invalid" role="status">{{t.invalid}}</p><p v-if="storageError" role="status">{{t.storageError}}</p>
- </details>
+  <div class="o-measure">
+    <p class="o-meta">{{ context }}</p>
+    <p class="o-measure-intro">{{ L('Trag abgelesene Werte ein. Die Einheit steht in der Spaltenüberschrift.', 'Enter the values you read off. The unit is in the column heading.') }}</p>
+    <table class="o-measure-table">
+      <thead>
+        <tr><th scope="col" class="o-measure-n">#</th><th v-for="(c, i) in columns" :key="i" scope="col">{{ c }}</th><th scope="col"><span class="o-visually-hidden">{{ L('Zeile löschen', 'Delete row') }}</span></th></tr>
+      </thead>
+      <tbody>
+        <tr v-for="(row, i) in rows" :key="i">
+          <th scope="row" class="o-measure-n">{{ i + 1 }}</th>
+          <td v-for="(v, j) in row" :key="j">
+            <input v-model="rows[i][j]" class="o-field" inputmode="decimal" autocomplete="off" :aria-label="columns[j] + ', ' + L('Zeile', 'row') + ' ' + (i + 1)" :aria-invalid="v.trim() !== '' && parseNumber(v) === null" @input="save" />
+          </td>
+          <td><button class="o-btn is-icon" type="button" :aria-label="L('Zeile löschen', 'Delete row') + ' ' + (i + 1)" @click="remove(i)"><OptoriaIcon name="close" :size="18" /></button></td>
+        </tr>
+      </tbody>
+    </table>
+    <p v-if="invalid" class="o-measure-warn" role="status">{{ L('Ungültige Zahlen bleiben im CSV leer', 'Invalid numbers are left empty in the CSV') }}</p>
+    <p v-if="storageError" class="o-measure-warn" role="status">{{ L('Speichern im Browser ist nicht möglich. Lade die Werte als CSV herunter.', 'Browser storage is unavailable. Download the values as CSV.') }}</p>
+    <div class="o-measure-actions">
+      <button class="o-btn is-tinted" type="button" :disabled="rows.length >= 100" @click="add"><OptoriaIcon name="plus" />{{ L('Zeile', 'Row') }}</button>
+      <button class="o-btn is-tinted" type="button" @click="downloadCSV"><OptoriaIcon name="download" />CSV</button>
+      <button class="o-btn is-quiet" type="button" @click="clear">{{ L('Leeren', 'Clear') }}</button>
+    </div>
+  </div>
 </template>
+
 <script>
+import OptoriaIcon from './OptoriaIcon.vue';
 import { parseNumber } from '../optoria/numeric.mjs';
 import { measurementsCSV } from '../optoria/measurements.mjs';
-const strings={de:{title:'Messwerttabelle',intro:'Trage selbst abgelesene Werte ein. Einheiten stehen in der Spaltenüberschrift.',actions:'Aktion',remove:'Zeile löschen',add:'Zeile ergänzen',export:'CSV herunterladen',clear:'Tabelle leeren',invalid:'Ungültige Zahlen werden im CSV als leere Zellen exportiert.',storageError:'Lokales Speichern nicht möglich. Exportiere deine Werte.',confirm:'Alle Messwerte dieser Aufgabe löschen?'},en:{title:'Measurement table',intro:'Enter your own measured values. Units appear in column headings.',actions:'Action',remove:'Delete row',add:'Add row',export:'Download CSV',clear:'Clear table',invalid:'Invalid numbers are exported as empty cells.',storageError:'Local storage unavailable. Export your values.',confirm:'Delete all measurements for this task?'}};
-const presets={reflection:[['Einfallswinkel α (°)','Reflexionswinkel β (°)'],['Incidence angle α (°)','Reflection angle β (°)']],refraction:[['Einfallswinkel α (°)','Brechungswinkel β (°)'],['Incidence angle α (°)','Refraction angle β (°)']],tir:[['Einfallswinkel α (°)','Brechungswinkel β (°)'],['Incidence angle α (°)','Refraction angle β (°)']],lens:[['Gegenstandsweite g (LE)','Bildweite b (LE)'],['Object distance g (LU)','Image distance b (LU)']]};
-export default{props:{taskId:{type:String,required:true},topic:String,language:{type:String,default:'de'}},data(){return {rows:[],storageError:false}},computed:{t(){return strings[this.language]||strings.de},columns(){return presets[this.topic]?.[this.language==='en'?1:0]||(this.language==='en'?['Variable x','Variable y']:['Größe x','Größe y'])},invalid(){return this.rows.some(r=>r.some(v=>v.trim()!==''&&parseNumber(v)===null))}},watch:{taskId:{immediate:true,handler(){this.restore()}}},methods:{parseNumber,restore(){this.storageError=false;this.rows=Array.from({length:5},()=>['','']);try{const r=JSON.parse(localStorage.getItem('optoria-measure-'+this.taskId)||'null');if(Array.isArray(r)&&r.length<=100&&r.every(x=>Array.isArray(x)&&x.length===2&&x.every(v=>typeof v==='string')))this.rows=r}catch{this.storageError=true}},save(){try{localStorage.setItem('optoria-measure-'+this.taskId,JSON.stringify(this.rows))}catch{this.storageError=true}},add(){this.rows.push(['','']);this.save()},remove(i){this.rows.splice(i,1);this.save()},clear(){if(confirm(this.t.confirm)){this.rows=Array.from({length:5},()=>['','']);this.save()}},download(){const url=URL.createObjectURL(new Blob([measurementsCSV(this.rows,this.columns,this.language)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='optoria-'+this.taskId+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}}}
+import { tasks } from '../optoria/tasks.js';
+import { ui, t, download } from '../optoria/state.js';
+
+const presets = {
+  reflection: [['Einfallswinkel α (°)', 'Reflexionswinkel β (°)'], ['Incidence angle α (°)', 'Reflection angle β (°)']],
+  refraction: [['Einfallswinkel α (°)', 'Brechungswinkel β (°)'], ['Incidence angle α (°)', 'Refraction angle β (°)']],
+  tir: [['Einfallswinkel α (°)', 'Brechungswinkel β (°)'], ['Incidence angle α (°)', 'Refraction angle β (°)']],
+  lens: [['Gegenstandsweite g (LE)', 'Bildweite b (LE)'], ['Object distance g (LU)', 'Image distance b (LU)']],
+};
+
+export default {
+  name: 'OptoriaMeasurements',
+  components: { OptoriaIcon },
+  data() { return { rows: [], storageError: false }; },
+  computed: {
+    entry() { return ui.localTask ? null : tasks.find(x => x.id === ui.taskId) || null; },
+    storeKey() { return 'optoria-measure-' + (ui.localTask ? 'local' : ui.taskId || 'free'); },
+    context() { return ui.localTask ? ui.localTask.title : this.entry ? this.entry[ui.lang].title : t('Freies Experimentieren', 'Free experiment'); },
+    columns() {
+      const p = presets[this.entry?.curriculum.topic];
+      return p ? p[ui.lang === 'en' ? 1 : 0] : (ui.lang === 'en' ? ['Quantity x', 'Quantity y'] : ['Größe x', 'Größe y']);
+    },
+    invalid() { return this.rows.some(r => r.some(v => v.trim() !== '' && parseNumber(v) === null)); },
+  },
+  watch: { storeKey: { immediate: true, handler() { this.restore(); } } },
+  methods: {
+    L: t,
+    parseNumber,
+    blank() { return Array.from({ length: 5 }, () => ['', '']); },
+    restore() {
+      this.storageError = false;
+      this.rows = this.blank();
+      try {
+        const r = JSON.parse(localStorage.getItem(this.storeKey) || 'null');
+        if (Array.isArray(r) && r.length <= 100 && r.every(x => Array.isArray(x) && x.length === 2 && x.every(v => typeof v === 'string'))) this.rows = r;
+      } catch { this.storageError = true; }
+    },
+    save() { try { localStorage.setItem(this.storeKey, JSON.stringify(this.rows)); } catch { this.storageError = true; } },
+    add() { this.rows.push(['', '']); this.save(); },
+    remove(i) { this.rows.splice(i, 1); this.save(); },
+    clear() { if (confirm(t('Alle Werte dieser Tabelle löschen?', 'Delete all values in this table?'))) { this.rows = this.blank(); this.save(); } },
+    downloadCSV() {
+      const name = 'optoria-' + (ui.taskId || 'messwerte') + '.csv';
+      download(name, new Blob([measurementsCSV(this.rows, this.columns, ui.lang)], { type: 'text/csv;charset=utf-8' }));
+    },
+  },
+};
 </script>
-<style scoped>
-.measurement{margin:12px 0;border:1px solid #b9a99a;border-radius:8px;padding:8px}.measurement summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:4px;text-align:left;border-bottom:1px solid #d5c9be}input{min-width:72px;width:100%;min-height:44px;background:white;color:#2E2A28;border:1px solid #9c8b7e;border-radius:6px;padding:4px}input[aria-invalid=true]{border:2px solid #B0382F}button{min-height:44px;min-width:44px;border:1px solid #9c8b7e;border-radius:8px;background:#FBF4EC;color:#2E2A28;padding:6px;margin:4px 2px}button:focus-visible,input:focus-visible{outline:3px solid #A0502C}
+
+<style>
+.o-measure-intro { color: var(--o-text-2); }
+.o-measure-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px; }
+.o-measure-table th { padding: 0 4px 8px; text-align: left; font: 500 13px/18px var(--o-font); color: var(--o-text-2); vertical-align: bottom; }
+.o-measure-table td { padding: 2px; }
+.o-measure-table .o-field { min-height: 44px; padding: 8px; font-family: var(--o-mono); font-variant-numeric: tabular-nums; text-align: right; }
+.o-measure-n { width: 28px; font: 400 13px/18px var(--o-mono) !important; color: var(--o-text-3) !important; text-align: center !important; }
+.o-measure-table td:last-child { width: 44px; }
+.o-measure-table .o-btn .o-icon { color: var(--o-text-3); }
+.o-measure-warn { margin-top: 8px !important; color: var(--o-negative); font-size: 14px !important; }
+.o-measure-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.o-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
