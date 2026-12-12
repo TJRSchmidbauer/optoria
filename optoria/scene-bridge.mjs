@@ -20,3 +20,24 @@ export function freeToEngine({objects,source,bundle}){
  objs.push(item);}
  return {version:5,name:'Optoria – freier Versuch',objs,origin:{x:200,y:120},width:400,height:240,scale:1,gridSize:10,lengthScale:10,mode:'rays'};
 }
+
+/** Strict reverse adapter: reject scenes that cannot be represented without loss. */
+export function engineToFree(scene){
+ if(scene?.version!==5||scene.lengthScale!==10||!Array.isArray(scene.objs)||scene.objs.length>65||Object.keys(scene.modules||{}).length||scene.simulateColors)throw Error('Nicht kompatible Szene oder Längenskala');
+ const objects=[],rays=[],near=(a,b)=>Math.abs(a-b)<1e-6;
+ const decode=p=>({x:number(p?.x,-10000,10000)/K,y:-number(p?.y,-10000,10000)/K});
+ for(const o of scene.objs){
+  const a=decode(o.p1),b=decode(o.p2),dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
+  if(len<1e-8)throw Error('Ungültige Objektlänge');
+  const angle=Math.atan2(dy,dx)*180/Math.PI;
+  if(o.type==='SingleRay'){if((o.brightness??1)!==1)throw Error('Strahlintensität nicht darstellbar');rays.push({a,angle,dx:dx/len,dy:dy/len});continue}
+  const type={Mirror:'mirror',IdealLens:'lens',Blocker:'blocker'}[o.type];
+  if(!type||!near(len,8)||o.filter||o.invert)throw Error('Bauteil im einfachen Labor nicht darstellbar: '+o.type);
+  objects.push({id:objects.length+1,type,x:(a.x+b.x)/2,y:(a.y+b.y)/2,a:angle,f:type==='lens'?number(o.focalLength,-300,300)/K:5});
+ }
+ if(!rays.length||rays.length>15||objects.length>50)throw Error('Strahlanzahl oder Objektanzahl nicht darstellbar');
+ const d=rays[0],source={x:rays.reduce((s,r)=>s+r.a.x,0)/rays.length,y:rays.reduce((s,r)=>s+r.a.y,0)/rays.length,a:d.angle};
+ const offsets=rays.map(r=>{const x=r.a.x-source.x,y=r.a.y-source.y;if(!near(r.dx,d.dx)||!near(r.dy,d.dy)||!near(x*d.dx+y*d.dy,0))throw Error('Keine parallele Lichtquelle');return -x*d.dy+y*d.dx}).sort((a,b)=>a-b);
+ if(offsets.some((v,i)=>!near(v,(i-(rays.length-1)/2)*.7)))throw Error('Strahlabstand nicht darstellbar');
+ const result={objects,source,bundle:rays.length};freeToEngine(result);return result;
+}
