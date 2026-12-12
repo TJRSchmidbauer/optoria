@@ -1,9 +1,12 @@
 {
-  "name": "ray-optics",
-  "displayName": "Ray Optics Simulation",
-  "description": "A web app for creating and simulating 2D geometric optical scenes.",
+  "name": "optoria",
+  "displayName": "Optoria",
+  "description": "Optik-Lernwerkstatt für den Physikunterricht. Modified version of Ray Optics Simulation by Yi-Ting Tu and contributors (Apache-2.0); not an official product of the original project.",
   "version": "5.5.0",
-  "author": "Yi-Ting Tu",
+  "author": "Yi-Ting Tu (original Ray Optics Simulation)",
+  "contributors": [
+    "Tobias Schmidbauer (Optoria)"
+  ],
   "license": "Apache-2.0",
   "private": true,
   "dependencies": {
