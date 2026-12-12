@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: Apache-2.0. Optoria view settings, bound to the Ray Optics Simulation scene store. -->
+<!-- SPDX-License-Identifier: Apache-2.0. Optoria view settings, bound to the Ray Optics Simulation scene store. The ray slider lives on the stage (OptoriaDensity.vue). -->
 <template>
   <div class="o-view">
     <h3 class="o-label">{{ L('Darstellung', 'Display') }}</h3>
@@ -7,13 +7,6 @@
         <strong>{{ L(m.de, m.en) }}</strong>
         <span class="o-meta">{{ L(m.dde, m.den) }}</span>
       </button>
-    </div>
-
-    <h3 class="o-label o-view-gap">{{ L('Strahldichte', 'Ray density') }}</h3>
-    <div class="o-view-density">
-      <button class="o-btn is-tinted is-icon" type="button" :aria-label="L('Weniger Strahlen', 'Fewer rays')" @click="density -= 0.25"><OptoriaIcon name="minus" /></button>
-      <input v-model.number="density" class="o-range" type="range" min="-3" max="3" step="0.01" :aria-label="L('Strahldichte', 'Ray density')" />
-      <button class="o-btn is-tinted is-icon" type="button" :aria-label="L('Mehr Strahlen', 'More rays')" @click="density += 0.25"><OptoriaIcon name="plus" /></button>
     </div>
 
     <div class="o-view-list o-card">
@@ -74,11 +67,6 @@ export default {
   },
   computed: {
     expert() { return ui.expert; },
-    densityKey() { return this.scene.mode === 'images' || this.scene.mode === 'observer' ? 'imageModeDensity' : 'rayModeDensity'; },
-    density: {
-      get() { return Math.log(this.scene[this.densityKey]); },
-      set(v) { this.scene[this.densityKey] = Math.exp(Math.min(3, Math.max(-3, v))); },
-    },
   },
   methods: {
     L: t,
@@ -99,8 +87,6 @@ export default {
 .o-view-mode[aria-checked="true"] { border-color: var(--o-accent); background: var(--o-accent-tint); }
 .o-view-mode:focus-visible { outline: 2px solid var(--o-accent); outline-offset: 2px; }
 .o-view .o-view-gap { margin-top: 24px; }
-.o-view-density { display: flex; align-items: center; gap: 12px; }
-.o-range { flex: 1; height: 44px; accent-color: #E8836B; }
 .o-view-list { margin-top: 24px; overflow: hidden; }
 .o-view-list .o-row { justify-content: space-between; min-height: 52px; border-bottom: 1px solid var(--o-line); font: 400 15px/20px var(--o-font); cursor: pointer; }
 .o-view-list .o-row:last-child { border-bottom: 0; }

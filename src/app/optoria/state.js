@@ -89,12 +89,13 @@ export function centerStageInFreeArea(json) {
   const side = open && !narrow ? parseFloat(css.getPropertyValue('--o-side-w')) || 0 : 0;
   const sheet = open && narrow ? H * 0.46 : 0;
   const header = ui.present ? 0 : parseFloat(css.getPropertyValue('--o-header')) || 0;
+  const top = header + (document.querySelector('.o-density')?.offsetHeight || 0) + 12;
   const capsule = (document.querySelector('.o-capsule')?.offsetHeight || 0) + 24;
-  const fw = Math.max(W - side, 200), fh = Math.max(H - header - sheet - capsule, 160);
+  const fw = Math.max(W - side, 200), fh = Math.max(H - top - sheet - capsule, 160);
   const factor = Math.max(json.width / fw, json.height / fh);
   scene.scale = json.scale / factor;
   scene.origin.x = json.origin.x / factor + (fw - json.width / factor) / 2;
-  scene.origin.y = json.origin.y / factor + header + (fh - json.height / factor) / 2;
+  scene.origin.y = json.origin.y / factor + header + (fh - json.height / factor) / 2 + (top - header);
   app.editor?.emit?.('scaleChange');
   app.simulator?.updateSimulation();
 }
