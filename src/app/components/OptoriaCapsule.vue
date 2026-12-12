@@ -84,6 +84,6 @@ export default {
 /* Phones: the five core tools and "Alle"; the rest stay one tap away in the tool sheet */
 @media (max-width: 519px) {
   .o-capsule-tools button.o-cap-extra { display: none; }
-  .o-capsule-tools button { min-width: 56px; }
+  .o-capsule-tools button { min-width: 56px; padding: 0 2px; font-size: 13px; }
 }
 </style>

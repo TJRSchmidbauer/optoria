@@ -126,7 +126,7 @@ body { font-family: var(--o-font); -webkit-tap-highlight-color: transparent; }
 #simulator_controls { bottom: calc(96px + env(safe-area-inset-bottom)) !important; right: calc(var(--o-side-w) + 12px) !important; }
 
 /* Upstream JSON sidebar only appears in expert mode */
-html:not(.o-expert) #sidebar { display: none !important; }
+html:not(.o-expert) #sidebar, html:not(.o-expert) .drawer-hover-region { display: none !important; }   /* hidden = out of tab order and AT */
 
 /* Upstream modals and popovers adopt the palette */
 .modal-content { background: var(--o-bg); color: var(--o-text); border: 1px solid var(--o-line); border-radius: var(--o-r-xl); font-family: var(--o-font); }

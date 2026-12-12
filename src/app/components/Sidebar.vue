@@ -576,8 +576,7 @@ export default {
 }
 
 /* Optoria: the JSON sidebar belongs to expert mode; outside it the expand control is neither visible nor focusable. */
-:global(html:not(.o-expert)) .drawer-hover-region { display: none; }
-:global(.drawer-toggle-expand:focus-visible) { outline: 2px solid #F6B48F; outline-offset: 2px; }
+.drawer-toggle-expand:focus-visible { outline: 2px solid #F6B48F; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   #sidebar, .sidebar-tab, .sidebar-collapse-btn, .drawer-toggle-expand, .resize-handle, .drawer-toggle { transition: none; }
 }
