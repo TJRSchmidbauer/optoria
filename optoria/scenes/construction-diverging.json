@@ -970,8 +970,8 @@
     {
       "type": "TextLabel",
       "x": 40,
-      "y": 40,
-      "text": "parallel ray → focal ray",
+      "y": 96,
+      "text": "parallel ray → appears to come from the focal point",
       "fontSize": 18,
       "font": "Sans-serif",
       "alignment": "left",
@@ -987,7 +987,7 @@
     {
       "type": "TextLabel",
       "x": 40,
-      "y": 68,
+      "y": 124,
       "text": "central ray",
       "fontSize": 18,
       "font": "Sans-serif",
@@ -1004,8 +1004,8 @@
     {
       "type": "TextLabel",
       "x": 40,
-      "y": 96,
-      "text": "focal ray → parallel ray",
+      "y": 152,
+      "text": "ray aimed at the focal point → parallel ray",
       "fontSize": 18,
       "font": "Sans-serif",
       "alignment": "left",

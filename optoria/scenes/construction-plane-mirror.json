@@ -966,7 +966,7 @@
     {
       "type": "TextLabel",
       "x": 40,
-      "y": 40,
+      "y": 96,
       "text": "normal ray",
       "fontSize": 18,
       "font": "Sans-serif",
@@ -983,7 +983,7 @@
     {
       "type": "TextLabel",
       "x": 40,
-      "y": 68,
+      "y": 124,
       "text": "ray to the mirror foot",
       "fontSize": 18,
       "font": "Sans-serif",
@@ -1000,7 +1000,7 @@
     {
       "type": "TextLabel",
       "x": 40,
-      "y": 96,
+      "y": 152,
       "text": "oblique ray",
       "fontSize": 18,
       "font": "Sans-serif",

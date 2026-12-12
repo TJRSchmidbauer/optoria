@@ -1,4 +1,4 @@
-/* Modified for Optoria by Tobias Schmidbauer. */
+/* Modified for Optoria by Tobias Schmidbauer. Export: optional file name (cropBox.fileName) and an "export" event after saving. */
 /*
  * Copyright 2024 The Ray Optics Simulation authors and contributors
  *
@@ -1578,7 +1578,7 @@ class Editor {
     if (!(w > 0 && h > 0 && cm > 0 && cm <= 100 && [150,300,600].includes(dpi))) throw Error('Invalid print dimensions');
     const width = Math.round(cm / 2.54 * dpi), height = Math.round(width * h / w);
     if (width < 1 || height < 1 || width > 10000 || height > 10000 || width * height > 30000000) throw Error('Image too large');
-    const spec = {p1:{...cropBox.p1},p4:{...cropBox.p4},width,transparent:!!options.transparent,rayCountLimit:cropBox.rayCountLimit,printWidthCm:cm,printDpi:dpi};
+    const spec = {p1:{...cropBox.p1},p4:{...cropBox.p4},width,transparent:!!options.transparent,rayCountLimit:cropBox.rayCountLimit,printWidthCm:cm,printDpi:dpi,fileName:options.fileName||null};
     if (options.format === 'svg') this.exportSVG(spec); else this.exportImage(spec);
   }
 
@@ -1622,7 +1622,8 @@ class Editor {
           svg = new XMLSerializer().serializeToString(root);
         }
         const blob = new Blob([svg], { type: 'image/svg+xml' });
-        saveAs(blob, (self.scene.name || "export") + ".svg");
+        saveAs(blob, cropBox.fileName || ((self.scene.name || "export") + ".svg"));
+        self.emit('export', { name: cropBox.fileName || ((self.scene.name || "export") + ".svg"), format: 'svg' });
       }
 
       exportSimulator.on('simulationComplete', onSimulationEnd);
@@ -1714,7 +1715,8 @@ class Editor {
             const {withPngDpi} = await import('../app/optoria/png-dpi.mjs');
             blob = new Blob([withPngDpi(new Uint8Array(await blob.arrayBuffer()),cropBox.printDpi)],{type:'image/png'});
           }
-          saveAs(blob, (self.scene.name || "export") + ".png");
+          saveAs(blob, cropBox.fileName || ((self.scene.name || "export") + ".png"));
+          self.emit('export', { name: cropBox.fileName || ((self.scene.name || "export") + ".png"), format: 'png' });
         });
       }
 

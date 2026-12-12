@@ -22,3 +22,11 @@ test('PNG metadata insertion and replacement',()=>{
  assert.equal(replaced.length,output.length);assert.equal(replaced.readUInt32BE(p+4),23622);
  assert.throws(()=>withPngDpi(original.subarray(0,20),300));
 });
+test('export file names carry the extension and stay path-safe',async()=>{
+ const {fileSlug,exportFileName}=await import('../src/app/optoria/print-geometry.mjs');
+ assert.equal(exportFileName('Sammellinse: Gegenstand in 2F','png'),'Sammellinse-Gegenstand-in-2F.png');
+ assert.equal(exportFileName('bild.PNG','png'),'bild.png');
+ assert.equal(exportFileName('../../etc/passwd','svg'),'etc-passwd.svg');
+ assert.equal(exportFileName('   ','png'),'Optoria-Aufbau.png');
+ assert.equal(fileSlug('a'.repeat(200)).length,80);
+});

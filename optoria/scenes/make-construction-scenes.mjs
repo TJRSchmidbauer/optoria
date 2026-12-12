@@ -128,6 +128,8 @@ const F = 130, cx0 = 700, cy = 320, G = -80;
 const names = {
   lens: { par: ['Parallelstrahl → Brennpunktstrahl', 'parallel ray → focal ray'], mid: ['Mittelpunktstrahl', 'central ray'], foc: ['Brennpunktstrahl → Parallelstrahl', 'focal ray → parallel ray'] },
   mirror: { par: ['Parallelstrahl → Brennpunktstrahl', 'parallel ray → focal ray'], mid: ['Mittelpunktstrahl (durch M)', 'centre ray (through C)'], foc: ['Brennpunktstrahl → Parallelstrahl', 'focal ray → parallel ray'] },
+  lensDiv: { par: ['Parallelstrahl → scheint vom Brennpunkt zu kommen', 'parallel ray → appears to come from the focal point'], mid: ['Mittelpunktstrahl', 'central ray'], foc: ['Strahl zum Brennpunkt hin → Parallelstrahl', 'ray aimed at the focal point → parallel ray'] },
+  mirrorDiv: { par: ['Parallelstrahl → scheint vom Brennpunkt zu kommen', 'parallel ray → appears to come from the focal point'], mid: ['Mittelpunktstrahl (durch M)', 'centre ray (through C)'], foc: ['Strahl zum Brennpunkt hin → Parallelstrahl', 'ray aimed at the focal point → parallel ray'] },
   plane: { par: ['Lotstrahl', 'normal ray'], mid: ['Strahl zum Spiegelfuß', 'ray to the mirror foot'], foc: ['schräger Strahl', 'oblique ray'] },
 };
 const hint = {
@@ -143,8 +145,8 @@ for (const lang of [0, 1]) {
     const tipX = cx - s.g * F;
     const points = s.module === 'plane' ? [P(cx, cy), P(cx - 220, cy + G)] : [P(cx, cy), P(tipX, cy + G), P(cx - f, cy)];
     const objs = [{ type: 'ModuleObj', module: s.module, points, params: {} }];
-    const legend = names[s.module];
-    ['par', 'mid', 'foc'].forEach((k, i) => objs.push({ type: 'TextLabel', x: 40, y: 40 + i * 28, text: legend[k][lang], fontSize: 18, font: 'Sans-serif', alignment: 'left', fillStyle: { color: RGB[k] } }));
+    const legend = names[s.f < 0 && s.module !== 'plane' ? s.module + 'Div' : s.module];
+    ['par', 'mid', 'foc'].forEach((k, i) => objs.push({ type: 'TextLabel', x: 40, y: 96 + i * 28, text: legend[k][lang], fontSize: 18, font: 'Sans-serif', alignment: 'left', fillStyle: { color: RGB[k] } }));
     objs.push({ type: 'TextLabel', x: 40, y: 600, text: hint[s.module][lang], fontSize: 16, font: 'Sans-serif', alignment: 'left' });
     const scene = {
       version: 5,
