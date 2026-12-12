@@ -29,6 +29,8 @@ jobs:
           sudo apt-get install -y libcairo2-dev libjpeg-dev libpango1.0-dev libgif-dev build-essential g++
       - name: Install dependencies
         run: npm ci
+      - name: Engine unit tests (jest; scene tests need native canvas and dist-node, left to npm test locally)
+        run: npm run test:unit
       - name: Install pinned QR encoder for local bundle
         run: npm install --prefix optoria/qr-build --no-audit --no-fund --ignore-scripts qrcode-generator@1.4.4
       - name: Build simulator and local galleries
@@ -36,6 +38,7 @@ jobs:
           npm run build-pages
           npm run build-scenes
           npm run build-app
+          if [ -f optoria/third-party-licenses.mjs ]; then node optoria/third-party-licenses.mjs; fi
           node optoria/prepare-preview.mjs
       - name: Install browser test dependencies
         run: |

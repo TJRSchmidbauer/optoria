@@ -52,7 +52,14 @@
       var localeData = { /* LOCALE DATA */ };
 
       var lang = 'de';
-      var url_lang = location.search.substr(1).split('&')[0];
+      var url_lang = '';
+      // Accepts ?de, ?de=, ?de&..., ?lang=de (first match wins)
+      (location.search.replace(/^\?/, '').split('&').some(function (kv) {
+        var parts = kv.split('='), k = decodeURIComponent(parts[0] || '').toLowerCase(), v = decodeURIComponent(parts[1] || '').toLowerCase();
+        if (k === 'de' || k === 'en') { url_lang = k; return true; }
+        if (k === 'lang' && (v === 'de' || v === 'en')) { url_lang = v; return true; }
+        return false;
+      }));
       if ((url_lang === "de" || url_lang === "en") && localeData[url_lang]) {
         lang = url_lang;
       } else if (navigator.language && navigator.language.toLowerCase().startsWith("en")) {

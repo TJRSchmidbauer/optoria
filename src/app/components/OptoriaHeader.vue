@@ -3,19 +3,19 @@
   <header class="o-header">
     <div class="o-brand">
       <span class="o-wordmark" role="img" aria-label="ts. Optoria">ts<span class="o-wordmark-dot">.</span><span class="o-wordmark-name"> Optoria</span></span>
-      <select class="o-workspace" :value="ui.workspace" :aria-label="L('Arbeitsbereich','Workspace')" @change="changeWorkspace($event.target.value)"><option value="studio">Studio</option><option value="lab">{{ L('Labor','Lab') }}</option><option value="learn">{{ L('Lernwelt','Learning') }}</option></select>
+      <select class="o-workspace" data-testid="workspace" :value="ui.workspace" :aria-label="L('Arbeitsbereich','Workspace')" @change="changeWorkspace($event.target.value)"><option value="studio">Studio</option><option value="lab">{{ L('Labor','Lab') }}</option><option value="learn">{{ L('Lernwelt','Learning') }}</option></select>
     </div>
     <button v-if="context" class="o-context" type="button" :title="context" @click="showTask">{{ context }}</button>
     <span v-else class="o-context-spacer"></span>
 
     <div class="o-header-actions">
-      <button class="o-btn is-icon" type="button" :disabled="!ui.canUndo" :title="L('Rückgängig', 'Undo') + ' (Strg+Z)'" :aria-label="L('Rückgängig', 'Undo')" @click="undo"><OptoriaIcon name="undo" /></button>
-      <button class="o-btn is-icon" type="button" :disabled="!ui.canRedo" :title="L('Wiederholen', 'Redo') + ' (Strg+Y)'" :aria-label="L('Wiederholen', 'Redo')" @click="redo"><OptoriaIcon name="redo" /></button>
+      <button class="o-btn is-icon" data-testid="undo" type="button" :disabled="!ui.canUndo" :title="L('Rückgängig', 'Undo') + ' (Strg+Z)'" :aria-label="L('Rückgängig', 'Undo')" @click="undo"><OptoriaIcon name="undo" /></button>
+      <button class="o-btn is-icon" data-testid="redo" type="button" :disabled="!ui.canRedo" :title="L('Wiederholen', 'Redo') + ' (Strg+Y)'" :aria-label="L('Wiederholen', 'Redo')" @click="redo"><OptoriaIcon name="redo" /></button>
       <span class="o-header-sep" aria-hidden="true"></span>
-      <button ref="file" class="o-btn" type="button" :aria-label="L('Datei', 'File')" :aria-expanded="ui.menu === 'file'" aria-haspopup="menu" @click="toggleMenu('file')"><OptoriaIcon name="folder" /><span class="o-hide-narrow">{{ L('Datei', 'File') }}</span></button>
+      <button ref="file" data-testid="menu-file" class="o-btn" type="button" :aria-label="L('Datei', 'File')" :aria-expanded="ui.menu === 'file'" aria-haspopup="menu" @click="toggleMenu('file')"><OptoriaIcon name="folder" /><span class="o-hide-narrow">{{ L('Datei', 'File') }}</span></button>
       <button class="o-btn is-icon" type="button" :aria-pressed="ui.sidebarOpen" :title="L('Seitenleiste', 'Side panel')" :aria-label="L('Seitenleiste', 'Side panel')" @click="ui.sidebarOpen = !ui.sidebarOpen"><OptoriaIcon name="panel" /></button>
-      <button ref="more" class="o-btn is-icon" type="button" :aria-expanded="ui.menu === 'more'" aria-haspopup="menu" :title="L('Mehr', 'More')" :aria-label="L('Mehr', 'More')" @click="toggleMenu('more')"><OptoriaIcon name="more" /></button>
-      <button class="o-btn is-filled o-header-tasks" type="button" :aria-label="L('Aufgaben', 'Tasks')" @click="$emit('library')"><OptoriaIcon name="library" /><span class="o-hide-phone">{{ L('Aufgaben', 'Tasks') }}</span></button>
+      <button ref="more" data-testid="menu-more" class="o-btn is-icon" type="button" :aria-expanded="ui.menu === 'more'" aria-haspopup="menu" :title="L('Mehr', 'More')" :aria-label="L('Mehr', 'More')" @click="toggleMenu('more')"><OptoriaIcon name="more" /></button>
+      <button class="o-btn is-filled o-header-tasks" data-testid="tasks" type="button" :aria-label="L('Aufgaben', 'Tasks')" @click="$emit('library')"><OptoriaIcon name="library" /><span class="o-hide-phone">{{ L('Aufgaben', 'Tasks') }}</span></button>
     </div>
   </header>
   <OptoriaMenu :open="ui.menu === 'file'" :items="fileItems" :right="fileRight" @close="ui.menu = false" />
@@ -28,7 +28,7 @@ import OptoriaMenu from './OptoriaMenu.vue';
 import { app } from '../services/app.js';
 import { jsonEditorService } from '../services/jsonEditor.js';
 import { tasks } from '../optoria/tasks.js';
-import { ui, t, showPanel, clickUpstream, openSheet, switchWorkspace } from '../optoria/state.js';
+import { ui, t, showPanel, clickUpstream, openSheet, switchWorkspace, buildUrl } from '../optoria/state.js';
 
 export default {
   name: 'OptoriaHeader',
@@ -47,7 +47,7 @@ export default {
         { icon: 'folder', label: t('Öffnen', 'Open'), action: () => document.getElementById('openfile')?.click() },
         { icon: 'save', label: t('Speichern', 'Save'), action: () => clickUpstream('save') },
         { sep: true },
-        { icon: 'image', label: t('Als Bild exportieren', 'Export as image'), action: () => { app.editor?.enterCropMode(); openSheet('print'); } },
+        { id: 'export', icon: 'image', label: t('Als Bild exportieren', 'Export as image'), action: () => { app.editor?.enterCropMode(); openSheet('print'); } },
         { icon: 'link', label: t('Link zum Aufbau kopieren', 'Copy link to setup'), action: () => app.getLink?.() },
         { icon: 'library', label: t('Beispielsammlung', 'Example gallery'), action: () => openSheet('examples') },
       ];
@@ -56,12 +56,12 @@ export default {
     },
     moreItems() {
       return [
-        { icon: 'help', label: t('Hilfe und Info', 'Help and info'), action: () => openSheet('info') },
+        { id: 'info', icon: 'help', label: t('Hilfe und Info', 'Help and info'), action: () => openSheet('info') },
         { icon: 'present', label: t('Präsentieren', 'Present'), action: () => { ui.present = true; } },
         { icon: 'lens', label: t('Konstruktionsstrahlen', 'Construction rays'), meta: t('Lehrkräfte', 'Teachers'), action: () => openSheet('construction') },
         { icon: 'teacher', label: t('Aufgabe erstellen', 'Create task'), meta: t('Lehrkräfte', 'Teachers'), action: () => openSheet('teacher') },
         { sep: true },
-        { icon: 'globe', label: ui.lang === 'en' ? 'Deutsch' : 'English', action: () => this.switchLanguage() },
+        { id: 'language', icon: 'globe', label: ui.lang === 'en' ? 'Deutsch' : 'English', action: () => this.switchLanguage() },
         { icon: 'expert', label: t('Expertenmodus', 'Expert mode'), toggle: true, value: ui.expert, action: () => { ui.expert = !ui.expert; } },
       ];
     },
@@ -79,14 +79,8 @@ export default {
     undo() { if (jsonEditorService.isSynced || !jsonEditorService.aceEditor) app.editor.undo(); else jsonEditorService.aceEditor.undo(); },
     redo() { if (jsonEditorService.isSynced || !jsonEditorService.aceEditor) app.editor.redo(); else jsonEditorService.aceEditor.redo(); },
     switchLanguage() {
-      const u = new URL(location.href);
       if(app.getHasUnsavedChange?.() && !confirm(t('Ungesicherte Änderungen gehen beim Sprachwechsel verloren. Fortfahren?','Unsaved changes will be lost when switching languages. Continue?'))) return;
-      const task = u.searchParams.get('task');
-      const workspace = ui.workspace;
-      u.search = ui.lang === 'en' ? '?de' : '?en';
-      if (task) u.searchParams.set('task', task);
-      u.searchParams.set('workspace',workspace);
-      location.assign(u.href);
+      location.assign(buildUrl(p => p.set('workspace', ui.workspace), { lang: ui.lang === 'en' ? 'de' : 'en' }).href);
     },
   },
 };

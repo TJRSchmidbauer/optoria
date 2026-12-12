@@ -44,7 +44,7 @@
         </header>
         <div class="o-lib-grid">
           <div v-for="item in g.items" :key="item.id" class="o-lib-item">
-            <button type="button" class="o-lib-card o-card" :aria-current="item.id === current ? 'true' : null" @click="choose(item.id)">
+            <button type="button" class="o-lib-card o-card" data-testid="task-card" :aria-current="item.id === current ? 'true' : null" @click="choose(item.id)">
               <span class="o-lib-title"><span class="o-lib-step">{{ item.curriculum.order }}</span>{{ item[lang].title }}</span>
               <span class="o-lib-foot">
                 <span class="o-meta">{{ levels[item.level - 1] }}<template v-if="item.puzzle"> · <span class="o-lib-puzzle"><OptoriaIcon name="puzzle" :size="14" />{{ L('Rätsel', 'Puzzle') }}</span></template></span>
@@ -65,7 +65,7 @@ import OptoriaIcon from './OptoriaIcon.vue';
 import OptoriaDiagram from './OptoriaDiagram.vue';
 import { tasks } from '../optoria/tasks.js';
 import { validateTask } from '../optoria/task-import.mjs';
-import { ui, t, showPanel } from '../optoria/state.js';
+import { ui, t, showPanel, replaceUrl } from '../optoria/state.js';
 import { isDone, topicNames, units, levelNames } from '../optoria/progress.js';
 
 export default {
@@ -107,9 +107,7 @@ export default {
       ui.localTask = null;
       ui.autoload = show ? id : '';
       ui.taskId = id;
-      const u = new URL(location.href);
-      u.searchParams.set('task', id);
-      history.replaceState(history.state, '', u.href);
+      replaceUrl(p => p.set('task', id));
       showPanel('task');
       this.$emit('close');
     },

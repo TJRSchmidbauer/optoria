@@ -2,7 +2,7 @@
 <template>
   <nav class="o-capsule" :aria-label="L('Werkzeuge', 'Tools')">
     <div class="o-capsule-tools" role="radiogroup" :aria-label="L('Werkzeug', 'Tool')">
-      <button v-for="tool in tools" :key="tool.id" type="button" role="radio" :class="{ 'o-cap-extra': tool.extra }" :aria-checked="active === tool.id" :title="L(tool.de, tool.en)" @click="pick(tool.id)">
+      <button v-for="tool in tools" :key="tool.id" :data-testid="'tool-' + tool.id" type="button" role="radio" :class="{ 'o-cap-extra': tool.extra }" :aria-checked="active === tool.id" :title="L(tool.de, tool.en)" @click="pick(tool.id)">
         <OptoriaIcon :name="tool.icon" />
         <span>{{ L(tool.de, tool.en) }}</span>
       </button>

@@ -9,7 +9,7 @@
             <OptoriaIcon :name="item.icon" /><span>{{ item.label }}</span>
             <input class="o-switch" type="checkbox" :checked="item.value" @change="item.action(); $emit('close')" />
           </label>
-          <button v-else class="o-menu-item" type="button" role="menuitem" @click="item.action(); $emit('close')">
+          <button v-else class="o-menu-item" type="button" role="menuitem" :data-testid="item.id ? 'item-' + item.id : null" @click="item.action(); $emit('close')">
             <OptoriaIcon :name="item.icon" /><span>{{ item.label }}</span><span v-if="item.meta" class="o-meta">{{ item.meta }}</span>
           </button>
         </template>
