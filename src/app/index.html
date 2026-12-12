@@ -70,7 +70,7 @@
 
       var route = (localeData[lang].route !== undefined) ? localeData[lang].route : '/' + lang;
       document.getElementById("welcome_title").textContent = lang === "en" ? "No setup yet" : "Noch kein Aufbau";
-      document.getElementById("welcome_instruction").textContent = lang === "en" ? "Choose a tool below and tap the stage, or open a task above." : "Wähle unten ein Werkzeug und tippe auf die Fläche oder öffne oben eine Aufgabe.";
+      document.getElementById("welcome_instruction").textContent = lang === "en" ? "Choose a tool below and drag on the stage to build something. Or open a task above." : "Wähle unten ein Werkzeug und ziehe auf der Fläche, um etwas aufzubauen. Oder öffne oben eine Aufgabe.";
       document.getElementById("welcome_loading").innerHTML = (localeData[lang].welcome && localeData[lang].welcome.loading) || localeData.en.welcome.loading;
       
       if (location.hash) {

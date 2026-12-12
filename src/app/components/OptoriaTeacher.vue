@@ -27,10 +27,11 @@
       <p v-if="status" class="o-meta" role="status">{{ status }}</p>
 
       <div class="o-teacher-actions">
-        <button class="o-btn is-filled" type="button" :disabled="!ready" @click="save(false)"><OptoriaIcon name="download" />{{ L('Schüleraufgabe', 'Student task') }}</button>
-        <button class="o-btn is-tinted" type="button" :disabled="!ready" @click="save(true)"><OptoriaIcon name="download" />{{ L('Lösungsdatei', 'Answer key') }}</button>
-        <button class="o-btn is-tinted" type="button" :disabled="!ready" @click="print"><OptoriaIcon name="file" />{{ L('Arbeitsblatt drucken', 'Print worksheet') }}</button>
+        <button class="o-btn is-filled" type="button" :disabled="!ready" :aria-describedby="missing.length ? 'o-t-missing' : null" @click="save(false)"><OptoriaIcon name="download" />{{ L('Schüleraufgabe', 'Student task') }}</button>
+        <button class="o-btn is-tinted" type="button" :disabled="!ready" :aria-describedby="missing.length ? 'o-t-missing' : null" @click="save(true)"><OptoriaIcon name="download" />{{ L('Lösungsdatei', 'Answer key') }}</button>
+        <button class="o-btn is-tinted" type="button" :disabled="!ready" :aria-describedby="missing.length ? 'o-t-missing' : null" @click="print"><OptoriaIcon name="file" />{{ L('Arbeitsblatt drucken', 'Print worksheet') }}</button>
       </div>
+      <p v-if="missing.length" id="o-t-missing" class="o-meta" role="status">{{ L('Zum Speichern fehlt noch: ', 'Still needed to save: ') }}{{ missing.join(', ') }}</p>
       <p class="o-meta">{{ L('Die Lösungsdatei ist kein Zugriffsschutz. Gib sie nicht an Schülerinnen und Schüler weiter.', 'The answer key is not access protection. Do not hand it to students.') }}</p>
     </div>
   </OptoriaSheet>
@@ -49,7 +50,16 @@ export default {
   props: { open: Boolean },
   emits: ['close'],
   data() { return { title: '', prediction: '', activity: '', hint: '', solution: '', scene: null, status: '' }; },
-  computed: { ready() { return this.title.trim() && this.activity.trim() && this.scene; } },
+  computed: {
+    ready() { return this.missing.length === 0; },
+    missing() {
+      const m = [];
+      if (!this.title.trim()) m.push(t('Titel', 'title'));
+      if (!this.activity.trim()) m.push(t('Arbeitsauftrag', 'instructions'));
+      if (!this.scene) m.push(t('Aufbau übernehmen', 'capture the setup'));
+      return m;
+    },
+  },
   methods: {
     L: t,
     capture() {

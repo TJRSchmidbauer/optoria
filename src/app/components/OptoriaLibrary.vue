@@ -45,7 +45,7 @@
         <div class="o-lib-grid">
           <div v-for="item in g.items" :key="item.id" class="o-lib-item">
             <button type="button" class="o-lib-card o-card" data-testid="task-card" :aria-current="item.id === current ? 'true' : null" @click="choose(item.id)">
-              <span class="o-lib-title"><span class="o-lib-step">{{ item.curriculum.order }}</span>{{ item[lang].title }}</span>
+              <span class="o-lib-title"><span class="o-lib-step">{{ numbers[item.id] }}</span>{{ item[lang].title }}</span>
               <span class="o-lib-foot">
                 <span class="o-meta">{{ levels[item.level - 1] }}<template v-if="item.puzzle"> · <span class="o-lib-puzzle"><OptoriaIcon name="puzzle" :size="14" />{{ L('Rätsel', 'Puzzle') }}</span></template></span>
                 <span v-if="doneIds.has(item.id)" class="o-lib-done" :title="L('bearbeitet', 'done')"><OptoriaIcon name="check" :size="14" /></span>
@@ -64,7 +64,7 @@ import OptoriaSheet from './OptoriaSheet.vue';
 import OptoriaIcon from './OptoriaIcon.vue';
 import OptoriaDiagram from './OptoriaDiagram.vue';
 import { tasks } from '../optoria/tasks.js';
-import { validateTask } from '../optoria/task-import.mjs';
+import { parseTaskFile, describeImportError, TaskImportError } from '../optoria/task-import.mjs';
 import { ui, t, showPanel, replaceUrl } from '../optoria/state.js';
 import { isDone, topicNames, units, levelNames } from '../optoria/progress.js';
 
@@ -82,7 +82,19 @@ export default {
     done() { return this.doneIds.size; },
     kinds() { return [{ key: '', label: t('Alle Arten', 'All kinds') }, { key: 'puzzle', label: t('Rätsel', 'Puzzles') }]; },
     grades() {
-      return [{ key: '', label: t('Alle', 'All') }].concat(units.map(u => ({ key: u.key, label: u.grade ? String(u.grade) : t('Zusatz', 'Extra') })));
+      return [{ key: '', label: t('Alle', 'All') }].concat(units.map(u => ({ key: u.key, label: u.grade ? t('Jgst. ', 'Grade ') + u.grade : t('Zusatz', 'Extra') })));
+    },
+    /** Task numbers as the unfiltered list shows them: continuous per unit, so a filter or search never renumbers a task. */
+    numbers() {
+      const out = {};
+      for (const u of units) {
+        const items = tasks.filter(x => x.curriculum.unit === u.key).sort((a, b) => a.curriculum.order - b.curriculum.order);
+        const topics = [];
+        for (const x of items) if (!topics.includes(x.curriculum.topic)) topics.push(x.curriculum.topic);
+        let n = 0;
+        for (const topic of topics) for (const x of items) if (x.curriculum.topic === topic) out[x.id] = ++n;
+      }
+      return out;
     },
     groups() {
       const q = this.query.trim().toLocaleLowerCase(this.lang);
@@ -116,13 +128,13 @@ export default {
       try {
         const file = e.target.files[0];
         if (!file) return;
-        if (file.size > 2000000) throw Error('size');
-        ui.localTask = validateTask(JSON.parse(await file.text()));
+        if (file.size > 2000000) throw new TaskImportError('size');
+        ui.localTask = parseTaskFile(await file.text());
         ui.taskId = '';
         showPanel('task');
         this.$emit('close');
-      } catch {
-        this.fileError = t('Diese Datei ist keine gültige Optoria-Aufgabe', 'This file is not a valid Optoria task');
+      } catch (err) {
+        this.fileError = describeImportError(err, ui.lang);
       } finally {
         e.target.value = '';
       }
