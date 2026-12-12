@@ -1,4 +1,5 @@
 <!--
+  Modified for Optoria by Tobias Schmidbauer.
   Copyright 2025 The Ray Optics Simulation authors and contributors
 
   Licensed under the Apache License, Version 2.0 (the "License");
@@ -26,7 +27,7 @@
             class="obj-bar-advanced-expand-spacer"
             aria-hidden="true"
           ></span>
-          <span id="showAdvanced" class="obj-bar-more-options" @click="handleShowAdvanced">
+          <span id="showAdvanced" class="obj-bar-more-options" role="button" tabindex="0" @click="handleShowAdvanced" @keydown.enter.prevent="handleShowAdvanced" @keydown.space.prevent="handleShowAdvanced">
             <span class="obj-bar-more-options-label">{{ $t('simulator:objBar.showAdvanced.title') }}</span>
             <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" class="bi bi-chevron-right obj-bar-more-options-chevron" viewBox="0 0 16 16" aria-hidden="true">
               <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
@@ -34,7 +35,7 @@
           </span>
           <span id="apply_to_all_box">
             <input type="checkbox" class="btn-check" id="apply_to_all" autocomplete="off" v-model="applyToAll">
-            <label id="apply_to_all_label" class="btn btn-outline-secondary" for="apply_to_all" v-tooltip-popover="{ title: $t('simulator:objBar.applyToAll.title') }">
+            <label id="apply_to_all_label" class="btn btn-outline-secondary" for="apply_to_all" :title="L('Auf alle gleichen Objekte anwenden', 'Apply to all similar objects')" :aria-label="L('Auf alle gleichen Objekte anwenden', 'Apply to all similar objects')">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                 <path d="m11.5 11.932a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-2.45 1a2.5 2.5 0 0 1 4.9 0h2.05v1h-2.05a2.5 2.5 0 0 1-4.9 0h-9.05v-1z"/>
                 <path d="m11.5 1.1864a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-2.45 1a2.5 2.5 0 0 1 4.9 0h2.05v1h-2.05a2.5 2.5 0 0 1-4.9 0h-9.05v-1z"/>
@@ -43,7 +44,7 @@
               </svg>
             </label>
           </span>
-          <button class="btn" id="copy" v-tooltip-popover="{ title: $t('simulator:objBar.duplicate.title') }" @click="handleClone">
+          <button class="btn" id="copy" type="button" :aria-label="L('Duplizieren', 'Duplicate')" :title="L('Duplizieren', 'Duplicate')" @click="handleClone">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 9.766 9.766">
               <g transform="matrix(.01973 0 0 .01973 .0020532 .061476)">
                 <path d="m314.25 85.4h-227c-21.3 0-38.6 17.3-38.6 38.6v325.7c0 21.3 17.3 38.6 38.6 38.6h227c21.3 0 38.6-17.3 38.6-38.6v-325.7c-0.1-21.3-17.4-38.6-38.6-38.6zm11.5 364.2c0 6.4-5.2 11.6-11.6 11.6h-227c-6.4 0-11.6-5.2-11.6-11.6v-325.6c0-6.4 5.2-11.6 11.6-11.6h227c6.4 0 11.6 5.2 11.6 11.6z"/>
@@ -51,12 +52,12 @@
               </g>
             </svg>
           </button>
-          <button class="btn" id="delete" v-tooltip-popover="{ title: $t('simulator:objBar.delete.title') }" @click="handleDelete">
+          <button class="btn" id="delete" type="button" :aria-label="L('Löschen', 'Delete')" :title="L('Löschen', 'Delete')" @click="handleDelete">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3" viewBox="0 0 16 16">
               <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5ZM11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H2.506a.58.58 0 0 0-.01 0H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1h-.995a.59.59 0 0 0-.01 0H11Zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5h9.916Zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47ZM8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5Z"/>
             </svg>
           </button>
-          <button class="btn" id="unselect" v-tooltip-popover:[tooltipType]="{ content: $t('simulator:objBar.unselect.description'), placement: 'bottom' }" @click="handleUnselect">
+          <button class="btn" id="unselect" type="button" :aria-label="L('Auswahl aufheben', 'Deselect')" :title="L('Auswahl aufheben', 'Deselect')" @click="handleUnselect">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x" viewBox="0 0 16 16">
               <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
             </svg>
@@ -64,7 +65,7 @@
         </span>
         
         <span class="d-inline d-lg-none">
-          <button class="btn shadow-none" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="selectedToolDropdownMobile" style="color:white; padding-left:0px;padding-right:5px">
+          <button class="btn shadow-none" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="selectedToolDropdownMobile" :aria-label="L('Weitere Aktionen', 'More actions')" :title="L('Weitere Aktionen', 'More actions')" style="padding-left:0px;padding-right:5px">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-three-dots" viewBox="0 0 16 16">
               <path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
             </svg>
@@ -103,6 +104,7 @@ import { vTooltipPopover } from '../directives/tooltip-popover'
 import { usePreferencesStore } from '../store/preferences'
 import { useThemeStore } from '../store/theme'
 import { app } from '../services/app'
+import { t } from '../optoria/state.js'
 
 export default {
   name: 'ObjBar',
@@ -152,6 +154,7 @@ export default {
     }
   },
   methods: {
+    L: t,
     handleClone(event) {
       event.target.blur()
       app.cloneSelectedObj()

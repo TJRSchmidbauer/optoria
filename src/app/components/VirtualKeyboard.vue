@@ -1,4 +1,5 @@
 <!--
+  Modified for Optoria by Tobias Schmidbauer.
   Copyright 2025 The Ray Optics Simulation authors and contributors
 
   Licensed under the Apache License, Version 2.0 (the "License");
@@ -20,14 +21,16 @@
       class="virtual-key" 
       :class="{ active: ctrlActive }"
       type="button"
+      :aria-pressed="ctrlActive"
       @click="ctrlActive = !ctrlActive"
-    >Ctrl</button>
+    >{{ L('Strg', 'Ctrl') }}</button>
     <button 
       class="virtual-key" 
       :class="{ active: shiftActive }"
       type="button"
+      :aria-pressed="shiftActive"
       @click="shiftActive = !shiftActive"
-    >Shift</button>
+    >{{ L('Umschalt', 'Shift') }}</button>
   </div>
 </template>
 
@@ -39,6 +42,7 @@
 import { ref, watch, onMounted, onUnmounted, computed } from 'vue'
 import { statusEmitter, STATUS_EVENT_NAMES } from '../composables/useStatus'
 import { app } from '../services/app'
+import { t } from '../optoria/state.js'
 
 export default {
   name: 'VirtualKeyboard',
@@ -112,6 +116,7 @@ export default {
     })
 
     return {
+      L: t,
       ctrlActive,
       shiftActive,
       isVisible
@@ -129,29 +134,32 @@ export default {
 }
 
 .virtual-key {
-  color: gray;
-  background-color: transparent;
-  border: 1px solid gray;
-  border-radius: 6px;
-  padding: 4px 6px;
-  font-size: 12px;
+  color: #FBF4EC;
+  background-color: #2E2A28;
+  border: 1px solid #FBF4EC;
+  border-radius: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 12px;
+  font-size: 14px;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
   line-height: 1;
 }
 
-.virtual-key:focus {
-  outline: none;
-  box-shadow: none;
+.virtual-key:focus-visible {
+  outline: 2px solid #F6B48F;
+  outline-offset: 2px;
 }
+@media (prefers-reduced-motion: reduce) { .virtual-key { transition: none; } }
 
 .virtual-key.active {
-  color: white;
-  background-color: gray;
+  color: #2E2A28;
+  background-color: #F6B48F;
 }
 
 .virtual-key.active:hover {
-  background-color: gray;
+  background-color: #F6B48F;
 }
 </style>
 

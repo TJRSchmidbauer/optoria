@@ -1,12 +1,12 @@
 <!-- SPDX-License-Identifier: Apache-2.0. Optoria tool capsule: the most used tools at thumb reach, the rest one tap away. -->
 <template>
-  <nav class="o-capsule" :aria-label="L('Werkzeuge', 'Tools')">
+  <div class="o-capsule" role="group" :aria-label="L('Werkzeugleiste', 'Toolbar')">
     <div class="o-capsule-tools" role="radiogroup" :aria-label="L('Werkzeug', 'Tool')">
-      <button v-for="tool in tools" :key="tool.id" :data-testid="'tool-' + tool.id" type="button" role="radio" :class="{ 'o-cap-extra': tool.extra }" :aria-checked="active === tool.id" :title="L(tool.de, tool.en)" @click="pick(tool.id)">
+      <button v-for="tool in tools" :key="tool.id" :data-testid="'tool-' + tool.id" type="button" role="radio" :class="{ 'o-cap-extra': tool.extra }" :aria-checked="active === tool.id ? 'true' : 'false'" :title="L(tool.de, tool.en)" @click="pick(tool.id)">
         <OptoriaIcon :name="tool.icon" />
         <span>{{ L(tool.de, tool.en) }}</span>
       </button>
-      <button type="button" :aria-pressed="otherActive" :title="L('Alle Werkzeuge', 'All tools')" @click="$emit('all')">
+      <button type="button" :aria-pressed="otherActive ? 'true' : 'false'" aria-haspopup="dialog" :title="L('Alle Werkzeuge', 'All tools')" @click="$emit('all')">
         <OptoriaIcon name="tools" />
         <span>{{ otherActive ? otherLabel : L('Alle', 'All') }}</span>
       </button>
@@ -14,7 +14,7 @@
     <span class="o-capsule-sep" aria-hidden="true"></span>
     <button type="button" class="o-capsule-icon" :title="L('Verkleinern', 'Zoom out')" :aria-label="L('Verkleinern', 'Zoom out')" @click="zoom(1 / 1.25)"><OptoriaIcon name="minus" /></button>
     <button type="button" class="o-capsule-icon" :title="L('Vergrößern', 'Zoom in')" :aria-label="L('Vergrößern', 'Zoom in')" @click="zoom(1.25)"><OptoriaIcon name="plus" /></button>
-  </nav>
+  </div>
 </template>
 
 <script>
@@ -67,8 +67,8 @@ export default {
 .o-capsule-tools { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
 .o-capsule-tools::-webkit-scrollbar { display: none; }
 .o-capsule-tools button, .o-capsule-icon { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; flex-shrink: 0;
-  min-width: 60px; height: 56px; padding: 0 4px; border: 0; border-radius: 16px; background: transparent; color: var(--o-text-2);
-  font: 500 12px/16px var(--o-font); cursor: pointer; touch-action: manipulation;
+  min-width: 64px; height: 56px; padding: 0 4px; border: 0; border-radius: 16px; background: transparent; color: var(--o-text-2);
+  font: 500 14px/16px var(--o-font); cursor: pointer; touch-action: manipulation;
   transition: background-color var(--o-fast) var(--o-ease), color var(--o-fast) var(--o-ease), transform var(--o-fast) var(--o-ease); }
 .o-capsule-icon { min-width: 48px; }
 .o-capsule-tools button:hover, .o-capsule-icon:hover { background: var(--o-fill); color: var(--o-text); }

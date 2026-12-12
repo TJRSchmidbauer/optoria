@@ -3,19 +3,19 @@
   <header class="o-header">
     <div class="o-brand">
       <span class="o-wordmark" role="img" aria-label="ts. Optoria">ts<span class="o-wordmark-dot">.</span><span class="o-wordmark-name"> Optoria</span></span>
-      <select class="o-workspace" data-testid="workspace" :value="ui.workspace" :aria-label="L('Arbeitsbereich','Workspace')" @change="changeWorkspace($event.target.value)"><option value="studio">Studio</option><option value="lab">{{ L('Labor','Lab') }}</option><option value="learn">{{ L('Lernwelt','Learning') }}</option></select>
+      <select class="o-workspace" data-testid="workspace" :value="ui.workspace" :title="L('Arbeitsbereich','Workspace')" :aria-label="L('Arbeitsbereich','Workspace')" @change="changeWorkspace($event.target.value)"><option value="studio">Studio</option><option value="lab">{{ L('Labor','Lab') }}</option><option value="learn">{{ L('Lernwelt','Learning') }}</option></select>
     </div>
     <button v-if="context" class="o-context" type="button" :title="context" @click="showTask">{{ context }}</button>
     <span v-else class="o-context-spacer"></span>
 
     <div class="o-header-actions">
-      <button class="o-btn is-icon" data-testid="undo" type="button" :disabled="!ui.canUndo" :title="L('Rückgängig', 'Undo') + ' (Strg+Z)'" :aria-label="L('Rückgängig', 'Undo')" @click="undo"><OptoriaIcon name="undo" /></button>
-      <button class="o-btn is-icon" data-testid="redo" type="button" :disabled="!ui.canRedo" :title="L('Wiederholen', 'Redo') + ' (Strg+Y)'" :aria-label="L('Wiederholen', 'Redo')" @click="redo"><OptoriaIcon name="redo" /></button>
+      <button class="o-btn is-icon" data-testid="undo" type="button" :disabled="!ui.canUndo" :title="L('Rückgängig (Strg+Z)', 'Undo (Ctrl+Z)')" :aria-label="L('Rückgängig', 'Undo')" @click="undo"><OptoriaIcon name="undo" /></button>
+      <button class="o-btn is-icon" data-testid="redo" type="button" :disabled="!ui.canRedo" :title="L('Wiederholen (Strg+Y)', 'Redo (Ctrl+Y)')" :aria-label="L('Wiederholen', 'Redo')" @click="redo"><OptoriaIcon name="redo" /></button>
       <span class="o-header-sep" aria-hidden="true"></span>
-      <button ref="file" data-testid="menu-file" class="o-btn" type="button" :aria-label="L('Datei', 'File')" :aria-expanded="ui.menu === 'file'" aria-haspopup="menu" @click="toggleMenu('file')"><OptoriaIcon name="folder" /><span class="o-hide-narrow">{{ L('Datei', 'File') }}</span></button>
-      <button class="o-btn is-icon" type="button" :aria-pressed="ui.sidebarOpen" :title="L('Seitenleiste', 'Side panel')" :aria-label="L('Seitenleiste', 'Side panel')" @click="ui.sidebarOpen = !ui.sidebarOpen"><OptoriaIcon name="panel" /></button>
+      <button ref="file" data-testid="menu-file" class="o-btn" type="button" :title="L('Datei', 'File')" :aria-label="L('Datei', 'File')" :aria-expanded="ui.menu === 'file'" aria-haspopup="menu" @click="toggleMenu('file')"><OptoriaIcon name="folder" /><span class="o-hide-narrow">{{ L('Datei', 'File') }}</span></button>
+      <button class="o-btn is-icon" type="button" :aria-pressed="ui.sidebarOpen ? 'true' : 'false'" :title="L('Seitenleiste', 'Side panel')" :aria-label="L('Seitenleiste', 'Side panel')" @click="ui.sidebarOpen = !ui.sidebarOpen"><OptoriaIcon name="panel" /></button>
       <button ref="more" data-testid="menu-more" class="o-btn is-icon" type="button" :aria-expanded="ui.menu === 'more'" aria-haspopup="menu" :title="L('Mehr', 'More')" :aria-label="L('Mehr', 'More')" @click="toggleMenu('more')"><OptoriaIcon name="more" /></button>
-      <button class="o-btn is-filled o-header-tasks" data-testid="tasks" type="button" :aria-label="L('Aufgaben', 'Tasks')" @click="$emit('library')"><OptoriaIcon name="library" /><span class="o-hide-phone">{{ L('Aufgaben', 'Tasks') }}</span></button>
+      <button class="o-btn is-filled o-header-tasks" data-testid="tasks" type="button" :title="L('Aufgaben', 'Tasks')" :aria-label="L('Aufgaben', 'Tasks')" @click="$emit('library')"><OptoriaIcon name="library" /><span class="o-hide-phone">{{ L('Aufgaben', 'Tasks') }}</span></button>
     </div>
   </header>
   <OptoriaMenu :open="ui.menu === 'file'" :items="fileItems" :right="fileRight" @close="ui.menu = false" />
@@ -31,12 +31,25 @@ import { tasks } from '../optoria/tasks.js';
 import { exportInfo } from '../optoria/export-info.mjs';
 import { printWorksheet } from '../optoria/worksheet.mjs';
 import { ui, t, showPanel, clickUpstream, openSheet, switchWorkspace, buildUrl } from '../optoria/state.js';
+import { installRoving } from '../optoria/roving.js';
 
 export default {
   name: 'OptoriaHeader',
   components: { OptoriaIcon, OptoriaMenu },
   emits: ['library'],
   data() { return { ui, fileRight: 12, moreRight: 12 }; },
+  mounted() { installRoving(); },
+  watch: {
+    // Esc or a pick closes the menu: hand focus back to the button that opened it (unless a sheet takes over).
+    'ui.menu'(now, was) {
+      if (now || !was) return;
+      this.$nextTick(() => {
+        const a = document.activeElement;
+        if (ui.sheet || (a && a !== document.body && !a.closest('.o-menu-layer'))) return;
+        this.$refs[was]?.focus();
+      });
+    },
+  },
   computed: {
     context() {
       if (ui.localTask) return ui.localTask.title;
@@ -96,15 +109,15 @@ export default {
 
 <style>
 .o-header { position: relative; z-index: 40; flex-shrink: 0; box-sizing: border-box; display: flex; align-items: center; gap: 12px; height: var(--o-header);
-  padding: 0 12px 0 16px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right));
+  padding: 0 16px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right));
   background: var(--o-bg); color: var(--o-text); border-bottom: 1px solid var(--o-line); font-family: var(--o-font); }
 .o-brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 /* Tool mark of the schmidbauer.io brand, as in the Raumplaner: "ts." plus the tool name in Space Grotesk 700, the dot in Ziegelrot */
 .o-wordmark { font: 700 18px/1 var(--o-display); letter-spacing: -0.01em; white-space: nowrap; color: var(--o-text); }
 .o-wordmark-dot { color: #E8836B; }
 .o-brand-tag { padding-top: 2px; }
-.o-context { min-width: 0; max-width: 360px; min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--o-r-md); background: var(--o-raised);
-  color: var(--o-text-2); font: 400 15px/20px var(--o-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.o-context { min-width: 0; max-width: 360px; min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--o-r-sm); background: var(--o-raised);
+  color: var(--o-text-2); font: 400 16px/24px var(--o-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 .o-context:hover { color: var(--o-text); }
 .o-context:focus-visible { outline: 2px solid var(--o-accent); outline-offset: 2px; }
 .o-context-spacer { flex: 1; }
@@ -116,5 +129,5 @@ export default {
 @media (max-width: 699px) { .o-brand-tag, .o-context, .o-header-sep { display: none; } .o-header { gap: 4px; } }
 @media (max-width: 519px) { .o-hide-phone { display: none; } .o-header-tasks { min-width: 44px; padding: 0 10px; } .o-header-actions { gap: 0; } }
 @media (max-width: 359px) { .o-wordmark-name { display: none; } }
-.o-workspace{min-height:44px;max-width:126px;border:1px solid var(--o-line);border-radius:8px;background:var(--o-bg);color:var(--o-text);font:500 15px var(--o-font);padding:4px 8px;touch-action:manipulation}.o-workspace:focus-visible{outline:2px solid var(--o-accent)}@media(max-width:519px){.o-wordmark-name{display:none}.o-workspace{max-width:96px;font-size:13px;padding:4px}.o-header .o-header-actions{gap:0}.o-header .o-btn{min-width:44px;padding:0 6px}.o-header .o-header-tasks{display:none}}
+.o-workspace{min-height:44px;max-width:126px;border:1px solid var(--o-line);border-radius:8px;background:var(--o-bg);color:var(--o-text);font:500 16px var(--o-font);padding:4px 8px;touch-action:manipulation}.o-workspace:focus-visible{outline:2px solid var(--o-accent)}@media(max-width:519px){.o-wordmark-name{display:none}.o-workspace{max-width:104px;font-size:14px;padding:4px}.o-header .o-header-actions{gap:0}.o-header .o-btn{min-width:44px;padding:0 6px}.o-header .o-header-tasks{display:none}}
 </style>

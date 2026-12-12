@@ -151,7 +151,7 @@ export default {
 .o-lib-group-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .o-lib-group-head .o-diagram { width: 72px; flex-shrink: 0; padding: 4px; box-sizing: border-box; border-radius: var(--o-r-sm); background: var(--o-canvas);
   --o-text-3: rgba(251, 244, 236, 0.4); --o-ray: #F6B48F; --o-glass: rgba(246, 180, 143, 0.18); }
-.o-lib-group-head h4 { margin: 0; font: 500 16px/24px var(--o-display); }
+.o-lib-group-head h3, .o-lib-group-head h4 { margin: 0; font: 500 16px/24px var(--o-display); }
 .o-lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: 8px; }
 .o-lib-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-height: 96px; padding: 12px 16px;
   text-align: left; color: var(--o-text); cursor: pointer; touch-action: manipulation;
