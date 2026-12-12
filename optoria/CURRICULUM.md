@@ -32,6 +32,8 @@ In der App erscheinen die Aufgaben nach Lernbereich, innerhalb eines Lernbereich
 2. **Erst der Begriff, dann die Übung.** Rechen- und Übungsvarianten stehen hinter der Aufgabe, die den Begriff einführt.
 3. **Reihenfolge des Lehrplans.** In Physik 8 also Spiegel, Brechung, Sammellinse, Auge mit Fehlsichtigkeit und Zerstreuungslinse, Totalreflexion. In NT 7 Lichtausbreitung, Sehen, Farben, Schatten, Mond und Finsternisse, Sicherheit. Die Farben folgen direkt auf das Sehen: Wer weiß, dass wir Gegenstände durch zurückgeworfenes Licht sehen, kann fragen, welches Licht ein rotes Papier zurückwirft.
 
+**Rätsel.** Jeder Lernbereich endet mit Rätseln, die dieselben Inhalte als Herausforderung stellen: Die Schülerinnen und Schüler verschieben oder drehen Spiegel, Steine, Filter, Linsen oder sich selbst, bis ein Ziel erreicht ist. Lichtsensoren in der Szene prüfen das Ziel, die App meldet „Rätsel gelöst“. Danach erklären sie, was sie herausgefunden haben, etwa das Reflexionsgesetz oder den Unterschied zwischen Kern- und Halbschatten. Die Rätsel ergänzen den Realversuch und ersetzen ihn nicht.
+
 Die Einordnung bedeutet:
 - **Kerninhalt:** deckt eine Kompetenzerwartung oder einen Inhalt des Lernbereichs direkt ab.
 - **Unterstützung:** bereitet einen Kerninhalt vor oder vertieft ihn.
@@ -49,6 +51,7 @@ Die Tabellen erzeugt `node optoria/curriculum-tables.mjs` aus `src/app/optoria/t
 | 1 | Licht bündeln | Linsen und Abbildung | Grundlagen | Kerninhalt | Inhalt: Abbilden mit Linsen |
 | 2 | Licht zerlegen | Farben | Grundlagen | Kerninhalt | Inhalt: Lichtzerlegung |
 | 3 | Regenbogen | Farben | Mittel | Erweiterung | Inhalt: Lichtzerlegung |
+| 4 | Rätsel: Das Brennglas | Linsen und Abbildung | Grundlagen | Kerninhalt | Inhalt: Abbilden mit Linsen |
 
 ### Natur und Technik 7 · Optische Phänomene (NT7 1.2)
 
@@ -75,6 +78,11 @@ Die Tabellen erzeugt `node optoria/curriculum-tables.mjs` aus `src/app/optoria/t
 | 19 | Mondphasen sind keine Finsternisse | Mond und Finsternisse | Mittel | Kerninhalt | Inhalt: Mondphasen, Mond- und Sonnenfinsternis |
 | 20 | Reflektoren im Straßenverkehr | Sicherheit | Grundlagen | Kerninhalt | KE: physikalische Aspekte in Sicherheitsempfehlungen (Straßenverkehr, intensive Lichtquellen) |
 | 21 | Sicher mit Lichtquellen | Sicherheit | Grundlagen | Kerninhalt | KE: physikalische Aspekte in Sicherheitsempfehlungen (Straßenverkehr, intensive Lichtquellen) |
+| 22 | Rätsel: Durch drei Löcher | Licht und Lichtquellen | Grundlagen | Kerninhalt | Inhalt: geradlinige Ausbreitung des Lichts |
+| 23 | Rätsel: Schatten für die Schnecke | Schatten | Grundlagen | Kerninhalt | KE: Entstehung von Schattenbereichen erklären und skizzieren; Inhalt: Kern-, Halb- und Übergangsschatten |
+| 24 | Rätsel: Schatten bis zur Tür | Schatten | Mittel | Kerninhalt | KE: Entstehung von Schattenbereichen erklären und skizzieren; Inhalt: Kern-, Halb- und Übergangsschatten |
+| 25 | Rätsel: Eine Sonnenfinsternis machen | Mond und Finsternisse | Mittel | Kerninhalt | Inhalt: Mondphasen, Mond- und Sonnenfinsternis |
+| 26 | Rätsel: Die Farb-Alarmanlage | Farben | Mittel | Kerninhalt | Inhalt: Farben durch Absorption und Reflexion; Kompetenzerwartung: Farben erkunden |
 
 ### Physik 8 · Optik (Ph8 2)
 
@@ -120,6 +128,14 @@ Die Tabellen erzeugt `node optoria/curriculum-tables.mjs` aus `src/app/optoria/t
 | 38 | Totalreflexion | Totalreflexion | Grundlagen | Kerninhalt | KE: technische Anwendungen der Totalreflexion beschreiben (Medizin, Nachrichtentechnik); Inhalt: Lichtleiter |
 | 39 | Die verschwindende Katze | Totalreflexion | Mittel | Erweiterung | KE: Vermutungen und Erklärungsansätze zu optischen Phänomenen; Inhalt: Totalreflexion (Alltagsphänomen) |
 | 40 | Lichtleiter in der Technik | Totalreflexion | Mittel | Kerninhalt | KE: technische Anwendungen der Totalreflexion beschreiben (Medizin, Nachrichtentechnik); Inhalt: Lichtleiter |
+| 41 | Rätsel: Laser ins Ziel | Reflexion | Grundlagen | Kerninhalt | KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären |
+| 42 | Rätsel: Um zwei Ecken | Reflexion | Mittel | Kerninhalt | KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären |
+| 43 | Rätsel: Versteckspiel mit Spiegel | Reflexion | Mittel | Kerninhalt | KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären |
+| 44 | Rätsel: Wie groß muss der Spiegel sein? | Reflexion | Vertiefung | Erweiterung | KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären |
+| 45 | Rätsel: Den Fisch anleuchten | Brechung | Grundlagen | Kerninhalt | KE: Vermutungen und Erklärungsansätze zu optischen Phänomenen (Spiegelbilder, Brechung) |
+| 46 | Rätsel: Mit Glas über die Mauer | Totalreflexion | Mittel | Kerninhalt | KE: technische Anwendungen der Totalreflexion beschreiben (Medizin, Nachrichtentechnik); Inhalt: Lichtleiter |
+| 47 | Rätsel: Ein scharfes Bild der Kerze | Linsen und Abbildung | Mittel | Kerninhalt | KE: Lichtausbreitung an der Sammellinse mit Simulationssoftware analysieren; reelle und virtuelle Bilder |
+| 48 | Rätsel: Eine Brille für Kurzsichtige | Auge und Sehhilfen | Mittel | Kerninhalt | Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen |
 
 ### Physik 12 · Biophysik: Das Auge (Ph12 Biophysik 1)
 
@@ -158,6 +174,7 @@ Die Tabellen erzeugt `node optoria/curriculum-tables.mjs` aus `src/app/optoria/t
 | 31 | Brechkraft · 6 | Auge und Sehhilfen | Vertiefung | Kerninhalt | KE: Sehschwächen im Linse-Schirm-Modell, Vergleich mit Vorhersagen der Linsengleichung |
 | 32 | Grenzen des Augenmodells | Auge und Sehhilfen | Vertiefung | Kerninhalt | KE: Linsenauge mit Modell der geometrischen Optik beschreiben; Grenzen der Sehleistung (Auflösungsvermögen) |
 | 33 | Augenmodell kritisch beurteilen | Auge und Sehhilfen | Vertiefung | Unterstützung | KE: Linsenauge mit Modell der geometrischen Optik beschreiben; Grenzen der Sehleistung (Auflösungsvermögen) |
+| 34 | Rätsel: Eine Brille für Weitsichtige | Auge und Sehhilfen | Mittel | Kerninhalt | KE: Sehschwächen im Linse-Schirm-Modell, Vergleich mit Vorhersagen der Linsengleichung |
 
 ### Zusatz · über den Lehrplan hinaus
 

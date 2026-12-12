@@ -1,0 +1,328 @@
+{
+  "version": 5,
+  "modules": {
+    "card": {
+      "numPoints": 1,
+      "params": [],
+      "objs": [
+        {
+          "type": "Blocker",
+          "p1": {
+            "x": "`x_1`",
+            "y": "`y_1 - 420`"
+          },
+          "p2": {
+            "x": "`x_1`",
+            "y": "`y_1 - 15`"
+          }
+        },
+        {
+          "type": "Blocker",
+          "p1": {
+            "x": "`x_1`",
+            "y": "`y_1 + 15`"
+          },
+          "p2": {
+            "x": "`x_1`",
+            "y": "`y_1 + 420`"
+          }
+        },
+        {
+          "type": "Drawing",
+          "strokes": [
+            [
+              "`x_1 - 6`",
+              "`y_1 - 15`",
+              "`x_1 + 6`",
+              "`y_1 - 15`"
+            ],
+            [
+              "`x_1 - 6`",
+              "`y_1 + 15`",
+              "`x_1 + 6`",
+              "`y_1 + 15`"
+            ]
+          ],
+          "lineStyle": {
+            "color": {
+              "r": 0.965,
+              "g": 0.706,
+              "b": 0.561,
+              "a": 1
+            },
+            "width": 2,
+            "dash": []
+          }
+        }
+      ]
+    }
+  },
+  "objs": [
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 100,
+        "y": 160
+      },
+      "p2": {
+        "x": 1080,
+        "y": 160
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 100,
+        "y": 540
+      },
+      "p2": {
+        "x": 1080,
+        "y": 540
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 100,
+        "y": 160
+      },
+      "p2": {
+        "x": 100,
+        "y": 540
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "PointSource",
+      "x": 160,
+      "y": 350,
+      "brightness": 0.15,
+      "wavelength": 580,
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 160,
+      "y": 400,
+      "text": "lamp",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "ModuleObj",
+      "module": "card",
+      "points": [
+        {
+          "x": 400,
+          "y": 290
+        }
+      ],
+      "params": {},
+      "locked": "unlocked",
+      "name": "card1"
+    },
+    {
+      "type": "ModuleObj",
+      "module": "card",
+      "points": [
+        {
+          "x": 620,
+          "y": 410
+        }
+      ],
+      "params": {},
+      "locked": "unlocked",
+      "name": "card2"
+    },
+    {
+      "type": "ModuleObj",
+      "module": "card",
+      "points": [
+        {
+          "x": 840,
+          "y": 320
+        }
+      ],
+      "params": {},
+      "locked": "unlocked",
+      "name": "card3"
+    },
+    {
+      "type": "Drawing",
+      "strokes": [
+        [
+          1034,
+          350,
+          1033.5,
+          353.6,
+          1032.1,
+          357,
+          1029.9,
+          359.9,
+          1027,
+          362.1,
+          1023.6,
+          363.5,
+          1020,
+          364,
+          1016.4,
+          363.5,
+          1013,
+          362.1,
+          1010.1,
+          359.9,
+          1007.9,
+          357,
+          1006.5,
+          353.6,
+          1006,
+          350,
+          1006.5,
+          346.4,
+          1007.9,
+          343,
+          1010.1,
+          340.1,
+          1013,
+          337.9,
+          1016.4,
+          336.5,
+          1020,
+          336,
+          1023.6,
+          336.5,
+          1027,
+          337.9,
+          1029.9,
+          340.1,
+          1032.1,
+          343,
+          1033.5,
+          346.4,
+          1034,
+          350
+        ],
+        [
+          1027,
+          350,
+          1026.8,
+          351.8,
+          1026.1,
+          353.5,
+          1024.9,
+          354.9,
+          1023.5,
+          356.1,
+          1021.8,
+          356.8,
+          1020,
+          357,
+          1018.2,
+          356.8,
+          1016.5,
+          356.1,
+          1015.1,
+          354.9,
+          1013.9,
+          353.5,
+          1013.2,
+          351.8,
+          1013,
+          350,
+          1013.2,
+          348.2,
+          1013.9,
+          346.5,
+          1015.1,
+          345.1,
+          1016.5,
+          343.9,
+          1018.2,
+          343.2,
+          1020,
+          343,
+          1021.8,
+          343.2,
+          1023.5,
+          343.9,
+          1024.9,
+          345.1,
+          1026.1,
+          346.5,
+          1026.8,
+          348.2,
+          1027,
+          350
+        ]
+      ],
+      "lineStyle": {
+        "color": {
+          "r": 0.965,
+          "g": 0.706,
+          "b": 0.561,
+          "a": 1
+        },
+        "width": 2,
+        "dash": []
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Detector",
+      "name": "eye",
+      "p1": {
+        "x": 1020,
+        "y": 336
+      },
+      "p2": {
+        "x": 1020,
+        "y": 364
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 1020,
+      "y": 400,
+      "text": "eye",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 590,
+      "y": 130,
+      "text": "cards with a hole: drag them up or down by the hole",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    }
+  ],
+  "width": 1200,
+  "height": 700,
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "scale": 1,
+  "simulateColors": true,
+  "colorMode": "linear",
+  "rayModeDensity": 2,
+  "theme": {
+    "detectorText": {
+      "color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,545 @@
+{
+  "version": 5,
+  "modules": {
+    "hider": {
+      "numPoints": 1,
+      "params": [],
+      "objs": [
+        {
+          "type": "PointSource",
+          "x": "`x_1`",
+          "y": "`y_1`",
+          "brightness": 0.15,
+          "wavelength": 600
+        },
+        {
+          "type": "Drawing",
+          "strokes": [
+            [
+              "`x_1 + 10`",
+              "`y_1 + 0`",
+              "`x_1 + 9.2`",
+              "`y_1 + 3.8`",
+              "`x_1 + 7.1`",
+              "`y_1 + 7.1`",
+              "`x_1 + 3.8`",
+              "`y_1 + 9.2`",
+              "`x_1 + 0`",
+              "`y_1 + 10`",
+              "`x_1 + -3.8`",
+              "`y_1 + 9.2`",
+              "`x_1 + -7.1`",
+              "`y_1 + 7.1`",
+              "`x_1 + -9.2`",
+              "`y_1 + 3.8`",
+              "`x_1 + -10`",
+              "`y_1 + 0`",
+              "`x_1 + -9.2`",
+              "`y_1 + -3.8`",
+              "`x_1 + -7.1`",
+              "`y_1 + -7.1`",
+              "`x_1 + -3.8`",
+              "`y_1 + -9.2`",
+              "`x_1 + 0`",
+              "`y_1 + -10`",
+              "`x_1 + 3.8`",
+              "`y_1 + -9.2`",
+              "`x_1 + 7.1`",
+              "`y_1 + -7.1`",
+              "`x_1 + 9.2`",
+              "`y_1 + -3.8`",
+              "`x_1 + 10`",
+              "`y_1 + 0`"
+            ],
+            [
+              "`x_1 - 18`",
+              "`y_1 + 3`",
+              "`x_1 - 11`",
+              "`y_1 - 7`",
+              "`x_1 + 11`",
+              "`y_1 - 7`",
+              "`x_1 + 18`",
+              "`y_1 + 3`"
+            ]
+          ],
+          "lineStyle": {
+            "color": {
+              "r": 0.965,
+              "g": 0.706,
+              "b": 0.561,
+              "a": 1
+            },
+            "width": 2,
+            "dash": []
+          }
+        }
+      ]
+    }
+  },
+  "objs": [
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 100,
+        "y": 100
+      },
+      "p2": {
+        "x": 1100,
+        "y": 100
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 1100,
+        "y": 100
+      },
+      "p2": {
+        "x": 1100,
+        "y": 640
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 1100,
+        "y": 640
+      },
+      "p2": {
+        "x": 100,
+        "y": 640
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 100,
+        "y": 640
+      },
+      "p2": {
+        "x": 100,
+        "y": 100
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Mirror",
+      "p1": {
+        "x": 480,
+        "y": 104
+      },
+      "p2": {
+        "x": 760,
+        "y": 104
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 620,
+      "y": 136,
+      "text": "Spiegel an der Wand",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 520,
+        "y": 250
+      },
+      "p2": {
+        "x": 680,
+        "y": 250
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 680,
+        "y": 250
+      },
+      "p2": {
+        "x": 680,
+        "y": 510
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 680,
+        "y": 510
+      },
+      "p2": {
+        "x": 520,
+        "y": 510
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 520,
+        "y": 510
+      },
+      "p2": {
+        "x": 520,
+        "y": 250
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Drawing",
+      "strokes": [
+        [
+          520,
+          250,
+          680,
+          510
+        ],
+        [
+          680,
+          250,
+          520,
+          510
+        ]
+      ],
+      "lineStyle": {
+        "color": {
+          "r": 0.98,
+          "g": 0.96,
+          "b": 0.93,
+          "a": 0.35
+        },
+        "width": 1.5,
+        "dash": []
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 600,
+      "y": 386,
+      "text": "Schrank",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 880,
+        "y": 520
+      },
+      "p2": {
+        "x": 1080,
+        "y": 520
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 1080,
+        "y": 520
+      },
+      "p2": {
+        "x": 1080,
+        "y": 620
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 1080,
+        "y": 620
+      },
+      "p2": {
+        "x": 880,
+        "y": 620
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 880,
+        "y": 620
+      },
+      "p2": {
+        "x": 880,
+        "y": 520
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Drawing",
+      "strokes": [
+        [
+          880,
+          520,
+          1080,
+          620
+        ],
+        [
+          1080,
+          520,
+          880,
+          620
+        ]
+      ],
+      "lineStyle": {
+        "color": {
+          "r": 0.98,
+          "g": 0.96,
+          "b": 0.93,
+          "a": 0.35
+        },
+        "width": 1.5,
+        "dash": []
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 980,
+      "y": 576,
+      "text": "Sofa",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 130,
+        "y": 130
+      },
+      "p2": {
+        "x": 270,
+        "y": 130
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 270,
+        "y": 130
+      },
+      "p2": {
+        "x": 270,
+        "y": 200
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 270,
+        "y": 200
+      },
+      "p2": {
+        "x": 130,
+        "y": 200
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 130,
+        "y": 200
+      },
+      "p2": {
+        "x": 130,
+        "y": 130
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Drawing",
+      "strokes": [
+        [
+          130,
+          130,
+          270,
+          200
+        ],
+        [
+          270,
+          130,
+          130,
+          200
+        ]
+      ],
+      "lineStyle": {
+        "color": {
+          "r": 0.98,
+          "g": 0.96,
+          "b": 0.93,
+          "a": 0.35
+        },
+        "width": 1.5,
+        "dash": []
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 200,
+      "y": 171,
+      "text": "Regal",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "Drawing",
+      "strokes": [
+        [
+          229.9,
+          520,
+          229.1,
+          523.8,
+          227,
+          527,
+          223.8,
+          529.1,
+          220,
+          529.9,
+          216.2,
+          529.1,
+          213,
+          527,
+          210.9,
+          523.8,
+          210.1,
+          520,
+          210.9,
+          516.2,
+          213,
+          513,
+          216.2,
+          510.9,
+          220,
+          510.1,
+          223.8,
+          510.9,
+          227,
+          513,
+          229.1,
+          516.2,
+          229.9,
+          520
+        ],
+        [
+          202,
+          522.7,
+          209.2,
+          512.8,
+          230.8,
+          512.8,
+          238,
+          522.7
+        ]
+      ],
+      "lineStyle": {
+        "color": {
+          "r": 0.98,
+          "g": 0.96,
+          "b": 0.93,
+          "a": 0.75
+        },
+        "width": 2,
+        "dash": []
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Detector",
+      "name": "seeker",
+      "p1": {
+        "x": 202,
+        "y": 500
+      },
+      "p2": {
+        "x": 238,
+        "y": 500
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 220,
+      "y": 570,
+      "text": "Sucherin",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "ModuleObj",
+      "module": "hider",
+      "points": [
+        {
+          "x": 900,
+          "y": 460
+        }
+      ],
+      "params": {},
+      "locked": "unlocked",
+      "name": "hider"
+    },
+    {
+      "type": "TextLabel",
+      "x": 980,
+      "y": 420,
+      "text": "Du (verschiebbar)",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "fillStyle": {
+        "color": {
+          "r": 0.965,
+          "g": 0.706,
+          "b": 0.561,
+          "a": 1
+        }
+      },
+      "locked": "locked"
+    }
+  ],
+  "width": 1200,
+  "height": 700,
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "scale": 1,
+  "simulateColors": true,
+  "colorMode": "linear",
+  "rayModeDensity": 2,
+  "theme": {
+    "detectorText": {
+      "color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      }
+    }
+  }
+}

@@ -11,6 +11,9 @@
         <div class="o-seg" role="radiogroup" :aria-label="L('Jahrgangsstufe', 'Grade')">
           <button v-for="g in grades" :key="g.key" type="button" role="radio" :aria-checked="grade === g.key" @click="grade = g.key">{{ g.label }}</button>
         </div>
+        <div class="o-seg" role="radiogroup" :aria-label="L('Art', 'Kind')">
+          <button v-for="k in kinds" :key="k.key" type="button" role="radio" :aria-checked="kind === k.key" @click="kind = k.key">{{ k.label }}</button>
+        </div>
         <div class="o-seg" role="radiogroup" :aria-label="L('Niveau', 'Level')">
           <button v-for="n in [0, 1, 2, 3]" :key="n" type="button" role="radio" :aria-checked="level === n" @click="level = n">{{ n ? levels[n - 1] : L('Jedes Niveau', 'Any level') }}</button>
         </div>
@@ -44,7 +47,7 @@
             <button type="button" class="o-lib-card o-card" :aria-current="item.id === current ? 'true' : null" @click="choose(item.id)">
               <span class="o-lib-title"><span class="o-lib-step">{{ item.curriculum.order }}</span>{{ item[lang].title }}</span>
               <span class="o-lib-foot">
-                <span class="o-meta">{{ levels[item.level - 1] }}</span>
+                <span class="o-meta">{{ levels[item.level - 1] }}<template v-if="item.puzzle"> · <span class="o-lib-puzzle"><OptoriaIcon name="puzzle" :size="14" />{{ L('Rätsel', 'Puzzle') }}</span></template></span>
                 <span v-if="doneIds.has(item.id)" class="o-lib-done" :title="L('bearbeitet', 'done')"><OptoriaIcon name="check" :size="14" /></span>
               </span>
             </button>
@@ -70,20 +73,21 @@ export default {
   components: { OptoriaSheet, OptoriaIcon, OptoriaDiagram },
   props: { open: Boolean },
   emits: ['close'],
-  data() { return { tasks, query: '', grade: '', level: 0, fileError: '' }; },
+  data() { return { tasks, query: '', grade: '', level: 0, kind: '', fileError: '' }; },
   computed: {
     lang() { return ui.lang; },
     levels() { return levelNames[ui.lang]; },
     current() { return ui.taskId; },
     doneIds() { void ui.completedVersion; void this.open; return new Set(tasks.filter(x => isDone(x.id)).map(x => x.id)); },
     done() { return this.doneIds.size; },
+    kinds() { return [{ key: '', label: t('Alle Arten', 'All kinds') }, { key: 'puzzle', label: t('Rätsel', 'Puzzles') }]; },
     grades() {
       return [{ key: '', label: t('Alle', 'All') }].concat(units.map(u => ({ key: u.key, label: u.grade ? String(u.grade) : t('Zusatz', 'Extra') })));
     },
     groups() {
       const q = this.query.trim().toLocaleLowerCase(this.lang);
       const i = this.lang === 'en' ? 1 : 0;
-      const hit = x => (!this.level || x.level === this.level)
+      const hit = x => (!this.level || x.level === this.level) && (!this.kind || !!x.puzzle)
         && (!q || (x[this.lang].title + ' ' + x[this.lang].activity).toLocaleLowerCase(this.lang).includes(q));
       return units.filter(u => !this.grade || u.key === this.grade).map(u => {
         const items = tasks.filter(x => x.curriculum.unit === u.key && hit(x)).sort((a, b) => a.curriculum.order - b.curriculum.order);
@@ -130,6 +134,7 @@ export default {
 </script>
 
 <style>
+.o-lib-puzzle { display: inline-flex; align-items: center; gap: 4px; color: var(--o-accent); vertical-align: middle; }
 .o-lib-search { position: relative; display: block; }
 .o-lib-search .o-icon { position: absolute; left: 12px; top: 12px; color: var(--o-text-3); pointer-events: none; }
 .o-lib-search .o-field { padding-left: 40px; }

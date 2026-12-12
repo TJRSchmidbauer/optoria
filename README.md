@@ -17,14 +17,14 @@ Optoria ist eine eigenständige Weiterentwicklung von Ray Optics Simulation (sie
 
 ## Aufgaben
 
-Optoria enthält 110 Aufgaben auf Deutsch und Englisch. Sie sind den Lernbereichen des LehrplanPLUS zugeordnet und stehen dort in einer festen Reihenfolge, dem Lernweg:
+Optoria enthält 125 Aufgaben, davon 15 Rätsel, auf Deutsch und Englisch. Sie sind den Lernbereichen des LehrplanPLUS zugeordnet und stehen dort in einer festen Reihenfolge, dem Lernweg:
 
 | Lernweg | Lernbereich | Aufgaben |
 | --- | --- | --- |
-| Natur und Technik 5 · Licht und Farben | NT5 1.2 | 3 |
-| Natur und Technik 7 · Optische Phänomene | NT7 1.2 | 21 |
-| Physik 8 · Optik | Ph8 2 | 40 |
-| Physik 12 · Biophysik: Das Auge | Ph12 Biophysik 1 | 33 |
+| Natur und Technik 5 · Licht und Farben | NT5 1.2 | 4 |
+| Natur und Technik 7 · Optische Phänomene | NT7 1.2 | 26 |
+| Physik 8 · Optik | Ph8 2 | 48 |
+| Physik 12 · Biophysik: Das Auge | Ph12 Biophysik 1 | 34 |
 | Zusatz · über den Lehrplan hinaus | – | 13 |
 
 Innerhalb eines Lernwegs kommt zuerst das Phänomen, dann die Regel, dann die Übung. In Physik 8 etwa: Spiegel, Brechung, Sammellinse, Auge und Sehhilfen, Totalreflexion. Die Aufgaben sind durchnummeriert und haben eines von drei Niveaus (Grundlagen, Mittel, Vertiefung).
@@ -34,6 +34,34 @@ Jede Aufgabe führt in drei Schritten durch den Versuch:
 1. **Vermuten:** Bevor der Versuch erscheint, schreiben die Schülerinnen und Schüler auf, was sie erwarten.
 2. **Versuch:** Optoria lädt den passenden Aufbau. Ein Arbeitsauftrag sagt, was untersucht werden soll, ein Tipp hilft bei Bedarf weiter. Messwerte lassen sich direkt in eine Tabelle eintragen.
 3. **Auswerten:** Die Schülerinnen und Schüler formulieren ihre Antwort. Rechenaufgaben prüft Optoria automatisch. Die Musterlösung lässt sich erst nach einer eigenen Antwort aufklappen.
+
+### Rätsel
+
+Am Ende jedes Lernwegs stehen Rätsel. Hier finden die Schülerinnen und Schüler eine Regel selbst heraus, indem sie auf der Zeichenfläche ein Ziel erreichen. Lichtsensoren in der Szene prüfen das Ziel laufend; ist es erreicht, meldet Optoria „Rätsel gelöst“. Danach geht es wie gewohnt ans Erklären. Die Rätsel ergänzen den Realversuch und ersetzen ihn nicht. Unter **Aufgaben** zeigt der Filter **Rätsel** nur diese Aufgaben.
+
+| Lernweg | Rätsel | Was man herausfindet |
+| --- | --- | --- |
+| NT5 | Das Brennglas | Brennpunkt und Brennweite |
+| NT7 | Durch drei Löcher | Licht breitet sich geradlinig aus |
+| NT7 | Schatten für die Schnecke | Kern- und Halbschatten bei zwei Lampen |
+| NT7 | Schatten bis zur Tür | Schattenlänge hängt vom Abstand der Lampe ab |
+| NT7 | Eine Sonnenfinsternis machen | Kernschatten des Mondes |
+| NT7 | Die Farb-Alarmanlage | Farbfilter lassen nur ihre Farbe durch |
+| Ph8 | Laser ins Ziel | Einfallswinkel gleich Reflexionswinkel |
+| Ph8 | Um zwei Ecken | 45°-Spiegel lenken um 90° um |
+| Ph8 | Versteckspiel mit Spiegel | Sehen über den Spiegel, Umkehrbarkeit des Lichtwegs |
+| Ph8 | Wie groß muss der Spiegel sein? | halbe Körpergröße, unabhängig vom Abstand |
+| Ph8 | Den Fisch anleuchten | Brechung zum Lot hin |
+| Ph8 | Mit Glas über die Mauer | Totalreflexion im Prisma |
+| Ph8 | Ein scharfes Bild der Kerze | zwei scharfe Linsenstellungen, Linsengleichung |
+| Ph8 | Eine Brille für Kurzsichtige | Zerstreuungslinse als Sehhilfe |
+| Ph12 | Eine Brille für Weitsichtige | Sammellinse als Sehhilfe |
+
+In den Szenen stehen Personen, Schrank, Sofa, Stein, Laterne, Tür oder Mauer als Hindernisse. Fest stehende Teile sind gesperrt. Verschieben lässt sich nur, was das Rätsel verlangt, und was dazu in der Ablage liegt. Die Szenen sind im Generator `optoria/scenes/make-puzzle-scenes.mjs` beschrieben. Jedes Rätsel hat dort eine hinterlegte Lösung. Vor der Veröffentlichung wurde im Browser geprüft, dass es am Anfang ungelöst und mit dieser Lösung gelöst ist.
+
+| Rätsel in den Aufgaben | Versteckspiel gelöst |
+| --- | --- |
+| ![Fenster „Aufgaben“ mit dem Filter „Rätsel“](optoria/screenshots/raetsel-bibliothek.png) | ![Versteckspiel: Die Person steht hinter dem Schrank, rechts „Rätsel gelöst“](optoria/screenshots/raetsel-versteckspiel.png) |
 
 Welche Kompetenzerwartung jede einzelne Aufgabe abdeckt und wo es noch Lücken gibt, steht in [optoria/CURRICULUM.md](optoria/CURRICULUM.md).
 

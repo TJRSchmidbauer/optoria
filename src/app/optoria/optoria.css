@@ -182,3 +182,5 @@ textarea.o-field { resize: vertical; min-height: 88px; }
   .o-seg button { padding: 0 4px; font-size: 14px; }
   .o-capsule-tools button { min-width: 46px !important; padding: 0 2px; font-size: 11px; }
 }
+
+.o-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

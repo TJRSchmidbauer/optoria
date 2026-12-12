@@ -1,0 +1,318 @@
+{
+  "version": 5,
+  "objs": [
+    {
+      "type": "Drawing",
+      "strokes": [
+        [
+          106,
+          509,
+          150,
+          509,
+          150,
+          491,
+          106,
+          491,
+          106,
+          509
+        ]
+      ],
+      "lineStyle": {
+        "color": {
+          "r": 0.98,
+          "g": 0.96,
+          "b": 0.93,
+          "a": 0.75
+        },
+        "width": 2,
+        "dash": []
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "SingleRay",
+      "p1": {
+        "x": 150,
+        "y": 500
+      },
+      "p2": {
+        "x": 190,
+        "y": 500
+      },
+      "wavelength": 650,
+      "brightness": 1,
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 600,
+        "y": 300
+      },
+      "p2": {
+        "x": 600,
+        "y": 680
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Drawing",
+      "strokes": [
+        [
+          590,
+          300,
+          610,
+          300
+        ]
+      ],
+      "lineStyle": {
+        "color": {
+          "r": 0.98,
+          "g": 0.96,
+          "b": 0.93,
+          "a": 0.75
+        },
+        "width": 2,
+        "dash": []
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 600,
+      "y": 270,
+      "text": "Mauer",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "Drawing",
+      "strokes": [
+        [
+          968,
+          200,
+          967.4,
+          204.7,
+          965.6,
+          209,
+          962.7,
+          212.7,
+          959,
+          215.6,
+          954.7,
+          217.4,
+          950,
+          218,
+          945.3,
+          217.4,
+          941,
+          215.6,
+          937.3,
+          212.7,
+          934.4,
+          209,
+          932.6,
+          204.7,
+          932,
+          200,
+          932.6,
+          195.3,
+          934.4,
+          191,
+          937.3,
+          187.3,
+          941,
+          184.4,
+          945.3,
+          182.6,
+          950,
+          182,
+          954.7,
+          182.6,
+          959,
+          184.4,
+          962.7,
+          187.3,
+          965.6,
+          191,
+          967.4,
+          195.3,
+          968,
+          200
+        ],
+        [
+          959,
+          200,
+          958.7,
+          202.3,
+          957.8,
+          204.5,
+          956.4,
+          206.4,
+          954.5,
+          207.8,
+          952.3,
+          208.7,
+          950,
+          209,
+          947.7,
+          208.7,
+          945.5,
+          207.8,
+          943.6,
+          206.4,
+          942.2,
+          204.5,
+          941.3,
+          202.3,
+          941,
+          200,
+          941.3,
+          197.7,
+          942.2,
+          195.5,
+          943.6,
+          193.6,
+          945.5,
+          192.2,
+          947.7,
+          191.3,
+          950,
+          191,
+          952.3,
+          191.3,
+          954.5,
+          192.2,
+          956.4,
+          193.6,
+          957.8,
+          195.5,
+          958.7,
+          197.7,
+          959,
+          200
+        ]
+      ],
+      "lineStyle": {
+        "color": {
+          "r": 0.965,
+          "g": 0.706,
+          "b": 0.561,
+          "a": 1
+        },
+        "width": 2,
+        "dash": []
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Detector",
+      "name": "target",
+      "p1": {
+        "x": 950,
+        "y": 182
+      },
+      "p2": {
+        "x": 950,
+        "y": 218
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 950,
+      "y": 240,
+      "text": "Ziel",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "fillStyle": {
+        "color": {
+          "r": 0.965,
+          "g": 0.706,
+          "b": 0.561,
+          "a": 1
+        }
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 900,
+      "y": 560,
+      "text": "Ablage: zwei Glasprismen",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "Glass",
+      "path": [
+        {
+          "x": 760,
+          "y": 590,
+          "arc": false
+        },
+        {
+          "x": 860,
+          "y": 590,
+          "arc": false
+        },
+        {
+          "x": 760,
+          "y": 690,
+          "arc": false
+        }
+      ],
+      "refIndex": 1.5,
+      "locked": "unlocked",
+      "name": "p1"
+    },
+    {
+      "type": "Glass",
+      "path": [
+        {
+          "x": 900,
+          "y": 690,
+          "arc": false
+        },
+        {
+          "x": 1000,
+          "y": 690,
+          "arc": false
+        },
+        {
+          "x": 1000,
+          "y": 590,
+          "arc": false
+        }
+      ],
+      "refIndex": 1.5,
+      "locked": "unlocked",
+      "name": "p2"
+    }
+  ],
+  "width": 1200,
+  "height": 700,
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "scale": 1,
+  "simulateColors": true,
+  "colorMode": "linear",
+  "rayModeDensity": 0.25,
+  "theme": {
+    "detectorText": {
+      "color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      }
+    }
+  }
+}

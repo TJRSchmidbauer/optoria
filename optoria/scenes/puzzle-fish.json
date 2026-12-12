@@ -1,0 +1,250 @@
+{
+  "version": 5,
+  "objs": [
+    {
+      "type": "PlaneGlass",
+      "p1": {
+        "x": 0,
+        "y": 320
+      },
+      "p2": {
+        "x": 1200,
+        "y": 320
+      },
+      "refIndex": 1.33,
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 1080,
+      "y": 350,
+      "text": "water",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "Drawing",
+      "strokes": [
+        [
+          60,
+          320,
+          60,
+          220,
+          300,
+          220,
+          300,
+          320
+        ]
+      ],
+      "lineStyle": {
+        "color": {
+          "r": 0.98,
+          "g": 0.96,
+          "b": 0.93,
+          "a": 0.35
+        },
+        "width": 1.5,
+        "dash": []
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Drawing",
+      "strokes": [
+        [
+          164.4,
+          114.4,
+          163.7,
+          118.8,
+          161.6,
+          122.9,
+          158.5,
+          126,
+          154.4,
+          128.1,
+          150,
+          128.8,
+          145.6,
+          128.1,
+          141.5,
+          126,
+          138.4,
+          122.9,
+          136.3,
+          118.8,
+          135.6,
+          114.4,
+          136.3,
+          110,
+          138.4,
+          105.9,
+          141.5,
+          102.8,
+          145.6,
+          100.7,
+          150,
+          100,
+          154.4,
+          100.7,
+          158.5,
+          102.8,
+          161.6,
+          105.9,
+          163.7,
+          110,
+          164.4,
+          114.4
+        ],
+        [
+          150,
+          128.8,
+          150,
+          163.6
+        ],
+        [
+          150,
+          163.6,
+          140.4,
+          220
+        ],
+        [
+          150,
+          163.6,
+          159.6,
+          220
+        ],
+        [
+          150,
+          134.8,
+          162,
+          161.2
+        ],
+        [
+          150,
+          134.8,
+          142.8,
+          163.6
+        ]
+      ],
+      "lineStyle": {
+        "color": {
+          "r": 0.98,
+          "g": 0.96,
+          "b": 0.93,
+          "a": 0.75
+        },
+        "width": 2,
+        "dash": []
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "SingleRay",
+      "p1": {
+        "x": 200,
+        "y": 160
+      },
+      "p2": {
+        "x": 240,
+        "y": 180
+      },
+      "wavelength": 650,
+      "brightness": 1,
+      "locked": "unlocked",
+      "name": "laser"
+    },
+    {
+      "type": "TextLabel",
+      "x": 250,
+      "y": 120,
+      "text": "laser: turn it by its end",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "left",
+      "locked": "locked"
+    },
+    {
+      "type": "Drawing",
+      "strokes": [
+        [
+          680,
+          560,
+          700,
+          545,
+          730,
+          545,
+          750,
+          560,
+          730,
+          575,
+          700,
+          575,
+          680,
+          560,
+          665,
+          548,
+          665,
+          572,
+          680,
+          560
+        ]
+      ],
+      "lineStyle": {
+        "color": {
+          "r": 0.98,
+          "g": 0.96,
+          "b": 0.93,
+          "a": 0.75
+        },
+        "width": 2,
+        "dash": []
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Detector",
+      "name": "fish",
+      "p1": {
+        "x": 715,
+        "y": 543
+      },
+      "p2": {
+        "x": 715,
+        "y": 577
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 715,
+      "y": 605,
+      "text": "fish",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    }
+  ],
+  "width": 1200,
+  "height": 700,
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "scale": 1,
+  "simulateColors": true,
+  "colorMode": "linear",
+  "rayModeDensity": 0.25,
+  "theme": {
+    "detectorText": {
+      "color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      }
+    }
+  }
+}

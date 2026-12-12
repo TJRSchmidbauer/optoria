@@ -1,0 +1,431 @@
+{
+  "version": 5,
+  "objs": [
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 60,
+        "y": 600
+      },
+      "p2": {
+        "x": 1140,
+        "y": 600
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 902,
+        "y": 100
+      },
+      "p2": {
+        "x": 902,
+        "y": 600
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Drawing",
+      "strokes": [
+        [
+          743.2,
+          283.2,
+          741.1,
+          296.5,
+          734.9,
+          308.6,
+          725.4,
+          318.1,
+          713.3,
+          324.3,
+          700,
+          326.4,
+          686.7,
+          324.3,
+          674.6,
+          318.1,
+          665.1,
+          308.6,
+          658.9,
+          296.5,
+          656.8,
+          283.2,
+          658.9,
+          269.9,
+          665.1,
+          257.8,
+          674.6,
+          248.3,
+          686.7,
+          242.1,
+          700,
+          240,
+          713.3,
+          242.1,
+          725.4,
+          248.3,
+          734.9,
+          257.8,
+          741.1,
+          269.9,
+          743.2,
+          283.2
+        ],
+        [
+          700,
+          326.4,
+          700,
+          430.8
+        ],
+        [
+          700,
+          430.8,
+          671.2,
+          600
+        ],
+        [
+          700,
+          430.8,
+          728.8,
+          600
+        ],
+        [
+          700,
+          344.4,
+          736,
+          423.6
+        ],
+        [
+          700,
+          344.4,
+          678.4,
+          430.8
+        ]
+      ],
+      "lineStyle": {
+        "color": {
+          "r": 0.98,
+          "g": 0.96,
+          "b": 0.93,
+          "a": 0.75
+        },
+        "width": 2,
+        "dash": []
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 700,
+        "y": 240
+      },
+      "p2": {
+        "x": 700,
+        "y": 600
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "PointSource",
+      "x": 704,
+      "y": 248,
+      "brightness": 0.15,
+      "wavelength": 620,
+      "locked": "locked"
+    },
+    {
+      "type": "PointSource",
+      "x": 716,
+      "y": 596,
+      "brightness": 0.15,
+      "wavelength": 460,
+      "locked": "locked"
+    },
+    {
+      "type": "Detector",
+      "name": "eye",
+      "p1": {
+        "x": 716,
+        "y": 270
+      },
+      "p2": {
+        "x": 716,
+        "y": 284
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 560,
+      "y": 270,
+      "text": "Kopf: rotes Licht",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "fillStyle": {
+        "color": {
+          "r": 1,
+          "g": 0.45,
+          "b": 0.3,
+          "a": 1
+        }
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 560,
+      "y": 580,
+      "text": "Füße: blaues Licht",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "fillStyle": {
+        "color": {
+          "r": 0.45,
+          "g": 0.65,
+          "b": 1,
+          "a": 1
+        }
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Mirror",
+      "p1": {
+        "x": 898,
+        "y": 300
+      },
+      "p2": {
+        "x": 898,
+        "y": 360
+      },
+      "locked": "unlocked",
+      "name": "mirror"
+    },
+    {
+      "type": "Drawing",
+      "strokes": [
+        [
+          900,
+          600,
+          920,
+          600
+        ],
+        [
+          900,
+          580,
+          912,
+          580
+        ],
+        [
+          900,
+          560,
+          912,
+          560
+        ],
+        [
+          900,
+          540,
+          912,
+          540
+        ],
+        [
+          900,
+          520,
+          912,
+          520
+        ],
+        [
+          900,
+          500,
+          920,
+          500
+        ],
+        [
+          900,
+          480,
+          912,
+          480
+        ],
+        [
+          900,
+          460,
+          912,
+          460
+        ],
+        [
+          900,
+          440,
+          912,
+          440
+        ],
+        [
+          900,
+          420,
+          912,
+          420
+        ],
+        [
+          900,
+          400,
+          920,
+          400
+        ],
+        [
+          900,
+          380,
+          912,
+          380
+        ],
+        [
+          900,
+          360,
+          912,
+          360
+        ],
+        [
+          900,
+          340,
+          912,
+          340
+        ],
+        [
+          900,
+          320,
+          912,
+          320
+        ],
+        [
+          900,
+          300,
+          920,
+          300
+        ],
+        [
+          900,
+          280,
+          912,
+          280
+        ],
+        [
+          900,
+          260,
+          912,
+          260
+        ],
+        [
+          900,
+          240,
+          912,
+          240
+        ],
+        [
+          900,
+          220,
+          912,
+          220
+        ],
+        [
+          900,
+          200,
+          920,
+          200
+        ]
+      ],
+      "lineStyle": {
+        "color": {
+          "r": 0.98,
+          "g": 0.96,
+          "b": 0.93,
+          "a": 0.35
+        },
+        "width": 1.5,
+        "dash": []
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 950,
+      "y": 606,
+      "text": "0 cm",
+      "fontSize": 14,
+      "font": "Sans-serif",
+      "alignment": "left",
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 950,
+      "y": 506,
+      "text": "50 cm",
+      "fontSize": 14,
+      "font": "Sans-serif",
+      "alignment": "left",
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 950,
+      "y": 406,
+      "text": "100 cm",
+      "fontSize": 14,
+      "font": "Sans-serif",
+      "alignment": "left",
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 950,
+      "y": 306,
+      "text": "150 cm",
+      "fontSize": 14,
+      "font": "Sans-serif",
+      "alignment": "left",
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 950,
+      "y": 206,
+      "text": "200 cm",
+      "fontSize": 14,
+      "font": "Sans-serif",
+      "alignment": "left",
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 700,
+      "y": 628,
+      "text": "180 cm groß, Augen auf 165 cm",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    }
+  ],
+  "width": 1200,
+  "height": 700,
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "scale": 1,
+  "simulateColors": true,
+  "colorMode": "linear",
+  "rayModeDensity": 1,
+  "theme": {
+    "detectorText": {
+      "color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      }
+    }
+  }
+}

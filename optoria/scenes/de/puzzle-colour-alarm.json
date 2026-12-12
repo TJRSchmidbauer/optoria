@@ -1,0 +1,298 @@
+{
+  "version": 5,
+  "objs": [
+    {
+      "type": "Beam",
+      "p1": {
+        "x": 140,
+        "y": 270
+      },
+      "p2": {
+        "x": 140,
+        "y": 430
+      },
+      "wavelength": 460,
+      "brightness": 0.6,
+      "locked": "locked"
+    },
+    {
+      "type": "Beam",
+      "p1": {
+        "x": 140,
+        "y": 270
+      },
+      "p2": {
+        "x": 140,
+        "y": 430
+      },
+      "wavelength": 540,
+      "brightness": 0.6,
+      "locked": "locked"
+    },
+    {
+      "type": "Beam",
+      "p1": {
+        "x": 140,
+        "y": 270
+      },
+      "p2": {
+        "x": 140,
+        "y": 430
+      },
+      "wavelength": 620,
+      "brightness": 0.6,
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 140,
+      "y": 240,
+      "text": "weißes Licht",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 960,
+        "y": 280
+      },
+      "p2": {
+        "x": 960,
+        "y": 345
+      },
+      "filter": true,
+      "invert": true,
+      "wavelength": 540,
+      "bandwidth": 40,
+      "locked": "locked"
+    },
+    {
+      "type": "Detector",
+      "name": "safe",
+      "p1": {
+        "x": 990,
+        "y": 285
+      },
+      "p2": {
+        "x": 990,
+        "y": 340
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 1060,
+      "y": 318,
+      "text": "Tresor: grüner Sensor",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "left",
+      "fillStyle": {
+        "color": {
+          "r": 0.45,
+          "g": 1,
+          "b": 0.3,
+          "a": 1
+        }
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 960,
+        "y": 355
+      },
+      "p2": {
+        "x": 960,
+        "y": 420
+      },
+      "filter": true,
+      "invert": true,
+      "wavelength": 620,
+      "bandwidth": 40,
+      "locked": "locked"
+    },
+    {
+      "type": "Detector",
+      "name": "alarm",
+      "p1": {
+        "x": 990,
+        "y": 360
+      },
+      "p2": {
+        "x": 990,
+        "y": 415
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 1060,
+      "y": 393,
+      "text": "Alarm: roter Sensor",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "left",
+      "fillStyle": {
+        "color": {
+          "r": 1,
+          "g": 0.45,
+          "b": 0.3,
+          "a": 1
+        }
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 950,
+        "y": 270
+      },
+      "p2": {
+        "x": 1010,
+        "y": 270
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 950,
+        "y": 430
+      },
+      "p2": {
+        "x": 1010,
+        "y": 430
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 1010,
+        "y": 270
+      },
+      "p2": {
+        "x": 1010,
+        "y": 430
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 600,
+      "y": 470,
+      "text": "Ablage: drei Farbfilter",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 480,
+        "y": 500
+      },
+      "p2": {
+        "x": 480,
+        "y": 680
+      },
+      "filter": true,
+      "invert": true,
+      "wavelength": 620,
+      "bandwidth": 40,
+      "locked": "unlocked",
+      "name": "red"
+    },
+    {
+      "type": "TextLabel",
+      "x": 480,
+      "y": 710,
+      "text": "Rotfilter",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 600,
+        "y": 500
+      },
+      "p2": {
+        "x": 600,
+        "y": 680
+      },
+      "filter": true,
+      "invert": true,
+      "wavelength": 540,
+      "bandwidth": 40,
+      "locked": "unlocked",
+      "name": "green"
+    },
+    {
+      "type": "TextLabel",
+      "x": 600,
+      "y": 710,
+      "text": "Grünfilter",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 720,
+        "y": 500
+      },
+      "p2": {
+        "x": 720,
+        "y": 680
+      },
+      "filter": true,
+      "invert": true,
+      "wavelength": 460,
+      "bandwidth": 40,
+      "locked": "unlocked",
+      "name": "blue"
+    },
+    {
+      "type": "TextLabel",
+      "x": 720,
+      "y": 710,
+      "text": "Blaufilter",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    }
+  ],
+  "width": 1200,
+  "height": 700,
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "scale": 1,
+  "simulateColors": true,
+  "colorMode": "linear",
+  "rayModeDensity": 0.25,
+  "theme": {
+    "detectorText": {
+      "color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,392 @@
+{
+  "version": 5,
+  "objs": [
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 140,
+        "y": 640
+      },
+      "p2": {
+        "x": 1060,
+        "y": 640
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Drawing",
+      "strokes": [
+        [
+          200,
+          640,
+          200,
+          626
+        ],
+        [
+          250,
+          640,
+          250,
+          632
+        ],
+        [
+          300,
+          640,
+          300,
+          626
+        ],
+        [
+          350,
+          640,
+          350,
+          632
+        ],
+        [
+          400,
+          640,
+          400,
+          626
+        ],
+        [
+          450,
+          640,
+          450,
+          632
+        ],
+        [
+          500,
+          640,
+          500,
+          626
+        ],
+        [
+          550,
+          640,
+          550,
+          632
+        ],
+        [
+          600,
+          640,
+          600,
+          626
+        ],
+        [
+          650,
+          640,
+          650,
+          632
+        ],
+        [
+          700,
+          640,
+          700,
+          626
+        ],
+        [
+          750,
+          640,
+          750,
+          632
+        ],
+        [
+          800,
+          640,
+          800,
+          626
+        ],
+        [
+          850,
+          640,
+          850,
+          632
+        ],
+        [
+          900,
+          640,
+          900,
+          626
+        ],
+        [
+          950,
+          640,
+          950,
+          632
+        ],
+        [
+          1000,
+          640,
+          1000,
+          626
+        ]
+      ],
+      "lineStyle": {
+        "color": {
+          "r": 0.98,
+          "g": 0.96,
+          "b": 0.93,
+          "a": 0.35
+        },
+        "width": 1.5,
+        "dash": []
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 200,
+      "y": 664,
+      "text": "0 cm",
+      "fontSize": 13,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 300,
+      "y": 664,
+      "text": "10 cm",
+      "fontSize": 13,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 400,
+      "y": 664,
+      "text": "20 cm",
+      "fontSize": 13,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 500,
+      "y": 664,
+      "text": "30 cm",
+      "fontSize": 13,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 600,
+      "y": 664,
+      "text": "40 cm",
+      "fontSize": 13,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 700,
+      "y": 664,
+      "text": "50 cm",
+      "fontSize": 13,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 800,
+      "y": 664,
+      "text": "60 cm",
+      "fontSize": 13,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 900,
+      "y": 664,
+      "text": "70 cm",
+      "fontSize": 13,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 1000,
+      "y": 664,
+      "text": "80 cm",
+      "fontSize": 13,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "Drawing",
+      "strokes": [
+        [
+          200,
+          640,
+          200,
+          365
+        ],
+        [
+          208,
+          352,
+          206.9,
+          356,
+          204,
+          358.9,
+          200,
+          360,
+          196,
+          358.9,
+          193.1,
+          356,
+          192,
+          352,
+          193.1,
+          348,
+          196,
+          345.1,
+          200,
+          344,
+          204,
+          345.1,
+          206.9,
+          348,
+          208,
+          352
+        ]
+      ],
+      "lineStyle": {
+        "color": {
+          "r": 0.98,
+          "g": 0.96,
+          "b": 0.93,
+          "a": 0.75
+        },
+        "width": 2,
+        "dash": []
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "AngleSource",
+      "p1": {
+        "x": 200,
+        "y": 350
+      },
+      "p2": {
+        "x": 240,
+        "y": 350
+      },
+      "brightness": 0.5,
+      "emisAngle": 24,
+      "wavelength": 580,
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 200,
+      "y": 320,
+      "text": "candle",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "Detector",
+      "name": "source",
+      "p1": {
+        "x": 226,
+        "y": 330
+      },
+      "p2": {
+        "x": 226,
+        "y": 370
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "IdealLens",
+      "p1": {
+        "x": 600,
+        "y": 200
+      },
+      "p2": {
+        "x": 600,
+        "y": 500
+      },
+      "focalLength": 150,
+      "locked": "unlocked",
+      "name": "lens"
+    },
+    {
+      "type": "TextLabel",
+      "x": 600,
+      "y": 180,
+      "text": "lens f = 15 cm (movable)",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 1000,
+        "y": 150
+      },
+      "p2": {
+        "x": 1000,
+        "y": 560
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Detector",
+      "name": "image",
+      "p1": {
+        "x": 997,
+        "y": 342
+      },
+      "p2": {
+        "x": 997,
+        "y": 358
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 1000,
+      "y": 130,
+      "text": "screen",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    }
+  ],
+  "width": 1200,
+  "height": 700,
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "scale": 1,
+  "simulateColors": true,
+  "colorMode": "linear",
+  "rayModeDensity": 0.25,
+  "theme": {
+    "detectorText": {
+      "color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      }
+    }
+  }
+}

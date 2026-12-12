@@ -1,0 +1,340 @@
+{
+  "version": 5,
+  "modules": {
+    "lamp": {
+      "numPoints": 1,
+      "params": [],
+      "objs": [
+        {
+          "type": "Drawing",
+          "strokes": [
+            [
+              "`x_1`",
+              "`y_1`",
+              "`x_1`",
+              "`y_1 - 430`"
+            ],
+            [
+              "`x_1 - 18`",
+              "`y_1 - 430`",
+              "`x_1 + 18`",
+              "`y_1 - 430`"
+            ],
+            [
+              "`x_1 - 14`",
+              "`y_1`",
+              "`x_1 + 14`",
+              "`y_1`"
+            ]
+          ],
+          "lineStyle": {
+            "color": {
+              "r": 0.98,
+              "g": 0.96,
+              "b": 0.93,
+              "a": 0.75
+            },
+            "width": 2,
+            "dash": []
+          }
+        },
+        {
+          "type": "PointSource",
+          "x": "`x_1`",
+          "y": "`y_1 - 440`",
+          "brightness": 0.15,
+          "wavelength": 580
+        }
+      ]
+    }
+  },
+  "objs": [
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 60,
+        "y": 600
+      },
+      "p2": {
+        "x": 1140,
+        "y": 600
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "ModuleObj",
+      "module": "lamp",
+      "points": [
+        {
+          "x": 300,
+          "y": 600
+        }
+      ],
+      "params": {},
+      "locked": "unlocked",
+      "name": "lamp"
+    },
+    {
+      "type": "TextLabel",
+      "x": 300,
+      "y": 628,
+      "text": "street lamp (movable)",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "Drawing",
+      "strokes": [
+        [
+          524,
+          424,
+          522.8,
+          431.4,
+          519.4,
+          438.1,
+          514.1,
+          443.4,
+          507.4,
+          446.8,
+          500,
+          448,
+          492.6,
+          446.8,
+          485.9,
+          443.4,
+          480.6,
+          438.1,
+          477.2,
+          431.4,
+          476,
+          424,
+          477.2,
+          416.6,
+          480.6,
+          409.9,
+          485.9,
+          404.6,
+          492.6,
+          401.2,
+          500,
+          400,
+          507.4,
+          401.2,
+          514.1,
+          404.6,
+          519.4,
+          409.9,
+          522.8,
+          416.6,
+          524,
+          424
+        ],
+        [
+          500,
+          448,
+          500,
+          506
+        ],
+        [
+          500,
+          506,
+          484,
+          600
+        ],
+        [
+          500,
+          506,
+          516,
+          600
+        ],
+        [
+          500,
+          458,
+          480,
+          502
+        ],
+        [
+          500,
+          458,
+          512,
+          506
+        ]
+      ],
+      "lineStyle": {
+        "color": {
+          "r": 0.98,
+          "g": 0.96,
+          "b": 0.93,
+          "a": 0.75
+        },
+        "width": 2,
+        "dash": []
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 500,
+        "y": 400
+      },
+      "p2": {
+        "x": 500,
+        "y": 600
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 500,
+      "y": 628,
+      "text": "child",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "Drawing",
+      "strokes": [
+        [
+          760,
+          600,
+          760,
+          430,
+          800,
+          430,
+          800,
+          600
+        ]
+      ],
+      "lineStyle": {
+        "color": {
+          "r": 0.98,
+          "g": 0.96,
+          "b": 0.93,
+          "a": 0.35
+        },
+        "width": 1.5,
+        "dash": []
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Detector",
+      "name": "door",
+      "p1": {
+        "x": 762,
+        "y": 597
+      },
+      "p2": {
+        "x": 792,
+        "y": 597
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 780,
+      "y": 628,
+      "text": "door",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "Drawing",
+      "strokes": [
+        [
+          840,
+          600,
+          848,
+          570,
+          856,
+          600
+        ],
+        [
+          854,
+          564,
+          852.9,
+          567.5,
+          849.9,
+          569.7,
+          846.1,
+          569.7,
+          843.1,
+          567.5,
+          842,
+          564,
+          843.1,
+          560.5,
+          846.1,
+          558.3,
+          849.9,
+          558.3,
+          852.9,
+          560.5,
+          854,
+          564
+        ]
+      ],
+      "lineStyle": {
+        "color": {
+          "r": 0.98,
+          "g": 0.96,
+          "b": 0.93,
+          "a": 0.75
+        },
+        "width": 2,
+        "dash": []
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Detector",
+      "name": "gnome",
+      "p1": {
+        "x": 836,
+        "y": 597
+      },
+      "p2": {
+        "x": 860,
+        "y": 597
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 848,
+      "y": 628,
+      "text": "gnome",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    }
+  ],
+  "width": 1200,
+  "height": 700,
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "scale": 1,
+  "simulateColors": true,
+  "colorMode": "linear",
+  "rayModeDensity": 1,
+  "theme": {
+    "detectorText": {
+      "color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      }
+    }
+  }
+}

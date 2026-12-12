@@ -33,6 +33,13 @@
         <section class="o-task-step">
           <h3>{{ L('Untersuchen', 'Investigate') }}</h3>
           <p>{{ task.activity }}</p>
+          <div v-if="goalList.length" class="o-puzzle o-card" :class="{ 'is-solved': goals.solved }" role="status" aria-live="polite">
+            <strong class="o-puzzle-head"><OptoriaIcon :name="goals.solved ? 'check' : 'target'" :size="18" />{{ goals.solved ? L('Rätsel gelöst', 'Puzzle solved') : L('Ziele', 'Goals') }}</strong>
+            <ul>
+              <li v-for="(g, i) in goals.results" :key="i" :class="{ 'is-ok': g.ok }"><span class="o-puzzle-dot" aria-hidden="true"></span>{{ g.label[lang] }}<span class="o-visually-hidden">{{ g.ok ? L(' – erfüllt', ' – met') : L(' – offen', ' – open') }}</span></li>
+            </ul>
+            <p v-if="goals.solved" class="o-puzzle-next">{{ L('Jetzt erklären: Was hast du herausgefunden?', 'Now explain: what did you find out?') }}</p>
+          </div>
           <details class="o-disclose">
             <summary>{{ L('Tipp anzeigen', 'Show hint') }}</summary>
             <p>{{ task.hint }}</p>
@@ -85,6 +92,7 @@ import OptoriaIcon from './OptoriaIcon.vue';
 import OptoriaDiagram from './OptoriaDiagram.vue';
 import { tasks } from '../optoria/tasks.js';
 import { checkNumber } from '../optoria/numeric.mjs';
+import { sensorPowers, evaluateGoals } from '../optoria/puzzle.js';
 import { ui, t, showPanel, download, centerStageInFreeArea } from '../optoria/state.js';
 import { readRecord, writeRecord, levelNames } from '../optoria/progress.js';
 import { app } from '../services/app.js';
@@ -93,7 +101,7 @@ export default {
   name: 'OptoriaTaskPane',
   components: { OptoriaIcon, OptoriaDiagram },
   emits: ['library'],
-  data() { return { rec: readRecord(''), loading: false, error: '', numericStatus: '', qr: false, message: '', solutionNote: '' }; },
+  data() { return { rec: readRecord(''), goals: { solved: false, results: [] }, timer: 0, loading: false, error: '', numericStatus: '', qr: false, message: '', solutionNote: '' }; },
   computed: {
     autoKey() { return ui.autoload; },
     local() { return !!ui.localTask; },
@@ -104,6 +112,9 @@ export default {
       return this.entry ? this.entry[ui.lang] : null;
     },
     numeric() { return this.entry?.numeric || null; },
+    puzzle() { return this.entry?.puzzle || null; },
+    goalList() { return this.puzzle?.goals || []; },
+    lang() { return ui.lang; },
     solution() { return this.entry ? this.entry[ui.lang].solution : ''; },
     meta() {
       if (this.local) return t('Aufgabendatei', 'Task file');
@@ -112,7 +123,7 @@ export default {
       return (c.grade ? t('Jgst.', 'Grade') + ' ' + c.grade : t('Zusatz', 'Extra')) + ' · ' + level;
     },
     steps() { return [t('Vermuten', 'Predict'), t('Versuch', 'Experiment'), t('Auswerten', 'Evaluate')]; },
-    step() { return !this.rec.started ? 0 : !this.rec.answer.trim() ? 1 : (this.numeric && checkNumber(this.rec.numericAnswer, this.numeric) !== 'correct') ? 2 : 3; },
+    step() { return !this.rec.started ? 0 : (this.goalList.length && !this.rec.solved) || !this.rec.answer.trim() ? 1 : (this.numeric && checkNumber(this.rec.numericAnswer, this.numeric) !== 'correct') ? 2 : 3; },
     feedback() {
       return { invalid: t('Gib eine Zahl ohne Einheit ein', 'Enter a number without a unit'), correct: t('Das Ergebnis stimmt', 'The result is correct'), retry: t('Prüfe Rechenweg und Einheit', 'Check your working and the unit') }[this.numericStatus];
     },
@@ -121,11 +132,23 @@ export default {
     key: { immediate: true, handler() { this.restore(); this.autoload(); } },
     autoKey() { this.autoload(); },
   },
+  mounted() {
+    this.timer = setInterval(() => this.poll(), 400);
+    // Test hook for the puzzle checks (optoria/puzzle-check.cjs), only with ?debug in the address.
+    if (new URLSearchParams(location.search).has('debug')) window.__optoriaPuzzle = { sensors: () => sensorPowers(app.scene), load: (json) => app.loadOptoriaLocalScene(json) };
+  },
+  beforeUnmount() { clearInterval(this.timer); },
   methods: {
     L: t,
     openPanel(p) { showPanel(p); },
+    poll() {
+      if (!this.goalList.length || !this.rec.started) return;
+      this.goals = evaluateGoals(this.goalList, sensorPowers(app.scene));
+      if (this.goals.solved && !this.rec.solved) { this.rec.solved = true; this.save(); }
+    },
     restore() {
-      this.rec = this.local ? { prediction: '', answer: '', numericAnswer: '', started: false } : readRecord(ui.taskId);
+      this.goals = { solved: false, results: this.goalList.map(g => ({ ...g, ok: false })) };
+      this.rec = this.local ? { prediction: '', answer: '', numericAnswer: '', started: false, solved: false } : readRecord(ui.taskId);
       this.error = ''; this.numericStatus = ''; this.qr = false; this.message = ''; this.solutionNote = '';
     },
     autoload() {
@@ -222,4 +245,14 @@ export default {
 .o-task-qr { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px; margin-bottom: 12px; }
 .o-task-qr canvas { width: 200px; height: 200px; image-rendering: pixelated; border-radius: var(--o-r-sm); }
 .o-task-note { margin-top: 8px !important; }
+.o-puzzle { padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+.o-puzzle-head { display: flex; align-items: center; gap: 8px; font: 500 16px/24px var(--o-display); }
+.o-puzzle ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.o-puzzle li { display: flex; align-items: center; gap: 8px; color: var(--o-text-2); line-height: 22px; }
+.o-puzzle-dot { flex-shrink: 0; width: 10px; height: 10px; border-radius: 5px; border: 1.5px solid var(--o-text-3); }
+.o-puzzle li.is-ok { color: var(--o-text); }
+.o-puzzle li.is-ok .o-puzzle-dot { background: var(--o-positive); border-color: var(--o-positive); }
+.o-puzzle.is-solved { border-color: var(--o-positive); }
+.o-puzzle.is-solved .o-puzzle-head { color: var(--o-positive); }
+.o-puzzle-next { margin: 0 !important; color: var(--o-text-2); }
 </style>

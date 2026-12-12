@@ -3856,5 +3856,700 @@ export const tasks = [
       "hint": "sin αc = n₂/n₁.",
       "solution": "αc = arcsin(1/2) ≈ 30.00°."
     }
+  },
+  {
+    "id": "puzzle-burning-glass",
+    "scene": "puzzle-burning-glass",
+    "level": 1,
+    "curriculum": {
+      "unit": "nt5",
+      "grade": 5,
+      "ref": "NT5 1.2",
+      "order": 4,
+      "topic": "lens",
+      "scope": "core",
+      "expectation": "Inhalt: Abbilden mit Linsen",
+      "competencies": [
+        "E",
+        "K"
+      ]
+    },
+    "puzzle": {
+      "goals": [
+        {
+          "sensor": "paper",
+          "want": "ratio",
+          "label": {
+            "de": "Fast das ganze Licht trifft eine Stelle auf dem Papier",
+            "en": "Almost all the light hits one spot on the paper"
+          },
+          "ref": "sun",
+          "min": 0.8
+        }
+      ]
+    },
+    "de": {
+      "title": "Rätsel: Das Brennglas",
+      "prediction": "Wo muss die Lupe stehen, damit das Sonnenlicht das Papier anzünden könnte?",
+      "activity": "Schiebe die Lupe, bis fast das ganze Sonnenlicht auf einer kleinen Stelle des Papiers ankommt. Miss dann den Abstand zwischen Lupe und Papier.",
+      "hint": "Schau, wo sich die Strahlen hinter der Lupe treffen. Dieser Punkt muss auf dem Papier liegen.",
+      "solution": "Die Lupe sammelt das Sonnenlicht in ihrem Brennpunkt. Liegt das Papier genau dort, trifft das ganze Licht auf eine winzige Stelle, und die wird sehr heiß. Der Abstand zwischen Lupe und Papier heißt Brennweite."
+    },
+    "en": {
+      "title": "Puzzle: The burning glass",
+      "prediction": "Where must the magnifier be so that the sunlight could set the paper alight?",
+      "activity": "Move the magnifier until almost all the sunlight arrives at one small spot on the paper. Then measure the distance between magnifier and paper.",
+      "hint": "Look where the rays meet behind the magnifier. That point must lie on the paper.",
+      "solution": "The magnifier gathers the sunlight in its focal point. If the paper is exactly there, all the light falls on a tiny spot, which gets very hot. The distance between magnifier and paper is called the focal length."
+    }
+  },
+  {
+    "id": "puzzle-card-holes",
+    "scene": "puzzle-card-holes",
+    "level": 1,
+    "curriculum": {
+      "unit": "nt7",
+      "grade": 7,
+      "ref": "NT7 1.2",
+      "order": 22,
+      "topic": "light",
+      "scope": "core",
+      "expectation": "Inhalt: geradlinige Ausbreitung des Lichts",
+      "competencies": [
+        "E",
+        "K"
+      ]
+    },
+    "puzzle": {
+      "goals": [
+        {
+          "sensor": "eye",
+          "want": "lit",
+          "label": {
+            "de": "Licht der Lampe kommt im Auge an",
+            "en": "Light from the lamp reaches the eye"
+          }
+        }
+      ]
+    },
+    "de": {
+      "title": "Rätsel: Durch drei Löcher",
+      "prediction": "Die Löcher der drei Karten liegen nicht in einer Reihe. Wie müssen sie liegen, damit das Auge die Lampe sieht?",
+      "activity": "Verschiebe die Karten am Loch nach oben oder unten, bis Licht der Lampe ins Auge fällt.",
+      "hint": "Stell dir einen gespannten Faden von der Lampe zum Auge vor.",
+      "solution": "Licht breitet sich geradlinig aus. Nur wenn alle drei Löcher auf der geraden Linie zwischen Lampe und Auge liegen, kommt Licht hindurch."
+    },
+    "en": {
+      "title": "Puzzle: Through three holes",
+      "prediction": "The holes in the three cards are not in a line. Where must they be so that the eye can see the lamp?",
+      "activity": "Drag the cards up or down by their hole until light from the lamp reaches the eye.",
+      "hint": "Imagine a taut thread from the lamp to the eye.",
+      "solution": "Light travels in straight lines. Only if all three holes lie on the straight line between lamp and eye does light get through."
+    }
+  },
+  {
+    "id": "puzzle-snail-shadow",
+    "scene": "puzzle-snail-shadow",
+    "level": 1,
+    "curriculum": {
+      "unit": "nt7",
+      "grade": 7,
+      "ref": "NT7 1.2",
+      "order": 23,
+      "topic": "shadow",
+      "scope": "core",
+      "expectation": "KE: Entstehung von Schattenbereichen erklären und skizzieren; Inhalt: Kern-, Halb- und Übergangsschatten",
+      "competencies": [
+        "E",
+        "K"
+      ]
+    },
+    "puzzle": {
+      "goals": [
+        {
+          "sensor": "snail",
+          "want": "dark",
+          "label": {
+            "de": "Die Schnecke sitzt im Kernschatten",
+            "en": "The snail is in the umbra"
+          }
+        },
+        {
+          "sensor": "flower",
+          "want": "lit",
+          "label": {
+            "de": "Die Blume bekommt noch Licht",
+            "en": "The flower still gets light"
+          }
+        }
+      ]
+    },
+    "de": {
+      "title": "Rätsel: Schatten für die Schnecke",
+      "prediction": "Zwei Lampen leuchten. Wo muss der Stein liegen, damit die Schnecke ganz im Dunkeln sitzt?",
+      "activity": "Schiebe den Stein. Die Schnecke braucht völligen Schatten, die Blume soll trotzdem noch Licht bekommen.",
+      "hint": "Verfolge die Strahlen von beiden Lampen zur Schnecke. Der Stein muss beide Wege versperren.",
+      "solution": "Die Schnecke ist nur im Kernschatten, wenn der Stein das Licht beider Lampen abhält. Die Blume liegt im Halbschatten: Eine Lampe ist für sie verdeckt, die andere beleuchtet sie noch."
+    },
+    "en": {
+      "title": "Puzzle: Shade for the snail",
+      "prediction": "Two lamps are on. Where must the stone be so that the snail sits in complete darkness?",
+      "activity": "Move the stone. The snail needs full shade, but the flower should still get light.",
+      "hint": "Follow the rays from both lamps to the snail. The stone must block both paths.",
+      "solution": "The snail is in the umbra only if the stone blocks the light of both lamps. The flower is in the penumbra: one lamp is hidden from it, the other still lights it."
+    }
+  },
+  {
+    "id": "puzzle-lamp-shadow",
+    "scene": "puzzle-lamp-shadow",
+    "level": 2,
+    "curriculum": {
+      "unit": "nt7",
+      "grade": 7,
+      "ref": "NT7 1.2",
+      "order": 24,
+      "topic": "shadow",
+      "scope": "core",
+      "expectation": "KE: Entstehung von Schattenbereichen erklären und skizzieren; Inhalt: Kern-, Halb- und Übergangsschatten",
+      "competencies": [
+        "E",
+        "K"
+      ]
+    },
+    "puzzle": {
+      "goals": [
+        {
+          "sensor": "door",
+          "want": "dark",
+          "label": {
+            "de": "Die Tür liegt im Schatten",
+            "en": "The door is in shadow"
+          }
+        },
+        {
+          "sensor": "gnome",
+          "want": "lit",
+          "label": {
+            "de": "Der Zwerg steht im Licht",
+            "en": "The gnome is in the light"
+          }
+        }
+      ]
+    },
+    "de": {
+      "title": "Rätsel: Schatten bis zur Tür",
+      "prediction": "Wohin musst du die Laterne stellen, damit der Schatten des Kindes genau bis zur Tür reicht?",
+      "activity": "Verschiebe die Laterne. Die Tür soll im Schatten liegen, der Zwerg dahinter im Licht.",
+      "hint": "Vergleiche: Wird der Schatten länger oder kürzer, wenn die Laterne näher zum Kind rückt?",
+      "solution": "Der Schatten endet dort, wo der Lichtstrahl knapp über den Kopf des Kindes den Boden trifft. Je näher die Laterne beim Kind steht, desto steiler fällt dieser Strahl und desto kürzer wird der Schatten. Steht sie weiter weg, wird der Schatten länger."
+    },
+    "en": {
+      "title": "Puzzle: A shadow to the door",
+      "prediction": "Where must you put the street lamp so that the child's shadow reaches exactly to the door?",
+      "activity": "Move the street lamp. The door should be in shadow, the gnome behind it in the light.",
+      "hint": "Compare: does the shadow get longer or shorter when the lamp moves closer to the child?",
+      "solution": "The shadow ends where the ray just passing over the child's head meets the ground. The closer the lamp is to the child, the steeper this ray and the shorter the shadow. Further away, the shadow gets longer."
+    }
+  },
+  {
+    "id": "puzzle-eclipse",
+    "scene": "puzzle-eclipse",
+    "level": 2,
+    "curriculum": {
+      "unit": "nt7",
+      "grade": 7,
+      "ref": "NT7 1.2",
+      "order": 25,
+      "topic": "moon",
+      "scope": "core",
+      "expectation": "Inhalt: Mondphasen, Mond- und Sonnenfinsternis",
+      "competencies": [
+        "E",
+        "K"
+      ]
+    },
+    "puzzle": {
+      "goals": [
+        {
+          "sensor": "town",
+          "want": "dark",
+          "label": {
+            "de": "Die Stadt liegt im Kernschatten",
+            "en": "The town is in the umbra"
+          }
+        }
+      ]
+    },
+    "de": {
+      "title": "Rätsel: Eine Sonnenfinsternis machen",
+      "prediction": "Wo muss der Mond stehen, damit es in der Stadt mitten am Tag dunkel wird?",
+      "activity": "Verschiebe den Mond, bis die Stadt im Kernschatten liegt. Wie groß ist der Kernschatten auf der Erde?",
+      "hint": "Die Sonne ist groß. Der Mond muss das Licht von allen Stellen der Sonne abhalten.",
+      "solution": "Bei einer totalen Sonnenfinsternis steht der Mond genau zwischen Sonne und Erde. Sein Kernschatten ist auf der Erde nur ein kleiner Fleck. Wer im Halbschatten steht, sieht nur eine teilweise Finsternis."
+    },
+    "en": {
+      "title": "Puzzle: Make a solar eclipse",
+      "prediction": "Where must the moon be so that it gets dark in the town in the middle of the day?",
+      "activity": "Move the moon until the town lies in the umbra. How big is the umbra on the earth?",
+      "hint": "The sun is large. The moon must block the light from every part of the sun.",
+      "solution": "In a total solar eclipse the moon is exactly between sun and earth. Its umbra is only a small spot on the earth. People in the penumbra see a partial eclipse."
+    }
+  },
+  {
+    "id": "puzzle-colour-alarm",
+    "scene": "puzzle-colour-alarm",
+    "level": 2,
+    "curriculum": {
+      "unit": "nt7",
+      "grade": 7,
+      "ref": "NT7 1.2",
+      "order": 26,
+      "topic": "colour",
+      "scope": "core",
+      "expectation": "Inhalt: Farben durch Absorption und Reflexion; Kompetenzerwartung: Farben erkunden",
+      "competencies": [
+        "E",
+        "K"
+      ]
+    },
+    "puzzle": {
+      "goals": [
+        {
+          "sensor": "safe",
+          "want": "lit",
+          "label": {
+            "de": "Der Tresor-Sensor bekommt Licht",
+            "en": "The safe sensor gets light"
+          }
+        },
+        {
+          "sensor": "alarm",
+          "want": "dark",
+          "label": {
+            "de": "Der Alarm bleibt still",
+            "en": "The alarm stays quiet"
+          }
+        }
+      ]
+    },
+    "de": {
+      "title": "Rätsel: Die Farb-Alarmanlage",
+      "prediction": "Der Tresor öffnet sich bei grünem Licht, bei rotem Licht geht der Alarm los. Welchen Filter stellst du in das weiße Licht?",
+      "activity": "Ziehe einen Farbfilter aus der Ablage in den Lichtweg. Probiere danach auch die anderen beiden aus.",
+      "hint": "Ein Farbfilter lässt nur Licht seiner eigenen Farbe durch.",
+      "solution": "Weißes Licht enthält Rot, Grün und Blau. Der Grünfilter lässt nur Grün durch: Der Tresor-Sensor bekommt Licht, der Alarm-Sensor nicht. Mit dem Rotfilter ist es umgekehrt, mit dem Blaufilter bleiben beide dunkel."
+    },
+    "en": {
+      "title": "Puzzle: The colour alarm",
+      "prediction": "The safe opens with green light, red light sets off the alarm. Which filter do you put into the white light?",
+      "activity": "Drag a colour filter from the tray into the light path. Then try the other two as well.",
+      "hint": "A colour filter only lets light of its own colour through.",
+      "solution": "White light contains red, green and blue. The green filter lets only green through: the safe sensor gets light, the alarm sensor does not. With the red filter it is the other way round, with the blue filter both stay dark."
+    }
+  },
+  {
+    "id": "puzzle-laser-target",
+    "scene": "puzzle-laser-target",
+    "level": 1,
+    "curriculum": {
+      "unit": "ph8",
+      "grade": 8,
+      "ref": "Ph8 2",
+      "order": 41,
+      "topic": "reflection",
+      "scope": "core",
+      "expectation": "KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären",
+      "competencies": [
+        "E",
+        "K"
+      ]
+    },
+    "puzzle": {
+      "goals": [
+        {
+          "sensor": "target",
+          "want": "lit",
+          "label": {
+            "de": "Das Ziel ist getroffen",
+            "en": "The target is hit"
+          }
+        }
+      ]
+    },
+    "de": {
+      "title": "Rätsel: Laser ins Ziel",
+      "prediction": "Wie musst du den Spiegel drehen, damit der Laser das Ziel trifft?",
+      "activity": "Drehe den Spiegel an einem Ende, bis das Ziel getroffen ist. Miss dann mit dem Werkzeug Winkel den Einfallswinkel und den Reflexionswinkel, beide gegen das Lot.",
+      "hint": "Das Lot steht senkrecht auf dem Spiegel. Vergleiche die beiden Winkel.",
+      "solution": "Einfallswinkel und Reflexionswinkel sind gleich groß: das Reflexionsgesetz. Der Spiegel muss so stehen, dass sein Lot den Winkel zwischen einfallendem und reflektiertem Strahl genau halbiert."
+    },
+    "en": {
+      "title": "Puzzle: Laser on target",
+      "prediction": "How must you turn the mirror so that the laser hits the target?",
+      "activity": "Turn the mirror by one end until the target is hit. Then use the Angle tool to measure the angle of incidence and the angle of reflection, both from the normal.",
+      "hint": "The normal is perpendicular to the mirror. Compare the two angles.",
+      "solution": "The angle of incidence equals the angle of reflection: the law of reflection. The mirror must stand so that its normal exactly halves the angle between incoming and reflected ray."
+    }
+  },
+  {
+    "id": "puzzle-around-corner",
+    "scene": "puzzle-around-corner",
+    "level": 2,
+    "curriculum": {
+      "unit": "ph8",
+      "grade": 8,
+      "ref": "Ph8 2",
+      "order": 42,
+      "topic": "reflection",
+      "scope": "core",
+      "expectation": "KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären",
+      "competencies": [
+        "E",
+        "K"
+      ]
+    },
+    "puzzle": {
+      "goals": [
+        {
+          "sensor": "target",
+          "want": "lit",
+          "label": {
+            "de": "Das Ziel ist getroffen",
+            "en": "The target is hit"
+          }
+        }
+      ]
+    },
+    "de": {
+      "title": "Rätsel: Um zwei Ecken",
+      "prediction": "Mit zwei Spiegeln soll der Laser durch den Gang ins Ziel. Wie müssen die Spiegel stehen?",
+      "activity": "Ziehe die Spiegel aus der Ablage in die beiden Ecken und drehe sie, bis das Ziel getroffen ist.",
+      "hint": "Damit der Strahl um 90° abbiegt, muss der Spiegel schräg stehen. Welcher Winkel zum Strahl passt?",
+      "solution": "Jeder Spiegel lenkt den Strahl um 90° um, wenn er unter 45° zum Strahl steht: Einfallswinkel und Reflexionswinkel sind dann je 45°. So funktioniert auch ein Periskop."
+    },
+    "en": {
+      "title": "Puzzle: Round two corners",
+      "prediction": "With two mirrors the laser must get through the corridor to the target. How must the mirrors stand?",
+      "activity": "Drag the mirrors from the tray into the two corners and turn them until the target is hit.",
+      "hint": "For the ray to turn by 90°, the mirror must stand at a slant. Which angle to the ray works?",
+      "solution": "Each mirror turns the ray by 90° if it stands at 45° to the ray: the angles of incidence and reflection are then 45° each. A periscope works the same way."
+    }
+  },
+  {
+    "id": "puzzle-hide-and-seek",
+    "scene": "puzzle-hide-and-seek",
+    "level": 2,
+    "curriculum": {
+      "unit": "ph8",
+      "grade": 8,
+      "ref": "Ph8 2",
+      "order": 43,
+      "topic": "reflection",
+      "scope": "core",
+      "expectation": "KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären",
+      "competencies": [
+        "E",
+        "K"
+      ]
+    },
+    "puzzle": {
+      "goals": [
+        {
+          "sensor": "seeker",
+          "want": "dark",
+          "label": {
+            "de": "Die Sucherin sieht dich nicht",
+            "en": "The seeker cannot see you"
+          }
+        }
+      ]
+    },
+    "de": {
+      "title": "Rätsel: Versteckspiel mit Spiegel",
+      "prediction": "Hinter dem Schrank bist du sicher – oder verrät dich der Spiegel an der Wand?",
+      "activity": "Gerade sieht dich die Sucherin über den Spiegel. Verschiebe dich (orange), bis sie dich weder direkt noch im Spiegel sehen kann. Finde mehrere sichere Plätze.",
+      "hint": "Die Sucherin sieht dich, wenn Licht von dir in ihr Auge gelangt, auch auf dem Umweg über den Spiegel.",
+      "solution": "Sehen heißt: Licht vom Gegenstand gelangt ins Auge. Über den Spiegel geht das, wenn der Lichtweg nach dem Reflexionsgesetz frei ist. Lichtwege lassen sich umkehren: Siehst du die Sucherin im Spiegel, sieht sie auch dich."
+    },
+    "en": {
+      "title": "Puzzle: Hide and seek with a mirror",
+      "prediction": "Behind the wardrobe you are safe – or does the mirror on the wall give you away?",
+      "activity": "Right now the seeker sees you in the mirror. Move yourself (orange) until she can see you neither directly nor in the mirror. Find several safe places.",
+      "hint": "The seeker sees you if light from you reaches her eye, even by way of the mirror.",
+      "solution": "Seeing means: light from an object reaches the eye. Through the mirror this works if the light path following the law of reflection is clear. Light paths can be reversed: if you see the seeker in the mirror, she sees you too."
+    }
+  },
+  {
+    "id": "puzzle-mirror-height",
+    "scene": "puzzle-mirror-height",
+    "level": 3,
+    "curriculum": {
+      "unit": "ph8",
+      "grade": 8,
+      "ref": "Ph8 2",
+      "order": 44,
+      "topic": "reflection",
+      "scope": "extension",
+      "expectation": "KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "puzzle": {
+      "goals": []
+    },
+    "numeric": {
+      "value": 90,
+      "tolerance": 3,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Rätsel: Wie groß muss der Spiegel sein?",
+      "prediction": "Eine 180 cm große Person will sich im Wandspiegel von Kopf bis Fuß sehen. Wie lang muss der Spiegel mindestens sein?",
+      "activity": "Ziehe Ober- und Unterkante des Spiegels, bis rotes Licht vom Kopf und blaues Licht von den Füßen ins Auge fällt, mit möglichst kurzem Spiegel. Lies die Länge an der Skala ab und trage sie ein. Ändert sich etwas, wenn die Person weiter weg steht?",
+      "hint": "Der Strahl vom Kopf trifft den Spiegel auf halber Höhe zwischen Scheitel und Augen, der Strahl von den Füßen auf halber Augenhöhe.",
+      "solution": "Der Spiegel muss halb so lang sein wie die Person, also 90 cm. Die Oberkante hängt auf halber Höhe zwischen Augen und Scheitel (172,5 cm), die Unterkante auf halber Augenhöhe (82,5 cm). Der Abstand zum Spiegel spielt keine Rolle."
+    },
+    "en": {
+      "title": "Puzzle: How big must the mirror be?",
+      "prediction": "A person 180 cm tall wants to see themselves from head to toe in a wall mirror. How long must the mirror be at least?",
+      "activity": "Drag the top and bottom edge of the mirror until red light from the head and blue light from the feet reach the eye, with the shortest possible mirror. Read the length off the scale and enter it. Does anything change if the person stands further away?",
+      "hint": "The ray from the head meets the mirror halfway between the top of the head and the eyes; the ray from the feet meets it at half eye height.",
+      "solution": "The mirror must be half as long as the person: 90 cm. Its top edge hangs halfway between eyes and top of the head (172.5 cm), its bottom edge at half eye height (82.5 cm). The distance to the mirror does not matter."
+    }
+  },
+  {
+    "id": "puzzle-fish",
+    "scene": "puzzle-fish",
+    "level": 1,
+    "curriculum": {
+      "unit": "ph8",
+      "grade": 8,
+      "ref": "Ph8 2",
+      "order": 45,
+      "topic": "refraction",
+      "scope": "core",
+      "expectation": "KE: Vermutungen und Erklärungsansätze zu optischen Phänomenen (Spiegelbilder, Brechung)",
+      "competencies": [
+        "E",
+        "K"
+      ]
+    },
+    "puzzle": {
+      "goals": [
+        {
+          "sensor": "fish",
+          "want": "lit",
+          "label": {
+            "de": "Der Fisch ist getroffen",
+            "en": "The fish is hit"
+          }
+        }
+      ]
+    },
+    "de": {
+      "title": "Rätsel: Den Fisch anleuchten",
+      "prediction": "Du zielst mit dem Laser genau auf den Fisch. Trifft der Strahl?",
+      "activity": "Drehe den Laser am Ende, bis er den Fisch trifft. Vergleiche: Wohin zeigt der Laser über dem Wasser, und wo ist der Fisch wirklich?",
+      "hint": "An der Wasseroberfläche knickt das Licht ab, zum Lot hin.",
+      "solution": "Beim Übergang von Luft in Wasser wird das Licht zum Lot hin gebrochen und läuft im Wasser steiler. Zielt man genau auf den Fisch, landet der Strahl vor ihm. Man muss etwas hinter den Fisch zielen. Umgekehrt sieht man den Fisch vom Ufer aus höher, als er wirklich ist."
+    },
+    "en": {
+      "title": "Puzzle: Light up the fish",
+      "prediction": "You aim the laser straight at the fish. Does the ray hit it?",
+      "activity": "Turn the laser by its end until it hits the fish. Compare: where does the laser point above the water, and where is the fish really?",
+      "hint": "At the water surface the light bends, towards the normal.",
+      "solution": "Going from air into water, the light is refracted towards the normal and runs more steeply in the water. Aiming straight at the fish, the ray lands in front of it. You have to aim a little beyond the fish. The other way round, from the bank the fish looks higher than it really is."
+    }
+  },
+  {
+    "id": "puzzle-prisms",
+    "scene": "puzzle-prisms",
+    "level": 2,
+    "curriculum": {
+      "unit": "ph8",
+      "grade": 8,
+      "ref": "Ph8 2",
+      "order": 46,
+      "topic": "tir",
+      "scope": "core",
+      "expectation": "KE: technische Anwendungen der Totalreflexion beschreiben (Medizin, Nachrichtentechnik); Inhalt: Lichtleiter",
+      "competencies": [
+        "E",
+        "K"
+      ]
+    },
+    "puzzle": {
+      "goals": [
+        {
+          "sensor": "target",
+          "want": "lit",
+          "label": {
+            "de": "Das Ziel ist getroffen",
+            "en": "The target is hit"
+          }
+        }
+      ]
+    },
+    "de": {
+      "title": "Rätsel: Mit Glas über die Mauer",
+      "prediction": "Lässt sich Licht mit Glasprismen umlenken wie mit Spiegeln?",
+      "activity": "Ziehe die beiden Prismen aus der Ablage so in den Strahl, dass der Laser über die Mauer ins Ziel gelangt. Achte darauf, wo der Strahl im Glas umgelenkt wird.",
+      "hint": "Lass den Strahl senkrecht in eine kurze Seite eintreten. An der schrägen Seite wird er umgelenkt.",
+      "solution": "Der Strahl trifft innen unter 45° auf die schräge Fläche. Das ist mehr als der Grenzwinkel von Glas (etwa 42°), deshalb wird er vollständig reflektiert: Totalreflexion. Prismen ersetzen so Spiegel, zum Beispiel in Ferngläsern."
+    },
+    "en": {
+      "title": "Puzzle: Over the wall with glass",
+      "prediction": "Can glass prisms redirect light like mirrors?",
+      "activity": "Drag the two prisms from the tray into the ray so that the laser gets over the wall to the target. Watch where the ray is turned inside the glass.",
+      "hint": "Let the ray enter a short side at right angles. It is turned at the slanted side.",
+      "solution": "Inside, the ray meets the slanted face at 45°. That is more than the critical angle of glass (about 42°), so it is reflected completely: total internal reflection. Prisms replace mirrors this way, for example in binoculars."
+    }
+  },
+  {
+    "id": "puzzle-sharp-image",
+    "scene": "puzzle-sharp-image",
+    "level": 2,
+    "curriculum": {
+      "unit": "ph8",
+      "grade": 8,
+      "ref": "Ph8 2",
+      "order": 47,
+      "topic": "lens",
+      "scope": "core",
+      "expectation": "KE: Lichtausbreitung an der Sammellinse mit Simulationssoftware analysieren; reelle und virtuelle Bilder",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "puzzle": {
+      "goals": [
+        {
+          "sensor": "image",
+          "want": "ratio",
+          "label": {
+            "de": "Die Strahlen treffen sich auf dem Schirm",
+            "en": "The rays meet on the screen"
+          },
+          "ref": "source",
+          "min": 0.6
+        }
+      ]
+    },
+    "numeric": {
+      "value": 20,
+      "tolerance": 1,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Rätsel: Ein scharfes Bild der Kerze",
+      "prediction": "Kerze und Schirm stehen 80 cm auseinander. Wo muss die Linse mit f = 15 cm stehen, damit die Flamme scharf auf dem Schirm erscheint?",
+      "activity": "Verschiebe die Linse, bis sich alle Strahlen der Flamme in einem Punkt auf dem Schirm treffen. Es gibt zwei solche Stellen: Finde beide und lies die Abstände zur Kerze an der Skala ab. Trage den kleineren ein.",
+      "hint": "Ein scharfes Bild entsteht, wenn sich alle Strahlen von der Flamme genau auf dem Schirm treffen.",
+      "solution": "Scharf wird das Bild bei 20 cm und bei 60 cm Abstand zwischen Kerze und Linse. Bei 20 cm ist es vergrößert, bei 60 cm verkleinert. Beide Stellungen erfüllen die Linsengleichung 1/f = 1/g + 1/b mit g + b = 80 cm."
+    },
+    "en": {
+      "title": "Puzzle: A sharp image of the candle",
+      "prediction": "Candle and screen are 80 cm apart. Where must the lens with f = 15 cm be so that the flame appears sharp on the screen?",
+      "activity": "Move the lens until all rays from the flame meet in one point on the screen. There are two such places: find both and read their distance from the candle off the scale. Enter the smaller one.",
+      "hint": "A sharp image forms when all rays from the flame meet exactly on the screen.",
+      "solution": "The image is sharp at 20 cm and at 60 cm between candle and lens. At 20 cm it is enlarged, at 60 cm reduced. Both positions satisfy the lens equation 1/f = 1/g + 1/b with g + b = 80 cm."
+    }
+  },
+  {
+    "id": "puzzle-myopia",
+    "scene": "puzzle-myopia",
+    "level": 2,
+    "curriculum": {
+      "unit": "ph8",
+      "grade": 8,
+      "ref": "Ph8 2",
+      "order": 48,
+      "topic": "eye",
+      "scope": "core",
+      "expectation": "Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen",
+      "competencies": [
+        "E",
+        "K"
+      ]
+    },
+    "puzzle": {
+      "goals": [
+        {
+          "sensor": "retina",
+          "want": "ratio",
+          "label": {
+            "de": "Die Strahlen treffen sich auf der Netzhaut",
+            "en": "The rays meet on the retina"
+          },
+          "ref": "light",
+          "min": 0.8
+        }
+      ]
+    },
+    "de": {
+      "title": "Rätsel: Eine Brille für Kurzsichtige",
+      "prediction": "Bei diesem kurzsichtigen Auge treffen sich die Strahlen vor der Netzhaut. Welches Brillenglas hilft?",
+      "activity": "Stelle eines der Brillengläser aus der Ablage vor das Auge und verschiebe es, bis sich die Strahlen auf der Netzhaut treffen.",
+      "hint": "Die Strahlen müssen vor dem Auge etwas auseinanderlaufen, damit sie sich später treffen.",
+      "solution": "Das kurzsichtige Auge bricht das Licht zu stark oder ist zu lang. Eine Zerstreuungslinse lässt das Licht vorher etwas auseinanderlaufen. Dann liegt der Treffpunkt auf der Netzhaut."
+    },
+    "en": {
+      "title": "Puzzle: Glasses for a short-sighted eye",
+      "prediction": "In this short-sighted eye the rays meet in front of the retina. Which spectacle lens helps?",
+      "activity": "Put one of the spectacle lenses from the tray in front of the eye and move it until the rays meet on the retina.",
+      "hint": "The rays must spread a little before the eye so that they meet later.",
+      "solution": "The short-sighted eye refracts too strongly or is too long. A diverging lens makes the light spread a little first. Then the meeting point lies on the retina."
+    }
+  },
+  {
+    "id": "puzzle-hyperopia",
+    "scene": "puzzle-hyperopia",
+    "level": 2,
+    "curriculum": {
+      "unit": "ph12bio",
+      "grade": 12,
+      "ref": "Ph12 gA Biophysik 1",
+      "order": 34,
+      "topic": "eye",
+      "scope": "core",
+      "expectation": "KE: Sehschwächen im Linse-Schirm-Modell, Vergleich mit Vorhersagen der Linsengleichung",
+      "competencies": [
+        "E",
+        "K"
+      ]
+    },
+    "puzzle": {
+      "goals": [
+        {
+          "sensor": "retina",
+          "want": "ratio",
+          "label": {
+            "de": "Die Strahlen treffen sich auf der Netzhaut",
+            "en": "The rays meet on the retina"
+          },
+          "ref": "light",
+          "min": 0.8
+        }
+      ]
+    },
+    "de": {
+      "title": "Rätsel: Eine Brille für Weitsichtige",
+      "prediction": "Bei diesem weitsichtigen Auge würden sich die Strahlen erst hinter der Netzhaut treffen. Welches Brillenglas hilft?",
+      "activity": "Stelle eines der Brillengläser vor das Auge und verschiebe es, bis sich die Strahlen auf der Netzhaut treffen. Vergleiche mit der Rechnung: Welche Brechkraft braucht das Auge zusätzlich?",
+      "hint": "Die Strahlen müssen schon vor dem Auge etwas zusammenlaufen.",
+      "solution": "Das weitsichtige Auge bricht das Licht zu schwach oder ist zu kurz. Eine Sammellinse lässt die Strahlen vorher etwas zusammenlaufen, dann treffen sie sich auf der Netzhaut. Die Brechkräfte von Brille und Augenlinse addieren sich näherungsweise."
+    },
+    "en": {
+      "title": "Puzzle: Glasses for a long-sighted eye",
+      "prediction": "In this long-sighted eye the rays would meet only behind the retina. Which spectacle lens helps?",
+      "activity": "Put one of the spectacle lenses in front of the eye and move it until the rays meet on the retina. Compare with a calculation: how much extra refractive power does the eye need?",
+      "hint": "The rays must already converge a little before the eye.",
+      "solution": "The long-sighted eye refracts too weakly or is too short. A converging lens makes the rays converge a little first, so that they meet on the retina. The refractive powers of glasses and eye lens add up approximately."
+    }
   }
 ];

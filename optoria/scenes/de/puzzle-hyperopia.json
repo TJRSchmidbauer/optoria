@@ -1,0 +1,294 @@
+{
+  "version": 5,
+  "objs": [
+    {
+      "type": "Beam",
+      "p1": {
+        "x": 120,
+        "y": 290
+      },
+      "p2": {
+        "x": 120,
+        "y": 410
+      },
+      "brightness": 0.6,
+      "wavelength": 580,
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 120,
+      "y": 260,
+      "text": "Licht von weit weg",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "Detector",
+      "name": "light",
+      "p1": {
+        "x": 160,
+        "y": 282
+      },
+      "p2": {
+        "x": 160,
+        "y": 418
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Drawing",
+      "strokes": [
+        [
+          900,
+          350,
+          899.1,
+          363.1,
+          896.6,
+          375.9,
+          892.4,
+          388.3,
+          886.6,
+          400,
+          879.3,
+          410.9,
+          870.7,
+          420.7,
+          860.9,
+          429.3,
+          850,
+          436.6,
+          838.3,
+          442.4,
+          825.9,
+          446.6,
+          813.1,
+          449.1,
+          800,
+          450,
+          786.9,
+          449.1,
+          774.1,
+          446.6,
+          761.7,
+          442.4,
+          750,
+          436.6,
+          739.1,
+          429.3,
+          729.3,
+          420.7,
+          720.7,
+          410.9,
+          713.4,
+          400,
+          707.6,
+          388.3,
+          703.4,
+          375.9,
+          700.9,
+          363.1,
+          700,
+          350,
+          700.9,
+          336.9,
+          703.4,
+          324.1,
+          707.6,
+          311.7,
+          713.4,
+          300,
+          720.7,
+          289.1,
+          729.3,
+          279.3,
+          739.1,
+          270.7,
+          750,
+          263.4,
+          761.7,
+          257.6,
+          774.1,
+          253.4,
+          786.9,
+          250.9,
+          800,
+          250,
+          813.1,
+          250.9,
+          825.9,
+          253.4,
+          838.3,
+          257.6,
+          850,
+          263.4,
+          860.9,
+          270.7,
+          870.7,
+          279.3,
+          879.3,
+          289.1,
+          886.6,
+          300,
+          892.4,
+          311.7,
+          896.6,
+          324.1,
+          899.1,
+          336.9,
+          900,
+          350
+        ]
+      ],
+      "lineStyle": {
+        "color": {
+          "r": 0.98,
+          "g": 0.96,
+          "b": 0.93,
+          "a": 0.75
+        },
+        "width": 2,
+        "dash": []
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "IdealLens",
+      "p1": {
+        "x": 700,
+        "y": 290
+      },
+      "p2": {
+        "x": 700,
+        "y": 410
+      },
+      "focalLength": 240,
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 700,
+      "y": 230,
+      "text": "Augenlinse",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 902,
+        "y": 300
+      },
+      "p2": {
+        "x": 902,
+        "y": 400
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "Detector",
+      "name": "retina",
+      "p1": {
+        "x": 899,
+        "y": 344
+      },
+      "p2": {
+        "x": 899,
+        "y": 356
+      },
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 960,
+      "y": 470,
+      "text": "Netzhaut",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "TextLabel",
+      "x": 380,
+      "y": 470,
+      "text": "Ablage: zwei Brillengläser",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "IdealLens",
+      "p1": {
+        "x": 300,
+        "y": 500
+      },
+      "p2": {
+        "x": 300,
+        "y": 640
+      },
+      "focalLength": 1250,
+      "locked": "unlocked",
+      "name": "plus"
+    },
+    {
+      "type": "TextLabel",
+      "x": 300,
+      "y": 670,
+      "text": "Sammellinse",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    },
+    {
+      "type": "IdealLens",
+      "p1": {
+        "x": 460,
+        "y": 500
+      },
+      "p2": {
+        "x": 460,
+        "y": 640
+      },
+      "focalLength": -750,
+      "locked": "unlocked",
+      "name": "minus"
+    },
+    {
+      "type": "TextLabel",
+      "x": 460,
+      "y": 670,
+      "text": "Zerstreuungslinse",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "center",
+      "locked": "locked"
+    }
+  ],
+  "width": 1200,
+  "height": 700,
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "scale": 1,
+  "simulateColors": true,
+  "colorMode": "linear",
+  "rayModeDensity": 0.25,
+  "theme": {
+    "detectorText": {
+      "color": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0
+      }
+    }
+  }
+}
