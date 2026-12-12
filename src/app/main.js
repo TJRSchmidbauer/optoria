@@ -1,4 +1,4 @@
-/* Modified for Optoria by Tobias Schmidbauer: local offline support, Optoria design tokens, fonts and simulation colours. */
+/* Modified for Optoria by Tobias Schmidbauer: local offline support, Optoria design tokens, fonts, simulation colours and prompt offline updates. */
 /*
  * Copyright 2025 The Ray Optics Simulation authors and contributors
  *
@@ -95,5 +95,13 @@ async function initApp() {
 initApp()
 
 if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('../sw.js').catch(e => console.warn('Optoria offline installation failed',e)));
+  window.addEventListener('load', () => navigator.serviceWorker.register('../sw.js', { updateViaCache: 'none' }).then(reg => reg.update()).catch(e => console.warn('Optoria offline installation failed',e)));
+  // A new version takes over at once (skipWaiting in sw.js). Reload to use it, unless the stage holds unsaved work.
+  let hadController = !!navigator.serviceWorker.controller, reloading = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) { hadController = true; return; }
+    if (reloading || app.getHasUnsavedChange?.()) return;
+    reloading = true;
+    location.reload();
+  });
 }
