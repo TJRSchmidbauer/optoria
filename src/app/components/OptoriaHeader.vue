@@ -3,7 +3,7 @@
   <header class="o-header">
     <div class="o-brand">
       <span class="o-wordmark" role="img" aria-label="ts. Optoria">ts<span class="o-wordmark-dot">.</span><span class="o-wordmark-name"> Optoria</span></span>
-      <span class="o-meta o-brand-tag">{{ L('Vorschau', 'Preview') }}</span>
+      <select class="o-workspace" :value="ui.workspace" :aria-label="L('Arbeitsbereich','Workspace')" @change="changeWorkspace($event.target.value)"><option value="studio">Studio</option><option value="lab">{{ L('Labor','Lab') }}</option><option value="learn">{{ L('Lernwelt','Learning') }}</option></select>
     </div>
     <button v-if="context" class="o-context" type="button" :title="context" @click="showTask">{{ context }}</button>
     <span v-else class="o-context-spacer"></span>
@@ -28,7 +28,7 @@ import OptoriaMenu from './OptoriaMenu.vue';
 import { app } from '../services/app.js';
 import { jsonEditorService } from '../services/jsonEditor.js';
 import { tasks } from '../optoria/tasks.js';
-import { ui, t, showPanel, clickUpstream, openSheet } from '../optoria/state.js';
+import { ui, t, showPanel, clickUpstream, openSheet, switchWorkspace } from '../optoria/state.js';
 
 export default {
   name: 'OptoriaHeader',
@@ -43,8 +43,8 @@ export default {
     },
     fileItems() {
       const items = [
-        { icon: 'file', label: t('Neuer Aufbau', 'New setup'), action: () => app.reset?.() },
-        { icon: 'folder', label: t('Öffnen', 'Open'), action: () => app.openFile?.() },
+        { icon: 'file', label: t('Neuer Aufbau', 'New setup'), action: () => { if (!app.getHasUnsavedChange?.() || confirm(t('Aktuellen Aufbau ersetzen?','Replace current setup?'))) app.reset?.(); } },
+        { icon: 'folder', label: t('Öffnen', 'Open'), action: () => document.getElementById('openfile')?.click() },
         { icon: 'save', label: t('Speichern', 'Save'), action: () => clickUpstream('save') },
         { sep: true },
         { icon: 'image', label: t('Als Bild exportieren', 'Export as image'), action: () => app.editor?.enterCropMode() },
@@ -68,6 +68,7 @@ export default {
   },
   methods: {
     L: t,
+    changeWorkspace: switchWorkspace,
     showTask() { showPanel('task'); },
     anchor(ref) { const r = this.$refs[ref]?.getBoundingClientRect(); return r ? Math.max(12, Math.round(window.innerWidth - r.right)) : 12; },
     toggleMenu(name) {
@@ -110,4 +111,5 @@ export default {
 @media (max-width: 699px) { .o-brand-tag, .o-context, .o-header-sep { display: none; } .o-header { gap: 4px; } }
 @media (max-width: 519px) { .o-hide-phone { display: none; } .o-header-tasks { min-width: 44px; padding: 0 10px; } .o-header-actions { gap: 0; } }
 @media (max-width: 359px) { .o-wordmark-name { display: none; } }
+.o-workspace{min-height:44px;max-width:126px;border:1px solid var(--o-line);border-radius:8px;background:var(--o-bg);color:var(--o-text);font:500 15px var(--o-font);padding:4px 8px;touch-action:manipulation}.o-workspace:focus-visible{outline:2px solid var(--o-accent)}@media(max-width:519px){.o-wordmark-name{display:none}.o-workspace{max-width:96px;font-size:13px;padding:4px}.o-header .o-header-actions{gap:0}.o-header .o-btn{min-width:44px;padding:0 6px}.o-header .o-header-tasks{display:none}}
 </style>
