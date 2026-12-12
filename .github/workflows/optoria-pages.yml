@@ -35,6 +35,12 @@ jobs:
           npm run build-scenes
           npm run build-app
           node optoria/prepare-preview.mjs
+      - name: Build teacher guides outside public site
+        run: node optoria/build-teacher-guide.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: optoria-teacher-guides
+          path: teacher-material/
       - name: Upload preview
         uses: actions/upload-pages-artifact@v3
         with:
