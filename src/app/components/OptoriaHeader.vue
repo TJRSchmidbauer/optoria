@@ -80,9 +80,12 @@ export default {
     redo() { if (jsonEditorService.isSynced || !jsonEditorService.aceEditor) app.editor.redo(); else jsonEditorService.aceEditor.redo(); },
     switchLanguage() {
       const u = new URL(location.href);
+      if(app.getHasUnsavedChange?.() && !confirm(t('Ungesicherte Änderungen gehen beim Sprachwechsel verloren. Fortfahren?','Unsaved changes will be lost when switching languages. Continue?'))) return;
       const task = u.searchParams.get('task');
+      const workspace = ui.workspace;
       u.search = ui.lang === 'en' ? '?de' : '?en';
       if (task) u.searchParams.set('task', task);
+      u.searchParams.set('workspace',workspace);
       location.assign(u.href);
     },
   },
