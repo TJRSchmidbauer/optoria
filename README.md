@@ -49,6 +49,10 @@ Die **Beispielsammlung** öffnet die rund 80 Szenen aus der Galerie von Ray Opti
 
 Im Versuch sind Licht und Bauteile in Optorias Farben gezeichnet: warmes Licht auf dunkler Fläche, Verlängerungen und virtuelle Bilder in Apricot. Szenen mit eigenem Farbschema behalten es.
 
+**Fertige Aufbauten für den Unterricht:** In **Aufgaben** hat jede Karte rechts unten ein Augensymbol. Ein Tipp darauf lädt den Versuchsaufbau sofort, ohne vorher eine Vermutung zu schreiben. So lässt sich ein Versuch direkt am Beamer zeigen und nur noch im Detail anpassen. In der Aufgabe selbst ist **Versuch laden** jederzeit verfügbar; der Hinweis „erst vermuten, dann laden“ bleibt als Empfehlung stehen.
+
+Auf dem Handy zeigt die Werkzeugleiste die fünf wichtigsten Werkzeuge, die übrigen liegen unter **Alle**.
+
 Um ein Bauteil zu setzen, wählt man ein Werkzeug und tippt oder zieht auf der Fläche. Mit **Bewegen** lassen sich Bauteile verschieben und drehen.
 
 | Aufgaben | Alle Werkzeuge |

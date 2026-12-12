@@ -16,6 +16,8 @@ export const ui = reactive({
   present: false,
   expert: localStorage.getItem('optoria-expert') === '1',
   taskId: params.get('task') || '',
+  /** Task id whose setup should load right away (teacher shortcut from the library). */
+  autoload: '',
   /** Task opened from a local file (not part of the built-in library). */
   localTask: null,
   tool: '',

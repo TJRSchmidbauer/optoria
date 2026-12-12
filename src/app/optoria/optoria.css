@@ -176,3 +176,9 @@ textarea.o-field { resize: vertical; min-height: 88px; }
 @media (prefers-reduced-motion: reduce) {
   .o-btn, .o-seg button, .o-switch, .o-switch::after { transition: none; }
 }
+
+/* Very narrow phones (iPhone SE and similar, 320 to 359 px) */
+@media (max-width: 359px) {
+  .o-seg button { padding: 0 4px; font-size: 14px; }
+  .o-capsule-tools button { min-width: 46px !important; padding: 0 2px; font-size: 11px; }
+}

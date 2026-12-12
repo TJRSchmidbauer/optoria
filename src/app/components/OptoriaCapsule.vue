@@ -2,7 +2,7 @@
 <template>
   <nav class="o-capsule" :aria-label="L('Werkzeuge', 'Tools')">
     <div class="o-capsule-tools" role="radiogroup" :aria-label="L('Werkzeug', 'Tool')">
-      <button v-for="tool in tools" :key="tool.id" type="button" role="radio" :aria-checked="active === tool.id" :title="L(tool.de, tool.en)" @click="pick(tool.id)">
+      <button v-for="tool in tools" :key="tool.id" type="button" role="radio" :class="{ 'o-cap-extra': tool.extra }" :aria-checked="active === tool.id" :title="L(tool.de, tool.en)" @click="pick(tool.id)">
         <OptoriaIcon :name="tool.icon" />
         <span>{{ L(tool.de, tool.en) }}</span>
       </button>
@@ -27,13 +27,13 @@ import { useSceneStore } from '../store/scene';
 const tools = [
   { id: '', icon: 'move', de: 'Bewegen', en: 'Move' },
   { id: 'SingleRay', icon: 'ray', de: 'Strahl', en: 'Ray' },
-  { id: 'Beam', icon: 'beam', de: 'Bündel', en: 'Beam' },
+  { id: 'Beam', extra: true, icon: 'beam', de: 'Bündel', en: 'Beam' },
   { id: 'PointSource', icon: 'point', de: 'Lampe', en: 'Lamp' },
   { id: 'Mirror', icon: 'mirror', de: 'Spiegel', en: 'Mirror' },
   { id: 'IdealLens', icon: 'lens', de: 'Linse', en: 'Lens' },
-  { id: 'PlaneGlass', icon: 'glass', de: 'Glas', en: 'Glass' },
-  { id: 'Blocker', icon: 'blocker', de: 'Schirm', en: 'Screen' },
-  { id: 'Protractor', icon: 'protractor', de: 'Winkel', en: 'Angle' },
+  { id: 'PlaneGlass', extra: true, icon: 'glass', de: 'Glas', en: 'Glass' },
+  { id: 'Blocker', extra: true, icon: 'blocker', de: 'Schirm', en: 'Screen' },
+  { id: 'Protractor', extra: true, icon: 'protractor', de: 'Winkel', en: 'Angle' },
 ];
 
 export default {
@@ -44,7 +44,7 @@ export default {
   data() { return { tools }; },
   computed: {
     active() { return ui.tool; },
-    otherActive() { return !!ui.tool && !tools.some(x => x.id === ui.tool); },
+    otherActive() { const phone = window.matchMedia?.('(max-width: 519px)').matches; return !!ui.tool && !tools.some(x => x.id === ui.tool && !(phone && x.extra)); },
     otherLabel() {
       const key = 'main:tools.' + (ui.tool === 'AngleSource' ? 'PointSource' : ui.tool) + '.title';
       const label = i18next.exists(key) ? i18next.t(key) : ui.tool;
@@ -80,5 +80,10 @@ export default {
   .o-capsule-tools button { min-width: 52px; }
   .o-capsule-icon { display: none; }
   .o-capsule-sep { display: none; }
+}
+/* Phones: the five core tools and "Alle"; the rest stay one tap away in the tool sheet */
+@media (max-width: 519px) {
+  .o-capsule-tools button.o-cap-extra { display: none; }
+  .o-capsule-tools button { min-width: 56px; }
 }
 </style>

@@ -2,7 +2,7 @@
 <template>
   <header class="o-header">
     <div class="o-brand">
-      <span class="o-mark" aria-hidden="true">ts<span>.</span></span>
+      <img class="o-mark" :src="'./manifest/optoria.svg'" alt="" width="28" height="28">
       <span class="o-brand-name">Optoria</span>
       <span class="o-meta o-brand-tag">{{ L('Vorschau', 'Preview') }}</span>
     </div>
@@ -16,7 +16,7 @@
       <button ref="file" class="o-btn" type="button" :aria-label="L('Datei', 'File')" :aria-expanded="ui.menu === 'file'" aria-haspopup="menu" @click="toggleMenu('file')"><OptoriaIcon name="folder" /><span class="o-hide-narrow">{{ L('Datei', 'File') }}</span></button>
       <button class="o-btn is-icon" type="button" :aria-pressed="ui.sidebarOpen" :title="L('Seitenleiste', 'Side panel')" :aria-label="L('Seitenleiste', 'Side panel')" @click="ui.sidebarOpen = !ui.sidebarOpen"><OptoriaIcon name="panel" /></button>
       <button ref="more" class="o-btn is-icon" type="button" :aria-expanded="ui.menu === 'more'" aria-haspopup="menu" :title="L('Mehr', 'More')" :aria-label="L('Mehr', 'More')" @click="toggleMenu('more')"><OptoriaIcon name="more" /></button>
-      <button class="o-btn is-filled" type="button" @click="$emit('library')"><OptoriaIcon name="library" /><span>{{ L('Aufgaben', 'Tasks') }}</span></button>
+      <button class="o-btn is-filled o-header-tasks" type="button" :aria-label="L('Aufgaben', 'Tasks')" @click="$emit('library')"><OptoriaIcon name="library" /><span class="o-hide-phone">{{ L('Aufgaben', 'Tasks') }}</span></button>
     </div>
   </header>
   <OptoriaMenu :open="ui.menu === 'file'" :items="fileItems" :right="fileRight" @close="ui.menu = false" />
@@ -93,9 +93,7 @@ export default {
   padding: 0 12px 0 16px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right));
   background: var(--o-bg); color: var(--o-text); border-bottom: 1px solid var(--o-line); font-family: var(--o-font); }
 .o-brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.o-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--o-accent-fill); color: #2E2A28;
-  font: 600 14px/1 var(--o-display); letter-spacing: 0; }
-.o-mark span { color: #E8836B; }
+.o-mark { display: block; width: 28px; height: 28px; flex-shrink: 0; }
 .o-brand-name { font: 500 18px/1 var(--o-display); }
 .o-brand-tag { padding-top: 2px; }
 .o-context { min-width: 0; max-width: 360px; min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--o-r-md); background: var(--o-raised);
@@ -109,4 +107,6 @@ export default {
 .o-header .o-btn[aria-pressed="true"] .o-icon { color: var(--o-text); }
 @media (max-width: 899px) { .o-hide-narrow { display: none; } .o-context { max-width: 200px; } }
 @media (max-width: 699px) { .o-brand-tag, .o-context, .o-header-sep { display: none; } .o-header { gap: 4px; } }
+@media (max-width: 519px) { .o-hide-phone { display: none; } .o-header-tasks { min-width: 44px; padding: 0 10px; } .o-header-actions { gap: 0; } }
+@media (max-width: 439px) { .o-brand-name { display: none; } }
 </style>

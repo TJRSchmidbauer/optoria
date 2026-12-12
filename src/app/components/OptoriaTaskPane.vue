@@ -22,9 +22,10 @@
       <section class="o-task-step">
         <label class="o-label" :for="'o-pred-' + key">{{ task.prediction }}</label>
         <textarea :id="'o-pred-' + key" v-model="rec.prediction" class="o-field" rows="3" :placeholder="L('Deine Vermutung', 'Your prediction')" @input="save"></textarea>
-        <button class="o-btn is-filled o-task-load" type="button" :disabled="!rec.prediction.trim() || loading" @click="load">
+        <button class="o-btn is-filled o-task-load" type="button" :disabled="loading" @click="load">
           <OptoriaIcon name="eye" />{{ loading ? L('Lädt', 'Loading') : rec.started ? L('Versuch neu laden', 'Reload experiment') : L('Versuch laden', 'Load experiment') }}
         </button>
+        <p v-if="!rec.started && !rec.prediction.trim()" class="o-meta">{{ L('Am besten erst vermuten, dann laden', 'Best to predict first, then load') }}</p>
         <p v-if="error" class="o-task-error" role="alert">{{ error }}</p>
       </section>
 
@@ -94,6 +95,7 @@ export default {
   emits: ['library'],
   data() { return { rec: readRecord(''), loading: false, error: '', numericStatus: '', qr: false, message: '', solutionNote: '' }; },
   computed: {
+    autoKey() { return ui.autoload; },
     local() { return !!ui.localTask; },
     entry() { return ui.localTask ? null : tasks.find(x => x.id === ui.taskId) || null; },
     key() { return this.local ? 'local' : ui.taskId; },
@@ -116,7 +118,8 @@ export default {
     },
   },
   watch: {
-    key: { immediate: true, handler() { this.restore(); } },
+    key: { immediate: true, handler() { this.restore(); this.autoload(); } },
+    autoKey() { this.autoload(); },
   },
   methods: {
     L: t,
@@ -125,9 +128,14 @@ export default {
       this.rec = this.local ? { prediction: '', answer: '', numericAnswer: '', started: false } : readRecord(ui.taskId);
       this.error = ''; this.numericStatus = ''; this.qr = false; this.message = ''; this.solutionNote = '';
     },
+    autoload() {
+      if (!ui.autoload || ui.autoload !== this.key) return;
+      ui.autoload = '';
+      this.$nextTick(() => this.load());
+    },
     save() { if (!this.local && !writeRecord(ui.taskId, this.rec)) this.message = t('Speichern im Browser ist nicht möglich. Sichere deine Antworten als Datei.', 'Browser storage is unavailable. Save your answers as a file.'); },
     async load() {
-      if (app.scene?.objs?.length && !confirm(t('Der aktuelle Aufbau wird ersetzt', 'The current setup will be replaced'))) return;
+      if (app.scene?.objs?.length && app.getHasUnsavedChange?.() && !confirm(t('Der aktuelle Aufbau wird ersetzt', 'The current setup will be replaced'))) return;
       this.loading = true; this.error = '';
       try {
         const json = this.local ? app.loadOptoriaLocalScene(ui.localTask.scene) : await app.loadOptoriaScene(this.entry.scene, ui.lang);

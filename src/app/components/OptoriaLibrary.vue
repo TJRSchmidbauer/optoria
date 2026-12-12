@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: Apache-2.0. Optoria task library: curriculum units in teaching order, search, level filter, local task files. -->
+<!-- SPDX-License-Identifier: Apache-2.0. Optoria task library: curriculum units in teaching order, search, level filter, local task files, direct setup loading. -->
 <template>
   <OptoriaSheet :open="open" :title="L('Aufgaben', 'Tasks')" @close="$emit('close')">
     <template #meta>{{ done }} / {{ tasks.length }} {{ L('bearbeitet', 'done') }}</template>
@@ -40,13 +40,16 @@
           <h4>{{ g.name }}</h4>
         </header>
         <div class="o-lib-grid">
-          <button v-for="item in g.items" :key="item.id" type="button" class="o-lib-card o-card" :aria-current="item.id === current ? 'true' : null" @click="choose(item.id)">
-            <span class="o-lib-title"><span class="o-lib-step">{{ item.curriculum.order }}</span>{{ item[lang].title }}</span>
-            <span class="o-lib-foot">
-              <span class="o-meta">{{ levels[item.level - 1] }}</span>
-              <span v-if="doneIds.has(item.id)" class="o-lib-done" :title="L('bearbeitet', 'done')"><OptoriaIcon name="check" :size="14" /></span>
-            </span>
-          </button>
+          <div v-for="item in g.items" :key="item.id" class="o-lib-item">
+            <button type="button" class="o-lib-card o-card" :aria-current="item.id === current ? 'true' : null" @click="choose(item.id)">
+              <span class="o-lib-title"><span class="o-lib-step">{{ item.curriculum.order }}</span>{{ item[lang].title }}</span>
+              <span class="o-lib-foot">
+                <span class="o-meta">{{ levels[item.level - 1] }}</span>
+                <span v-if="doneIds.has(item.id)" class="o-lib-done" :title="L('bearbeitet', 'done')"><OptoriaIcon name="check" :size="14" /></span>
+              </span>
+            </button>
+            <button type="button" class="o-lib-show" :title="L('Aufbau sofort zeigen', 'Show setup now')" :aria-label="L('Aufbau sofort zeigen: ', 'Show setup now: ') + item[lang].title" @click="choose(item.id, true)"><OptoriaIcon name="eye" :size="18" /></button>
+          </div>
         </div>
       </div>
     </section>
@@ -96,8 +99,9 @@ export default {
   },
   methods: {
     L: t,
-    choose(id) {
+    choose(id, show = false) {
       ui.localTask = null;
+      ui.autoload = show ? id : '';
       ui.taskId = id;
       const u = new URL(location.href);
       u.searchParams.set('task', id);
@@ -155,7 +159,13 @@ export default {
 .o-lib-card[aria-current="true"] { border-color: var(--o-accent); box-shadow: inset 0 0 0 1px var(--o-accent); }
 .o-lib-title { display: flex; gap: 8px; font: 500 16px/22px var(--o-font); }
 .o-lib-step { flex-shrink: 0; min-width: 22px; font: 400 14px/22px var(--o-mono); color: var(--o-text-3); font-variant-numeric: tabular-nums; }
-.o-lib-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.o-lib-foot { display: flex; align-items: center; justify-content: flex-start; gap: 8px; padding-right: 44px; }
+.o-lib-item { position: relative; display: flex; }
+.o-lib-item .o-lib-card { flex: 1; min-width: 0; }
+.o-lib-show { position: absolute; right: 4px; bottom: 4px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: var(--o-r-md);
+  background: transparent; color: var(--o-text-2); cursor: pointer; touch-action: manipulation; transition: background-color var(--o-fast) var(--o-ease), color var(--o-fast) var(--o-ease); }
+.o-lib-show:hover { background: var(--o-accent-tint); color: var(--o-accent); }
+.o-lib-show:focus-visible { outline: 2px solid var(--o-accent); outline-offset: 2px; }
 .o-lib-done { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 11px; background: var(--o-accent); color: var(--o-bg); flex-shrink: 0; }
 @media (max-width: 699px) { .o-lib-grid { grid-template-columns: 1fr 1fr; } .o-lib-filters .o-seg { flex: 1 1 100%; overflow-x: auto; } }
 </style>

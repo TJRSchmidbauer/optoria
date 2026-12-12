@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><!-- Optoria artwork; SPDX-License-Identifier: Apache-2.0 --><rect width="128" height="128" rx="28" fill="#F6B48F"/><text x="64" y="87" font-family="system-ui,sans-serif" font-size="66" font-weight="500" text-anchor="middle" fill="#2E2A28">ts<tspan fill="#E8836B">.</tspan></text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!-- Optoria app icon, in the Plotoria family of the schmidbauer.io brand; SPDX-License-Identifier: Apache-2.0 -->
+  <rect width="512" height="512" rx="114" fill="#2E2A28"/>
+  <path d="M80 256H432" stroke="#FBF4EC" stroke-opacity=".3" stroke-width="6"/>
+  <path d="M256 112Q312 256 256 400Q200 256 256 112Z" fill="#FBF4EC" fill-opacity=".14" stroke="#FBF4EC" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M96 176H256L432 274M96 336H256L432 238" fill="none" stroke="#F6B48F" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="400" cy="256" r="22" fill="#E8836B"/>
+</svg>

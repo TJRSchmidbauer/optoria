@@ -1,4 +1,4 @@
-/* Modified for Optoria by Tobias Schmidbauer, 2026. AI-assisted development. loadOptoriaScene: German scene copies, IDs with capitals. */
+/* Modified for Optoria by Tobias Schmidbauer, 2026. AI-assisted development. loadOptoriaScene: German scene copies, IDs with capitals; getHasUnsavedChange. */
 /*
  * Copyright 2024 The Ray Optics Simulation authors and contributors
  *
@@ -1490,6 +1490,10 @@ function setHasUnsavedChange(value) {
   hasUnsavedChange = value;
 }
 
+function getHasUnsavedChange() {
+  return hasUnsavedChange;
+}
+
 window.onbeforeunload = function (e) {
   if (hasUnsavedChange) {
     return "You have unsaved change.";
@@ -1647,6 +1651,7 @@ export const app = {
   save,
   syncUrl,
   setHasUnsavedChange,
+  getHasUnsavedChange,
   importModulesFromSceneFile,
   importShapes,
   computeImportShapesDefaults,
