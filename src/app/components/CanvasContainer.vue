@@ -1,4 +1,5 @@
 <!--
+  Modified for Optoria by Tobias Schmidbauer.
   Copyright 2025 The Ray Optics Simulation authors and contributors
 
   Licensed under the Apache License, Version 2.0 (the "License");
@@ -15,12 +16,12 @@
 -->
 
 <template>
-  <canvas id="canvasGrid"></canvas>
-  <canvas id="canvasBelowLight"></canvas>
-  <canvas id="canvasLight" v-show="showCanvasLight"></canvas>
-  <canvas id="canvasLightWebGL" v-show="showCanvasLightWebGL"></canvas>
-  <canvas id="canvasLightWebGPU" v-show="showCanvasLightWebGPU"></canvas>
-  <canvas id="canvasAboveLight"></canvas>
+  <canvas id="canvasGrid" aria-hidden="true"></canvas>
+  <canvas id="canvasBelowLight" aria-hidden="true"></canvas>
+  <canvas id="canvasLight" aria-hidden="true" v-show="showCanvasLight"></canvas>
+  <canvas id="canvasLightWebGL" aria-hidden="true" v-show="showCanvasLightWebGL"></canvas>
+  <canvas id="canvasLightWebGPU" aria-hidden="true" v-show="showCanvasLightWebGPU"></canvas>
+  <canvas id="canvasAboveLight" role="img" :aria-label="canvasLabel"></canvas>
 
   <!-- Coordinates entering popup -->
   <div id="xybox-container" style="display:none;">
@@ -55,6 +56,8 @@ import { useSceneStore } from '../store/scene'
 import { usePreferencesStore } from '../store/preferences'
 import { useSimulationEngineState } from '../composables/useSimulationEngineState'
 import { vTooltipPopover } from '../directives/tooltip-popover'
+import i18next from 'i18next'
+import { t } from '../optoria/state.js'
 
 export default {
   name: 'CanvasContainer',
@@ -75,6 +78,18 @@ export default {
       !isWebGpuEngine.value && sceneStore.colorMode.value !== 'default'
     )
     const showCanvasLightWebGPU = computed(() => isWebGpuEngine.value)
+
+    // Text alternative for the stage: what is on it, in the current language.
+    const canvasLabel = computed(() => {
+      const list = sceneStore.state.objList || []
+      if (!list.length) return t('Optik-Aufbau: die Fläche ist noch leer.', 'Optics setup: the stage is still empty.')
+      const names = list.slice(0, 8).map(o => {
+        const key = 'main:tools.' + o.type + '.title'
+        return i18next.exists(key) ? i18next.t(key) : o.type
+      })
+      const more = list.length > 8 ? t(' und weitere', ' and more') : ''
+      return t('Optik-Aufbau mit ' + list.length + (list.length === 1 ? ' Bauteil: ' : ' Bauteilen: '), 'Optics setup with ' + list.length + (list.length === 1 ? ' object: ' : ' objects: ')) + names.join(', ') + more + '.'
+    })
 
     function resizeCanvas(canvas) {
       canvas.width = window.innerWidth * (window.devicePixelRatio || 1);
@@ -97,6 +112,7 @@ export default {
     });
 
     return {
+      canvasLabel,
       showCanvasLight,
       showCanvasLightWebGL,
       showCanvasLightWebGPU,

@@ -15,7 +15,7 @@
     <section v-for="g in groups" :key="g.id" class="o-lib-group o-ex-group">
       <header class="o-lib-group-head">
         <OptoriaDiagram :kind="g.name[2]" />
-        <h4>{{ g.name[i] }}</h4>
+        <h3>{{ g.name[i] }}</h3>
         <span class="o-meta">{{ g.items.length }}</span>
       </header>
       <div class="o-lib-grid">

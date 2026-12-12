@@ -1,4 +1,5 @@
 <!--
+  Modified for Optoria by Tobias Schmidbauer.
   Copyright 2025 The Ray Optics Simulation authors and contributors
 
   Licensed under the Apache License, Version 2.0 (the "License");
@@ -19,7 +20,7 @@
     <div id="sidebarMobileHeightDiff" class="d-none d-lg-block sidebar-mobile-height-diff"></div>
     <div id="jsonEditorContainer">
       <div class="sidebar-tabs">
-        <div class="sidebar-tabs-left" role="tablist" aria-label="Sidebar tabs">
+        <div class="sidebar-tabs-left" role="tablist" :aria-label="L('Seitenleisten-Reiter', 'Sidebar tabs')">
           <button
             type="button"
             class="sidebar-tab"
@@ -46,6 +47,7 @@
             :class="{ active: activeTab === 'ai' }"
             role="tab"
             :aria-selected="activeTab === 'ai'"
+            :aria-label="L('AI-Assistent (Beta)', 'AI assistant (Beta)')"
             @click="setActiveTab('ai')"
           >
             AI <sup class="sidebar-beta-badge">Beta</sup>
@@ -55,7 +57,8 @@
         <button
           type="button"
           class="sidebar-collapse-btn"
-          aria-label="Hide sidebar"
+          :aria-label="L('Seitenleiste ausblenden', 'Hide sidebar')"
+          :title="L('Seitenleiste ausblenden', 'Hide sidebar')"
           @click.stop="hideSidebar"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
@@ -89,7 +92,8 @@
       type="button"
       class="drawer-toggle-expand"
       :class="{ 'drawer-toggle-expand--hint': expandHintPeek }"
-      aria-label="Show sidebar"
+      :aria-label="L('Seitenleiste einblenden', 'Show sidebar')"
+      :title="L('Seitenleiste einblenden', 'Show sidebar')"
       @click="expandSidebar"
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
@@ -109,6 +113,7 @@ import { usePreferencesStore } from '../store/preferences'
 import { defineAsyncComponent, toRef, ref, onMounted, onUnmounted, nextTick, watch } from 'vue'
 import { jsonEditorService } from '../services/jsonEditor'
 import VisualTab from './sidebar/VisualTab.vue'
+import { t } from '../optoria/state.js'
 
 export default {
   name: 'Sidebar',
@@ -304,6 +309,7 @@ export default {
     })
     
     return {
+      L: t,
       showSidebar,
       sidebarWidth,
       activeTab,
@@ -374,8 +380,10 @@ export default {
   border: none;
   background: transparent;
   color: rgba(255, 255, 255, 0.7);
+  min-width: 44px;
+  min-height: 44px;
   padding: 6px 8px;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -386,7 +394,7 @@ export default {
 }
 
 .sidebar-collapse-btn:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.22);
+  outline: 2px solid #FBF4EC;
   outline-offset: 2px;
 }
 
@@ -401,9 +409,10 @@ export default {
   border: none;
   background: rgba(60, 65, 70, 0.35);
   color: rgba(255, 255, 255, 0.75);
-  font-size: 12px;
-  padding: 6px 10px;
-  border-radius: 6px;
+  font-size: 14px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 8px;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -419,7 +428,7 @@ export default {
 }
 
 .sidebar-tab:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.22);
+  outline: 2px solid #FBF4EC;
   outline-offset: 2px;
 }
 
@@ -514,18 +523,18 @@ export default {
 .drawer-toggle-expand {
   position: relative;
   left: 0;
-  background-color: rgb(55, 60, 65);
-  border: none;
-  border-radius: 0 4px 4px 0;
-  width: 20px;
-  height: 40px;
+  background-color: #2E2A28;
+  border: 1px solid #FBF4EC;
+  border-radius: 0 8px 8px 0;
+  width: 44px;
+  height: 44px;
   margin-top: 18px;
   padding: 0 3px;
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.25);
+  color: #FBF4EC;
   cursor: pointer;
   /* Ease-out fades when the post-collapse hint ends; hover still feels responsive via width/color. */
   transition:
@@ -533,7 +542,7 @@ export default {
     background-color 0.4s ease-out,
     color 0.4s ease-out,
     width 0.2s ease-out;
-  opacity: 0;
+  opacity: 0.9;
 }
 
 .drawer-toggle-expand svg {
@@ -547,7 +556,6 @@ export default {
   opacity: 1;
   background-color: rgba(52, 56, 60, 0.72);
   color: rgba(255, 255, 255, 0.52);
-  width: 22px;
 }
 
 .drawer-hover-region:hover .drawer-toggle-expand,
@@ -555,17 +563,21 @@ export default {
   opacity: 1;
   background-color: rgba(60, 65, 70, 0.85);
   color: rgba(255, 255, 255, 0.7);
-  width: 22px;
 }
 
 .drawer-toggle-expand:hover,
 .drawer-toggle-expand:focus-visible {
   background-color: rgba(70, 75, 80, 0.95);
   color: rgba(255, 255, 255, 0.9);
-  width: 24px;
 }
 
 .drawer-toggle-expand:active {
   background-color: rgba(85, 90, 95, 1);
+}
+
+/* Optoria: the JSON sidebar belongs to expert mode; outside it the expand control is neither visible nor focusable. */
+.drawer-toggle-expand:focus-visible { outline: 2px solid #F6B48F; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  #sidebar, .sidebar-tab, .sidebar-collapse-btn, .drawer-toggle-expand, .resize-handle, .drawer-toggle { transition: none; }
 }
 </style>
