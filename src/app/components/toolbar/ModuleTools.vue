@@ -1,3 +1,4 @@
+<!-- Modified for Optoria by Tobias Schmidbauer: hide advanced module controls in student mode. -->
 <!--
   Copyright 2025 The Ray Optics Simulation authors and contributors
 
@@ -15,7 +16,7 @@
 -->
 
 <template>
-  <li>
+  <li class="optoria-expert-module">
     <button
       type="button"
       class="dropdown-item"
@@ -31,13 +32,13 @@
       {{ $t('main:tools.modules.createModule') }}
     </button>
   </li>
-  <li :id="'module_start' + (layout === 'mobile' ? '_mobile' : '')">
+  <li class="optoria-expert-module" :id="'module_start' + (layout === 'mobile' ? '_mobile' : '')">
     <button class="dropdown-item" type="button" :id="'import_modules' + (layout === 'mobile' ? '_mobile' : '')" data-bs-toggle="modal" data-bs-target="#moduleModal">
       {{ $t('main:tools.modules.import') }}
     </button>
   </li>
   <template v-for="moduleName in moduleNames" :key="moduleName">
-    <li>
+    <li class="optoria-expert-module">
       <input 
         type="radio" 
         class="btn-check" 
