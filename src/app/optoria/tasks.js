@@ -3937,15 +3937,33 @@ export const tasks = [
       "free": [
         {
           "name": "card1",
-          "mode": "y"
+          "mode": "y",
+          "bounds": {
+            "y": [
+              165,
+              535
+            ]
+          }
         },
         {
           "name": "card2",
-          "mode": "y"
+          "mode": "y",
+          "bounds": {
+            "y": [
+              165,
+              535
+            ]
+          }
         },
         {
           "name": "card3",
-          "mode": "y"
+          "mode": "y",
+          "bounds": {
+            "y": [
+              165,
+              535
+            ]
+          }
         }
       ],
       "note": {
