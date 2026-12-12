@@ -9,7 +9,7 @@
     <canvas ref="preview" class="o-print-preview" width="288" height="120" role="img" :aria-label="L('Vorschau des Ausschnitts', 'Preview of the crop')"></canvas>
 
     <div class="o-print-row" role="radiogroup" :aria-label="L('Format', 'Format')">
-      <button v-for="f in ['png', 'svg']" :key="f" type="button" role="radio" class="o-print-fmt" :aria-checked="format === f" :tabindex="format === f ? 0 : -1" @click="format = f" @keydown.right.prevent="format = 'svg'" @keydown.left.prevent="format = 'png'">{{ f.toUpperCase() }}</button>
+      <button v-for="f in ['png', 'svg']" :key="f" type="button" role="radio" class="o-print-fmt" :data-testid="'export-fmt-' + f" :aria-checked="format === f" :tabindex="format === f ? 0 : -1" @click="format = f" @keydown.right.prevent="format = 'svg'" @keydown.left.prevent="format = 'png'">{{ f.toUpperCase() }}</button>
     </div>
     <p class="o-print-hint">{{ format === 'png' ? L('PNG: Bild für Heft, Folie und Präsentation.', 'PNG: picture for notes, slides and presentations.') : L('SVG: Vektorgrafik, beliebig skalierbar. Farben und Strahlen-Mischung sind eingeschränkt.', 'SVG: vector graphic, scales freely. Colours and ray mixing are limited.') }}</p>
 
@@ -32,7 +32,7 @@
     <p class="o-print-size" role="status">{{ sizeText }}</p>
     <p v-if="message" class="o-print-error" role="alert">{{ message }}</p>
     <div class="o-print-actions">
-      <button type="button" class="o-print-go" @click="run">{{ L('Exportieren', 'Export') }}</button>
+      <button type="button" class="o-print-go" data-testid="export-run" @click="run">{{ L('Exportieren', 'Export') }}</button>
       <button type="button" class="o-print-cancel" @click="close">{{ L('Abbrechen', 'Cancel') }}</button>
     </div>
   </section>

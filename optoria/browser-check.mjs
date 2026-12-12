@@ -45,7 +45,7 @@ for(const [name,engine,viewport,touch] of [['desktop',chromium,{width:1440,heigh
  assert.ok(!(await page.getByTestId('redo').isDisabled()),'redo is available after undo');
  // Export as PNG: the file name ends with .png
  await menuItem('file','export');
- const png=page.waitForEvent('download');await click(page.getByRole('button',{name:'PNG',exact:true}));const pngFile=await png;
+ await click(page.getByTestId('export-fmt-png'));const png=page.waitForEvent('download');await click(page.getByTestId('export-run'));const pngFile=await png;
  assert.match(pngFile.suggestedFilename(),/\.png$/i,'export file name ends with .png');
  await pngFile.saveAs('browser-results/'+name+'-export.png');
  await page.keyboard.press('Escape');
