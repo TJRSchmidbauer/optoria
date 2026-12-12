@@ -74,6 +74,12 @@ Im Menü **⋯** finden sich außerdem:
 
 ## Für Lehrkräfte
 
+- **Konstruktionsstrahlen** (Menü **⋯**): zehn Tafelbilder mit nur drei Strahlen zum Rechnen und Abschätzen: Parallelstrahl, Mittelpunktstrahl und Brennpunktstrahl, farbig unterschieden. Dabei sind die Sammellinse mit Gegenstand außerhalb 2F, in 2F und zwischen F und 2F, die Lupe, die Zerstreuungslinse, der Hohlspiegel in drei Lagen, der Wölbspiegel und der ebene Spiegel. Gegenstandsspitze, Linsen- oder Spiegelmitte und F lassen sich ziehen; Strahlen, Bild und die Marken F, F', 2F oder M gehen mit. Ein virtuelles Bild und die rückwärts verlängerten Strahlen erscheinen gestrichelt. Zieht man F auf die andere Seite, wird aus der Sammellinse eine Zerstreuungslinse und aus dem Hohlspiegel ein Wölbspiegel. Die Szenen stehen auch in der Beispielsammlung.
+
+| Auswahl | Lupe mit virtuellem Bild |
+| --- | --- |
+| ![Fenster „Konstruktionsstrahlen“ mit zehn Szenen für Linsen und Spiegel](optoria/screenshots/konstruktion-auswahl.png) | ![Lupe: Gegenstand innerhalb F, drei Konstruktionsstrahlen und gestrichelt das vergrößerte virtuelle Bild](optoria/screenshots/konstruktion-lupe.png) |
+
 - **Aufgabe erstellen** (Menü **⋯**): einen Versuch auf der Fläche aufbauen, Titel, Frage zur Vermutung, Arbeitsauftrag, Tipp und Musterlösung eintragen und den Aufbau übernehmen. Daraus entstehen zwei Dateien: die Schüleraufgabe zum Verteilen und eine getrennte Lösungsdatei. Ein Arbeitsblatt lässt sich direkt drucken.
 - **Aufgaben verteilen:** Schülerinnen und Schüler öffnen eine Aufgabendatei unter **Aufgaben** › **Aufgabendatei öffnen**. Für die eingebauten Aufgaben gibt es in jeder Aufgabe einen Link und einen QR-Code.
 - **Lehrerbegleitheft:** Der automatische Build erzeugt ein Begleitheft mit allen Lösungen. Es wird nicht veröffentlicht, sondern liegt nur als Download im jeweiligen GitHub-Actions-Lauf.

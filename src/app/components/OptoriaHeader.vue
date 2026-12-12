@@ -58,6 +58,7 @@ export default {
       return [
         { icon: 'help', label: t('Hilfe und Info', 'Help and info'), action: () => openSheet('info') },
         { icon: 'present', label: t('Präsentieren', 'Present'), action: () => { ui.present = true; } },
+        { icon: 'lens', label: t('Konstruktionsstrahlen', 'Construction rays'), meta: t('Lehrkräfte', 'Teachers'), action: () => openSheet('construction') },
         { icon: 'teacher', label: t('Aufgabe erstellen', 'Create task'), meta: t('Lehrkräfte', 'Teachers'), action: () => openSheet('teacher') },
         { sep: true },
         { icon: 'globe', label: ui.lang === 'en' ? 'Deutsch' : 'English', action: () => this.switchLanguage() },

@@ -1,14 +1,15 @@
 <!-- SPDX-License-Identifier: Apache-2.0. Optoria example gallery: opens the bundled gallery scenes inside the app. -->
 <template>
-  <OptoriaSheet :open="open" :title="L('Beispielsammlung', 'Example gallery')" @close="$emit('close')">
+  <OptoriaSheet :open="open" :title="only ? L('Konstruktionsstrahlen', 'Construction rays') : L('Beispielsammlung', 'Example gallery')" @close="$emit('close')">
     <template #meta>{{ count }} {{ L('Szenen', 'scenes') }}</template>
-    <template #toolbar>
+    <template v-if="!only" #toolbar>
       <label class="o-lib-search">
         <OptoriaIcon name="search" />
         <input v-model="query" class="o-field" type="search" :placeholder="L('Suchen', 'Search')" :aria-label="L('Beispiele suchen', 'Search examples')" />
       </label>
     </template>
 
+    <p v-if="only" class="o-ex-intro">{{ L('Wenige Strahlen zum Rechnen und Abschätzen: Parallelstrahl, Mittelpunktstrahl und Brennpunktstrahl. Gegenstandsspitze, Linsen- oder Spiegelmitte und F lassen sich ziehen, Bild und Strahlen gehen mit. Gestrichelt: virtuelles Bild und rückwärts verlängerte Strahlen.', 'Few rays for calculating and estimating: parallel ray, central ray and focal ray. Drag the object tip, the lens or mirror centre and F; image and rays follow. Dashed: virtual image and rays extended backwards.') }}</p>
     <p v-if="error" class="o-lib-error" role="alert">{{ error }}</p>
     <p v-if="!groups.length" class="o-lib-empty">{{ L('Keine passenden Beispiele', 'No matching examples') }}</p>
     <section v-for="g in groups" :key="g.id" class="o-lib-group o-ex-group">
@@ -24,7 +25,7 @@
         </button>
       </div>
     </section>
-    <p class="o-meta o-ex-note">{{ L('Die Szenen stammen aus der Galerie von Ray Optics Simulation (Apache-2.0). Namen nennen die Autorinnen und Autoren.', 'Scenes from the Ray Optics Simulation gallery (Apache-2.0). Names credit their authors.') }}</p>
+    <p v-if="!only" class="o-meta o-ex-note">{{ L('Die Szenen stammen aus der Galerie von Ray Optics Simulation (Apache-2.0). Namen nennen die Autorinnen und Autoren.', 'Scenes from the Ray Optics Simulation gallery (Apache-2.0). Names credit their authors.') }}</p>
   </OptoriaSheet>
 </template>
 
@@ -39,15 +40,16 @@ import { app } from '../services/app.js';
 export default {
   name: 'OptoriaExamples',
   components: { OptoriaSheet, OptoriaIcon, OptoriaDiagram },
-  props: { open: Boolean },
+  props: { open: Boolean, only: { type: String, default: '' } },
   emits: ['close'],
   data() { return { query: '', loading: '', error: '' }; },
   computed: {
     i() { return ui.lang === 'en' ? 1 : 0; },
-    count() { return exampleCategories.reduce((n, c) => n + c.items.length, 0); },
+    count() { return this.groups.reduce((n, c) => n + c.items.length, 0); },
     groups() {
       const q = this.query.trim().toLocaleLowerCase(ui.lang);
       return exampleCategories
+        .filter(c => !this.only || c.id === this.only)
         .map(c => ({ ...c, items: c.items.filter(x => !q || (x.title[0] + ' ' + x.title[1]).toLocaleLowerCase(ui.lang).includes(q)) }))
         .filter(c => c.items.length);
     },
@@ -77,6 +79,7 @@ export default {
 </script>
 
 <style>
+.o-ex-intro { margin: 16px 0 0; max-width: 640px; color: var(--o-text-2); line-height: 24px; }
 .o-ex-group:first-of-type { margin-top: 16px; }
 .o-ex-group .o-lib-group-head .o-meta { margin-left: auto; font-variant-numeric: tabular-nums; }
 .o-ex-group .o-lib-card { min-height: 80px; }

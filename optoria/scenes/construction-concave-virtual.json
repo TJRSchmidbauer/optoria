@@ -1,0 +1,1041 @@
+{
+  "version": 5,
+  "name": "Concave mirror: object inside F, virtual image",
+  "modules": {
+    "lens": {
+      "numPoints": 3,
+      "params": [],
+      "vars": [
+        "g = x_1 - x_2",
+        "f = x_1 - x_3",
+        "G = y_2 - y_1",
+        "ok = abs(g - f) > 2",
+        "b = ok ? g * f / (g - f) : 0",
+        "h = ok ? -G * b / g : 0",
+        "show = ok and abs(b) < 4000",
+        "sF = abs(x_3 - x_2) < 1 ? 0 : (x_3 > x_2 ? 1 : -1)",
+        "cX = x_1",
+        "sM = abs(cX - x_2) < 1 ? 0 : (cX > x_2 ? 1 : -1)",
+        "yM = sM == 0 ? 0 : abs(G * (x_1 - cX) / (cX - x_2))",
+        "yF = sF == 0 ? 0 : abs(G * (x_1 - x_3) / (x_3 - x_2))",
+        "H = min(max(260, 1.2 * max(abs(G), yM, yF)), 2400)"
+      ],
+      "objs": [
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_1 - 2000`",
+            "y": "`y_1`"
+          },
+          "p2": {
+            "x": "`x_1 + 2000`",
+            "y": "`y_1`"
+          },
+          "arrow": false,
+          "lineStyle": {
+            "color": {
+              "r": 0.98,
+              "g": 0.96,
+              "b": 0.93,
+              "a": 0.35
+            },
+            "width": 1,
+            "dash": []
+          }
+        },
+        {
+          "type": "IdealLens",
+          "p1": {
+            "x": "`x_1`",
+            "y": "`y_1 - H`"
+          },
+          "p2": {
+            "x": "`x_1`",
+            "y": "`y_1 + H`"
+          },
+          "focalLength": "`f`"
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_3`",
+            "y": "`y_1-8`"
+          },
+          "p2": {
+            "x": "`x_3`",
+            "y": "`y_1+8`"
+          },
+          "arrow": false,
+          "lineStyle": {
+            "color": {
+              "r": 0.98,
+              "g": 0.96,
+              "b": 0.93,
+              "a": 0.8
+            },
+            "width": 1.5,
+            "dash": []
+          }
+        },
+        {
+          "type": "TextLabel",
+          "x": "`x_3`",
+          "y": "`y_1+34`",
+          "text": "F",
+          "fontSize": 18,
+          "font": "Sans-serif",
+          "alignment": "center"
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`2*x_1 - x_3`",
+            "y": "`y_1-8`"
+          },
+          "p2": {
+            "x": "`2*x_1 - x_3`",
+            "y": "`y_1+8`"
+          },
+          "arrow": false,
+          "lineStyle": {
+            "color": {
+              "r": 0.98,
+              "g": 0.96,
+              "b": 0.93,
+              "a": 0.8
+            },
+            "width": 1.5,
+            "dash": []
+          }
+        },
+        {
+          "type": "TextLabel",
+          "x": "`2*x_1 - x_3`",
+          "y": "`y_1+34`",
+          "text": "F'",
+          "fontSize": 18,
+          "font": "Sans-serif",
+          "alignment": "center"
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`2*x_3 - x_1`",
+            "y": "`y_1-8`"
+          },
+          "p2": {
+            "x": "`2*x_3 - x_1`",
+            "y": "`y_1+8`"
+          },
+          "arrow": false,
+          "lineStyle": {
+            "color": {
+              "r": 0.98,
+              "g": 0.96,
+              "b": 0.93,
+              "a": 0.8
+            },
+            "width": 1.5,
+            "dash": []
+          }
+        },
+        {
+          "type": "TextLabel",
+          "x": "`2*x_3 - x_1`",
+          "y": "`y_1+34`",
+          "text": "2F",
+          "fontSize": 18,
+          "font": "Sans-serif",
+          "alignment": "center"
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`3*x_1 - 2*x_3`",
+            "y": "`y_1-8`"
+          },
+          "p2": {
+            "x": "`3*x_1 - 2*x_3`",
+            "y": "`y_1+8`"
+          },
+          "arrow": false,
+          "lineStyle": {
+            "color": {
+              "r": 0.98,
+              "g": 0.96,
+              "b": 0.93,
+              "a": 0.8
+            },
+            "width": 1.5,
+            "dash": []
+          }
+        },
+        {
+          "type": "TextLabel",
+          "x": "`3*x_1 - 2*x_3`",
+          "y": "`y_1+34`",
+          "text": "2F'",
+          "fontSize": 18,
+          "font": "Sans-serif",
+          "alignment": "center"
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_2`",
+            "y": "`y_1`"
+          },
+          "p2": {
+            "x": "`x_2`",
+            "y": "`y_2`"
+          },
+          "arrow": true,
+          "lineStyle": {
+            "color": {
+              "r": 0.98,
+              "g": 0.96,
+              "b": 0.93,
+              "a": 1
+            },
+            "width": 3,
+            "dash": []
+          }
+        },
+        {
+          "type": "TextLabel",
+          "x": "`x_2 - 22`",
+          "y": "`y_2 + 6`",
+          "text": "G",
+          "fontSize": 20,
+          "font": "Sans-serif",
+          "alignment": "center"
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_1 + b`",
+            "y": "`y_1`"
+          },
+          "p2": {
+            "x": "`x_1 + b`",
+            "y": "`y_1 + h`"
+          },
+          "arrow": true,
+          "lineStyle": {
+            "color": {
+              "r": 0.965,
+              "g": 0.706,
+              "b": 0.561,
+              "a": 1
+            },
+            "width": 3,
+            "dash": []
+          },
+          "if": "show and b > 0"
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_1 + b`",
+            "y": "`y_1`"
+          },
+          "p2": {
+            "x": "`x_1 + b`",
+            "y": "`y_1 + h`"
+          },
+          "arrow": true,
+          "lineStyle": {
+            "color": {
+              "r": 0.965,
+              "g": 0.706,
+              "b": 0.561,
+              "a": 1
+            },
+            "width": 3,
+            "dash": [
+              10,
+              6
+            ]
+          },
+          "if": "show and b < 0"
+        },
+        {
+          "type": "TextLabel",
+          "x": "`x_1 + b + 22`",
+          "y": "`y_1 + h + 6`",
+          "text": "B",
+          "fontSize": 20,
+          "font": "Sans-serif",
+          "alignment": "center",
+          "if": "show"
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_1`",
+            "y": "`y_2`"
+          },
+          "p2": {
+            "x": "`x_1 + b`",
+            "y": "`y_1 + h`"
+          },
+          "arrow": false,
+          "lineStyle": {
+            "color": {
+              "r": 1,
+              "g": 0.55,
+              "b": 0.25,
+              "a": 1
+            },
+            "width": 1.2,
+            "dash": [
+              6,
+              5
+            ]
+          },
+          "if": "show and b < 0"
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_1`",
+            "y": "`y_1`"
+          },
+          "p2": {
+            "x": "`x_1 + b`",
+            "y": "`y_1 + h`"
+          },
+          "arrow": false,
+          "lineStyle": {
+            "color": {
+              "r": 0.45,
+              "g": 1,
+              "b": 0.3,
+              "a": 1
+            },
+            "width": 1.2,
+            "dash": [
+              6,
+              5
+            ]
+          },
+          "if": "show and b < 0"
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_1`",
+            "y": "`y_1 + h`"
+          },
+          "p2": {
+            "x": "`x_1 + b`",
+            "y": "`y_1 + h`"
+          },
+          "arrow": false,
+          "lineStyle": {
+            "color": {
+              "r": 0.45,
+              "g": 0.65,
+              "b": 1,
+              "a": 1
+            },
+            "width": 1.2,
+            "dash": [
+              6,
+              5
+            ]
+          },
+          "if": "show and b < 0 and sF != 0"
+        },
+        {
+          "type": "SingleRay",
+          "p1": {
+            "x": "`x_2`",
+            "y": "`y_2`"
+          },
+          "p2": {
+            "x": "`x_2+(1)`",
+            "y": "`y_2+(0)`"
+          },
+          "wavelength": 610,
+          "brightness": 1,
+          "for": "copy=1:1:3"
+        },
+        {
+          "type": "SingleRay",
+          "p1": {
+            "x": "`x_2`",
+            "y": "`y_2`"
+          },
+          "p2": {
+            "x": "`x_2+(x_1 - x_2)`",
+            "y": "`y_2+(y_1 - y_2)`"
+          },
+          "wavelength": 540,
+          "brightness": 1,
+          "for": "copy=1:1:3"
+        },
+        {
+          "type": "SingleRay",
+          "p1": {
+            "x": "`x_2`",
+            "y": "`y_2`"
+          },
+          "p2": {
+            "x": "`x_2+(sF * (x_3 - x_2))`",
+            "y": "`y_2+(sF * (y_1 - y_2))`"
+          },
+          "wavelength": 480,
+          "brightness": 1,
+          "for": "copy=1:1:3",
+          "if": "sF != 0"
+        }
+      ]
+    },
+    "mirror": {
+      "numPoints": 3,
+      "params": [],
+      "vars": [
+        "g = x_1 - x_2",
+        "f = x_1 - x_3",
+        "G = y_2 - y_1",
+        "ok = abs(g - f) > 2",
+        "b = ok ? g * f / (g - f) : 0",
+        "h = ok ? -G * b / g : 0",
+        "show = ok and abs(b) < 4000",
+        "sF = abs(x_3 - x_2) < 1 ? 0 : (x_3 > x_2 ? 1 : -1)",
+        "cX = 2*x_3 - x_1",
+        "sM = abs(cX - x_2) < 1 ? 0 : (cX > x_2 ? 1 : -1)",
+        "yM = sM == 0 ? 0 : abs(G * (x_1 - cX) / (cX - x_2))",
+        "yF = sF == 0 ? 0 : abs(G * (x_1 - x_3) / (x_3 - x_2))",
+        "H = min(max(260, 1.2 * max(abs(G), yM, yF)), 2400)"
+      ],
+      "objs": [
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_1 - 2000`",
+            "y": "`y_1`"
+          },
+          "p2": {
+            "x": "`x_1 + 2000`",
+            "y": "`y_1`"
+          },
+          "arrow": false,
+          "lineStyle": {
+            "color": {
+              "r": 0.98,
+              "g": 0.96,
+              "b": 0.93,
+              "a": 0.35
+            },
+            "width": 1,
+            "dash": []
+          }
+        },
+        {
+          "type": "IdealMirror",
+          "p1": {
+            "x": "`x_1`",
+            "y": "`y_1 - H`"
+          },
+          "p2": {
+            "x": "`x_1`",
+            "y": "`y_1 + H`"
+          },
+          "focalLength": "`f`"
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_3`",
+            "y": "`y_1-8`"
+          },
+          "p2": {
+            "x": "`x_3`",
+            "y": "`y_1+8`"
+          },
+          "arrow": false,
+          "lineStyle": {
+            "color": {
+              "r": 0.98,
+              "g": 0.96,
+              "b": 0.93,
+              "a": 0.8
+            },
+            "width": 1.5,
+            "dash": []
+          }
+        },
+        {
+          "type": "TextLabel",
+          "x": "`x_3`",
+          "y": "`y_1+34`",
+          "text": "F",
+          "fontSize": 18,
+          "font": "Sans-serif",
+          "alignment": "center"
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`2*x_3 - x_1`",
+            "y": "`y_1-8`"
+          },
+          "p2": {
+            "x": "`2*x_3 - x_1`",
+            "y": "`y_1+8`"
+          },
+          "arrow": false,
+          "lineStyle": {
+            "color": {
+              "r": 0.98,
+              "g": 0.96,
+              "b": 0.93,
+              "a": 0.8
+            },
+            "width": 1.5,
+            "dash": []
+          }
+        },
+        {
+          "type": "TextLabel",
+          "x": "`2*x_3 - x_1`",
+          "y": "`y_1+34`",
+          "text": "M",
+          "fontSize": 18,
+          "font": "Sans-serif",
+          "alignment": "center"
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_2`",
+            "y": "`y_1`"
+          },
+          "p2": {
+            "x": "`x_2`",
+            "y": "`y_2`"
+          },
+          "arrow": true,
+          "lineStyle": {
+            "color": {
+              "r": 0.98,
+              "g": 0.96,
+              "b": 0.93,
+              "a": 1
+            },
+            "width": 3,
+            "dash": []
+          }
+        },
+        {
+          "type": "TextLabel",
+          "x": "`x_2 - 22`",
+          "y": "`y_2 + 6`",
+          "text": "G",
+          "fontSize": 20,
+          "font": "Sans-serif",
+          "alignment": "center"
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_1 - b`",
+            "y": "`y_1`"
+          },
+          "p2": {
+            "x": "`x_1 - b`",
+            "y": "`y_1 + h`"
+          },
+          "arrow": true,
+          "lineStyle": {
+            "color": {
+              "r": 0.965,
+              "g": 0.706,
+              "b": 0.561,
+              "a": 1
+            },
+            "width": 3,
+            "dash": []
+          },
+          "if": "show and b > 0"
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_1 - b`",
+            "y": "`y_1`"
+          },
+          "p2": {
+            "x": "`x_1 - b`",
+            "y": "`y_1 + h`"
+          },
+          "arrow": true,
+          "lineStyle": {
+            "color": {
+              "r": 0.965,
+              "g": 0.706,
+              "b": 0.561,
+              "a": 1
+            },
+            "width": 3,
+            "dash": [
+              10,
+              6
+            ]
+          },
+          "if": "show and b < 0"
+        },
+        {
+          "type": "TextLabel",
+          "x": "`x_1 - b + 22`",
+          "y": "`y_1 + h + 6`",
+          "text": "B",
+          "fontSize": 20,
+          "font": "Sans-serif",
+          "alignment": "center",
+          "if": "show"
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_1`",
+            "y": "`y_2`"
+          },
+          "p2": {
+            "x": "`x_1 - b`",
+            "y": "`y_1 + h`"
+          },
+          "arrow": false,
+          "lineStyle": {
+            "color": {
+              "r": 1,
+              "g": 0.55,
+              "b": 0.25,
+              "a": 1
+            },
+            "width": 1.2,
+            "dash": [
+              6,
+              5
+            ]
+          },
+          "if": "show and b < 0"
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_1`",
+            "y": "`y_2 + (y_1 - y_2) * (x_1 - x_2) / (cX - x_2)`"
+          },
+          "p2": {
+            "x": "`x_1 - b`",
+            "y": "`y_1 + h`"
+          },
+          "arrow": false,
+          "lineStyle": {
+            "color": {
+              "r": 0.45,
+              "g": 1,
+              "b": 0.3,
+              "a": 1
+            },
+            "width": 1.2,
+            "dash": [
+              6,
+              5
+            ]
+          },
+          "if": "show and b < 0 and sM != 0"
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_1`",
+            "y": "`y_1 + h`"
+          },
+          "p2": {
+            "x": "`x_1 - b`",
+            "y": "`y_1 + h`"
+          },
+          "arrow": false,
+          "lineStyle": {
+            "color": {
+              "r": 0.45,
+              "g": 0.65,
+              "b": 1,
+              "a": 1
+            },
+            "width": 1.2,
+            "dash": [
+              6,
+              5
+            ]
+          },
+          "if": "show and b < 0 and sF != 0"
+        },
+        {
+          "type": "SingleRay",
+          "p1": {
+            "x": "`x_2`",
+            "y": "`y_2`"
+          },
+          "p2": {
+            "x": "`x_2+(1)`",
+            "y": "`y_2+(0)`"
+          },
+          "wavelength": 610,
+          "brightness": 1,
+          "for": "copy=1:1:3"
+        },
+        {
+          "type": "SingleRay",
+          "p1": {
+            "x": "`x_2`",
+            "y": "`y_2`"
+          },
+          "p2": {
+            "x": "`x_2+(sM * (cX - x_2))`",
+            "y": "`y_2+(sM * (y_1 - y_2))`"
+          },
+          "wavelength": 540,
+          "brightness": 1,
+          "for": "copy=1:1:3",
+          "if": "sM != 0"
+        },
+        {
+          "type": "SingleRay",
+          "p1": {
+            "x": "`x_2`",
+            "y": "`y_2`"
+          },
+          "p2": {
+            "x": "`x_2+(sF * (x_3 - x_2))`",
+            "y": "`y_2+(sF * (y_1 - y_2))`"
+          },
+          "wavelength": 480,
+          "brightness": 1,
+          "for": "copy=1:1:3",
+          "if": "sF != 0"
+        }
+      ]
+    },
+    "plane": {
+      "numPoints": 2,
+      "params": [],
+      "vars": [
+        "G = y_2 - y_1",
+        "H = max(260, 1.6 * abs(G))"
+      ],
+      "objs": [
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_1 - 2000`",
+            "y": "`y_1`"
+          },
+          "p2": {
+            "x": "`x_1 + 400`",
+            "y": "`y_1`"
+          },
+          "arrow": false,
+          "lineStyle": {
+            "color": {
+              "r": 0.98,
+              "g": 0.96,
+              "b": 0.93,
+              "a": 0.35
+            },
+            "width": 1,
+            "dash": []
+          }
+        },
+        {
+          "type": "Mirror",
+          "p1": {
+            "x": "`x_1`",
+            "y": "`y_1 - H`"
+          },
+          "p2": {
+            "x": "`x_1`",
+            "y": "`y_1 + H`"
+          }
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_2`",
+            "y": "`y_1`"
+          },
+          "p2": {
+            "x": "`x_2`",
+            "y": "`y_2`"
+          },
+          "arrow": true,
+          "lineStyle": {
+            "color": {
+              "r": 0.98,
+              "g": 0.96,
+              "b": 0.93,
+              "a": 1
+            },
+            "width": 3,
+            "dash": []
+          }
+        },
+        {
+          "type": "TextLabel",
+          "x": "`x_2 - 22`",
+          "y": "`y_2 + 6`",
+          "text": "G",
+          "fontSize": 20,
+          "font": "Sans-serif",
+          "alignment": "center"
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`2*x_1 - x_2`",
+            "y": "`y_1`"
+          },
+          "p2": {
+            "x": "`2*x_1 - x_2`",
+            "y": "`y_2`"
+          },
+          "arrow": true,
+          "lineStyle": {
+            "color": {
+              "r": 0.965,
+              "g": 0.706,
+              "b": 0.561,
+              "a": 1
+            },
+            "width": 3,
+            "dash": [
+              10,
+              6
+            ]
+          }
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_1`",
+            "y": "`y_2`"
+          },
+          "p2": {
+            "x": "`2*x_1 - x_2`",
+            "y": "`y_2`"
+          },
+          "arrow": false,
+          "lineStyle": {
+            "color": {
+              "r": 1,
+              "g": 0.55,
+              "b": 0.25,
+              "a": 1
+            },
+            "width": 1.2,
+            "dash": [
+              6,
+              5
+            ]
+          }
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_1`",
+            "y": "`y_1`"
+          },
+          "p2": {
+            "x": "`2*x_1 - x_2`",
+            "y": "`y_2`"
+          },
+          "arrow": false,
+          "lineStyle": {
+            "color": {
+              "r": 0.45,
+              "g": 1,
+              "b": 0.3,
+              "a": 1
+            },
+            "width": 1.2,
+            "dash": [
+              6,
+              5
+            ]
+          }
+        },
+        {
+          "type": "LineArrow",
+          "p1": {
+            "x": "`x_1`",
+            "y": "`y_2 + 0.5 * (y_1 - y_2) + 0.5 * (x_1 - x_2)`"
+          },
+          "p2": {
+            "x": "`2*x_1 - x_2`",
+            "y": "`y_2`"
+          },
+          "arrow": false,
+          "lineStyle": {
+            "color": {
+              "r": 0.45,
+              "g": 0.65,
+              "b": 1,
+              "a": 1
+            },
+            "width": 1.2,
+            "dash": [
+              6,
+              5
+            ]
+          }
+        },
+        {
+          "type": "TextLabel",
+          "x": "`2*x_1 - x_2 + 22`",
+          "y": "`y_2 + 6`",
+          "text": "B",
+          "fontSize": 20,
+          "font": "Sans-serif",
+          "alignment": "center"
+        },
+        {
+          "type": "SingleRay",
+          "p1": {
+            "x": "`x_2`",
+            "y": "`y_2`"
+          },
+          "p2": {
+            "x": "`x_2+(1)`",
+            "y": "`y_2+(0)`"
+          },
+          "wavelength": 610,
+          "brightness": 1,
+          "for": "copy=1:1:3"
+        },
+        {
+          "type": "SingleRay",
+          "p1": {
+            "x": "`x_2`",
+            "y": "`y_2`"
+          },
+          "p2": {
+            "x": "`x_2+(x_1 - x_2)`",
+            "y": "`y_2+(y_1 - y_2)`"
+          },
+          "wavelength": 540,
+          "brightness": 1,
+          "for": "copy=1:1:3"
+        },
+        {
+          "type": "SingleRay",
+          "p1": {
+            "x": "`x_2`",
+            "y": "`y_2`"
+          },
+          "p2": {
+            "x": "`x_2+(x_1 - x_2)`",
+            "y": "`y_2+(0.5 * (y_1 - y_2) + 0.5 * (x_1 - x_2))`"
+          },
+          "wavelength": 480,
+          "brightness": 1,
+          "for": "copy=1:1:3"
+        }
+      ]
+    }
+  },
+  "objs": [
+    {
+      "type": "ModuleObj",
+      "module": "mirror",
+      "points": [
+        {
+          "x": 700,
+          "y": 320
+        },
+        {
+          "x": 622,
+          "y": 240
+        },
+        {
+          "x": 570,
+          "y": 320
+        }
+      ],
+      "params": {}
+    },
+    {
+      "type": "TextLabel",
+      "x": 40,
+      "y": 40,
+      "text": "parallel ray → focal ray",
+      "fontSize": 18,
+      "font": "Sans-serif",
+      "alignment": "left",
+      "fillStyle": {
+        "color": {
+          "r": 1,
+          "g": 0.55,
+          "b": 0.25,
+          "a": 1
+        }
+      }
+    },
+    {
+      "type": "TextLabel",
+      "x": 40,
+      "y": 68,
+      "text": "centre ray (through C)",
+      "fontSize": 18,
+      "font": "Sans-serif",
+      "alignment": "left",
+      "fillStyle": {
+        "color": {
+          "r": 0.45,
+          "g": 1,
+          "b": 0.3,
+          "a": 1
+        }
+      }
+    },
+    {
+      "type": "TextLabel",
+      "x": 40,
+      "y": 96,
+      "text": "focal ray → parallel ray",
+      "fontSize": 18,
+      "font": "Sans-serif",
+      "alignment": "left",
+      "fillStyle": {
+        "color": {
+          "r": 0.45,
+          "g": 0.65,
+          "b": 1,
+          "a": 1
+        }
+      }
+    },
+    {
+      "type": "TextLabel",
+      "x": 40,
+      "y": 600,
+      "text": "Drag: object tip, mirror centre, F. F right of the mirror = convex mirror",
+      "fontSize": 16,
+      "font": "Sans-serif",
+      "alignment": "left"
+    }
+  ],
+  "width": 1200,
+  "height": 640,
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "scale": 1,
+  "mode": "rays",
+  "simulateColors": true,
+  "rayModeDensity": 0.25
+}

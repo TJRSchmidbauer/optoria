@@ -87,10 +87,21 @@ const titles = {
   'telescopic-sight': ['Zielfernrohr', 'Telescopic sight'],
   'green-mirror-tunnel': ['Grüner Spiegeltunnel', 'Green mirror tunnel'],
   'emission-spectra-of-gas-lamps': ['Spektren von Gaslampen', 'Emission spectra of gas lamps'],
+  'construction-converging-far': ['Sammellinse: Gegenstand außerhalb 2F', 'Converging lens: object beyond 2F'],
+  'construction-converging-2f': ['Sammellinse: Gegenstand in 2F', 'Converging lens: object at 2F'],
+  'construction-converging-near': ['Sammellinse: Gegenstand zwischen F und 2F', 'Converging lens: object between F and 2F'],
+  'construction-magnifier': ['Lupe: virtuelles Bild', 'Magnifier: virtual image'],
+  'construction-diverging': ['Zerstreuungslinse: virtuelles Bild', 'Diverging lens: virtual image'],
+  'construction-concave-far': ['Hohlspiegel: Gegenstand außerhalb M', 'Concave mirror: object beyond C'],
+  'construction-concave-near': ['Hohlspiegel: Gegenstand zwischen F und M', 'Concave mirror: object between F and C'],
+  'construction-concave-virtual': ['Hohlspiegel: virtuelles Bild', 'Concave mirror: virtual image'],
+  'construction-convex': ['Wölbspiegel: virtuelles Bild', 'Convex mirror: virtual image'],
+  'construction-plane-mirror': ['Ebener Spiegel: virtuelles Bild', 'Plane mirror: virtual image'],
   'colours-by-absorption': ['Farben durch Absorption und Reflexion', 'Colours by absorption and reflection'],
 };
 
 const categoryNames = {
+  construction: ['Konstruktionsstrahlen (Lehrkräfte)', 'Construction rays (teachers)', 'lens'],
   optoria: ['Optoria', 'Optoria', 'prism'],
   reflection: ['Reflexion', 'Reflection', 'reflection'],
   refraction: ['Brechung', 'Refraction', 'refraction'],
@@ -100,7 +111,18 @@ const categoryNames = {
   miscellaneous: ['Verschiedenes', 'Miscellaneous', 'ray'],
 };
 
-const own = [{ id: 'optoria', content: [{ id: 'colours-by-absorption', contributors: ['Optoria'] }] }];
+const own = [{ id: 'construction', content: [
+  { id: 'construction-converging-far', contributors: ['Optoria'] },
+  { id: 'construction-converging-2f', contributors: ['Optoria'] },
+  { id: 'construction-converging-near', contributors: ['Optoria'] },
+  { id: 'construction-magnifier', contributors: ['Optoria'] },
+  { id: 'construction-diverging', contributors: ['Optoria'] },
+  { id: 'construction-concave-far', contributors: ['Optoria'] },
+  { id: 'construction-concave-near', contributors: ['Optoria'] },
+  { id: 'construction-concave-virtual', contributors: ['Optoria'] },
+  { id: 'construction-convex', contributors: ['Optoria'] },
+  { id: 'construction-plane-mirror', contributors: ['Optoria'] },
+] }, { id: 'optoria', content: [{ id: 'colours-by-absorption', contributors: ['Optoria'] }] }];
 
 export const exampleCategories = own.concat(galleryList).map(c => ({
   id: c.id,

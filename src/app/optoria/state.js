@@ -10,7 +10,7 @@ export const ui = reactive({
   /** Right-hand panel (bottom sheet on narrow screens). */
   sidebarOpen: !narrow() || params.has('task'),
   panel: 'task',
-  /** Modal sheet: null | 'library' | 'examples' | 'tools' | 'teacher' | 'info' */
+  /** Modal sheet: null | 'library' | 'examples' | 'construction' | 'tools' | 'teacher' | 'info' */
   sheet: null,
   menu: false,
   present: false,

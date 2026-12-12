@@ -11,6 +11,7 @@
   <OptoriaTeacher :open="ui.sheet === 'teacher'" @close="ui.sheet = null" />
   <OptoriaInfo :open="ui.sheet === 'info'" @close="ui.sheet = null" />
   <OptoriaExamples :open="ui.sheet === 'examples'" @close="ui.sheet = null" />
+  <OptoriaExamples :open="ui.sheet === 'construction'" only="construction" @close="ui.sheet = null" />
 </template>
 
 <script>
