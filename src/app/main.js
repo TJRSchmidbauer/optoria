@@ -94,14 +94,5 @@ async function initApp() {
 // Start the application
 initApp()
 
-if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('../sw.js', { updateViaCache: 'none' }).then(reg => reg.update()).catch(e => console.warn('Optoria offline installation failed',e)));
-  // A new version takes over at once (skipWaiting in sw.js). Reload to use it, unless the stage holds unsaved work.
-  let hadController = !!navigator.serviceWorker.controller, reloading = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!hadController) { hadController = true; return; }
-    if (reloading || app.getHasUnsavedChange?.()) return;
-    reloading = true;
-    location.reload();
-  });
-}
+// Offline installation is initiated explicitly in the Optoria portal. Do not
+// register or reload automatically: this could interrupt an active lesson.
