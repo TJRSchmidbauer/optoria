@@ -1570,6 +1570,17 @@ class Editor {
    * Export the cropped scene as an SVG file.
    * @param {CropBox} cropBox - The crop box.
    */
+  /** Optoria print export: retain the native simulation, add physical output dimensions. */
+  exportPrint(cropBox, options = {}) {
+    const cm = Number(options.widthCm), dpi = Number(options.dpi);
+    const w = cropBox.p4.x - cropBox.p1.x, h = cropBox.p4.y - cropBox.p1.y;
+    if (!(w > 0 && h > 0 && cm > 0 && cm <= 100 && [150,300,600].includes(dpi))) throw Error('Invalid print dimensions');
+    const width = Math.round(cm / 2.54 * dpi), height = Math.round(width * h / w);
+    if (width < 1 || height < 1 || width > 10000 || height > 10000 || width * height > 30000000) throw Error('Image too large');
+    const spec = {p1:{...cropBox.p1},p4:{...cropBox.p4},width,transparent:!!options.transparent,rayCountLimit:cropBox.rayCountLimit,printWidthCm:cm,printDpi:dpi};
+    if (options.format === 'svg') this.exportSVG(spec); else this.exportImage(spec);
+  }
+
   exportSVG(cropBox) {
     const self = this;
     const exportingScene = new Scene();
@@ -1600,7 +1611,16 @@ class Editor {
       });
 
       function onSimulationEnd() {
-        const blob = new Blob([ctxSVG.getSerializedSvg()], { type: 'image/svg+xml' });
+        let svg = ctxSVG.getSerializedSvg();
+        if (cropBox.printWidthCm) {
+          const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+          const root = doc.documentElement;
+          root.setAttribute('viewBox', '0 0 '+imageWidth+' '+imageHeight);
+          root.setAttribute('width', cropBox.printWidthCm+'cm');
+          root.setAttribute('height', cropBox.printWidthCm*imageHeight/imageWidth+'cm');
+          svg = new XMLSerializer().serializeToString(root);
+        }
+        const blob = new Blob([svg], { type: 'image/svg+xml' });
         saveAs(blob, (self.scene.name || "export") + ".svg");
       }
 
@@ -1687,7 +1707,12 @@ class Editor {
         }
         finalCtx.drawImage(canvases[2], 0, 0);
 
-        finalCanvas.toBlob(function (blob) {
+        finalCanvas.toBlob(async function (blob) {
+          if (!blob) return;
+          if (cropBox.printDpi) {
+            const {withPngDpi} = await import('../app/optoria/png-dpi.mjs');
+            blob = new Blob([withPngDpi(new Uint8Array(await blob.arrayBuffer()),cropBox.printDpi)],{type:'image/png'});
+          }
           saveAs(blob, (self.scene.name || "export") + ".png");
         });
       }
