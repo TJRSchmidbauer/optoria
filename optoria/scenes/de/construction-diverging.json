@@ -970,8 +970,8 @@
     {
       "type": "TextLabel",
       "x": 40,
-      "y": 40,
-      "text": "Parallelstrahl → Brennpunktstrahl",
+      "y": 96,
+      "text": "Parallelstrahl → scheint vom Brennpunkt zu kommen",
       "fontSize": 18,
       "font": "Sans-serif",
       "alignment": "left",
@@ -987,7 +987,7 @@
     {
       "type": "TextLabel",
       "x": 40,
-      "y": 68,
+      "y": 124,
       "text": "Mittelpunktstrahl",
       "fontSize": 18,
       "font": "Sans-serif",
@@ -1004,8 +1004,8 @@
     {
       "type": "TextLabel",
       "x": 40,
-      "y": 96,
-      "text": "Brennpunktstrahl → Parallelstrahl",
+      "y": 152,
+      "text": "Strahl zum Brennpunkt hin → Parallelstrahl",
       "fontSize": 18,
       "font": "Sans-serif",
       "alignment": "left",

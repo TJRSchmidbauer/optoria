@@ -41,6 +41,7 @@ import OptoriaSheet from './OptoriaSheet.vue';
 import OptoriaIcon from './OptoriaIcon.vue';
 import { app } from '../services/app.js';
 import { t, download } from '../optoria/state.js';
+import { printWorksheet } from '../optoria/worksheet.mjs';
 
 export default {
   name: 'OptoriaTeacher',
@@ -61,19 +62,7 @@ export default {
       download(key ? 'optoria-loesung.json' : 'optoria-aufgabe.json', new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
     },
     print() {
-      const w = window.open('', '_blank');
-      if (!w) { this.status = t('Zum Drucken Pop-ups erlauben', 'Allow pop-ups to print'); return; }
-      const d = w.document;
-      d.title = this.title;
-      const style = d.createElement('style');
-      style.textContent = 'body{font:16px/1.5 system-ui,sans-serif;max-width:680px;margin:40px auto;color:#2E2A28}h1{font-weight:500}p.line{border-bottom:1px solid #999;height:32px}';
-      d.head.append(style);
-      const h = d.createElement('h1'); h.textContent = this.title; d.body.append(h);
-      for (const v of [this.prediction, this.activity, this.hint].filter(x => x.trim())) {
-        const p = d.createElement('p'); p.textContent = v; d.body.append(p);
-        for (let i = 0; i < 3; i++) { const l = d.createElement('p'); l.className = 'line'; d.body.append(l); }
-      }
-      w.print();
+      printWorksheet({ title: this.title, texts: [this.prediction, this.activity, this.hint], light: true, labels: { name: t('Name', 'Name'), date: t('Datum', 'Date'), imageAlt: t('Abbildung des Aufbaus', 'Picture of the setup') } });
     },
   },
 };

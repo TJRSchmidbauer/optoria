@@ -28,6 +28,8 @@ import OptoriaMenu from './OptoriaMenu.vue';
 import { app } from '../services/app.js';
 import { jsonEditorService } from '../services/jsonEditor.js';
 import { tasks } from '../optoria/tasks.js';
+import { exportInfo } from '../optoria/export-info.mjs';
+import { printWorksheet } from '../optoria/worksheet.mjs';
 import { ui, t, showPanel, clickUpstream, openSheet, switchWorkspace, buildUrl } from '../optoria/state.js';
 
 export default {
@@ -47,7 +49,8 @@ export default {
         { icon: 'folder', label: t('Öffnen', 'Open'), action: () => document.getElementById('openfile')?.click() },
         { icon: 'save', label: t('Speichern', 'Save'), action: () => clickUpstream('save') },
         { sep: true },
-        { id: 'export', icon: 'image', label: t('Als Bild exportieren', 'Export as image'), action: () => { app.editor?.enterCropMode(); openSheet('print'); } },
+        { id: 'export', icon: 'image', label: t('Bild exportieren …', 'Export image …'), action: () => { app.editor?.enterCropMode(); openSheet('print'); } },
+        { id: 'print', icon: 'file', label: t('Arbeitsblatt drucken', 'Print worksheet'), action: () => this.printSheet() },
         { icon: 'link', label: t('Link zum Aufbau kopieren', 'Copy link to setup'), action: () => app.getLink?.() },
         { icon: 'library', label: t('Beispielsammlung', 'Example gallery'), action: () => openSheet('examples') },
       ];
@@ -69,6 +72,11 @@ export default {
   methods: {
     L: t,
     changeWorkspace: switchWorkspace,
+    printSheet() {
+      const entry = ui.localTask || tasks.find(x => x.id === ui.taskId)?.[ui.lang];
+      const title = entry?.title || (ui.workspace === 'studio' && exportInfo.title) || t('Aufbau', 'Setup');
+      printWorksheet({ title, texts: entry ? [entry.prediction, entry.activity] : [], light: true, labels: { name: t('Name', 'Name'), date: t('Datum', 'Date'), imageAlt: t('Abbildung des Aufbaus', 'Picture of the setup') } });
+    },
     showTask() { showPanel('task'); },
     anchor(ref) { const r = this.$refs[ref]?.getBoundingClientRect(); return r ? Math.max(12, Math.round(window.innerWidth - r.right)) : 12; },
     toggleMenu(name) {
