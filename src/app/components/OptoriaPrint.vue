@@ -3,7 +3,9 @@
   <section v-if="ui.sheet==='print'" class="o-print" role="dialog" :aria-label="L('Grafikexport','Graphic export')">
     <h3>{{L('Einzelgrafik exportieren','Export graphic')}}</h3>
     <p>{{L('Ziehe die Ecken des Ausschnittrahmens auf der Zeichenfläche.','Drag the corners of the crop rectangle on the stage.')}}</p>
-    <label>{{L('Breite (cm)','Width (cm)')}} <input v-model.number="width" type="number" min="0.1" max="100" step="0.1" inputmode="decimal"></label>
+    <label>{{L('Ausgabegröße','Output size')}} <select v-model="mode"><option value="width">{{L('Feste Breite','Fixed width')}}</option><option value="scale">{{L('Kalibrierter Maßstab','Calibrated scale')}}</option></select></label>
+    <template v-if="mode==='scale'"><p>{{L('Gib eine bekannte Referenzlänge der Szene an. Die Bildschirmvergrößerung spielt keine Rolle.','Enter a known reference length in the scene. Screen zoom does not affect the scale.')}}</p><label>{{L('Referenz (LE)','Reference (units)')}} <input v-model.number="referenceUnits" type="number" min="0.001" step="any"></label><label>{{L('Entspricht (cm)','Equals (cm)')}} <input v-model.number="referenceCm" type="number" min="0.001" step="any"></label><label>{{L('Maßstabsfaktor','Scale factor')}} <input v-model.number="ratio" type="number" min="0.001" step="any"></label></template>
+    <label v-else>{{L('Breite (cm)','Width (cm)')}} <input v-model.number="width" type="number" min="0.1" max="100" step="0.1" inputmode="decimal"></label>
     <label>{{L('Auflösung','Resolution')}} <select v-model.number="dpi"><option :value="150">150 dpi</option><option :value="300">300 dpi</option><option :value="600">600 dpi</option></select></label>
     <label><input type="checkbox" v-model="transparent"> {{L('Transparent','Transparent')}}</label>
     <div class="o-print-actions"><button @click="run('svg')">SVG</button><button @click="run('png')">PNG</button><button @click="close">{{L('Schließen','Close')}}</button></div>
@@ -13,10 +15,11 @@
 <script>
 import {ui,t} from '../optoria/state.js';
 import {app} from '../services/app.js';
+import {calibratedWidth,printPixels} from '../optoria/print-geometry.mjs';
 export default {
-data(){return {ui,width:12,dpi:300,transparent:false,message:''}},
+data(){return {ui,width:12,mode:'width',referenceUnits:100,referenceCm:10,ratio:1,dpi:300,transparent:false,message:''}},
 methods:{L:t,
-run(format){try{const e=app.editor;const crop=app.scene?.objs?.find(o=>o.constructor.type==='CropBox');if(!e||!crop)throw Error('crop');e.exportPrint(crop,{format,widthCm:this.width,dpi:this.dpi,transparent:this.transparent});this.message=t('Export gestartet.','Export started.')}catch{this.message=t('Ausschnitt oder Ausgabegröße ungültig.','Invalid crop or output size.')}},
+run(format){try{const e=app.editor;const crop=app.scene?.objs?.find(o=>o.constructor.type==='CropBox');if(!e||!crop)throw Error('crop');const w=crop.p4.x-crop.p1.x,h=crop.p4.y-crop.p1.y;const cm=this.mode==='scale'?calibratedWidth(w,this.referenceUnits,this.referenceCm,this.ratio):this.width;const px=printPixels(cm,h/w,this.dpi);e.exportPrint(crop,{format,widthCm:cm,dpi:this.dpi,transparent:this.transparent});this.message=t('Export gestartet: ','Export started: ')+cm.toFixed(2)+' × '+(cm*h/w).toFixed(2)+' cm'+(format==='png'?' · '+px.width+' × '+px.height+' px':'')}catch{this.message=t('Ausschnitt oder Ausgabegröße ungültig.','Invalid crop or output size.')}},
 close(){app.editor?.cancelCrop();ui.sheet=null;this.message=''}
 }}
 </script>
