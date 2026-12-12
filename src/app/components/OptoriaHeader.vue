@@ -2,8 +2,7 @@
 <template>
   <header class="o-header">
     <div class="o-brand">
-      <img class="o-mark" :src="'./manifest/optoria.svg'" alt="" width="28" height="28">
-      <span class="o-brand-name">Optoria</span>
+      <span class="o-wordmark" role="img" aria-label="ts. Optoria">ts<span class="o-wordmark-dot">.</span><span class="o-wordmark-name"> Optoria</span></span>
       <span class="o-meta o-brand-tag">{{ L('Vorschau', 'Preview') }}</span>
     </div>
     <button v-if="context" class="o-context" type="button" :title="context" @click="showTask">{{ context }}</button>
@@ -93,8 +92,9 @@ export default {
   padding: 0 12px 0 16px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right));
   background: var(--o-bg); color: var(--o-text); border-bottom: 1px solid var(--o-line); font-family: var(--o-font); }
 .o-brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.o-mark { display: block; width: 28px; height: 28px; flex-shrink: 0; }
-.o-brand-name { font: 500 18px/1 var(--o-display); }
+/* Tool mark of the schmidbauer.io brand, as in the Raumplaner: "ts." plus the tool name in Space Grotesk 700, the dot in Ziegelrot */
+.o-wordmark { font: 700 18px/1 var(--o-display); letter-spacing: -0.01em; white-space: nowrap; color: var(--o-text); }
+.o-wordmark-dot { color: #E8836B; }
 .o-brand-tag { padding-top: 2px; }
 .o-context { min-width: 0; max-width: 360px; min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--o-r-md); background: var(--o-raised);
   color: var(--o-text-2); font: 400 15px/20px var(--o-font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
@@ -108,5 +108,5 @@ export default {
 @media (max-width: 899px) { .o-hide-narrow { display: none; } .o-context { max-width: 200px; } }
 @media (max-width: 699px) { .o-brand-tag, .o-context, .o-header-sep { display: none; } .o-header { gap: 4px; } }
 @media (max-width: 519px) { .o-hide-phone { display: none; } .o-header-tasks { min-width: 44px; padding: 0 10px; } .o-header-actions { gap: 0; } }
-@media (max-width: 439px) { .o-brand-name { display: none; } }
+@media (max-width: 359px) { .o-wordmark-name { display: none; } }
 </style>
