@@ -6,6 +6,7 @@
   <OptoriaDensity />
   <OptoriaTransform />
   <OptoriaProjects />
+  <OptoriaPrint />
   <button v-if="ui.present" class="o-btn o-present-exit" type="button" @click="ui.present = false"><OptoriaIcon name="close" />{{ L('Präsentation beenden', 'End presentation') }}</button>
 
   <OptoriaLibrary :open="ui.sheet === 'library'" @close="ui.sheet = null" />
@@ -25,6 +26,7 @@ import OptoriaToolSheet from './OptoriaToolSheet.vue';
 import OptoriaTeacher from './OptoriaTeacher.vue';
 import OptoriaInfo from './OptoriaInfo.vue';
 import OptoriaExamples from './OptoriaExamples.vue';
+import OptoriaPrint from './OptoriaPrint.vue';
 import OptoriaProjects from './OptoriaProjects.vue';
 import OptoriaTransform from './OptoriaTransform.vue';
 import OptoriaDensity from './OptoriaDensity.vue';
@@ -35,7 +37,7 @@ import { app } from '../services/app.js';
 
 export default {
   name: 'OptoriaShell',
-  components: { OptoriaHeader, OptoriaPanel, OptoriaCapsule, OptoriaLibrary, OptoriaToolSheet, OptoriaTeacher, OptoriaInfo, OptoriaExamples, OptoriaDensity, OptoriaTransform, OptoriaProjects, OptoriaIcon },
+  components: { OptoriaHeader, OptoriaPanel, OptoriaCapsule, OptoriaLibrary, OptoriaToolSheet, OptoriaTeacher, OptoriaInfo, OptoriaExamples, OptoriaDensity, OptoriaTransform, OptoriaProjects, OptoriaPrint, OptoriaIcon },
   data() { return { ui, narrow: false, timer: null, observer: null, mq: null }; },
   watch: {
     'ui.sidebarOpen': 'layout',
@@ -90,7 +92,7 @@ export default {
     onKey(e) {
       if (e.key !== 'Escape') return;
       if (ui.menu) { ui.menu = false; e.stopPropagation(); }
-      else if (ui.sheet) { ui.sheet = null; e.stopPropagation(); }
+      else if (ui.sheet) { if(ui.sheet==='print') app.editor?.cancelCrop(); ui.sheet = null; e.stopPropagation(); }
       else if (ui.present) { ui.present = false; e.stopPropagation(); }
     },
   },
