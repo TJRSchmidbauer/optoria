@@ -973,5 +973,2363 @@ export const tasks = [
       "hint": "B/G=b/g.",
       "solution": "B=12 cm · 20/60 = 4 cm."
     }
+  },
+  {
+    "id": "practice-reflection-1",
+    "scene": "periscope",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "extension",
+      "topic": "reflection",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 15,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Reflexionsgesetz anwenden · 1",
+      "prediction": "Ein Lichtstrahl trifft unter 15° zum Lot auf einen ebenen Spiegel. Wie groß ist der Reflexionswinkel?",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Miss beide Winkel zum Lot.",
+      "solution": "α = β = 15° nach dem Reflexionsgesetz."
+    },
+    "en": {
+      "title": "Apply the law of reflection · 1",
+      "prediction": "A ray strikes a plane mirror at 15° to the normal. What is the reflection angle?",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "Measure both angles from the normal.",
+      "solution": "α = β = 15° by the law of reflection."
+    }
+  },
+  {
+    "id": "practice-reflection-2",
+    "scene": "periscope",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "extension",
+      "topic": "reflection",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 25,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Reflexionsgesetz anwenden · 2",
+      "prediction": "Ein Lichtstrahl trifft unter 25° zum Lot auf einen ebenen Spiegel. Wie groß ist der Reflexionswinkel?",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Miss beide Winkel zum Lot.",
+      "solution": "α = β = 25° nach dem Reflexionsgesetz."
+    },
+    "en": {
+      "title": "Apply the law of reflection · 2",
+      "prediction": "A ray strikes a plane mirror at 25° to the normal. What is the reflection angle?",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "Measure both angles from the normal.",
+      "solution": "α = β = 25° by the law of reflection."
+    }
+  },
+  {
+    "id": "practice-reflection-3",
+    "scene": "periscope",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "extension",
+      "topic": "reflection",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 40,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Reflexionsgesetz anwenden · 3",
+      "prediction": "Ein Lichtstrahl trifft unter 40° zum Lot auf einen ebenen Spiegel. Wie groß ist der Reflexionswinkel?",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Miss beide Winkel zum Lot.",
+      "solution": "α = β = 40° nach dem Reflexionsgesetz."
+    },
+    "en": {
+      "title": "Apply the law of reflection · 3",
+      "prediction": "A ray strikes a plane mirror at 40° to the normal. What is the reflection angle?",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "Measure both angles from the normal.",
+      "solution": "α = β = 40° by the law of reflection."
+    }
+  },
+  {
+    "id": "practice-reflection-4",
+    "scene": "periscope",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "extension",
+      "topic": "reflection",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 55,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Reflexionsgesetz anwenden · 4",
+      "prediction": "Ein Lichtstrahl trifft unter 55° zum Lot auf einen ebenen Spiegel. Wie groß ist der Reflexionswinkel?",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Miss beide Winkel zum Lot.",
+      "solution": "α = β = 55° nach dem Reflexionsgesetz."
+    },
+    "en": {
+      "title": "Apply the law of reflection · 4",
+      "prediction": "A ray strikes a plane mirror at 55° to the normal. What is the reflection angle?",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "Measure both angles from the normal.",
+      "solution": "α = β = 55° by the law of reflection."
+    }
+  },
+  {
+    "id": "practice-reflection-5",
+    "scene": "periscope",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "extension",
+      "topic": "reflection",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 80,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Reflexionsgesetz anwenden · 5",
+      "prediction": "Ein Lichtstrahl trifft unter 80° zum Lot auf einen ebenen Spiegel. Wie groß ist der Reflexionswinkel?",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Miss beide Winkel zum Lot.",
+      "solution": "α = β = 80° nach dem Reflexionsgesetz."
+    },
+    "en": {
+      "title": "Apply the law of reflection · 5",
+      "prediction": "A ray strikes a plane mirror at 80° to the normal. What is the reflection angle?",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "Measure both angles from the normal.",
+      "solution": "α = β = 80° by the law of reflection."
+    }
+  },
+  {
+    "id": "practice-surface-1",
+    "scene": "periscope",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "extension",
+      "topic": "reflection",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 78,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Winkel zur Oberfläche · 1",
+      "prediction": "Ein Strahl trifft unter 12° zum Lot ein. Berechne den Winkel des reflektierten Strahls zur Spiegeloberfläche.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Lot und Fläche schließen 90° ein.",
+      "solution": "90° − 12° = 78°."
+    },
+    "en": {
+      "title": "Angle to the surface · 1",
+      "prediction": "A ray strikes at 12° to the normal. Calculate the reflected ray's angle to the mirror surface.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "The normal and surface meet at 90°.",
+      "solution": "90° − 12° = 78°."
+    }
+  },
+  {
+    "id": "practice-surface-2",
+    "scene": "periscope",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "extension",
+      "topic": "reflection",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 55,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Winkel zur Oberfläche · 2",
+      "prediction": "Ein Strahl trifft unter 35° zum Lot ein. Berechne den Winkel des reflektierten Strahls zur Spiegeloberfläche.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Lot und Fläche schließen 90° ein.",
+      "solution": "90° − 35° = 55°."
+    },
+    "en": {
+      "title": "Angle to the surface · 2",
+      "prediction": "A ray strikes at 35° to the normal. Calculate the reflected ray's angle to the mirror surface.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "The normal and surface meet at 90°.",
+      "solution": "90° − 35° = 55°."
+    }
+  },
+  {
+    "id": "practice-surface-3",
+    "scene": "periscope",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "extension",
+      "topic": "reflection",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 42,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Winkel zur Oberfläche · 3",
+      "prediction": "Ein Strahl trifft unter 48° zum Lot ein. Berechne den Winkel des reflektierten Strahls zur Spiegeloberfläche.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Lot und Fläche schließen 90° ein.",
+      "solution": "90° − 48° = 42°."
+    },
+    "en": {
+      "title": "Angle to the surface · 3",
+      "prediction": "A ray strikes at 48° to the normal. Calculate the reflected ray's angle to the mirror surface.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "The normal and surface meet at 90°.",
+      "solution": "90° − 48° = 42°."
+    }
+  },
+  {
+    "id": "practice-surface-4",
+    "scene": "periscope",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "extension",
+      "topic": "reflection",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 28,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Winkel zur Oberfläche · 4",
+      "prediction": "Ein Strahl trifft unter 62° zum Lot ein. Berechne den Winkel des reflektierten Strahls zur Spiegeloberfläche.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Lot und Fläche schließen 90° ein.",
+      "solution": "90° − 62° = 28°."
+    },
+    "en": {
+      "title": "Angle to the surface · 4",
+      "prediction": "A ray strikes at 62° to the normal. Calculate the reflected ray's angle to the mirror surface.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "The normal and surface meet at 90°.",
+      "solution": "90° − 62° = 28°."
+    }
+  },
+  {
+    "id": "practice-surface-5",
+    "scene": "periscope",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "extension",
+      "topic": "reflection",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 5,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Winkel zur Oberfläche · 5",
+      "prediction": "Ein Strahl trifft unter 85° zum Lot ein. Berechne den Winkel des reflektierten Strahls zur Spiegeloberfläche.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Lot und Fläche schließen 90° ein.",
+      "solution": "90° − 85° = 5°."
+    },
+    "en": {
+      "title": "Angle to the surface · 5",
+      "prediction": "A ray strikes at 85° to the normal. Calculate the reflected ray's angle to the mirror surface.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "The normal and surface meet at 90°.",
+      "solution": "90° − 85° = 5°."
+    }
+  },
+  {
+    "id": "practice-image-distance-1",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 20,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Bildweite · 1",
+      "prediction": "Eine ideale Sammellinse hat f = 10 cm und g = 20 cm. Berechne b.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "1/f = 1/g + 1/b.",
+      "solution": "b = fg/(g − f) = 20,00 cm."
+    },
+    "en": {
+      "title": "Image distance · 1",
+      "prediction": "An ideal converging lens has f = 10 cm and g = 20 cm. Calculate b.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "1/f = 1/g + 1/b.",
+      "solution": "b = fg/(g − f) = 20.00 cm."
+    }
+  },
+  {
+    "id": "practice-image-distance-2",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 15,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Bildweite · 2",
+      "prediction": "Eine ideale Sammellinse hat f = 10 cm und g = 30 cm. Berechne b.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "1/f = 1/g + 1/b.",
+      "solution": "b = fg/(g − f) = 15,00 cm."
+    },
+    "en": {
+      "title": "Image distance · 2",
+      "prediction": "An ideal converging lens has f = 10 cm and g = 30 cm. Calculate b.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "1/f = 1/g + 1/b.",
+      "solution": "b = fg/(g − f) = 15.00 cm."
+    }
+  },
+  {
+    "id": "practice-image-distance-3",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 36,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Bildweite · 3",
+      "prediction": "Eine ideale Sammellinse hat f = 12 cm und g = 18 cm. Berechne b.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "1/f = 1/g + 1/b.",
+      "solution": "b = fg/(g − f) = 36,00 cm."
+    },
+    "en": {
+      "title": "Image distance · 3",
+      "prediction": "An ideal converging lens has f = 12 cm and g = 18 cm. Calculate b.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "1/f = 1/g + 1/b.",
+      "solution": "b = fg/(g − f) = 36.00 cm."
+    }
+  },
+  {
+    "id": "practice-image-distance-4",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 22.5,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Bildweite · 4",
+      "prediction": "Eine ideale Sammellinse hat f = 15 cm und g = 45 cm. Berechne b.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "1/f = 1/g + 1/b.",
+      "solution": "b = fg/(g − f) = 22,50 cm."
+    },
+    "en": {
+      "title": "Image distance · 4",
+      "prediction": "An ideal converging lens has f = 15 cm and g = 45 cm. Calculate b.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "1/f = 1/g + 1/b.",
+      "solution": "b = fg/(g − f) = 22.50 cm."
+    }
+  },
+  {
+    "id": "practice-image-distance-5",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 24,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Bildweite · 5",
+      "prediction": "Eine ideale Sammellinse hat f = 8 cm und g = 12 cm. Berechne b.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "1/f = 1/g + 1/b.",
+      "solution": "b = fg/(g − f) = 24,00 cm."
+    },
+    "en": {
+      "title": "Image distance · 5",
+      "prediction": "An ideal converging lens has f = 8 cm and g = 12 cm. Calculate b.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "1/f = 1/g + 1/b.",
+      "solution": "b = fg/(g − f) = 24.00 cm."
+    }
+  },
+  {
+    "id": "practice-image-distance-6",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 100,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Bildweite · 6",
+      "prediction": "Eine ideale Sammellinse hat f = 20 cm und g = 25 cm. Berechne b.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "1/f = 1/g + 1/b.",
+      "solution": "b = fg/(g − f) = 100,00 cm."
+    },
+    "en": {
+      "title": "Image distance · 6",
+      "prediction": "An ideal converging lens has f = 20 cm and g = 25 cm. Calculate b.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "1/f = 1/g + 1/b.",
+      "solution": "b = fg/(g − f) = 100.00 cm."
+    }
+  },
+  {
+    "id": "practice-image-distance-7",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 8,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Bildweite · 7",
+      "prediction": "Eine ideale Sammellinse hat f = 6 cm und g = 24 cm. Berechne b.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "1/f = 1/g + 1/b.",
+      "solution": "b = fg/(g − f) = 8,00 cm."
+    },
+    "en": {
+      "title": "Image distance · 7",
+      "prediction": "An ideal converging lens has f = 6 cm and g = 24 cm. Calculate b.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "1/f = 1/g + 1/b.",
+      "solution": "b = fg/(g − f) = 8.00 cm."
+    }
+  },
+  {
+    "id": "practice-image-distance-8",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 26.666666666666668,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Bildweite · 8",
+      "prediction": "Eine ideale Sammellinse hat f = 16 cm und g = 40 cm. Berechne b.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "1/f = 1/g + 1/b.",
+      "solution": "b = fg/(g − f) = 26,67 cm."
+    },
+    "en": {
+      "title": "Image distance · 8",
+      "prediction": "An ideal converging lens has f = 16 cm and g = 40 cm. Calculate b.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "1/f = 1/g + 1/b.",
+      "solution": "b = fg/(g − f) = 26.67 cm."
+    }
+  },
+  {
+    "id": "practice-focal-1",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 10,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Brennweite bestimmen · 1",
+      "prediction": "Gegenstandsweite g = 20 cm, reelle Bildweite b = 20 cm. Welche Brennweite hat die ideale Linse?",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Stelle die Linsengleichung nach f um.",
+      "solution": "f = gb/(g+b) = 10,00 cm."
+    },
+    "en": {
+      "title": "Determine focal length · 1",
+      "prediction": "Object distance g = 20 cm, real image distance b = 20 cm. What is the ideal lens focal length?",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "Rearrange the lens equation for f.",
+      "solution": "f = gb/(g+b) = 10.00 cm."
+    }
+  },
+  {
+    "id": "practice-focal-2",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 10,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Brennweite bestimmen · 2",
+      "prediction": "Gegenstandsweite g = 15 cm, reelle Bildweite b = 30 cm. Welche Brennweite hat die ideale Linse?",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Stelle die Linsengleichung nach f um.",
+      "solution": "f = gb/(g+b) = 10,00 cm."
+    },
+    "en": {
+      "title": "Determine focal length · 2",
+      "prediction": "Object distance g = 15 cm, real image distance b = 30 cm. What is the ideal lens focal length?",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "Rearrange the lens equation for f.",
+      "solution": "f = gb/(g+b) = 10.00 cm."
+    }
+  },
+  {
+    "id": "practice-focal-3",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 8,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Brennweite bestimmen · 3",
+      "prediction": "Gegenstandsweite g = 24 cm, reelle Bildweite b = 12 cm. Welche Brennweite hat die ideale Linse?",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Stelle die Linsengleichung nach f um.",
+      "solution": "f = gb/(g+b) = 8,00 cm."
+    },
+    "en": {
+      "title": "Determine focal length · 3",
+      "prediction": "Object distance g = 24 cm, real image distance b = 12 cm. What is the ideal lens focal length?",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "Rearrange the lens equation for f.",
+      "solution": "f = gb/(g+b) = 8.00 cm."
+    }
+  },
+  {
+    "id": "practice-focal-4",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 20,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Brennweite bestimmen · 4",
+      "prediction": "Gegenstandsweite g = 30 cm, reelle Bildweite b = 60 cm. Welche Brennweite hat die ideale Linse?",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Stelle die Linsengleichung nach f um.",
+      "solution": "f = gb/(g+b) = 20,00 cm."
+    },
+    "en": {
+      "title": "Determine focal length · 4",
+      "prediction": "Object distance g = 30 cm, real image distance b = 60 cm. What is the ideal lens focal length?",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "Rearrange the lens equation for f.",
+      "solution": "f = gb/(g+b) = 20.00 cm."
+    }
+  },
+  {
+    "id": "practice-focal-5",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 8,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Brennweite bestimmen · 5",
+      "prediction": "Gegenstandsweite g = 10 cm, reelle Bildweite b = 40 cm. Welche Brennweite hat die ideale Linse?",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Stelle die Linsengleichung nach f um.",
+      "solution": "f = gb/(g+b) = 8,00 cm."
+    },
+    "en": {
+      "title": "Determine focal length · 5",
+      "prediction": "Object distance g = 10 cm, real image distance b = 40 cm. What is the ideal lens focal length?",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "Rearrange the lens equation for f.",
+      "solution": "f = gb/(g+b) = 8.00 cm."
+    }
+  },
+  {
+    "id": "practice-focal-6",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 12,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Brennweite bestimmen · 6",
+      "prediction": "Gegenstandsweite g = 18 cm, reelle Bildweite b = 36 cm. Welche Brennweite hat die ideale Linse?",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Stelle die Linsengleichung nach f um.",
+      "solution": "f = gb/(g+b) = 12,00 cm."
+    },
+    "en": {
+      "title": "Determine focal length · 6",
+      "prediction": "Object distance g = 18 cm, real image distance b = 36 cm. What is the ideal lens focal length?",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "Rearrange the lens equation for f.",
+      "solution": "f = gb/(g+b) = 12.00 cm."
+    }
+  },
+  {
+    "id": "practice-magnification-1",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 4,
+      "tolerance": 0.05,
+      "unit": ""
+    },
+    "de": {
+      "title": "Abbildungsmaßstab · 1",
+      "prediction": "Für ein reelles Bild gilt g = 10 cm und b = 40 cm. Berechne den Betrag des Abbildungsmaßstabs.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "|m| = b/g.",
+      "solution": "|m| = 40/10 = 4; das Bild ist umgekehrt."
+    },
+    "en": {
+      "title": "Magnification · 1",
+      "prediction": "For a real image, g = 10 cm and b = 40 cm. Calculate the magnitude of magnification.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "|m| = b/g.",
+      "solution": "|m| = 40/10 = 4; the image is inverted."
+    }
+  },
+  {
+    "id": "practice-magnification-2",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 0.5,
+      "tolerance": 0.05,
+      "unit": ""
+    },
+    "de": {
+      "title": "Abbildungsmaßstab · 2",
+      "prediction": "Für ein reelles Bild gilt g = 30 cm und b = 15 cm. Berechne den Betrag des Abbildungsmaßstabs.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "|m| = b/g.",
+      "solution": "|m| = 15/30 = 0.5; das Bild ist umgekehrt."
+    },
+    "en": {
+      "title": "Magnification · 2",
+      "prediction": "For a real image, g = 30 cm and b = 15 cm. Calculate the magnitude of magnification.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "|m| = b/g.",
+      "solution": "|m| = 15/30 = 0.5; the image is inverted."
+    }
+  },
+  {
+    "id": "practice-magnification-3",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 1,
+      "tolerance": 0.05,
+      "unit": ""
+    },
+    "de": {
+      "title": "Abbildungsmaßstab · 3",
+      "prediction": "Für ein reelles Bild gilt g = 20 cm und b = 20 cm. Berechne den Betrag des Abbildungsmaßstabs.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "|m| = b/g.",
+      "solution": "|m| = 20/20 = 1; das Bild ist umgekehrt."
+    },
+    "en": {
+      "title": "Magnification · 3",
+      "prediction": "For a real image, g = 20 cm and b = 20 cm. Calculate the magnitude of magnification.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "|m| = b/g.",
+      "solution": "|m| = 20/20 = 1; the image is inverted."
+    }
+  },
+  {
+    "id": "practice-magnification-4",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 3,
+      "tolerance": 0.05,
+      "unit": ""
+    },
+    "de": {
+      "title": "Abbildungsmaßstab · 4",
+      "prediction": "Für ein reelles Bild gilt g = 12 cm und b = 36 cm. Berechne den Betrag des Abbildungsmaßstabs.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "|m| = b/g.",
+      "solution": "|m| = 36/12 = 3; das Bild ist umgekehrt."
+    },
+    "en": {
+      "title": "Magnification · 4",
+      "prediction": "For a real image, g = 12 cm and b = 36 cm. Calculate the magnitude of magnification.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "|m| = b/g.",
+      "solution": "|m| = 36/12 = 3; the image is inverted."
+    }
+  },
+  {
+    "id": "practice-magnification-5",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 0.25,
+      "tolerance": 0.05,
+      "unit": ""
+    },
+    "de": {
+      "title": "Abbildungsmaßstab · 5",
+      "prediction": "Für ein reelles Bild gilt g = 40 cm und b = 10 cm. Berechne den Betrag des Abbildungsmaßstabs.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "|m| = b/g.",
+      "solution": "|m| = 10/40 = 0.25; das Bild ist umgekehrt."
+    },
+    "en": {
+      "title": "Magnification · 5",
+      "prediction": "For a real image, g = 40 cm and b = 10 cm. Calculate the magnitude of magnification.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "|m| = b/g.",
+      "solution": "|m| = 10/40 = 0.25; the image is inverted."
+    }
+  },
+  {
+    "id": "practice-magnification-6",
+    "scene": "lens-images",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 2,
+      "tolerance": 0.05,
+      "unit": ""
+    },
+    "de": {
+      "title": "Abbildungsmaßstab · 6",
+      "prediction": "Für ein reelles Bild gilt g = 25 cm und b = 50 cm. Berechne den Betrag des Abbildungsmaßstabs.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "|m| = b/g.",
+      "solution": "|m| = 50/25 = 2; das Bild ist umgekehrt."
+    },
+    "en": {
+      "title": "Magnification · 6",
+      "prediction": "For a real image, g = 25 cm and b = 50 cm. Calculate the magnitude of magnification.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "|m| = b/g.",
+      "solution": "|m| = 50/25 = 2; the image is inverted."
+    }
+  },
+  {
+    "id": "practice-pinhole-1",
+    "scene": "camera-obscura",
+    "level": 2,
+    "curriculum": {
+      "grade": 7,
+      "scope": "extension",
+      "topic": "shadow",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 6,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Lochkamera: Bildgröße · 1",
+      "prediction": "Ein Gegenstand ist 12 cm hoch, 60 cm vom Loch entfernt; der Schirm liegt 30 cm dahinter. Bestimme die Bildhöhe.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Nutze ähnliche Dreiecke: B/G = b/g.",
+      "solution": "B = G·b/g = 6 cm; das Bild ist umgekehrt."
+    },
+    "en": {
+      "title": "Pinhole camera: image size · 1",
+      "prediction": "An object is 12 cm tall, 60 cm from the pinhole; the screen is 30 cm behind it. Find image height.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "Use similar triangles: B/G = b/g.",
+      "solution": "B = G·b/g = 6 cm; the image is inverted."
+    }
+  },
+  {
+    "id": "practice-pinhole-2",
+    "scene": "camera-obscura",
+    "level": 2,
+    "curriculum": {
+      "grade": 7,
+      "scope": "extension",
+      "topic": "shadow",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 6,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Lochkamera: Bildgröße · 2",
+      "prediction": "Ein Gegenstand ist 18 cm hoch, 90 cm vom Loch entfernt; der Schirm liegt 30 cm dahinter. Bestimme die Bildhöhe.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Nutze ähnliche Dreiecke: B/G = b/g.",
+      "solution": "B = G·b/g = 6 cm; das Bild ist umgekehrt."
+    },
+    "en": {
+      "title": "Pinhole camera: image size · 2",
+      "prediction": "An object is 18 cm tall, 90 cm from the pinhole; the screen is 30 cm behind it. Find image height.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "Use similar triangles: B/G = b/g.",
+      "solution": "B = G·b/g = 6 cm; the image is inverted."
+    }
+  },
+  {
+    "id": "practice-pinhole-3",
+    "scene": "camera-obscura",
+    "level": 2,
+    "curriculum": {
+      "grade": 7,
+      "scope": "extension",
+      "topic": "shadow",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 5,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Lochkamera: Bildgröße · 3",
+      "prediction": "Ein Gegenstand ist 10 cm hoch, 50 cm vom Loch entfernt; der Schirm liegt 25 cm dahinter. Bestimme die Bildhöhe.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Nutze ähnliche Dreiecke: B/G = b/g.",
+      "solution": "B = G·b/g = 5 cm; das Bild ist umgekehrt."
+    },
+    "en": {
+      "title": "Pinhole camera: image size · 3",
+      "prediction": "An object is 10 cm tall, 50 cm from the pinhole; the screen is 25 cm behind it. Find image height.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "Use similar triangles: B/G = b/g.",
+      "solution": "B = G·b/g = 5 cm; the image is inverted."
+    }
+  },
+  {
+    "id": "practice-pinhole-4",
+    "scene": "camera-obscura",
+    "level": 2,
+    "curriculum": {
+      "grade": 7,
+      "scope": "extension",
+      "topic": "shadow",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 6,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Lochkamera: Bildgröße · 4",
+      "prediction": "Ein Gegenstand ist 24 cm hoch, 80 cm vom Loch entfernt; der Schirm liegt 20 cm dahinter. Bestimme die Bildhöhe.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Nutze ähnliche Dreiecke: B/G = b/g.",
+      "solution": "B = G·b/g = 6 cm; das Bild ist umgekehrt."
+    },
+    "en": {
+      "title": "Pinhole camera: image size · 4",
+      "prediction": "An object is 24 cm tall, 80 cm from the pinhole; the screen is 20 cm behind it. Find image height.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "Use similar triangles: B/G = b/g.",
+      "solution": "B = G·b/g = 6 cm; the image is inverted."
+    }
+  },
+  {
+    "id": "practice-pinhole-5",
+    "scene": "camera-obscura",
+    "level": 2,
+    "curriculum": {
+      "grade": 7,
+      "scope": "extension",
+      "topic": "shadow",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 5,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Lochkamera: Bildgröße · 5",
+      "prediction": "Ein Gegenstand ist 15 cm hoch, 45 cm vom Loch entfernt; der Schirm liegt 15 cm dahinter. Bestimme die Bildhöhe.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Nutze ähnliche Dreiecke: B/G = b/g.",
+      "solution": "B = G·b/g = 5 cm; das Bild ist umgekehrt."
+    },
+    "en": {
+      "title": "Pinhole camera: image size · 5",
+      "prediction": "An object is 15 cm tall, 45 cm from the pinhole; the screen is 15 cm behind it. Find image height.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "Use similar triangles: B/G = b/g.",
+      "solution": "B = G·b/g = 5 cm; the image is inverted."
+    }
+  },
+  {
+    "id": "practice-pinhole-6",
+    "scene": "camera-obscura",
+    "level": 2,
+    "curriculum": {
+      "grade": 7,
+      "scope": "extension",
+      "topic": "shadow",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 2,
+      "tolerance": 0.05,
+      "unit": "cm"
+    },
+    "de": {
+      "title": "Lochkamera: Bildgröße · 6",
+      "prediction": "Ein Gegenstand ist 8 cm hoch, 40 cm vom Loch entfernt; der Schirm liegt 10 cm dahinter. Bestimme die Bildhöhe.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "Nutze ähnliche Dreiecke: B/G = b/g.",
+      "solution": "B = G·b/g = 2 cm; das Bild ist umgekehrt."
+    },
+    "en": {
+      "title": "Pinhole camera: image size · 6",
+      "prediction": "An object is 8 cm tall, 40 cm from the pinhole; the screen is 10 cm behind it. Find image height.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "Use similar triangles: B/G = b/g.",
+      "solution": "B = G·b/g = 2 cm; the image is inverted."
+    }
+  },
+  {
+    "id": "practice-power-1",
+    "scene": "schematic-eye",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "eye",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 10,
+      "tolerance": 0.05,
+      "unit": "dpt"
+    },
+    "de": {
+      "title": "Brechkraft · 1",
+      "prediction": "Eine Sammellinse hat f = 10 cm. Berechne ihre Brechkraft.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "D = 1/f mit f in m.",
+      "solution": "D = 100/10 = +10 dpt."
+    },
+    "en": {
+      "title": "Optical power · 1",
+      "prediction": "A converging lens has f = 10 cm. Calculate its optical power.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "P = 1/f with f in metres.",
+      "solution": "P = 100/10 = +10 dioptres."
+    }
+  },
+  {
+    "id": "practice-power-2",
+    "scene": "schematic-eye",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "eye",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 5,
+      "tolerance": 0.05,
+      "unit": "dpt"
+    },
+    "de": {
+      "title": "Brechkraft · 2",
+      "prediction": "Eine Sammellinse hat f = 20 cm. Berechne ihre Brechkraft.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "D = 1/f mit f in m.",
+      "solution": "D = 100/20 = +5 dpt."
+    },
+    "en": {
+      "title": "Optical power · 2",
+      "prediction": "A converging lens has f = 20 cm. Calculate its optical power.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "P = 1/f with f in metres.",
+      "solution": "P = 100/20 = +5 dioptres."
+    }
+  },
+  {
+    "id": "practice-power-3",
+    "scene": "schematic-eye",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "eye",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 4,
+      "tolerance": 0.05,
+      "unit": "dpt"
+    },
+    "de": {
+      "title": "Brechkraft · 3",
+      "prediction": "Eine Sammellinse hat f = 25 cm. Berechne ihre Brechkraft.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "D = 1/f mit f in m.",
+      "solution": "D = 100/25 = +4 dpt."
+    },
+    "en": {
+      "title": "Optical power · 3",
+      "prediction": "A converging lens has f = 25 cm. Calculate its optical power.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "P = 1/f with f in metres.",
+      "solution": "P = 100/25 = +4 dioptres."
+    }
+  },
+  {
+    "id": "practice-power-4",
+    "scene": "schematic-eye",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "eye",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 2.5,
+      "tolerance": 0.05,
+      "unit": "dpt"
+    },
+    "de": {
+      "title": "Brechkraft · 4",
+      "prediction": "Eine Sammellinse hat f = 40 cm. Berechne ihre Brechkraft.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "D = 1/f mit f in m.",
+      "solution": "D = 100/40 = +2.5 dpt."
+    },
+    "en": {
+      "title": "Optical power · 4",
+      "prediction": "A converging lens has f = 40 cm. Calculate its optical power.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "P = 1/f with f in metres.",
+      "solution": "P = 100/40 = +2.5 dioptres."
+    }
+  },
+  {
+    "id": "practice-power-5",
+    "scene": "schematic-eye",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "eye",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 2,
+      "tolerance": 0.05,
+      "unit": "dpt"
+    },
+    "de": {
+      "title": "Brechkraft · 5",
+      "prediction": "Eine Sammellinse hat f = 50 cm. Berechne ihre Brechkraft.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "D = 1/f mit f in m.",
+      "solution": "D = 100/50 = +2 dpt."
+    },
+    "en": {
+      "title": "Optical power · 5",
+      "prediction": "A converging lens has f = 50 cm. Calculate its optical power.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "P = 1/f with f in metres.",
+      "solution": "P = 100/50 = +2 dioptres."
+    }
+  },
+  {
+    "id": "practice-power-6",
+    "scene": "schematic-eye",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "eye",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 1,
+      "tolerance": 0.05,
+      "unit": "dpt"
+    },
+    "de": {
+      "title": "Brechkraft · 6",
+      "prediction": "Eine Sammellinse hat f = 100 cm. Berechne ihre Brechkraft.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "D = 1/f mit f in m.",
+      "solution": "D = 100/100 = +1 dpt."
+    },
+    "en": {
+      "title": "Optical power · 6",
+      "prediction": "A converging lens has f = 100 cm. Calculate its optical power.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "P = 1/f with f in metres.",
+      "solution": "P = 100/100 = +1 dioptres."
+    }
+  },
+  {
+    "id": "practice-snell-1",
+    "scene": "reflect",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "refraction",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 9.935883740482241,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Brechungswinkel · 1",
+      "prediction": "Luft (n=1) → Glas (n=1,5), Einfallswinkel 15°. Berechne β.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "n₁ sin α = n₂ sin β.",
+      "solution": "β = arcsin(sin 15°/1,5) ≈ 9,94°."
+    },
+    "en": {
+      "title": "Refraction angle · 1",
+      "prediction": "Air (n=1) → glass (n=1.5), incidence 15°. Calculate β.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "n₁ sin α = n₂ sin β.",
+      "solution": "β = arcsin(sin 15°/1.5) ≈ 9.94°."
+    }
+  },
+  {
+    "id": "practice-snell-2",
+    "scene": "reflect",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "refraction",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 16.36440972864499,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Brechungswinkel · 2",
+      "prediction": "Luft (n=1) → Glas (n=1,5), Einfallswinkel 25°. Berechne β.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "n₁ sin α = n₂ sin β.",
+      "solution": "β = arcsin(sin 25°/1,5) ≈ 16,36°."
+    },
+    "en": {
+      "title": "Refraction angle · 2",
+      "prediction": "Air (n=1) → glass (n=1.5), incidence 25°. Calculate β.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "n₁ sin α = n₂ sin β.",
+      "solution": "β = arcsin(sin 25°/1.5) ≈ 16.36°."
+    }
+  },
+  {
+    "id": "practice-snell-3",
+    "scene": "reflect",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "refraction",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 25.37399393917941,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Brechungswinkel · 3",
+      "prediction": "Luft (n=1) → Glas (n=1,5), Einfallswinkel 40°. Berechne β.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "n₁ sin α = n₂ sin β.",
+      "solution": "β = arcsin(sin 40°/1,5) ≈ 25,37°."
+    },
+    "en": {
+      "title": "Refraction angle · 3",
+      "prediction": "Air (n=1) → glass (n=1.5), incidence 40°. Calculate β.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "n₁ sin α = n₂ sin β.",
+      "solution": "β = arcsin(sin 40°/1.5) ≈ 25.37°."
+    }
+  },
+  {
+    "id": "practice-snell-4",
+    "scene": "reflect",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "refraction",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 30.710220766102182,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Brechungswinkel · 4",
+      "prediction": "Luft (n=1) → Glas (n=1,5), Einfallswinkel 50°. Berechne β.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "n₁ sin α = n₂ sin β.",
+      "solution": "β = arcsin(sin 50°/1,5) ≈ 30,71°."
+    },
+    "en": {
+      "title": "Refraction angle · 4",
+      "prediction": "Air (n=1) → glass (n=1.5), incidence 50°. Calculate β.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "n₁ sin α = n₂ sin β.",
+      "solution": "β = arcsin(sin 50°/1.5) ≈ 30.71°."
+    }
+  },
+  {
+    "id": "practice-snell-5",
+    "scene": "reflect",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "refraction",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 35.264389682754654,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Brechungswinkel · 5",
+      "prediction": "Luft (n=1) → Glas (n=1,5), Einfallswinkel 60°. Berechne β.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "n₁ sin α = n₂ sin β.",
+      "solution": "β = arcsin(sin 60°/1,5) ≈ 35,26°."
+    },
+    "en": {
+      "title": "Refraction angle · 5",
+      "prediction": "Air (n=1) → glass (n=1.5), incidence 60°. Calculate β.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "n₁ sin α = n₂ sin β.",
+      "solution": "β = arcsin(sin 60°/1.5) ≈ 35.26°."
+    }
+  },
+  {
+    "id": "practice-snell-6",
+    "scene": "reflect",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "refraction",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 40.087036908483284,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Brechungswinkel · 6",
+      "prediction": "Luft (n=1) → Glas (n=1,5), Einfallswinkel 75°. Berechne β.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "n₁ sin α = n₂ sin β.",
+      "solution": "β = arcsin(sin 75°/1,5) ≈ 40,09°."
+    },
+    "en": {
+      "title": "Refraction angle · 6",
+      "prediction": "Air (n=1) → glass (n=1.5), incidence 75°. Calculate β.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "n₁ sin α = n₂ sin β.",
+      "solution": "β = arcsin(sin 75°/1.5) ≈ 40.09°."
+    }
+  },
+  {
+    "id": "practice-critical-1",
+    "scene": "internal-reflection",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "tir",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 48.753466631327235,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Grenzwinkel · 1",
+      "prediction": "Licht tritt aus einem Medium mit n=1,33 in Luft über. Berechne den Grenzwinkel.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "sin αg = n₂/n₁.",
+      "solution": "αg = arcsin(1/1,33) ≈ 48,75°."
+    },
+    "en": {
+      "title": "Critical angle · 1",
+      "prediction": "Light travels from a medium with n=1.33 towards air. Calculate the critical angle.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "sin αc = n₂/n₁.",
+      "solution": "αc = arcsin(1/1.33) ≈ 48.75°."
+    }
+  },
+  {
+    "id": "practice-critical-2",
+    "scene": "internal-reflection",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "tir",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 45.584691402807024,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Grenzwinkel · 2",
+      "prediction": "Licht tritt aus einem Medium mit n=1,4 in Luft über. Berechne den Grenzwinkel.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "sin αg = n₂/n₁.",
+      "solution": "αg = arcsin(1/1,4) ≈ 45,58°."
+    },
+    "en": {
+      "title": "Critical angle · 2",
+      "prediction": "Light travels from a medium with n=1.4 towards air. Calculate the critical angle.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "sin αc = n₂/n₁.",
+      "solution": "αc = arcsin(1/1.4) ≈ 45.58°."
+    }
+  },
+  {
+    "id": "practice-critical-3",
+    "scene": "internal-reflection",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "tir",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 38.68218745348944,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Grenzwinkel · 3",
+      "prediction": "Licht tritt aus einem Medium mit n=1,6 in Luft über. Berechne den Grenzwinkel.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "sin αg = n₂/n₁.",
+      "solution": "αg = arcsin(1/1,6) ≈ 38,68°."
+    },
+    "en": {
+      "title": "Critical angle · 3",
+      "prediction": "Light travels from a medium with n=1.6 towards air. Calculate the critical angle.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "sin αc = n₂/n₁.",
+      "solution": "αc = arcsin(1/1.6) ≈ 38.68°."
+    }
+  },
+  {
+    "id": "practice-critical-4",
+    "scene": "internal-reflection",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "tir",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 36.03187907247056,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Grenzwinkel · 4",
+      "prediction": "Licht tritt aus einem Medium mit n=1,7 in Luft über. Berechne den Grenzwinkel.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "sin αg = n₂/n₁.",
+      "solution": "αg = arcsin(1/1,7) ≈ 36,03°."
+    },
+    "en": {
+      "title": "Critical angle · 4",
+      "prediction": "Light travels from a medium with n=1.7 towards air. Calculate the critical angle.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "sin αc = n₂/n₁.",
+      "solution": "αc = arcsin(1/1.7) ≈ 36.03°."
+    }
+  },
+  {
+    "id": "practice-critical-5",
+    "scene": "internal-reflection",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "extension",
+      "topic": "tir",
+      "competencies": [
+        "F",
+        "K"
+      ]
+    },
+    "numeric": {
+      "value": 30.000000000000004,
+      "tolerance": 0.15,
+      "unit": "°"
+    },
+    "de": {
+      "title": "Grenzwinkel · 5",
+      "prediction": "Licht tritt aus einem Medium mit n=2 in Luft über. Berechne den Grenzwinkel.",
+      "activity": "Untersuche das zugehörige Phänomen im Modell. Fertige eine Skizze an und berechne den Wert für die angegebenen Daten; der geladene Aufbau ist eine qualitative Referenz, keine maßstäbliche Vorgabe.",
+      "hint": "sin αg = n₂/n₁.",
+      "solution": "αg = arcsin(1/2) ≈ 30,00°."
+    },
+    "en": {
+      "title": "Critical angle · 5",
+      "prediction": "Light travels from a medium with n=2 towards air. Calculate the critical angle.",
+      "activity": "Investigate the related phenomenon in the model. Draw a sketch and calculate the value for the stated data; the loaded scene is a qualitative reference, not a calibrated setup.",
+      "hint": "sin αc = n₂/n₁.",
+      "solution": "αc = arcsin(1/2) ≈ 30.00°."
+    }
+  },
+  {
+    "id": "seeing",
+    "scene": "single-ray-demo",
+    "level": 2,
+    "curriculum": {
+      "grade": 7,
+      "scope": "support",
+      "topic": "vision",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Sehen und Lichtweg",
+      "prediction": "Kann man einen Gegenstand im Dunkeln sehen?",
+      "activity": "Skizziere einen Lichtweg von einer Quelle über einen beleuchteten Gegenstand zum Auge.",
+      "hint": "Licht muss das Auge erreichen.",
+      "solution": "Ein Gegenstand ist sichtbar, wenn von ihm ausgehendes oder gestreutes Licht ins Auge gelangt."
+    },
+    "en": {
+      "title": "Seeing and light path",
+      "prediction": "Can an object be seen in darkness?",
+      "activity": "Sketch light travelling from a source via an illuminated object to the eye.",
+      "hint": "Light must reach the eye.",
+      "solution": "An object is visible when emitted or scattered light reaches the eye."
+    }
+  },
+  {
+    "id": "source",
+    "scene": "single-ray-demo",
+    "level": 2,
+    "curriculum": {
+      "grade": 7,
+      "scope": "support",
+      "topic": "vision",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Lichtquelle oder beleuchteter Körper",
+      "prediction": "Leuchtet der Mond selbst?",
+      "activity": "Vergleiche das Strahlmodell mit Sonne, Mond und Auge. Zeichne Pfeile in Ausbreitungsrichtung.",
+      "hint": "Die Sonne ist eine Lichtquelle.",
+      "solution": "Der Mond streut Sonnenlicht; er ist keine selbstleuchtende Quelle sichtbaren Lichts."
+    },
+    "en": {
+      "title": "Source or illuminated object",
+      "prediction": "Does the Moon emit its own visible light?",
+      "activity": "Relate the ray model to Sun, Moon and eye. Draw arrows in the direction of propagation.",
+      "hint": "The Sun is a light source.",
+      "solution": "The Moon scatters sunlight; it is not a self-luminous visible-light source."
+    }
+  },
+  {
+    "id": "road",
+    "scene": "retroreflectors",
+    "level": 2,
+    "curriculum": {
+      "grade": 7,
+      "scope": "support",
+      "topic": "safety",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Reflektoren im Straßenverkehr",
+      "prediction": "Warum sind Rückstrahler bei Dunkelheit hilfreich?",
+      "activity": "Vergleiche einfallende und austretende Strahlen am Rückstrahler.",
+      "hint": "Das Licht soll zur Quelle zurückgelangen.",
+      "solution": "Rückstrahler lenken Licht in Richtung der Quelle zurück; Fahrer nahe der Scheinwerferachse können sie erkennen."
+    },
+    "en": {
+      "title": "Road reflectors",
+      "prediction": "Why are retroreflectors useful at night?",
+      "activity": "Compare incident and outgoing rays at the retroreflector.",
+      "hint": "Light should return towards its source.",
+      "solution": "Retroreflectors return light towards its source; drivers near the headlamp axis can see them."
+    }
+  },
+  {
+    "id": "laser",
+    "scene": "single-ray-demo",
+    "level": 2,
+    "curriculum": {
+      "grade": 7,
+      "scope": "support",
+      "topic": "safety",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Sicher mit Lichtquellen",
+      "prediction": "Ist ein schmaler Lichtstrahl immer ungefährlich?",
+      "activity": "Nutze nur das Modell und diskutiere die Grenzen seiner Helligkeitsanzeige.",
+      "hint": "Das Modell zeigt keine Augenschädigung.",
+      "solution": "Nie absichtlich in Laserstrahlen oder intensive Lichtquellen blicken; die Simulation bewertet keine Exposition."
+    },
+    "en": {
+      "title": "Light source safety",
+      "prediction": "Is a narrow beam always harmless?",
+      "activity": "Use only the model and discuss limitations of its brightness display.",
+      "hint": "The model does not show eye damage.",
+      "solution": "Never deliberately look into lasers or intense light sources; the simulation does not assess exposure."
+    }
+  },
+  {
+    "id": "moon",
+    "scene": "solar-eclipses",
+    "level": 2,
+    "curriculum": {
+      "grade": 7,
+      "scope": "support",
+      "topic": "shadow",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Mondfinsternis abgrenzen",
+      "prediction": "Wie unterscheidet sich die Anordnung bei einer Mondfinsternis?",
+      "activity": "Vergleiche die dargestellte Sonnenfinsternis mit einer eigenen Skizze zur Mondfinsternis.",
+      "hint": "Bei der Mondfinsternis steht die Erde in der Mitte.",
+      "solution": "Der Mond durchquert den Erdschatten; Sonne, Erde und Mond sind annähernd auf einer Linie."
+    },
+    "en": {
+      "title": "Distinguish lunar eclipse",
+      "prediction": "How does the arrangement differ for a lunar eclipse?",
+      "activity": "Compare the displayed solar eclipse with your own lunar eclipse sketch.",
+      "hint": "Earth is in the middle during a lunar eclipse.",
+      "solution": "The Moon crosses Earth's shadow; Sun, Earth and Moon are nearly aligned."
+    }
+  },
+  {
+    "id": "phases",
+    "scene": "solar-eclipses",
+    "level": 2,
+    "curriculum": {
+      "grade": 7,
+      "scope": "support",
+      "topic": "shadow",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Mondphasen sind keine Finsternisse",
+      "prediction": "Warum gibt es nicht bei jedem Halbmond eine Finsternis?",
+      "activity": "Nutze die Finsternisszene als Gegenbeispiel und zeichne die beleuchtete Mondhälfte bei seitlicher Beobachtung.",
+      "hint": "Die Sonne beleuchtet normalerweise eine Mondhälfte.",
+      "solution": "Mondphasen entstehen aus der wechselnden Sicht auf die beleuchtete Hälfte, nicht durch den Erdschatten."
+    },
+    "en": {
+      "title": "Moon phases are not eclipses",
+      "prediction": "Why is there not an eclipse at every half Moon?",
+      "activity": "Use the eclipse scene as a contrast and sketch the illuminated lunar half when viewed from the side.",
+      "hint": "The Sun normally illuminates one lunar hemisphere.",
+      "solution": "Moon phases result from changing views of the illuminated half, not Earth's shadow."
+    }
+  },
+  {
+    "id": "absorption",
+    "scene": "black-cat-becomes-white",
+    "level": 2,
+    "curriculum": {
+      "grade": 7,
+      "scope": "support",
+      "topic": "light",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Farbe und Beleuchtung",
+      "prediction": "Warum hängt die wahrgenommene Farbe von der Beleuchtung ab?",
+      "activity": "Vergleiche die dargestellten Farberscheinungen und erläutere, welche Lichtanteile das Auge erreichen.",
+      "hint": "Ein Körper kann nur vorhandene Wellenlängen reflektieren.",
+      "solution": "Wahrgenommene Farbe hängt von Lichtquelle, spektraler Reflexion und Auge ab."
+    },
+    "en": {
+      "title": "Colour and illumination",
+      "prediction": "Why does perceived colour depend on illumination?",
+      "activity": "Compare the displayed colour effects and explain which light components reach the eye.",
+      "hint": "An object can reflect only wavelengths present in the illumination.",
+      "solution": "Perceived colour depends on illumination, spectral reflectance and the eye."
+    }
+  },
+  {
+    "id": "rainbow",
+    "scene": "rainbows",
+    "level": 2,
+    "curriculum": {
+      "grade": 7,
+      "scope": "support",
+      "topic": "light",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Regenbogen",
+      "prediction": "Warum sind verschiedene Farben sichtbar?",
+      "activity": "Verfolge Strahlen durch einen Tropfen und unterscheide Brechung und Reflexion.",
+      "hint": "Der Brechungsindex hängt von der Wellenlänge ab.",
+      "solution": "Dispersion bei Brechung und innere Reflexion führen zu unterschiedlichen Austrittswinkeln."
+    },
+    "en": {
+      "title": "Rainbow",
+      "prediction": "Why are different colours visible?",
+      "activity": "Trace rays through a droplet and distinguish refraction and reflection.",
+      "hint": "Refractive index depends on wavelength.",
+      "solution": "Dispersion during refraction and internal reflection produce different exit angles."
+    }
+  },
+  {
+    "id": "myopia",
+    "scene": "schematic-eye",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "support",
+      "topic": "eye",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Kurzsichtigkeit",
+      "prediction": "Wo liegt der Fokus eines kurzsichtigen Auges bei einem fernen Gegenstand?",
+      "activity": "Nutze das Augenmodell als Referenz und zeichne die Lage des Fokus bei zu großer Brechkraft oder zu langem Augapfel.",
+      "hint": "Der Fokus liegt vor der Netzhaut.",
+      "solution": "Eine geeignete Zerstreuungslinse verschiebt den Fokus nach hinten auf die Netzhaut."
+    },
+    "en": {
+      "title": "Myopia",
+      "prediction": "Where is the focus in a myopic eye for a distant object?",
+      "activity": "Use the eye model as reference and sketch focus for excessive optical power or an elongated eyeball.",
+      "hint": "The focus lies in front of the retina.",
+      "solution": "A suitable diverging lens shifts focus backwards onto the retina."
+    }
+  },
+  {
+    "id": "hyperopia",
+    "scene": "schematic-eye",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "support",
+      "topic": "eye",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Weitsichtigkeit",
+      "prediction": "Wo läge der Fokus eines entspannten weitsichtigen Auges?",
+      "activity": "Zeichne den Strahlengang bei zu geringer Brechkraft oder zu kurzem Augapfel und ergänze die Korrekturlinse.",
+      "hint": "Die Strahlen sind an der Netzhaut noch nicht vereinigt.",
+      "solution": "Der Fokus läge hinter der Netzhaut; eine passende Sammellinse kann korrigieren."
+    },
+    "en": {
+      "title": "Hyperopia",
+      "prediction": "Where would the focus of a relaxed hyperopic eye lie?",
+      "activity": "Sketch rays for insufficient optical power or a short eyeball and add the corrective lens.",
+      "hint": "Rays have not yet converged at the retina.",
+      "solution": "The focus would lie behind the retina; a suitable converging lens can correct this."
+    }
+  },
+  {
+    "id": "accommodation",
+    "scene": "optics-of-human-eye",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "support",
+      "topic": "eye",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Akkommodation",
+      "prediction": "Warum muss das Auge für nahe Gegenstände stärker brechen?",
+      "activity": "Vergleiche auseinanderlaufende Strahlen eines nahen Gegenstands mit nahezu parallelen Strahlen eines fernen Gegenstands.",
+      "hint": "Der Netzhautabstand bleibt näherungsweise konstant.",
+      "solution": "Für nahe Gegenstände erhöht das Auge seine Brechkraft durch Veränderung der Linsenform."
+    },
+    "en": {
+      "title": "Accommodation",
+      "prediction": "Why must the eye increase optical power for near objects?",
+      "activity": "Compare diverging rays from a nearby object with nearly parallel rays from a distant object.",
+      "hint": "Retinal distance is approximately constant.",
+      "solution": "For near objects the eye increases optical power by changing lens shape."
+    }
+  },
+  {
+    "id": "microscope",
+    "scene": "compound-microscope",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "support",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Mikroskop: Zwischenbild",
+      "prediction": "Welche Aufgabe hat das Objektiv?",
+      "activity": "Verfolge Strahlen bis zum Zwischenbild und anschließend durch das Okular.",
+      "hint": "Das Objektiv erzeugt ein reelles Bild.",
+      "solution": "Das Objektiv erzeugt ein vergrößertes reelles Zwischenbild; das Okular betrachtet es als Lupe."
+    },
+    "en": {
+      "title": "Microscope: intermediate image",
+      "prediction": "What is the role of the objective?",
+      "activity": "Trace rays to the intermediate image and then through the eyepiece.",
+      "hint": "The objective forms a real image.",
+      "solution": "The objective produces a magnified real intermediate image; the eyepiece magnifies it."
+    }
+  },
+  {
+    "id": "aberration",
+    "scene": "chromatic-aberration",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "support",
+      "topic": "eye",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Farbfehler",
+      "prediction": "Haben alle Wellenlängen dieselbe Brennweite?",
+      "activity": "Vergleiche die Brennpunkte der verschiedenfarbigen Strahlen.",
+      "hint": "Dispersion verändert die Brechkraft.",
+      "solution": "Eine reale Linse kann verschiedene Wellenlängen unterschiedlich stark brechen; dadurch entstehen Farbfehler."
+    },
+    "en": {
+      "title": "Chromatic aberration",
+      "prediction": "Do all wavelengths have the same focal length?",
+      "activity": "Compare focal points for different colours.",
+      "hint": "Dispersion changes optical power.",
+      "solution": "A real lens can refract wavelengths differently, producing chromatic aberration."
+    }
+  },
+  {
+    "id": "model",
+    "scene": "convex-lens",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "support",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Modell und Realexperiment",
+      "prediction": "Welche Aussagen kann ein idealisiertes Strahlenmodell nicht liefern?",
+      "activity": "Vergleiche die Simulation mit einem geplanten Schirmexperiment. Notiere zwei Fehlerquellen und zwei Modellgrenzen.",
+      "hint": "Denke an Ausrichtung, Ablesung und Beugung.",
+      "solution": "Ablese- und Ausrichtungsfehler gehören zur Messung; Beugung und reale Materialverluste sind im idealisierten Modell nicht vollständig enthalten."
+    },
+    "en": {
+      "title": "Model and real experiment",
+      "prediction": "What can an idealized ray model not establish?",
+      "activity": "Compare the simulation with a planned screen experiment. List two uncertainty sources and two model limitations.",
+      "hint": "Consider alignment, reading and diffraction.",
+      "solution": "Reading and alignment errors affect measurements; diffraction and real material losses are not fully represented."
+    }
+  },
+  {
+    "id": "mirror-two",
+    "scene": "images-formed-by-two-mirrors",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "support",
+      "topic": "reflection",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Mehrfachreflexion",
+      "prediction": "Warum können zwei Spiegel mehrere Bilder erzeugen?",
+      "activity": "Verfolge einen Strahl mit mehreren Reflexionen und zeichne seine rückwärtigen Verlängerungen.",
+      "hint": "Jede Reflexion erzeugt eine weitere scheinbare Bildlage.",
+      "solution": "Mehrfach reflektierte Strahlen können aus verschiedenen scheinbaren Richtungen kommen; Anzahl und Lage hängen vom Spiegelwinkel ab."
+    },
+    "en": {
+      "title": "Multiple reflections",
+      "prediction": "Why can two mirrors produce several images?",
+      "activity": "Trace a multiply reflected ray and sketch backward extensions.",
+      "hint": "Each reflection creates another apparent image position.",
+      "solution": "Multiply reflected rays can appear to come from different directions; image number and location depend on mirror angle."
+    }
+  },
+  {
+    "id": "parallel",
+    "scene": "convex-lens",
+    "level": 2,
+    "curriculum": {
+      "grade": 5,
+      "scope": "support",
+      "topic": "light",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Licht bündeln",
+      "prediction": "Was geschieht mit einem Lichtbündel hinter einer Sammellinse?",
+      "activity": "Beobachte den Bereich, in dem Strahlen eng zusammenlaufen, und zeichne ihn.",
+      "hint": "Suche den kleinsten Bündelquerschnitt.",
+      "solution": "Eine Sammellinse kann ein paralleles Lichtbündel nahe ihrem Brennpunkt konzentrieren."
+    },
+    "en": {
+      "title": "Focus light",
+      "prediction": "What happens to a beam behind a converging lens?",
+      "activity": "Observe and sketch the region where rays converge.",
+      "hint": "Look for the narrowest beam cross-section.",
+      "solution": "A converging lens can concentrate a parallel beam near its focal point."
+    }
+  },
+  {
+    "id": "virtual-lens",
+    "scene": "virtual-image-formation",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "support",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Lupe verstehen",
+      "prediction": "Was passiert, wenn der Gegenstand innerhalb der Brennweite steht?",
+      "activity": "Verfolge die Strahlen und ihre rückwärtigen Verlängerungen.",
+      "hint": "Das Bild ist virtuell.",
+      "solution": "Bei einer idealen Sammellinse entsteht ein aufrechtes vergrößertes virtuelles Bild."
+    },
+    "en": {
+      "title": "Understand a magnifier",
+      "prediction": "What happens if the object is inside the focal length?",
+      "activity": "Trace rays and backward extensions.",
+      "hint": "The image is virtual.",
+      "solution": "An ideal converging lens forms an upright magnified virtual image."
+    }
+  },
+  {
+    "id": "focus-limit",
+    "scene": "monochromatic-aberrations",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "support",
+      "topic": "lens",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Sphärische Aberration",
+      "prediction": "Treffen achsenferne und achsennahe Strahlen am gleichen Ort zusammen?",
+      "activity": "Vergleiche die Schnittpunkte verschiedener Strahlen mit der Achse.",
+      "hint": "Unterscheide achsennahe und achsenferne Strahlen.",
+      "solution": "Bei sphärischer Aberration unterscheiden sich die Schnittpunkte; das Bild kann unscharf werden."
+    },
+    "en": {
+      "title": "Spherical aberration",
+      "prediction": "Do marginal and paraxial rays converge at the same location?",
+      "activity": "Compare the intersections of different rays with the axis.",
+      "hint": "Distinguish paraxial and marginal rays.",
+      "solution": "With spherical aberration the intersections differ, causing blur."
+    }
+  },
+  {
+    "id": "prism-transfer",
+    "scene": "prisms",
+    "level": 2,
+    "curriculum": {
+      "grade": 8,
+      "scope": "support",
+      "topic": "refraction",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Strahl ablenken",
+      "prediction": "Wie könnte man Licht ohne Spiegel umlenken?",
+      "activity": "Untersuche eine Prismenszene und markiere Eintritts- und Austrittsrichtung.",
+      "hint": "Brechung ändert die Richtung an Grenzflächen.",
+      "solution": "Ein Prisma lenkt Licht durch Brechung oder je nach Aufbau durch Totalreflexion um."
+    },
+    "en": {
+      "title": "Deflect a ray",
+      "prediction": "How could light be redirected without a mirror?",
+      "activity": "Investigate a prism scene and mark entrance and exit directions.",
+      "hint": "Refraction changes direction at interfaces.",
+      "solution": "A prism redirects light through refraction or, depending on geometry, total internal reflection."
+    }
+  },
+  {
+    "id": "shadow-design",
+    "scene": "camera-obscura",
+    "level": 2,
+    "curriculum": {
+      "grade": 7,
+      "scope": "support",
+      "topic": "shadow",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Öffnung und Lichtmenge",
+      "prediction": "Was erwartest du bei einer größeren Lochöffnung?",
+      "activity": "Skizziere Strahlen von zwei Gegenstandspunkten durch eine kleine und eine große Öffnung; diskutiere Helligkeit und Schärfe.",
+      "hint": "Mehr Strahlen können hindurchtreten.",
+      "solution": "Geometrisch steigt die Lichtmenge, aber die Überlagerung der Strahlen nimmt zu; bei sehr kleinen Öffnungen ist Beugung relevant."
+    },
+    "en": {
+      "title": "Aperture and light amount",
+      "prediction": "What do you expect with a larger pinhole?",
+      "activity": "Sketch rays from two object points through a small and a large opening; discuss brightness and sharpness.",
+      "hint": "More rays can pass through.",
+      "solution": "Geometrically more light passes, but ray overlap increases; diffraction matters for very small apertures."
+    }
+  },
+  {
+    "id": "eye-sources",
+    "scene": "schematic-eye",
+    "level": 3,
+    "curriculum": {
+      "grade": 12,
+      "scope": "support",
+      "topic": "eye",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Augenmodell kritisch beurteilen",
+      "prediction": "Ist die Netzhaut mit einem Kamerasensor gleichzusetzen?",
+      "activity": "Vergleiche das Augenmodell mit einer Kamera und recherchiere im Schulbuch zwei Unterschiede.",
+      "hint": "Die Netzhaut verarbeitet Signale bereits biologisch.",
+      "solution": "Die Netzhaut enthält unterschiedliche Rezeptoren und neuronale Verschaltung; ein technischer Sensor arbeitet anders."
+    },
+    "en": {
+      "title": "Critically assess an eye model",
+      "prediction": "Is the retina equivalent to a camera sensor?",
+      "activity": "Compare the eye model with a camera and consult your textbook for two differences.",
+      "hint": "The retina already processes signals biologically.",
+      "solution": "The retina contains different receptors and neural circuits; a technical sensor works differently."
+    }
   }
 ];
