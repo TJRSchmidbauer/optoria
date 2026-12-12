@@ -29,6 +29,8 @@ jobs:
           sudo apt-get install -y libcairo2-dev libjpeg-dev libpango1.0-dev libgif-dev build-essential g++
       - name: Install dependencies
         run: npm ci
+      - name: Install pinned QR encoder for local bundle
+        run: npm install --prefix optoria/qr-build --no-audit --no-fund --ignore-scripts qrcode-generator@1.4.4
       - name: Build simulator and local galleries
         run: |
           npm run build-pages
