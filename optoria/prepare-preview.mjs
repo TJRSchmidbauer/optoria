@@ -21,6 +21,8 @@ let standalone=fs.readFileSync('optoria/standalone/index.html','utf8');
 standalone=standalone.replace("font-src 'none'","font-src 'self'").replace("connect-src 'none'","connect-src 'self'").replace("object-src 'none'","worker-src 'self'; frame-src 'self'; object-src 'none'");
 const css=fs.readFileSync('src/app/optoria/optoria.css','utf8').split('/* ── Tokens:')[0].replaceAll("url('./fonts/","url('./thirdparty/optoria/fonts/");
 standalone=standalone.replace('</style></head>',css+"\nbody{font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif}h1,h2,h3,.brand,.logo{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:500}"+'</style></head>');
+const bridge=fs.readFileSync('optoria/scene-bridge.mjs','utf8').replace('export function freeToEngine','function freeToEngine');
+standalone=standalone.replace('</body>', '<script>'+bridge+';window.optoriaFreeToEngine=freeToEngine;</script></body>');
 fs.writeFileSync('dist/index.html',standalone);
 fs.copyFileSync('optoria/standalone/QR-LICENSE.txt','dist/QR-LICENSE.txt');
 fs.copyFileSync('optoria/LICENSE-COMPLIANCE.md','dist/OPTORIA-LICENSE-COMPLIANCE.md');
