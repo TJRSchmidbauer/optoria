@@ -4,28 +4,30 @@
     <span class="optoria-logo" aria-hidden="true">ts<span>.</span></span>
     <strong>Optoria <small class="optoria-preview">{{ english ? 'Preview' : 'Testversion' }}</small></strong>
     <details class="optoria-about"><summary>{{ english ? 'About' : 'Info' }}</summary><div><p>{{ english ? 'Independent educational adaptation of Ray Optics Simulation.' : 'Eigenständige Weiterentwicklung von Ray Optics Simulation für den Unterricht.' }}</p><p>Ray Optics Simulation authors and contributors · Tobias Schmidbauer · Apache-2.0</p><p>DOI: 10.5281/zenodo.6386611</p><a href="../LICENSE" target="_blank" rel="noopener">{{ english ? 'License' : 'Lizenztext' }}</a></div></details>
-    <div class="optoria-actions"><button @click="localTask=!localTask;teacher=false;course=false" :aria-expanded="localTask"><OptoriaIcon name="file"/><span>{{english?"Task file":"Aufgabendatei"}}</span></button>
-      <button @click="teacher=!teacher;course=false;localTask=false" :aria-expanded="teacher"><OptoriaIcon name="teacher"/><span>{{english?"Teacher":"Lehrermodus"}}</span></button>
-      <button type="button" :aria-expanded="course" @click="course = !course; teacher=false;localTask=false"><OptoriaIcon name="book"/><span>{{ english ? "Learn" : "Lernwerkstatt" }}</span></button>
+    <div class="optoria-actions"><button @click="glossary=!glossary;teacher=false;course=false;localTask=false" :aria-expanded="glossary"><OptoriaIcon name="glossary"/><span>{{english?"Glossary":"Lexikon"}}</span></button><button @click="localTask=!localTask;teacher=false;course=false;glossary=false" :aria-expanded="localTask"><OptoriaIcon name="file"/><span>{{english?"Task file":"Aufgabendatei"}}</span></button>
+      <button @click="teacher=!teacher;course=false;localTask=false;glossary=false" :aria-expanded="teacher"><OptoriaIcon name="teacher"/><span>{{english?"Teacher":"Lehrermodus"}}</span></button>
+      <button type="button" :aria-expanded="course" @click="course = !course; teacher=false;localTask=false;glossary=false"><OptoriaIcon name="book"/><span>{{ english ? "Learn" : "Lernwerkstatt" }}</span></button>
       <button type="button" :aria-pressed="expert" @click="toggleExpert"><OptoriaIcon name="expert"/><span>{{ expert ? labels.expert : labels.student }}</span></button>
       <button type="button" :aria-pressed="present" @click="togglePresent"><OptoriaIcon name="present"/><span>{{ labels.presentation }}</span></button>
       <button type="button" @click="switchLanguage">{{ english ? 'DE' : 'EN' }}</button>
     </div>
   </header>
-  <OptoriaCapsule v-if="!present && !course && !teacher && !localTask" :en="english" />
+  <OptoriaCapsule v-if="!present && !course && !teacher && !localTask && !glossary" :en="english" />
+  <OptoriaGlossary :open="glossary && !present" :en="english" @close="glossary=false"/>
   <OptoriaLocalTask :open="localTask && !present" :en="english" @close="localTask=false" />
   <OptoriaTeacher :open="teacher && !present" :en="english" @close="teacher=false" />
   <OptoriaCourse :open="course && !present" :language="english ? 'en' : 'de'" @close="course = false" />
 </template>
 <script>
+import OptoriaGlossary from "./OptoriaGlossary.vue";
 import OptoriaIcon from "./OptoriaIcon.vue";
 import OptoriaCapsule from "./OptoriaCapsule.vue";
 import OptoriaLocalTask from "./OptoriaLocalTask.vue";
 import OptoriaTeacher from "./OptoriaTeacher.vue";
 import OptoriaCourse from "./OptoriaCourse.vue";
 export default {
-  components: { OptoriaIcon, OptoriaCourse, OptoriaTeacher, OptoriaLocalTask, OptoriaCapsule },
-  data() { return { expert: false, present: false, teacher:false, localTask:false, course: new URL(location.href).searchParams.has('task'), english: window.lang === 'en' } },
+  components: { OptoriaGlossary, OptoriaIcon, OptoriaCourse, OptoriaTeacher, OptoriaLocalTask, OptoriaCapsule },
+  data() { return { expert: false, present: false, teacher:false, localTask:false, glossary:false, course: new URL(location.href).searchParams.has('task'), english: window.lang === 'en' } },
   computed: {
     labels() { return this.english ? {expert:'Expert mode',student:'Student mode',presentation:'Present'} : {expert:'Expertenmodus',student:'Schülermodus',presentation:'Präsentieren'} }
   },
