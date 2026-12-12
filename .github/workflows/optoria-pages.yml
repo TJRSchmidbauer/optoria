@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: '22'
       - name: Optoria regression tests
-        run: node --test optoria/regression.test.mjs
+        run: node --test optoria/regression.test.mjs optoria/scene-bridge.test.mjs
       - name: System dependencies
         run: |
           sudo apt-get update
