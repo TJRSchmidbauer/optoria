@@ -1639,6 +1639,8 @@ function loadOptoriaLocalScene(data) {
  return data;
 }
 export const app = {
+  reset,
+  getLink,
   loadOptoriaLocalScene,
   loadOptoriaScene,
   initScene,
