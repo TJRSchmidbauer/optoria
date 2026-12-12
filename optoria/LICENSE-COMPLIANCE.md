@@ -18,6 +18,7 @@ Changed upstream files without comment syntax (notice given here):
 - `package.json`: name, displayName, description, contributors changed.
 - `package-lock.json`: package name changed.
 - `src/app/manifest/manifest.json`: name, icons and colours replaced.
+- `locales/de/main.json`, `locales/de/simulator.json`, `locales/de/modules.json`, `locales/de/gallery.json`: missing German translations added for Optoria.
 
 ## Name and attribution (section 6)
 
