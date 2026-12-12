@@ -13,7 +13,9 @@ function walk(dir) {
     }
   }
 }
-fs.copyFileSync('optoria/preview.html','dist/index.html');
+fs.copyFileSync('optoria/preview.html','dist/legacy.html');
+fs.copyFileSync('optoria/standalone/index.html','dist/index.html');
+fs.copyFileSync('optoria/standalone/QR-LICENSE.txt','dist/QR-LICENSE.txt');
 fs.copyFileSync('optoria/LICENSE-COMPLIANCE.md','dist/OPTORIA-LICENSE-COMPLIANCE.md');
 fs.mkdirSync('dist/gallery',{recursive:true});
 for(const f of fs.readdirSync('optoria/scenes')) if(f.endsWith('.json')) fs.copyFileSync(path.join('optoria/scenes',f),path.join('dist/gallery',f));
