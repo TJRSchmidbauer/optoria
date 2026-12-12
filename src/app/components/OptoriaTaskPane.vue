@@ -4,7 +4,7 @@
     <div v-if="!task" class="o-task-empty">
       <OptoriaDiagram kind="lens" />
       <h2>{{ L('Noch keine Aufgabe', 'No task yet') }}</h2>
-      <p>{{ L('Wähle eine Aufgabe aus der Sammlung. Du kannst auch ohne Aufgabe frei experimentieren: Werkzeug wählen und auf die dunkle Fläche tippen.', 'Pick a task from the library. You can also experiment freely: choose a tool and tap the dark stage.') }}</p>
+      <p>{{ L('Wähle eine Aufgabe aus der Sammlung. Du kannst auch ohne Aufgabe frei experimentieren: Wähle unten ein Werkzeug und ziehe auf der dunklen Fläche.', 'Pick a task from the library. You can also experiment freely: choose a tool below and drag on the dark stage.') }}</p>
       <button class="o-btn is-filled" type="button" @click="$emit('library')"><OptoriaIcon name="library" />{{ L('Aufgaben öffnen', 'Open tasks') }}</button>
     </div>
 
@@ -38,6 +38,7 @@
             <ul>
               <li v-for="(g, i) in goals.results" :key="i" :class="{ 'is-ok': g.ok }"><span class="o-puzzle-dot" aria-hidden="true"></span>{{ g.label[lang] }}<span class="o-visually-hidden">{{ g.ok ? L(' – erfüllt', ' – met') : L(' – offen', ' – open') }}</span></li>
             </ul>
+            <p v-if="lockNote" class="o-puzzle-note">{{ lockNote }}</p>
             <p v-if="goals.solved" class="o-puzzle-next">{{ L('Jetzt erklären: Was hast du herausgefunden?', 'Now explain: what did you find out?') }}</p>
           </div>
           <details class="o-disclose">
@@ -55,10 +56,10 @@
           <div v-if="numeric" class="o-task-numeric">
             <label class="o-label" :for="'o-num-' + key">{{ L('Rechenergebnis', 'Calculated result') }} <span class="o-meta">{{ numeric.unit || L('ohne Einheit', 'no unit') }}</span></label>
             <div class="o-task-numeric-row">
-              <input :id="'o-num-' + key" v-model="rec.numericAnswer" class="o-field" inputmode="decimal" type="text" autocomplete="off" @input="numericStatus = ''; save()" />
+              <input :id="'o-num-' + key" v-model="rec.numericAnswer" class="o-field" inputmode="decimal" type="text" autocomplete="off" @input="diag = null; rec.numericChecked = false; save()" />
               <button class="o-btn is-tinted" type="button" @click="check">{{ L('Prüfen', 'Check') }}</button>
             </div>
-            <p v-if="numericStatus" class="o-task-feedback" :class="'is-' + numericStatus" role="status">{{ feedback }}</p>
+            <p v-if="diag" class="o-task-feedback" :class="'is-' + diag.status" role="status">{{ feedback }}</p>
           </div>
 
           <details v-if="solution" class="o-disclose" :class="{ 'is-locked': !rec.answer.trim() }">
@@ -91,8 +92,9 @@
 import OptoriaIcon from './OptoriaIcon.vue';
 import OptoriaDiagram from './OptoriaDiagram.vue';
 import { tasks } from '../optoria/tasks.js';
-import { checkNumber } from '../optoria/numeric.mjs';
-import { sensorPowers, evaluateGoals } from '../optoria/puzzle.js';
+import { checkNumber, diagnoseNumber } from '../optoria/numeric.mjs';
+import { sensorPowers, evaluateGoals, resetUndoBase } from '../optoria/puzzle.js';
+import { lockPuzzle, unlockPuzzle, hookPuzzleLock } from '../optoria/puzzle-lock.js';
 import { ui, t, showPanel, download, centerStageInFreeArea, buildUrl } from '../optoria/state.js';
 import { readRecord, writeRecord, levelNames } from '../optoria/progress.js';
 import { app } from '../services/app.js';
@@ -101,7 +103,7 @@ export default {
   name: 'OptoriaTaskPane',
   components: { OptoriaIcon, OptoriaDiagram },
   emits: ['library'],
-  data() { return { rec: readRecord(''), goals: { solved: false, results: [] }, timer: 0, loading: false, error: '', numericStatus: '', qr: false, message: '', solutionNote: '' }; },
+  data() { return { rec: readRecord(''), goals: { solved: false, results: [] }, timer: 0, loading: false, error: '', diag: null, qr: false, message: '', solutionNote: '' }; },
   computed: {
     autoKey() { return ui.autoload; },
     local() { return !!ui.localTask; },
@@ -124,32 +126,97 @@ export default {
     },
     steps() { return [t('Vermuten', 'Predict'), t('Versuch', 'Experiment'), t('Auswerten', 'Evaluate')]; },
     step() { return !this.rec.started ? 0 : (this.goalList.length && !this.rec.solved) || !this.rec.answer.trim() ? 1 : (this.numeric && checkNumber(this.rec.numericAnswer, this.numeric) !== 'correct') ? 2 : 3; },
+    lockNote() { return this.puzzle?.note ? this.puzzle.note[ui.lang] : ''; },
     feedback() {
-      return { invalid: t('Gib eine Zahl ohne Einheit ein', 'Enter a number without a unit'), correct: t('Das Ergebnis stimmt', 'The result is correct'), retry: t('Prüfe Rechenweg und Einheit', 'Check your working and the unit') }[this.numericStatus];
+      const d = this.diag;
+      if (!d) return '';
+      const unit = this.numeric?.unit;
+      if (d.status === 'correct') return t('Das Ergebnis stimmt', 'The result is correct');
+      if (d.status === 'invalid') return d.hint === 'unit'
+        ? t('Gib nur die Zahl ein' + (unit ? '. Die Einheit (' + unit + ') steht schon daneben' : ''), 'Enter just the number' + (unit ? '. The unit (' + unit + ') is already shown next to it' : ''))
+        : t('Gib eine Zahl ein, zum Beispiel 12,5', 'Enter a number, for example 12.5');
+      switch (d.hint) {
+        case 'sign': return t('Der Betrag passt, das Vorzeichen nicht. Prüfe die Richtung', 'The size fits, the sign does not. Check the direction');
+        case 'close': return t('Knapp daneben. Rechne genauer und runde erst am Ende', 'Just off. Calculate more precisely and round only at the end');
+        case 'magnitude': {
+          const f = Math.pow(10, Math.abs(d.k));
+          const tail = unit ? t(' Gesucht ist ' + unit + '. Prüfe, ob du in dieser Einheit rechnest.', ' The answer is in ' + unit + '. Check that you calculate in that unit.') : '';
+          return (d.k > 0
+            ? t('Dein Wert ist etwa um den Faktor ' + f + ' zu groß. Prüfe die Größenordnung.', 'Your value is about a factor of ' + f + ' too large. Check the order of magnitude.')
+            : t('Dein Wert ist etwa um den Faktor ' + f + ' zu klein. Prüfe die Größenordnung.', 'Your value is about a factor of ' + f + ' too small. Check the order of magnitude.')) + tail;
+        }
+        case 'high': return t('Dein Wert ist zu groß. Prüfe deinen Rechenweg', 'Your value is too large. Check your working');
+        case 'low': return t('Dein Wert ist zu klein. Prüfe deinen Rechenweg', 'Your value is too small. Check your working');
+        default: return t('Das stimmt noch nicht. Prüfe deinen Rechenweg', 'Not quite yet. Check your working');
+      }
     },
   },
   watch: {
-    key: { immediate: true, handler() { this.restore(); this.autoload(); } },
+    key: { immediate: true, handler() { this.restore(); this.autoload(); this.resume(); } },
     autoKey() { this.autoload(); },
+    'ui.lang'() { this.syncWelcome(); },
   },
   mounted() {
     this.timer = setInterval(() => this.poll(), 400);
+    this.syncWelcome();
     // Test hook for the puzzle checks (optoria/puzzle-check.cjs), only with ?debug in the address.
-    if (new URLSearchParams(location.search).has('debug')) window.__optoriaPuzzle = { sensors: () => sensorPowers(app.scene), load: (json) => app.loadOptoriaLocalScene(json) };
+    if (new URLSearchParams(location.search).has('debug')) {
+      window.__optoriaPuzzle = {
+        sensors: () => sensorPowers(app.scene),
+        load: (json) => app.loadOptoriaLocalScene(json),
+        goals: () => evaluateGoals(this.goalList, sensorPowers(app.scene)),
+        state: () => ({ count: app.scene.objs.length, objs: app.scene.objs.map(o => o.serialize()), locked: !!ui.puzzleLock }),
+        // Put a serialized object at a scene index the way an edit would, then let the simulator run (and the lock check it).
+        replace: (i, json) => { app.scene.objs[i] = new app.scene.objs[i].constructor(app.scene, json); app.simulator.updateSimulation(); },
+        // Resolves when the running simulation has finished, so sensor readings are final.
+        idle: () => new Promise((resolve) => {
+          const sim = app.simulator, orig = sim.emit;
+          const done = () => { sim.emit = orig; clearTimeout(timer); resolve(); };
+          const timer = setTimeout(done, 5000);
+          sim.emit = function (name, ...a) { const r = orig.call(this, name, ...a); if (name === 'simulationComplete' || name === 'simulationStop') done(); return r; };
+        }),
+        view: () => ({ origin: { ...app.scene.origin }, scale: app.scene.scale, rect: document.getElementById('canvasAboveLight')?.getBoundingClientRect().toJSON(), selected: app.editor.selectedObjIndex }),
+      };
+    }
   },
   beforeUnmount() { clearInterval(this.timer); },
   methods: {
     L: t,
     openPanel(p) { showPanel(p); },
+    syncWelcome() {
+      // The empty-stage hint (index.html) differs when a task is open: the setup comes from the task, not from a tool.
+      const el = document.getElementById('welcome_instruction');
+      if (!el || el.querySelector('a')) return;
+      const open = !!(ui.taskId || ui.localTask);
+      el.textContent = open
+        ? t('Lade rechts den Versuch der Aufgabe, dann erscheint der Aufbau hier.', 'Load the task\'s experiment on the right, then the setup appears here.')
+        : t('Wähle unten ein Werkzeug und ziehe auf der Fläche, um etwas aufzubauen. Oder öffne oben eine Aufgabe.', 'Choose a tool below and drag on the stage to build something. Or open a task above.');
+    },
+    /** After a reload the stage is empty although the task was started: bring the setup back. */
+    resume() {
+      this.syncWelcome();
+      if (this.local || !this.entry || !this.rec.started || ui.autoload) return;
+      const key = this.key;
+      let tries = 0;
+      const wait = setInterval(() => {
+        if (this.key !== key || ++tries > 50) return clearInterval(wait);
+        if (!app.scene || !app.editor || !app.simulator || !app.editor.canvas) return;
+        clearInterval(wait);
+        if (!app.scene.objs.length) this.load(true);
+      }, 150);
+    },
     poll() {
+      if (app.scene && app.editor) hookPuzzleLock(app);
       if (!this.goalList.length || !this.rec.started) return;
       this.goals = evaluateGoals(this.goalList, sensorPowers(app.scene));
       if (this.goals.solved && !this.rec.solved) { this.rec.solved = true; this.save(); }
     },
     restore() {
       this.goals = { solved: false, results: this.goalList.map(g => ({ ...g, ok: false })) };
-      this.rec = this.local ? { prediction: '', answer: '', numericAnswer: '', started: false, solved: false } : readRecord(ui.taskId);
-      this.error = ''; this.numericStatus = ''; this.qr = false; this.message = ''; this.solutionNote = '';
+      this.rec = this.local ? { prediction: '', answer: '', numericAnswer: '', numericChecked: false, started: false, solved: false } : readRecord(ui.taskId);
+      this.diag = this.rec.numericChecked && this.numeric ? diagnoseNumber(this.rec.numericAnswer, this.numeric) : null;
+      if (!this.puzzle?.free?.length) unlockPuzzle(ui);
+      this.error = ''; this.qr = false; this.message = ''; this.solutionNote = '';
     },
     autoload() {
       if (!ui.autoload || ui.autoload !== this.key) return;
@@ -157,12 +224,16 @@ export default {
       this.$nextTick(() => this.load());
     },
     save() { if (!this.local && !writeRecord(ui.taskId, this.rec)) this.message = t('Speichern im Browser ist nicht möglich. Sichere deine Antworten als Datei.', 'Browser storage is unavailable. Save your answers as a file.'); },
-    async load() {
-      if (app.scene?.objs?.length && app.getHasUnsavedChange?.() && !confirm(t('Der aktuelle Aufbau wird ersetzt', 'The current setup will be replaced'))) return;
+    async load(auto = false) {
+      if (!auto && app.scene?.objs?.length && app.getHasUnsavedChange?.() && !confirm(t('Der aktuelle Aufbau wird ersetzt', 'The current setup will be replaced'))) return;
       this.loading = true; this.error = '';
       try {
         const json = this.local ? app.loadOptoriaLocalScene(ui.localTask.scene) : await app.loadOptoriaScene(this.entry.scene, ui.lang);
         centerStageInFreeArea(json);
+        // The loaded setup is the starting point: Undo never goes back to what was on the stage before.
+        resetUndoBase(app.editor);
+        ui.canUndo = false; ui.canRedo = false;
+        if (this.puzzle?.free?.length) lockPuzzle(app, ui, this.puzzle.free); else unlockPuzzle(ui);
         this.rec.started = true;
         this.save();
       } catch {
@@ -171,7 +242,7 @@ export default {
         this.loading = false;
       }
     },
-    check() { this.numericStatus = checkNumber(this.rec.numericAnswer, this.numeric); this.save(); },
+    check() { this.diag = diagnoseNumber(this.rec.numericAnswer, this.numeric); this.rec.numericChecked = true; this.save(); },
     guardSolution(e) {
       if (!this.rec.answer.trim()) { e.preventDefault(); this.solutionNote = t('Schreib zuerst deine eigene Erklärung', 'Write your own explanation first'); }
       else this.solutionNote = '';
@@ -241,6 +312,7 @@ export default {
 .o-task-feedback { margin: 8px 0 0 !important; font-weight: 500; }
 .o-task-feedback.is-correct { color: var(--o-positive); }
 .o-task-feedback.is-retry, .o-task-feedback.is-invalid { color: var(--o-negative); }
+.o-puzzle-note { margin: 0 !important; font-size: 14px; color: var(--o-text-2); }
 .o-task-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
 .o-task-qr { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px; margin-bottom: 12px; }
 .o-task-qr canvas { width: 200px; height: 200px; image-rendering: pixelated; border-radius: var(--o-r-sm); }

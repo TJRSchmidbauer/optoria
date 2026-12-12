@@ -2,11 +2,11 @@
 <template>
   <nav class="o-capsule" :aria-label="L('Werkzeuge', 'Tools')">
     <div class="o-capsule-tools" role="radiogroup" :aria-label="L('Werkzeug', 'Tool')">
-      <button v-for="tool in tools" :key="tool.id" :data-testid="'tool-' + tool.id" type="button" role="radio" :class="{ 'o-cap-extra': tool.extra }" :aria-checked="active === tool.id" :title="L(tool.de, tool.en)" @click="pick(tool.id)">
+      <button v-for="tool in tools" :key="tool.id" :data-testid="'tool-' + tool.id" type="button" role="radio" :class="{ 'o-cap-extra': tool.extra }" :aria-checked="active === tool.id" :disabled="!!ui.puzzleLock && tool.id !== ''" :title="L(tool.de, tool.en)" @click="pick(tool.id)">
         <OptoriaIcon :name="tool.icon" />
         <span>{{ L(tool.de, tool.en) }}</span>
       </button>
-      <button type="button" :aria-pressed="otherActive" :title="L('Alle Werkzeuge', 'All tools')" @click="$emit('all')">
+      <button type="button" :aria-pressed="otherActive" :disabled="!!ui.puzzleLock" :title="L('Alle Werkzeuge', 'All tools')" @click="$emit('all')">
         <OptoriaIcon name="tools" />
         <span>{{ otherActive ? otherLabel : L('Alle', 'All') }}</span>
       </button>
@@ -41,7 +41,7 @@ export default {
   components: { OptoriaIcon },
   emits: ['all'],
   setup() { return { scene: reactive(useSceneStore()) }; },
-  data() { return { tools }; },
+  data() { return { tools, ui }; },
   computed: {
     active() { return ui.tool; },
     otherActive() { const phone = window.matchMedia?.('(max-width: 519px)').matches; return !!ui.tool && !tools.some(x => x.id === ui.tool && !(phone && x.extra)); },
@@ -75,6 +75,7 @@ export default {
 .o-capsule-tools button:active, .o-capsule-icon:active { transform: scale(0.96); }
 .o-capsule-tools button[aria-checked="true"], .o-capsule-tools button[aria-pressed="true"] { background: var(--o-accent-fill); color: var(--o-on-accent); }
 .o-capsule-tools button:focus-visible, .o-capsule-icon:focus-visible { outline: 2px solid var(--o-accent); outline-offset: -2px; }
+.o-capsule-tools button:disabled { opacity: 0.4; cursor: not-allowed; }
 .o-capsule-sep { width: 1px; height: 32px; margin: 0 4px; background: var(--o-line); flex-shrink: 0; }
 @media (max-width: 699px) {
   .o-capsule-tools button { min-width: 52px; }

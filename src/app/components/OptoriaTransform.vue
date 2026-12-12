@@ -2,11 +2,11 @@
 <template>
   <button v-if="handle && available && !ui.present && !ui.sheet && !ui.menu" class="o-rotate-handle" :style="{left:handle.x+'px',top:handle.y+'px'}" type="button" :aria-label="L('Drehgriff: ziehen oder Eingabetaste für 15 Grad','Rotation handle: drag or press Enter for 15 degrees')" @pointerdown.stop.prevent="begin" @pointermove.stop="dragRotate" @pointerup.stop="finish" @pointercancel.stop="cancel" @lostpointercapture="finish" @keydown.enter.prevent="rotate(15)" @keydown.space.prevent="rotate(15)">↻</button>
   <div v-if="available && !ui.present && !ui.sheet" class="o-transform" role="group" :aria-label="L('Bauteil bearbeiten','Edit object')">
-    <button type="button" :aria-label="L('15 Grad nach links drehen','Rotate left 15 degrees')" @click="rotate(-15)">↶ 15°</button>
-    <button type="button" :aria-label="L('15 Grad nach rechts drehen','Rotate right 15 degrees')" @click="rotate(15)">↷ 15°</button>
-    <button v-for="d in directions" :key="d.label" type="button" :aria-label="L(d.de,d.en)" @click="move(d.x,d.y)">{{d.label}}</button>
-    <button type="button" :aria-expanded="precise" @click="precise=!precise">{{L('Genau','Exact')}}</button>
-    <div v-if="precise" class="o-transform-exact">
+    <button v-if="lock.rotate" type="button" :aria-label="L('15 Grad nach links drehen','Rotate left 15 degrees')" @click="rotate(-15)">↶ 15°</button>
+    <button v-if="lock.rotate" type="button" :aria-label="L('15 Grad nach rechts drehen','Rotate right 15 degrees')" @click="rotate(15)">↷ 15°</button>
+    <button v-for="d in shownDirections" :key="d.label" type="button" :aria-label="L(d.de,d.en)" @click="move(d.x,d.y)">{{d.label}}</button>
+    <button v-if="lock.rotate" type="button" :aria-expanded="precise" @click="precise=!precise">{{L('Genau','Exact')}}</button>
+    <div v-if="precise && lock.rotate" class="o-transform-exact">
       <label>{{L('Drehung (°)','Rotation (°)')}} <input v-model.number="angle" type="number" step="1" min="-360" max="360" inputmode="decimal"></label>
       <button type="button" @click="rotate(angle)">{{L('Drehen','Rotate')}}</button>
     </div>
@@ -18,6 +18,11 @@ import {ui,t} from '../optoria/state.js';
 import {app} from '../services/app.js';
 export default {
  data(){return {ui,available:false,handle:null,gesture:null,precise:false,angle:5,timer:null,directions:[{label:'←',de:'Nach links',en:'Left',x:-1,y:0},{label:'↑',de:'Nach oben',en:'Up',x:0,y:-1},{label:'↓',de:'Nach unten',en:'Down',x:0,y:1},{label:'→',de:'Nach rechts',en:'Right',x:1,y:0}]}},
+ computed:{
+ // In a puzzle only the movements the puzzle frees are offered (the lock in optoria/puzzle.js enforces them anyway).
+ lock(){const f=ui.puzzleLock?.free;if(!f)return {rotate:true,x:true,y:true};const m=f.map(r=>r.mode);const has=(...k)=>m.some(x=>k.includes(x));return {rotate:has('rigid','geom','p2'),x:has('x','xy','geom','rigid','p2'),y:has('y','xy','geom','geomY','rigid','p2')}},
+ shownDirections(){return this.directions.filter(d=>d.x?this.lock.x:this.lock.y)}
+ },
  mounted(){this.timer=setInterval(this.sync,150);this.sync()},
  beforeUnmount(){this.finish();clearInterval(this.timer)},
  methods:{

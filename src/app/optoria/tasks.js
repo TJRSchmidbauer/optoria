@@ -3875,6 +3875,19 @@ export const tasks = [
       ]
     },
     "puzzle": {
+      "free": [
+        {
+          "name": "lens",
+          "mode": "x",
+          "labels": [
+            4
+          ]
+        }
+      ],
+      "note": {
+        "de": "Du kannst nur die Lupe nach links und rechts schieben. Alles andere ist fest.",
+        "en": "You can only slide the magnifier left and right. Everything else is fixed."
+      },
       "goals": [
         {
           "sensor": "paper",
@@ -3921,6 +3934,24 @@ export const tasks = [
       ]
     },
     "puzzle": {
+      "free": [
+        {
+          "name": "card1",
+          "mode": "y"
+        },
+        {
+          "name": "card2",
+          "mode": "y"
+        },
+        {
+          "name": "card3",
+          "mode": "y"
+        }
+      ],
+      "note": {
+        "de": "Du kannst nur die drei Karten nach oben und unten schieben. Alles andere ist fest.",
+        "en": "You can only slide the three cards up and down. Everything else is fixed."
+      },
       "goals": [
         {
           "sensor": "eye",
@@ -3965,6 +3996,19 @@ export const tasks = [
       ]
     },
     "puzzle": {
+      "free": [
+        {
+          "name": "stone",
+          "mode": "xy",
+          "labels": [
+            8
+          ]
+        }
+      ],
+      "note": {
+        "de": "Du kannst nur den Stein verschieben. Alles andere ist fest.",
+        "en": "You can only move the stone. Everything else is fixed."
+      },
       "goals": [
         {
           "sensor": "snail",
@@ -4017,6 +4061,19 @@ export const tasks = [
       ]
     },
     "puzzle": {
+      "free": [
+        {
+          "name": "lamp",
+          "mode": "x",
+          "labels": [
+            2
+          ]
+        }
+      ],
+      "note": {
+        "de": "Du kannst nur die Laterne nach links und rechts schieben. Alles andere ist fest.",
+        "en": "You can only slide the street lamp left and right. Everything else is fixed."
+      },
       "goals": [
         {
           "sensor": "door",
@@ -4069,6 +4126,19 @@ export const tasks = [
       ]
     },
     "puzzle": {
+      "free": [
+        {
+          "name": "moon",
+          "mode": "xy",
+          "labels": [
+            11
+          ]
+        }
+      ],
+      "note": {
+        "de": "Du kannst nur den Mond verschieben. Alles andere ist fest.",
+        "en": "You can only move the moon. Everything else is fixed."
+      },
       "goals": [
         {
           "sensor": "town",
@@ -4113,6 +4183,33 @@ export const tasks = [
       ]
     },
     "puzzle": {
+      "free": [
+        {
+          "name": "red",
+          "mode": "xy",
+          "labels": [
+            15
+          ]
+        },
+        {
+          "name": "green",
+          "mode": "xy",
+          "labels": [
+            17
+          ]
+        },
+        {
+          "name": "blue",
+          "mode": "xy",
+          "labels": [
+            19
+          ]
+        }
+      ],
+      "note": {
+        "de": "Du kannst nur die drei Farbfilter verschieben. Alles andere ist fest.",
+        "en": "You can only move the three colour filters. Everything else is fixed."
+      },
       "goals": [
         {
           "sensor": "safe",
@@ -4165,6 +4262,16 @@ export const tasks = [
       ]
     },
     "puzzle": {
+      "free": [
+        {
+          "name": "mirror",
+          "mode": "geom"
+        }
+      ],
+      "note": {
+        "de": "Du kannst nur den Spiegel drehen und verschieben. Alles andere ist fest.",
+        "en": "You can only turn and move the mirror. Everything else is fixed."
+      },
       "goals": [
         {
           "sensor": "target",
@@ -4209,6 +4316,20 @@ export const tasks = [
       ]
     },
     "puzzle": {
+      "free": [
+        {
+          "name": "m1",
+          "mode": "geom"
+        },
+        {
+          "name": "m2",
+          "mode": "geom"
+        }
+      ],
+      "note": {
+        "de": "Du kannst nur die beiden Spiegel drehen und verschieben. Alles andere ist fest.",
+        "en": "You can only turn and move the two mirrors. Everything else is fixed."
+      },
       "goals": [
         {
           "sensor": "target",
@@ -4253,6 +4374,29 @@ export const tasks = [
       ]
     },
     "puzzle": {
+      "free": [
+        {
+          "name": "hider",
+          "mode": "xy",
+          "labels": [
+            28
+          ],
+          "bounds": {
+            "x": [
+              115,
+              1085
+            ],
+            "y": [
+              115,
+              625
+            ]
+          }
+        }
+      ],
+      "note": {
+        "de": "Du kannst nur dich selbst im Zimmer verschieben. Alles andere ist fest.",
+        "en": "You can only move yourself around the room. Everything else is fixed."
+      },
       "goals": [
         {
           "sensor": "seeker",
@@ -4298,6 +4442,16 @@ export const tasks = [
       ]
     },
     "puzzle": {
+      "free": [
+        {
+          "name": "mirror",
+          "mode": "geomY"
+        }
+      ],
+      "note": {
+        "de": "Du kannst nur den Spiegel an der Wand kürzer, länger oder höher machen. Alles andere ist fest.",
+        "en": "You can only make the wall mirror shorter, longer or move it up or down. Everything else is fixed."
+      },
       "goals": []
     },
     "numeric": {
@@ -4338,6 +4492,16 @@ export const tasks = [
       ]
     },
     "puzzle": {
+      "free": [
+        {
+          "name": "laser",
+          "mode": "p2"
+        }
+      ],
+      "note": {
+        "de": "Du kannst nur den Laser drehen. Alles andere ist fest.",
+        "en": "You can only turn the laser. Everything else is fixed."
+      },
       "goals": [
         {
           "sensor": "fish",
@@ -4382,6 +4546,20 @@ export const tasks = [
       ]
     },
     "puzzle": {
+      "free": [
+        {
+          "name": "p1",
+          "mode": "rigid"
+        },
+        {
+          "name": "p2",
+          "mode": "rigid"
+        }
+      ],
+      "note": {
+        "de": "Du kannst nur die beiden Prismen verschieben und drehen. Alles andere ist fest.",
+        "en": "You can only move and turn the two prisms. Everything else is fixed."
+      },
       "goals": [
         {
           "sensor": "target",
@@ -4427,6 +4605,19 @@ export const tasks = [
       ]
     },
     "puzzle": {
+      "free": [
+        {
+          "name": "lens",
+          "mode": "x",
+          "labels": [
+            16
+          ]
+        }
+      ],
+      "note": {
+        "de": "Du kannst nur die Linse nach links und rechts schieben. Alles andere ist fest.",
+        "en": "You can only slide the lens left and right. Everything else is fixed."
+      },
       "goals": [
         {
           "sensor": "image",
@@ -4478,6 +4669,26 @@ export const tasks = [
       ]
     },
     "puzzle": {
+      "free": [
+        {
+          "name": "plus",
+          "mode": "xy",
+          "labels": [
+            11
+          ]
+        },
+        {
+          "name": "minus",
+          "mode": "xy",
+          "labels": [
+            13
+          ]
+        }
+      ],
+      "note": {
+        "de": "Du kannst nur die beiden Brillengläser verschieben. Alles andere ist fest.",
+        "en": "You can only move the two spectacle lenses. Everything else is fixed."
+      },
       "goals": [
         {
           "sensor": "retina",
@@ -4524,6 +4735,26 @@ export const tasks = [
       ]
     },
     "puzzle": {
+      "free": [
+        {
+          "name": "plus",
+          "mode": "xy",
+          "labels": [
+            11
+          ]
+        },
+        {
+          "name": "minus",
+          "mode": "xy",
+          "labels": [
+            13
+          ]
+        }
+      ],
+      "note": {
+        "de": "Du kannst nur die beiden Brillengläser verschieben. Alles andere ist fest.",
+        "en": "You can only move the two spectacle lenses. Everything else is fixed."
+      },
       "goals": [
         {
           "sensor": "retina",
