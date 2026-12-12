@@ -47,7 +47,7 @@ export default {
         { icon: 'folder', label: t('Öffnen', 'Open'), action: () => document.getElementById('openfile')?.click() },
         { icon: 'save', label: t('Speichern', 'Save'), action: () => clickUpstream('save') },
         { sep: true },
-        { icon: 'image', label: t('Als Bild exportieren', 'Export as image'), action: () => app.editor?.enterCropMode() },
+        { icon: 'image', label: t('Als Bild exportieren', 'Export as image'), action: () => { app.editor?.enterCropMode(); openSheet('print'); } },
         { icon: 'link', label: t('Link zum Aufbau kopieren', 'Copy link to setup'), action: () => app.getLink?.() },
         { icon: 'library', label: t('Beispielsammlung', 'Example gallery'), action: () => openSheet('examples') },
       ];
