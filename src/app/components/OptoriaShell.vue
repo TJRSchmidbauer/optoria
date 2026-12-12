@@ -5,6 +5,7 @@
   <OptoriaCapsule v-if="!ui.present" @all="openSheet('tools')" />
   <OptoriaDensity />
   <OptoriaTransform />
+  <OptoriaProjects />
   <button v-if="ui.present" class="o-btn o-present-exit" type="button" @click="ui.present = false"><OptoriaIcon name="close" />{{ L('Präsentation beenden', 'End presentation') }}</button>
 
   <OptoriaLibrary :open="ui.sheet === 'library'" @close="ui.sheet = null" />
@@ -24,6 +25,7 @@ import OptoriaToolSheet from './OptoriaToolSheet.vue';
 import OptoriaTeacher from './OptoriaTeacher.vue';
 import OptoriaInfo from './OptoriaInfo.vue';
 import OptoriaExamples from './OptoriaExamples.vue';
+import OptoriaProjects from './OptoriaProjects.vue';
 import OptoriaTransform from './OptoriaTransform.vue';
 import OptoriaDensity from './OptoriaDensity.vue';
 import OptoriaIcon from './OptoriaIcon.vue';
@@ -33,7 +35,7 @@ import { app } from '../services/app.js';
 
 export default {
   name: 'OptoriaShell',
-  components: { OptoriaHeader, OptoriaPanel, OptoriaCapsule, OptoriaLibrary, OptoriaToolSheet, OptoriaTeacher, OptoriaInfo, OptoriaExamples, OptoriaDensity, OptoriaTransform, OptoriaIcon },
+  components: { OptoriaHeader, OptoriaPanel, OptoriaCapsule, OptoriaLibrary, OptoriaToolSheet, OptoriaTeacher, OptoriaInfo, OptoriaExamples, OptoriaDensity, OptoriaTransform, OptoriaProjects, OptoriaIcon },
   data() { return { ui, narrow: false, timer: null, observer: null, mq: null }; },
   watch: {
     'ui.sidebarOpen': 'layout',
