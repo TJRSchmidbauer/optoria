@@ -4,11 +4,11 @@
     <span class="optoria-logo" aria-hidden="true">ts<span>.</span></span>
     <strong>Optoria <small class="optoria-preview">{{ english ? 'Preview' : 'Testversion' }}</small></strong>
     <details class="optoria-about"><summary>{{ english ? 'About' : 'Info' }}</summary><div><p>{{ english ? 'Independent educational adaptation of Ray Optics Simulation.' : 'Eigenständige Weiterentwicklung von Ray Optics Simulation für den Unterricht.' }}</p><p>Ray Optics Simulation authors and contributors · Tobias Schmidbauer · Apache-2.0</p><p>DOI: 10.5281/zenodo.6386611</p><a href="../LICENSE" target="_blank" rel="noopener">{{ english ? 'License' : 'Lizenztext' }}</a></div></details>
-    <div class="optoria-actions"><button @click="localTask=!localTask;teacher=false;course=false" :aria-expanded="localTask">{{english?"Task file":"Aufgabendatei"}}</button>
-      <button @click="teacher=!teacher;course=false;localTask=false" :aria-expanded="teacher">{{english?"Teacher":"Lehrermodus"}}</button>
-      <button type="button" :aria-expanded="course" @click="course = !course; teacher=false;localTask=false">{{ english ? "Learn" : "Lernwerkstatt" }}</button>
-      <button type="button" :aria-pressed="expert" @click="toggleExpert">{{ expert ? labels.expert : labels.student }}</button>
-      <button type="button" :aria-pressed="present" @click="togglePresent">{{ labels.presentation }}</button>
+    <div class="optoria-actions"><button @click="localTask=!localTask;teacher=false;course=false" :aria-expanded="localTask"><OptoriaIcon name="file"/><span>{{english?"Task file":"Aufgabendatei"}}</span></button>
+      <button @click="teacher=!teacher;course=false;localTask=false" :aria-expanded="teacher"><OptoriaIcon name="teacher"/><span>{{english?"Teacher":"Lehrermodus"}}</span></button>
+      <button type="button" :aria-expanded="course" @click="course = !course; teacher=false;localTask=false"><OptoriaIcon name="book"/><span>{{ english ? "Learn" : "Lernwerkstatt" }}</span></button>
+      <button type="button" :aria-pressed="expert" @click="toggleExpert"><OptoriaIcon name="expert"/><span>{{ expert ? labels.expert : labels.student }}</span></button>
+      <button type="button" :aria-pressed="present" @click="togglePresent"><OptoriaIcon name="present"/><span>{{ labels.presentation }}</span></button>
       <button type="button" @click="switchLanguage">{{ english ? 'DE' : 'EN' }}</button>
     </div>
   </header>
@@ -18,12 +18,13 @@
   <OptoriaCourse :open="course && !present" :language="english ? 'en' : 'de'" @close="course = false" />
 </template>
 <script>
+import OptoriaIcon from "./OptoriaIcon.vue";
 import OptoriaCapsule from "./OptoriaCapsule.vue";
 import OptoriaLocalTask from "./OptoriaLocalTask.vue";
 import OptoriaTeacher from "./OptoriaTeacher.vue";
 import OptoriaCourse from "./OptoriaCourse.vue";
 export default {
-  components: { OptoriaCourse, OptoriaTeacher, OptoriaLocalTask, OptoriaCapsule },
+  components: { OptoriaIcon, OptoriaCourse, OptoriaTeacher, OptoriaLocalTask, OptoriaCapsule },
   data() { return { expert: false, present: false, teacher:false, localTask:false, course: new URL(location.href).searchParams.has('task'), english: window.lang === 'en' } },
   computed: {
     labels() { return this.english ? {expert:'Expert mode',student:'Student mode',presentation:'Present'} : {expert:'Expertenmodus',student:'Schülermodus',presentation:'Präsentieren'} }
@@ -81,4 +82,5 @@ export default {
 @media(prefers-color-scheme:dark){:root{--optoria-surface:#2E2A28;--optoria-text:#FBF4EC;--optoria-border:#655b56}}
 @media(max-width:760px){.optoria-actions{gap:2px}.optoria-actions button{padding:4px 6px;font-size:12px}.optoria-preview{display:none}}
 .optoria-student .optoria-expert-module{display:none!important}
+.optoria-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px}.optoria-actions svg{flex-shrink:0;width:20px;height:20px}@media(max-width:600px){.optoria-actions button span{font-size:11px}.optoria-actions{justify-content:flex-start;margin-left:0}.optoria-header{flex-wrap:wrap}}
 </style>
