@@ -17,6 +17,7 @@ fs.copyFileSync('optoria/preview.html','dist/index.html');
 fs.copyFileSync('optoria/LICENSE-COMPLIANCE.md','dist/OPTORIA-LICENSE-COMPLIANCE.md');
 fs.mkdirSync('dist/gallery',{recursive:true});
 for(const f of fs.readdirSync('optoria/scenes')) if(f.endsWith('.json')) fs.copyFileSync(path.join('optoria/scenes',f),path.join('dist/gallery',f));
+await import('./build-de-scenes.mjs');
 walk('dist');
 if(!fs.existsSync('dist/simulator/main.js')||!fs.existsSync('dist/LICENSE')) throw Error('Incomplete preview build');
 

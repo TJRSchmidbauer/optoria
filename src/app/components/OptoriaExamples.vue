@@ -58,7 +58,7 @@ export default {
       this.error = '';
       this.loading = id;
       try {
-        const json = await app.loadOptoriaScene(id);
+        const json = await app.loadOptoriaScene(id, ui.lang);
         ui.localTask = null;
         ui.taskId = '';
         const u = new URL(location.href);

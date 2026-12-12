@@ -45,7 +45,7 @@ Die Oberfläche ist für die Bedienung mit dem Finger ausgelegt und hat drei fes
 - **Werkzeugleiste unten:** Bewegen, Strahl, Bündel, Lampe, Spiegel, Linse, Glas, Schirm und Winkel, dazu Zoom. Unter **Alle** liegen die übrigen Werkzeuge.
 - **Seitenleiste rechts:** die Bereiche **Aufgabe**, **Messwerte**, **Ansicht** und **Lexikon**.
 
-Die **Beispielsammlung** öffnet die rund 80 Szenen aus der Galerie von Ray Optics Simulation direkt in der App, nach Themen geordnet und mit den Namen ihrer Autorinnen und Autoren.
+Die **Beispielsammlung** öffnet die rund 80 Szenen aus der Galerie von Ray Optics Simulation direkt in der App, nach Themen geordnet und mit den Namen ihrer Autorinnen und Autoren. Titel und Beschriftungen der Szenen sind ins Deutsche übersetzt.
 
 Im Versuch sind Licht und Bauteile in Optorias Farben gezeichnet: warmes Licht auf dunkler Fläche, Verlängerungen und virtuelle Bilder in Apricot. Szenen mit eigenem Farbschema behalten es.
 

@@ -1,4 +1,4 @@
-/* Modified for Optoria by Tobias Schmidbauer, 2026. AI-assisted development. */
+/* Modified for Optoria by Tobias Schmidbauer, 2026. AI-assisted development. loadOptoriaScene: German scene copies, IDs with capitals. */
 /*
  * Copyright 2024 The Ray Optics Simulation authors and contributors
  *
@@ -1608,9 +1608,11 @@ function importShapes(paths, options) {
   return { createdCount: createdIndices.length, handleIndex };
 }
 
-async function loadOptoriaScene(id) {
-  if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid scene ID');
-  const response = await fetch(new URL('../gallery/' + id + '.json', location.href), {redirect:'error'});
+async function loadOptoriaScene(id, lang) {
+  if (!/^[a-zA-Z0-9-]+$/.test(id)) throw new Error('Invalid scene ID');
+  const get = (folder) => fetch(new URL(folder + id + '.json', location.href), {redirect:'error'});
+  let response = lang === 'de' ? await get('../de/gallery/').catch(() => null) : null;
+  if (!response || !response.ok) response = await get('../gallery/');
   if (!response.ok) throw new Error('Scene unavailable');
   const json = await response.text();
   JSON.parse(json);

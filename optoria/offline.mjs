@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 const files=[];
 function collect(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())collect(p);else if(!p.endsWith('.map')&&!p.endsWith('sw.js')&&!p.endsWith('.tar'))files.push(p)}}
 collect('dist');
-const urls=files.map(p=>p.slice(5)).filter(p=>/^(simulator\/|locales\/(de|en)\/|img\/|gallery\/|modules\/|thirdparty\/optoria\/|index\.html$|LICENSE$|OPTORIA-)/.test(p));
+const urls=files.map(p=>p.slice(5)).filter(p=>/^(simulator\/|locales\/(de|en)\/|img\/|gallery\/|de\/gallery\/|modules\/|thirdparty\/optoria\/|index\.html$|LICENSE$|OPTORIA-)/.test(p));
 const hash=createHash('sha256');for(const u of urls.sort()){hash.update(u);hash.update(fs.readFileSync(path.join('dist',u)))}
 const version=hash.digest('hex').slice(0,20);
 fs.writeFileSync('dist/sw.js',`/* SPDX-License-Identifier: Apache-2.0 */

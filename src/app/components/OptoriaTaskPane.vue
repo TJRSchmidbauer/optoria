@@ -130,7 +130,7 @@ export default {
       if (app.scene?.objs?.length && !confirm(t('Der aktuelle Aufbau wird ersetzt', 'The current setup will be replaced'))) return;
       this.loading = true; this.error = '';
       try {
-        const json = this.local ? app.loadOptoriaLocalScene(ui.localTask.scene) : await app.loadOptoriaScene(this.entry.scene);
+        const json = this.local ? app.loadOptoriaLocalScene(ui.localTask.scene) : await app.loadOptoriaScene(this.entry.scene, ui.lang);
         centerStageInFreeArea(json);
         this.rec.started = true;
         this.save();

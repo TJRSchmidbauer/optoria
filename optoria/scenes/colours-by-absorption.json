@@ -66,7 +66,7 @@
       "type": "TextLabel",
       "x": 160,
       "y": 340,
-      "text": "weißes Papier",
+      "text": "white paper",
       "fontSize": 20,
       "font": "Sans-serif",
       "alignment": "center"
@@ -75,7 +75,7 @@
       "type": "TextLabel",
       "x": 300,
       "y": 330,
-      "text": "Auge",
+      "text": "eye",
       "fontSize": 16,
       "font": "Sans-serif",
       "alignment": "center"
@@ -159,7 +159,7 @@
       "type": "TextLabel",
       "x": 460,
       "y": 340,
-      "text": "rotes Papier",
+      "text": "red paper",
       "fontSize": 20,
       "font": "Sans-serif",
       "alignment": "center"
@@ -168,7 +168,7 @@
       "type": "TextLabel",
       "x": 600,
       "y": 330,
-      "text": "Auge",
+      "text": "eye",
       "fontSize": 16,
       "font": "Sans-serif",
       "alignment": "center"
@@ -238,7 +238,7 @@
       "type": "TextLabel",
       "x": 760,
       "y": 340,
-      "text": "schwarzes Papier",
+      "text": "black paper",
       "fontSize": 20,
       "font": "Sans-serif",
       "alignment": "center"
@@ -247,7 +247,7 @@
       "type": "TextLabel",
       "x": 900,
       "y": 330,
-      "text": "Auge",
+      "text": "eye",
       "fontSize": 16,
       "font": "Sans-serif",
       "alignment": "center"
@@ -256,7 +256,7 @@
       "type": "TextLabel",
       "x": 460,
       "y": 40,
-      "text": "weißes Licht = rot + grün + blau",
+      "text": "white light = red + green + blue",
       "fontSize": 18,
       "font": "Sans-serif",
       "alignment": "center"
@@ -280,7 +280,7 @@
       "type": "TextLabel",
       "x": 460,
       "y": 470,
-      "text": "Grünfilter: in einen Lichtweg ziehen",
+      "text": "green filter: drag it into a light path",
       "fontSize": 16,
       "font": "Sans-serif",
       "alignment": "center"
