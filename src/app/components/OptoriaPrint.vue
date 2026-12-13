@@ -234,7 +234,7 @@ export default {
 <style>
 /* One dialog on every width: docked top right on the stage (desktop and tablet), bottom sheet on phones. Always above header, tabs and upstream bars. */
 .o-print { position: fixed; z-index: 58; box-sizing: border-box; top: calc(var(--o-stage-top, 56px) + 12px); right: calc(var(--o-side-w, 0px) + 12px); width: min(340px, calc(100vw - var(--o-side-w, 0px) - 24px));
-  max-height: calc(100dvh - var(--o-stage-top, 56px) - 112px); overflow-y: auto; padding: 12px 16px 16px; background: var(--o-bg); color: var(--o-text); border: 1px solid var(--o-line); border-radius: 12px; font: 400 16px/24px var(--o-font); }
+  max-height: calc(100dvh - var(--o-stage-top, 56px) - 36px); overflow-y: auto; padding: 12px 16px 16px; background: var(--o-bg); color: var(--o-text); border: 1px solid var(--o-line); border-radius: 12px; font: 400 16px/24px var(--o-font); }
 .o-print-head { display: flex; align-items: center; justify-content: space-between; }
 .o-print h3 { margin: 0; font: 500 18px/24px var(--o-display); }
 .o-print-x { width: 44px; height: 44px; margin-right: -8px; border: 0; border-radius: 8px; background: transparent; color: inherit; font-size: 28px; line-height: 1; cursor: pointer; }
@@ -264,5 +264,5 @@ export default {
   .o-print-preview, .o-print > .o-print-hint:first-of-type { display: none; }
 }
 /* While the crop frame is edited the upstream property bar (Crop Box Size, Speichern, Abbrechen) is replaced by this dialog */
-html.o-cropping .obj-bar, html.o-cropping .o-density, html.o-cropping .o-transform, html.o-cropping .o-rotate-handle { display: none !important; }
+html.o-cropping .obj-bar, html.o-cropping .o-capsule, html.o-cropping .o-hint, html.o-cropping .o-density, html.o-cropping .o-transform, html.o-cropping .o-rotate-handle { display: none !important; }
 </style>

@@ -137,7 +137,7 @@ export default {
 </script>
 
 <style>
-.o-autosave { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: calc(104px + env(safe-area-inset-bottom)); width: min(560px, calc(100vw - 24px)); box-sizing: border-box;
+.o-autosave { position: fixed; z-index: 60; left: 0; right: 0; margin: 0 auto; bottom: calc(104px + env(safe-area-inset-bottom)); width: min(560px, calc(100vw - 24px)); box-sizing: border-box;
   padding: 16px; border-radius: 12px; background: var(--o-bg); color: var(--o-text); border: 1px solid var(--o-line); }
 .o-autosave-text { margin: 0 0 12px; font: 400 16px/24px var(--o-font); }
 .o-autosave-actions { display: flex; flex-wrap: wrap; gap: 8px; }

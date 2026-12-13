@@ -7,8 +7,10 @@
 import { applyProfile, inkOnWhite } from './export-profiles.mjs';
 
 export const PRESENT_LOOKS = [
-  { id: 'dark', profile: 'screen', de: 'Dunkel', en: 'Dark' },
-  { id: 'beamer', profile: 'beamer', de: 'Hell kräftig (Beamer)', en: 'Bright and bold (projector)' },
+  { id: 'dark', profile: 'screen', de: 'Bildschirm (dunkel)', en: 'Screen (dark)' },
+  { id: 'beamer', profile: 'beamer', de: 'Beamer (hell, kräftig)', en: 'Projector (bright, bold)' },
+  { id: 'print', profile: 'print-color', de: 'Arbeitsblatt farbig', en: 'Worksheet, colour' },
+  { id: 'gray', profile: 'grayscale', de: 'Arbeitsblatt grau', en: 'Worksheet, gray' },
   { id: 'bw', profile: 'bw', de: 'Schwarz-Weiß', en: 'Black and white' },
 ];
 export const ZOOM_STEP = 1.25, ZOOM_MIN = 0.2, ZOOM_MAX = 12;
@@ -30,21 +32,21 @@ const texts = (objs, out = []) => {
 export function createPresentLook(app, textClass = null) {
   const scene = app.scene;
   const view = scene ? { scale: scene.scale, origin: { x: scene.origin.x, y: scene.origin.y } } : null;
-  let restore = null, current = { look: 'dark', labels: 1 }, ownToJSON = false, ownOrig = null;
+  let restore = null, current = { look: 'dark', labels: 1, weight: 'normal' }, ownToJSON = false, ownOrig = null;
 
-  const redraw = () => { if (app.simulator && typeof app.simulator.updateSimulation === 'function') app.simulator.updateSimulation(true, true); };
+  const redraw = () => { if (app.simulator && typeof app.simulator.updateSimulation === 'function') app.simulator.updateSimulation(false, true); };
   const apply = () => {
     const spec = PRESENT_LOOKS.find(l => l.id === current.look) || PRESENT_LOOKS[0];
-    if (spec.profile === 'screen' && current.labels === 1) return null;
+    if (spec.profile === 'screen' && current.labels === 1 && current.weight === 'normal') return null;
     const before = textClass ? texts(app.scene.objs).map(o => [o, o.fontSize]) : [];
-    const undo = applyProfile(app, spec.profile, { labelScale: current.labels, redraw: false });
+    const undo = applyProfile(app, spec.profile, { labelScale: current.labels, weight: current.weight, redraw: false });
     for (const [o, size] of before) o.fontSize = size;   // sizes are applied while drawing instead (see textClass)
     return undo;
   };
   /** Size of a label on the stage: wanted at least 24 px on the screen in a projector look (scene units = px / scale). */
   const fontFor = (size) => {
     const labels = current.labels, spec = PRESENT_LOOKS.find(l => l.id === current.look) || PRESENT_LOOKS[0];
-    const minPx = spec.profile === 'screen' && labels === 1 ? 0 : 24 * labels;
+    const minPx = spec.profile === 'screen' && labels === 1 ? 0 : (spec.profile === 'beamer' || spec.profile === 'bw' || labels > 1 ? 24 * labels : 0);
     return Math.max(size * labels, minPx / ((app.scene && app.scene.scale) || 1));
   };
   let origDraw = null;
@@ -93,10 +95,10 @@ export function createPresentLook(app, textClass = null) {
 
   return {
     get state() { return { ...current }; },
-    set(look, labels = current.labels) {
+    set(look, labels = current.labels, weight = current.weight) {
       if (app.scene !== scene) return;
       clear();
-      current = { look, labels };
+      current = { look, labels, weight };
       restore = apply();
       if (restore) { hook(); hookText(); }
       redraw();
@@ -104,7 +106,7 @@ export function createPresentLook(app, textClass = null) {
     /** The scene was replaced by undo/redo or a load: draw the look again on the new data. */
     refresh() {
       if (app.scene !== scene || !restore) return;
-      this.set(current.look, current.labels);
+      this.set(current.look, current.labels, current.weight);
     },
     zoom(factor) {
       const sc = app.scene, e = app.editor;
@@ -121,12 +123,12 @@ export function createPresentLook(app, textClass = null) {
       app.simulator?.updateSimulation?.(false, false);
     },
     /** End of the presentation: everything exactly as before. */
-    end() {
+    end(opts = {}) {
       clear();
       unhook();
       unhookText();
-      if (app.scene === scene) { this.resetView(); redraw(); }
-      current = { look: 'dark', labels: 1 };
+      if (app.scene === scene) { if (!opts.keepView) this.resetView(); redraw(); }
+      current = { look: 'dark', labels: 1, weight: 'normal' };
     },
   };
 }

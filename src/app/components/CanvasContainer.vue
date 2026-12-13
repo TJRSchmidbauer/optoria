@@ -92,8 +92,11 @@ export default {
     })
 
     function resizeCanvas(canvas) {
-      canvas.width = window.innerWidth * (window.devicePixelRatio || 1);
-      canvas.height = window.innerHeight * (window.devicePixelRatio || 1);
+      // Whole device pixels: a canvas that is a fraction of a pixel off is stretched by the browser and looks soft.
+      const w = Math.round(window.innerWidth * (window.devicePixelRatio || 1));
+      const h = Math.round(window.innerHeight * (window.devicePixelRatio || 1));
+      if (canvas.width !== w) canvas.width = w;
+      if (canvas.height !== h) canvas.height = h;
     }
 
     function onResize() {
@@ -106,9 +109,20 @@ export default {
       sceneStore.setViewportSize(window.innerWidth, window.innerHeight, window.devicePixelRatio || 1);
     }
 
+    // The pixel ratio changes without a resize when the window moves to another screen (e.g. the projector) or the page is zoomed on some browsers:
+    // redraw at the new ratio, otherwise the old bitmap is stretched and blurry.
+    let ratioQuery = null;
+    function watchRatio() {
+      ratioQuery?.removeEventListener('change', onRatio);
+      ratioQuery = window.matchMedia?.('(resolution: ' + (window.devicePixelRatio || 1) + 'dppx)') || null;
+      ratioQuery?.addEventListener('change', onRatio);
+    }
+    function onRatio() { onResize(); watchRatio(); }
+
     onMounted(() => {
       window.addEventListener('resize', onResize);
       onResize();
+      watchRatio();
     });
 
     return {

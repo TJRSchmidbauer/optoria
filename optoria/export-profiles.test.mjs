@@ -219,3 +219,19 @@ test('black and white: glass fill becomes outline plus hatching in pixels and in
   assert.match(out, /fill="url\(#optoria-hatch\)"/);
   assert.ok(!out.includes('fill-opacity="0.2"'));
 });
+
+test('applyProfile inks objects with their own light colour (object arrow) and restore() puts it back', () => {
+  const app = fakeApp();
+  const arrow = { lineStyle: { color: { r: 0.98, g: 0.96, b: 0.93, a: 1 }, width: 3 } };
+  const group = { objs: [{ strokeStyle: { color: { r: 1, g: 1, b: 1, a: 1 }, width: 1 } }] };
+  app.scene.objs.push(arrow, group);
+  const orig = JSON.stringify([arrow, group]);
+  const restore = applyProfile(app, 'beamer', {});
+  assert.ok(arrow.lineStyle.color.r < 0.5, 'dark ink on the white stage');
+  assert.ok(group.objs[0].strokeStyle.color.g < 0.5);
+  restore();
+  assert.equal(JSON.stringify([arrow, group]), orig);
+  const keep = applyProfile(app, 'screen', {});
+  assert.equal(arrow.lineStyle.color.r, 0.98);
+  keep();
+});

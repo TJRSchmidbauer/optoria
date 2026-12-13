@@ -12,7 +12,12 @@
       <div class="o-pbar-row" role="group" :aria-label="L('Beschriftungsgröße', 'Label size')">
         <span class="o-pbar-label">{{ L('Beschriftung', 'Labels') }}</span>
         <button type="button" class="o-pbar-btn" data-testid="present-labels-1" :aria-pressed="labels === 1 ? 'true' : 'false'" @click="setLabels(1)">{{ L('Normal', 'Normal') }}</button>
-        <button type="button" class="o-pbar-btn" data-testid="present-labels-big" :aria-pressed="labels > 1 ? 'true' : 'false'" @click="setLabels(1.5)">{{ L('Groß', 'Large') }}</button>
+        <button type="button" class="o-pbar-btn" data-testid="present-labels-big" :aria-pressed="labels === 1.5 ? 'true' : 'false'" @click="setLabels(1.5)">{{ L('Groß', 'Large') }}</button>
+        <button type="button" class="o-pbar-btn" data-testid="present-labels-huge" :aria-pressed="labels === 2 ? 'true' : 'false'" @click="setLabels(2)">{{ L('Sehr groß', 'Huge') }}</button>
+      </div>
+      <div class="o-pbar-row" role="group" :aria-label="L('Linienstärke', 'Line weight')">
+        <span class="o-pbar-label">{{ L('Linienstärke', 'Line weight') }}</span>
+        <button v-for="w in weights" :key="w.id" type="button" class="o-pbar-btn" :data-testid="'present-weight-' + w.id" :aria-pressed="weight === w.id ? 'true' : 'false'" @click="setWeight(w.id)">{{ L(w.de, w.en) }}</button>
       </div>
       <div class="o-pbar-row">
         <span class="o-pbar-label">{{ L('Zeiger', 'Pointer') }}</span>
@@ -23,16 +28,6 @@
         <button type="button" class="o-pbar-btn" data-testid="present-zoom-reset" @click="reset">{{ L('Ansicht zurücksetzen', 'Reset view') }}</button>
       </div>
     </div>
-    <!-- Light on dark -> ink on white for the live ray layers (the export does the same pixel by pixel in export-profiles.mjs).
-         Rays are stored as bright colour with a small alpha: darken and saturate the colour, push the alpha up so every ray reads as a clear line. -->
-    <svg class="o-pbar-defs" width="0" height="0" aria-hidden="true" focusable="false">
-      <filter id="o-pl-beamer" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
-        <feComponentTransfer><feFuncR type="gamma" amplitude="0.28" exponent="3" offset="0" /><feFuncG type="gamma" amplitude="0.28" exponent="3" offset="0" /><feFuncB type="gamma" amplitude="0.28" exponent="3" offset="0" /><feFuncA type="linear" slope="12" intercept="0" /></feComponentTransfer>
-      </filter>
-      <filter id="o-pl-bw" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
-        <feComponentTransfer><feFuncR type="linear" slope="0" intercept="0" /><feFuncG type="linear" slope="0" intercept="0" /><feFuncB type="linear" slope="0" intercept="0" /><feFuncA type="linear" slope="14" intercept="0" /></feComponentTransfer>
-      </filter>
-    </svg>
     <div v-if="pointer" class="o-laser" data-testid="present-laser" :class="{ 'is-hidden': !seen }" :style="{ transform: 'translate(' + x + 'px,' + y + 'px)' }" aria-hidden="true"></div>
   </div>
 </template>
@@ -40,41 +35,35 @@
 <script>
 import OptoriaIcon from './OptoriaIcon.vue';
 import { ui, t } from '../optoria/state.js';
-import { app } from '../services/app.js';
-import { TextLabel } from '../../core/sceneObjs.js';
-import { createPresentLook, PRESENT_LOOKS, ZOOM_STEP } from '../optoria/present-look.mjs';
+import { WEIGHTS } from '../optoria/export-profiles.mjs';
+import { PRESENT_LOOKS, ZOOM_STEP } from '../optoria/present-look.mjs';
+import { look as shared, setLook, controller } from '../optoria/live-look.js';
 
 export default {
   name: 'OptoriaPresentBar',
   components: { OptoriaIcon },
-  data() { return { open: true, look: 'dark', labels: 1, pointer: false, x: -100, y: -100, seen: false, looks: PRESENT_LOOKS, step: ZOOM_STEP, ctl: null, alive: true }; },
+  data() { return { open: true, pointer: false, x: -100, y: -100, seen: false, looks: PRESENT_LOOKS, step: ZOOM_STEP }; },
+  computed: { look() { return shared.id; }, labels() { return shared.labels; }, weight() { return shared.weight; }, weights() { return WEIGHTS; } },
   mounted() {
-    this.ctl = createPresentLook(app, TextLabel);
-    const again = () => { if (this.alive) this.ctl?.refresh(); };
-    for (const ev of ['undo', 'redo', 'sceneLoaded']) app.editor?.on?.(ev, again);
+    controller();
     window.addEventListener('pointermove', this.move, true);
     window.addEventListener('pointerdown', this.move, true);
     window.addEventListener('pointerup', this.up, true);
     window.addEventListener('pointercancel', this.up, true);
   },
   beforeUnmount() {
-    this.alive = false;
     window.removeEventListener('pointermove', this.move, true);
     window.removeEventListener('pointerdown', this.move, true);
     window.removeEventListener('pointerup', this.up, true);
     window.removeEventListener('pointercancel', this.up, true);
-    this.ctl?.end();
-    this.ctl = null;
-    this.look = 'dark';
-    this.mark();
   },
   methods: {
     L: t,
-    setLook(id) { this.look = id; this.ctl?.set(id, this.labels); this.mark(); },
-    mark() { for (const l of PRESENT_LOOKS) document.documentElement.classList.toggle('o-pl-' + l.id, this.look === l.id); },
-    setLabels(v) { this.labels = v; this.ctl?.set(this.look, v); },
-    zoom(f) { this.ctl?.zoom(f); },
-    reset() { this.ctl?.resetView(); },
+    setLook(id) { setLook(id); },
+    setLabels(v) { setLook(shared.id, v); },
+    setWeight(v) { setLook(shared.id, shared.labels, v); },
+    zoom(f) { controller()?.zoom(f); },
+    reset() { controller()?.resetView(); },
     move(e) { if (!this.pointer) return; this.x = e.clientX; this.y = e.clientY; this.seen = true; },
     /** Mouse and pen keep the dot at the last place, a finger only shows it while it touches. */
     up(e) { if (e.pointerType === 'touch') this.seen = false; },
@@ -87,6 +76,8 @@ export default {
 .o-pbar-handle, .o-pbar-body { pointer-events: auto; }
 .o-pbar-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 html.o-pl-beamer :is(#canvasLight, #canvasLightWebGL, #canvasLightWebGPU) { filter: url(#o-pl-beamer); }
+html.o-pl-print :is(#canvasLight, #canvasLightWebGL, #canvasLightWebGPU) { filter: url(#o-pl-print); }
+html.o-pl-gray :is(#canvasLight, #canvasLightWebGL, #canvasLightWebGPU) { filter: url(#o-pl-gray); }
 html.o-pl-bw :is(#canvasLight, #canvasLightWebGL, #canvasLightWebGPU) { filter: url(#o-pl-bw); }
 .o-pbar-handle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid rgba(251, 244, 236, 0.16); border-radius: 8px; background: rgba(46, 42, 40, 0.72); color: #FBF4EC; font: 500 16px/24px var(--o-font); cursor: pointer; touch-action: manipulation; }
 .o-pbar-handle .o-icon { color: inherit; }

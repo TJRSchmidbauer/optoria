@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: Apache-2.0. Optoria shared UI state. */
 import { reactive, watch } from 'vue';
 import { app } from '../services/app.js';
+import CanvasRenderer from '../../core/CanvasRenderer.js';
+import { restoreLook } from './live-look.js';
 import { createStore, shouldOpenStarterSheet, markStarted } from './autosave.js';
 
 const narrow = () => window.matchMedia('(max-width: 899px)').matches;
@@ -91,6 +93,22 @@ export function bindEditor() {
   const started = () => { try { if (app.scene?.objs?.length) markStarted(sessionStorage); } catch { /* storage blocked */ } };
   editor.on('newUndoPoint', started); editor.on('sceneLoaded', started);
   sync();
+  restoreLook();
+  // Smooth dragging: while the pointer moves an object, skip the expensive colour pass (a full-canvas pixel loop per frame, slow on tablets).
+  // After the release one full render restores the final colours.
+  let down = false, deferred = false;
+  const finish = () => {
+    down = false;
+    if (!deferred) return;
+    deferred = false;
+    CanvasRenderer.deferColorTransform = false;
+    setTimeout(() => app.simulator?.updateSimulation?.(false, false), 30);
+  };
+  const onStage = e => e.target && e.target.tagName === 'CANVAS' && /^canvas/.test(e.target.id || '');
+  window.addEventListener('pointerdown', e => { down = onStage(e); }, true);
+  window.addEventListener('pointermove', () => { if (down && !deferred && app.scene?.simulateColors) { deferred = true; CanvasRenderer.deferColorTransform = true; } }, true);
+  window.addEventListener('pointerup', finish, true);
+  window.addEventListener('pointercancel', finish, true);
 }
 
 /**

@@ -163,7 +163,7 @@ function createSimulator(engine) {
       canvasBelowLight.getContext('2d'),
       canvasAboveLight.getContext('2d'),
       canvasGrid.getContext('2d'),
-      document.createElement('canvas').getContext('2d'),
+      document.createElement('canvas').getContext('2d', { willReadFrequently: true }),
       true,
       Infinity,
       gl,

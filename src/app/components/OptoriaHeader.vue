@@ -16,10 +16,10 @@
       <button class="o-btn is-icon" data-testid="redo" type="button" :disabled="!ui.canRedo" :title="L('Wiederholen (Strg+Y)', 'Redo (Ctrl+Y)')" :aria-label="L('Wiederholen', 'Redo')" @click="redo"><OptoriaIcon name="redo" /></button>
       <span class="o-header-sep" aria-hidden="true"></span>
       <template v-if="ui.workspace === 'studio'">
-        <button class="o-btn" data-testid="studio-construction" type="button" :title="L('Konstruktionsstrahlen', 'Construction rays')" :aria-label="L('Konstruktionsstrahlen', 'Construction rays')" @click="openSheet('construction')"><OptoriaIcon name="lens" /><span class="o-hide-narrow">{{ L('Konstruktion', 'Construction') }}</span></button>
-        <button class="o-btn" data-testid="studio-export" type="button" :title="L('Bild exportieren', 'Export image')" :aria-label="L('Bild exportieren', 'Export image')" @click="openExport()"><OptoriaIcon name="image" /><span class="o-hide-narrow">{{ L('Bild exportieren', 'Export image') }}</span></button>
+        <button class="o-btn" data-testid="studio-construction" type="button" :title="L('Konstruktionsstrahlen', 'Construction rays')" :aria-label="L('Konstruktionsstrahlen', 'Construction rays')" @click="openSheet('construction')"><OptoriaIcon name="lens" /><span class="o-hide-mid">{{ L('Konstruktion', 'Construction') }}</span></button>
+        <button class="o-btn" data-testid="studio-export" type="button" :title="L('Bild exportieren', 'Export image')" :aria-label="L('Bild exportieren', 'Export image')" @click="openExport()"><OptoriaIcon name="image" /><span class="o-hide-mid">{{ L('Bild exportieren', 'Export image') }}</span></button>
       </template>
-      <button class="o-btn" data-testid="present" type="button" :title="L('Präsentieren: Beamer-Darstellung, Zeiger, Zoom', 'Present: projector look, pointer, zoom')" :aria-label="L('Präsentieren', 'Present')" @click="ui.present = true"><OptoriaIcon name="present" /><span class="o-hide-narrow">{{ L('Präsentieren', 'Present') }}</span></button>
+      <button class="o-btn" data-testid="present" type="button" :title="L('Präsentieren: Beamer-Darstellung, Zeiger, Zoom', 'Present: projector look, pointer, zoom')" :aria-label="L('Präsentieren', 'Present')" @click="ui.present = true"><OptoriaIcon name="present" /><span class="o-hide-mid">{{ L('Präsentieren', 'Present') }}</span></button>
       <span class="o-header-sep" aria-hidden="true"></span>
       <button ref="file" data-testid="menu-file" class="o-btn" type="button" :title="L('Datei', 'File')" :aria-label="L('Datei', 'File')" :aria-expanded="ui.menu === 'file'" aria-haspopup="menu" @click="toggleMenu('file')"><OptoriaIcon name="folder" /><span class="o-hide-narrow">{{ L('Datei', 'File') }}</span></button>
       <button class="o-btn is-icon" type="button" :aria-pressed="ui.sidebarOpen ? 'true' : 'false'" :title="L('Seitenleiste', 'Side panel')" :aria-label="L('Seitenleiste', 'Side panel')" @click="ui.sidebarOpen = !ui.sidebarOpen"><OptoriaIcon name="panel" /></button>
@@ -139,6 +139,7 @@ export default {
 .o-header-sep { width: 1px; height: 24px; margin: 0 4px; background: var(--o-line); }
 .o-header .o-btn[aria-pressed="true"], .o-header .o-btn[aria-expanded="true"]:not(.is-filled) { background: var(--o-raised); }
 .o-header .o-btn[aria-pressed="true"] .o-icon { color: var(--o-text); }
+@media (max-width: 1199px) { .o-hide-mid { display: none; } }
 @media (max-width: 899px) { .o-hide-narrow { display: none; } .o-context { max-width: 200px; } }
 @media (max-width: 699px) { .o-brand-tag, .o-context, .o-header-sep { display: none; } .o-header { gap: 4px; } }
 @media (max-width: 519px) { .o-header [data-testid=studio-construction], .o-header [data-testid=studio-export], .o-header [data-testid=present] { display: none; } .o-hide-phone { display: none; } .o-header-tasks { min-width: 44px; padding: 0 10px; } .o-header-actions { gap: 0; } }
