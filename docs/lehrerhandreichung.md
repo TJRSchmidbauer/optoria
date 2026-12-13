@@ -1,11 +1,11 @@
-<!-- Optoria – Lehrerhandreichung. Entwurf, erster Aufschlag. Anhang A wird von optoria/build-handreichung-anhang.mjs erzeugt. -->
+<!-- Optoria – Lehrerhandreichung. Anhang A wird von optoria/build-handreichung-anhang.mjs erzeugt. -->
 # Optoria – Lehrerhandreichung
 
 **Optik-Lernwerkstatt für den Physikunterricht am bayerischen Gymnasium**
 
-Stand: 13.12.2026 · Entwurf, erster Aufschlag · Zur Vorschauversion von Optoria
+Stand: 13.12.2026 · Fassung 1.0 für die Fachschaft · Zur Vorschauversion von Optoria
 
-> **Wie diese Handreichung zu lesen ist.** Sie beschreibt, was Optoria kann und wie sich das im Unterricht nutzen lässt. Die Bedienung stützt sich auf den Quelltext und die README der Vorschau. Die Unterrichtsvorschläge sind fachdidaktische Vorschläge, noch nicht in der Klasse erprobt. Was angenommen wurde oder noch fehlt, steht gesammelt im Kapitel [Annahmen, Lücken und offene Fragen](#17-annahmen-lücken-und-offene-fragen). Wer es eilig hat, liest Kapitel 2 („Schnellstart“) und den Anhang B („Checkliste vor der Stunde“).
+> **Wie diese Handreichung zu lesen ist.** Sie beschreibt, was Optoria kann und wie sich das im Unterricht nutzen lässt. Die Bedienung stützt sich auf den Quelltext und die README der Vorschau. Die Unterrichtsvorschläge sind fachdidaktische Vorschläge, noch nicht in der Klasse erprobt. Was angenommen wurde oder noch fehlt, steht gesammelt im Kapitel [Annahmen, Lücken und offene Fragen](#17-annahmen-lücken-und-offene-fragen). Wer es eilig hat, liest Kapitel 2 („Schnellstart“) und den Anhang B („Checkliste vor der Stunde“). Fertige Stundenverläufe stehen in Anhang D, Technik und Datenschutz für die Schul-IT in Anhang E.
 
 ## Inhalt
 
@@ -29,6 +29,8 @@ Stand: 13.12.2026 · Entwurf, erster Aufschlag · Zur Vorschauversion von Optori
 - [Anhang A: Aufgabenübersicht mit Einstiegsfragen](#anhang-a-aufgabenübersicht-mit-einstiegsfragen)
 - [Anhang B: Checkliste vor der Stunde](#anhang-b-checkliste-vor-der-stunde)
 - [Anhang C: Kurzreferenz Formeln und Konstruktionsregeln](#anhang-c-kurzreferenz-formeln-und-konstruktionsregeln)
+- [Anhang D: Stundenentwürfe](#anhang-d-stundenentwürfe)
+- [Anhang E: Hinweise für Fachschaft und Schul-IT](#anhang-e-hinweise-für-fachschaft-und-schul-it)
 
 ---
 
@@ -77,6 +79,9 @@ Direktlinks, die man an die Klasse geben oder als QR-Code aufhängen kann (hinte
 | Studio (Vorbereitung) | `simulator/?de&workspace=studio` |
 | Genau eine Aufgabe | `simulator/?de&task=<Kennung>` |
 
+
+![Startseite mit den drei Einstiegen Lernwelt, Labor und Studio](../optoria/screenshots/start.png)
+
 Die Kennung jeder Aufgabe steht in Anhang A. In jeder Aufgabe selbst gibt es außerdem einen Link und einen QR-Code zum Weitergeben.
 
 ---
@@ -110,6 +115,13 @@ Die Oberfläche ist für den Finger ausgelegt: Bedienelemente sind mindestens 44
 - **Hinweiszeile unten:** sagt, was mit dem Gewählten geht. Mit ✕ ausblendbar.
 - **Seitenleiste rechts:** je Bereich unterschiedlich (siehe Kapitel 3). Im Hochformat wird sie zum Fenster am unteren Rand.
 
+
+![Aufgabe „Dispersion“ mit den Schritten Vermuten, Versuch und Auswerten](../optoria/screenshots/aufgabe.png)
+
+![Das Fenster „Alle Werkzeuge“](../optoria/screenshots/werkzeuge.png)
+
+![Hochformat: Die Seitenleiste wird zum Fenster am unteren Rand](../optoria/screenshots/hochformat.png)
+
 ### 4.2 Einen Versuch aufbauen
 
 1. **Werkzeug wählen** (Lampe, Spiegel, Linse …).
@@ -134,6 +146,11 @@ Jede Aufgabe läuft in drei Schritten:
 ### 4.4 Rätsel
 
 Rätsel stehen am Ende jedes Lernwegs (15 Stück). Die Schüler erreichen auf der Fläche ein Ziel (zum Beispiel: Laserstrahl trifft das Ziel). Lichtsensoren in der Szene prüfen laufend; ist das Ziel erreicht, meldet Optoria „Rätsel gelöst“. Danach erklären die Schüler, was sie herausgefunden haben. Fest stehende Teile sind gesperrt, verschiebbar ist nur, was in der Ablage oder im Rätsel vorgesehen ist. Im Fenster **Aufgaben** zeigt der Filter **Rätsel** nur diese Aufgaben.
+
+
+![Rätsel „Versteckspiel mit Spiegel“, gelöst](../optoria/screenshots/raetsel-versteckspiel.png)
+
+![Das Fenster „Aufgaben“ mit dem Filter „Rätsel“](../optoria/screenshots/raetsel-bibliothek.png)
 
 ### 4.5 Tastatur und Zugänglichkeit
 
@@ -160,6 +177,9 @@ Die Niveaus: 23 Aufgaben auf **Grundlagen**, 47 auf **Mittel**, 55 auf **Vertief
 Die Reihenfolge innerhalb eines Lernwegs folgt drei Regeln: erst das Phänomen, dann die Regel; erst der Begriff, dann die Übung; die Reihenfolge des Lehrplans.
 
 > **Wichtig: Ein Teil der Rechenaufgaben sind Varianten.** Titel mit „· 1“, „· 2“ usw. sind Rechenvarianten mit anderen Zahlen derselben Aufgabe. Sie eignen sich als Übungs- oder Hausaufgabenserie, oder um in Nachbarschaft sitzenden Schülern verschiedene Zahlen zu geben. Auch die Rechenvarianten laden dieselbe qualitative Szene; die Zahlen stehen im Aufgabentext, nicht im Versuchsaufbau.
+
+
+![Das Fenster „Aufgaben“ mit Suche, Filtern nach Jahrgangsstufe und Niveau](../optoria/screenshots/bibliothek.png)
 
 ### 5.2 Was zum Lehrplan passt und was nicht
 
@@ -322,6 +342,11 @@ Im Studio öffnet der Knopf **Konstruktion** (oder **⋯ › Konstruktionsstrahl
 
 Die Szenen stehen auch in der Beispielsammlung (**Datei**). Die Szenen heißen im Auswahlfenster zum Beispiel „Hohlspiegel: Gegenstand jenseits von C“ (C = 2f) oder „Wölbspiegel: virtuelles Bild“.
 
+
+![Auswahlfenster „Konstruktionsstrahlen“](../optoria/screenshots/konstruktion-auswahl.png)
+
+![Lupe: Gegenstand innerhalb F, gestrichelt das virtuelle Bild](../optoria/screenshots/konstruktion-lupe.png)
+
 ### 7.2 Die drei Strahlen (Sammellinse)
 
 - **Parallelstrahl:** kommt parallel zur optischen Achse, geht nach der Linse durch den **hinteren Brennpunkt F'**.
@@ -361,9 +386,21 @@ Dazu die Einstellungen **Linienstärke** (fein, normal, kräftig) und **Beschrif
 
 > **Tipp.** Schwarz-Weiß ist nicht nur fürs Kopieren gut, sondern auch **barrierefrei**: Die Strahlen unterscheiden sich durch Linienmuster, nicht allein durch Farbe. Das hilft Schülern mit Farbsehschwäche.
 
+
+![Ansicht Lehrbuch (weiß)](../optoria/screenshots/ansicht-lehrbuch.png)
+
+![Dunkel mit Farblinien](../optoria/screenshots/dunkel.png)
+
 ### 8.2 Präsentieren
 
 **Präsentieren** (Kopfleiste) blendet alles außer der Versuchsfläche aus. Die Leiste unten bietet dieselben Ansichten samt Linienstärke und Beschriftung, einen **Zeiger** zum Hervorheben und **Zoom** mit „Ansicht zurücksetzen“. Die Darstellung ändert nur die Anzeige.
+
+
+![Präsentieren mit Beamer-Ansicht](../optoria/screenshots/praesentation.png)
+
+![Präsentieren in Schwarz-Weiß](../optoria/screenshots/praesentation-sw.png)
+
+![Studio mit Konstruktion, Bild exportieren und Präsentieren in der Kopfleiste](../optoria/screenshots/studio-kopf.png)
 
 ### 8.3 Bild exportieren
 
@@ -374,6 +411,13 @@ Im Studio steht **Bild exportieren** in der Kopfleiste, sonst im Menü **Datei**
 - **Größe:** Folie 1920 px, Klein 1280 px, Heft 12 cm, Blatt 16 cm, Spalte 8 cm, oder eigene Breite in Pixeln oder Zentimetern. Dazu Auflösung (dpi), optional transparenter Hintergrund und „Maßstab festlegen“ für maßhaltigen Ausdruck.
 - **Darstellung für:** Dunkel, Beamer, Lehrbuch, Druck farbig, Graustufen, Schwarz-Weiß; **Strichstärke** getrennt wählbar. Das Profil steht im Dateinamen (zum Beispiel `Versuch-1-druck.png`).
 - Die Szene auf der Fläche bleibt unverändert, exportiert wird eine Kopie.
+
+
+![Exportdialog mit Schnellexport, Rahmen 16:9, Ansicht Lehrbuch](../optoria/screenshots/export-schnell.png)
+
+![Exportprofil „Druck farbig“](../optoria/screenshots/export-profil.png)
+
+![Exportprofil „Schwarz-Weiß“ mit gestrichelten Strahlen](../optoria/screenshots/export-sw.png)
 
 **PNG oder SVG?** PNG für Folien, Arbeitsblätter und Heft. SVG, wenn die Grafik in Impress, Word oder einem Grafikprogramm weiterbearbeitet oder beliebig vergrößert werden soll.
 
@@ -560,30 +604,27 @@ Das ist für die Elternkommunikation und die Schulleitung nützlich.
 
 ## 17 Annahmen, Lücken und offene Fragen
 
-Dies ist ein erster, aber umfangreicher Aufschlag. Die folgenden Punkte sind **angenommen oder noch nicht geprüft**. Bitte vor der Weitergabe an Kolleginnen und Kollegen durchgehen.
+Die Handreichung wurde aus Code, README und Lehrplanabgleich erstellt, nicht aus Unterrichtserfahrung. Bitte als Fachschaft kritisch lesen und Rückmeldungen sammeln.
 
 ### Annahmen
 
-1. **Zielgruppe:** Lehrkräfte Mathematik/Physik am bayerischen Gymnasium; Optoria in der Vorschau, kein Regelbetrieb.
-2. **Bedienung** stammt aus README und Quelltext, nicht aus einem frischen Durchlauf auf dem Gerät. Bezeichnungen von Knöpfen (zum Beispiel „Aufgabendatei öffnen“, „Offline verfügbar machen“) sind aus dem Code übernommen; kleine Abweichungen im Wortlaut sind möglich.
-3. **Zeitangaben** (Minuten je Baustein) sind Schätzwerte, nicht erprobt.
-4. **Unterrichtsideen** (Stundenverläufe, Realversuche, Merkhilfen) sind Vorschläge der Handreichung, nicht Teil von Optoria.
-5. **Stolpersteine und Fehlvorstellungen** stützen sich auf bekannte Befunde der Physikdidaktik und die Aufgaben selbst, nicht auf Daten aus Ihrer Klasse.
-6. **Lehrplanbezug** folgt `optoria/CURRICULUM.md` (Stand 12.12.2026). Der Wortlaut der Kompetenzerwartungen ist vor dem Einsatz gegenzulesen.
-7. **Aufgabenzahlen** (125, davon 15 Rätsel, 63 Rechenaufgaben) stammen aus `src/app/optoria/tasks.js` im Stand dieses Branches. `optoria/CURRICULUM.md` nennt im Text noch „108 Aufgaben“ und ist an dieser Stelle veraltet.
-8. **Rechenvarianten** mit „· Zahl“ im Titel habe ich als Varianten derselben Aufgabe mit anderen Zahlen gelesen (Titelmuster, Tabellenstruktur). Ob die Varianten im Programm tatsächlich nur die Zahlen im Text ändern, habe ich nicht einzeln geprüft.
+1. **Zielgruppe:** Tobias Schmidbauer und die Fachschaft Physik/NuT am bayerischen Gymnasium; Optoria in der Vorschau, kein Regelbetrieb.
+2. **Bedienung** stammt aus README und Quelltext, nicht aus einem frischen Durchlauf auf dem Gerät. Bezeichnungen von Knöpfen (zum Beispiel „Aufgabendatei öffnen“, „Offline verfügbar machen“) sind aus dem Code übernommen; kleine Abweichungen sind möglich.
+3. **Zeitangaben, Stundenentwürfe, Realversuche und Merkhilfen** sind Vorschläge und nicht erprobt.
+4. **Stolpersteine** stützen sich auf bekannte Befunde der Physikdidaktik und auf die Aufgaben, nicht auf Daten aus der eigenen Klasse.
+5. **Lehrplanbezug** folgt `optoria/CURRICULUM.md` (Stand 12.12.2026). Den Wortlaut der Kompetenzerwartungen vor dem Einsatz gegenlesen.
+6. **Aufgabenzahlen** (125, davon 15 Rätsel, 63 Rechenaufgaben) stammen aus `src/app/optoria/tasks.js`. `optoria/CURRICULUM.md` nennt im Text noch „108 Aufgaben“ und ist an dieser Stelle veraltet.
+7. **Rechenvarianten** („· Zahl“ im Titel) sind als Varianten derselben Aufgabe mit anderen Zahlen gelesen; nicht jede einzeln geprüft.
+8. **Priorität der Jahrgangsstufen:** Es wurde keine festgelegt, deshalb sind alle Lernwege gleichmäßig mit Stundenentwürfen bedient (Anhang D).
+9. **Screenshots** stammen aus `optoria/screenshots/` (Stand der README) und können bei neueren Versionen leicht abweichen.
 
-### Lücken (bewusst offen gelassen)
+### Lücken
 
-- **Keine Screenshots in dieser Fassung.** Die README enthält Bilder; die Handreichung verweist nur darauf. Für die Druckfassung sollten Bilder der Ansichten und des Exportdialogs ergänzt werden (die Dateien liegen in `optoria/screenshots/`).
-- **Keine Tafelbild-Vorlagen** je Stunde und **keine Arbeitsblätter** als fertige Dokumente. Die Handreichung beschreibt den Weg dahin, liefert aber keine Blätter.
-- **Kein Lösungsschlüssel** in dieser Handreichung. Die Lösungen aller 125 Aufgaben liefert das Lehrerbegleitheft (Build-Ergebnis), nicht dieses Dokument.
-- **Keine Unterrichtsentwürfe pro Stunde** in Langform (Stundenverlaufsplan mit Lernzielen, Medien, Sicherung). Hier gibt es nur Kurzverläufe.
-- **Stundenansätze für Jahrgangsstufe 11/12 ohne Biophysik** fehlen, weil dort laut Lehrplan keine geometrische Optik vorgesehen ist.
-- **Mittelschule, Realschule und andere Länder:** nicht abgedeckt.
-- **Wellenoptik (Beugung, Interferenz, Polarisation):** nicht Teil von Optoria.
+- **Keine fertigen Arbeitsblätter, Tafelbilder oder Lösungsschlüssel.** Die Lösungen aller 125 Aufgaben liefert das Lehrerbegleitheft (Build-Ergebnis).
+- **Realversuche** sind genannt, nicht ausgearbeitet (Material, Aufbau, Sicherheit).
+- **Wellenoptik** und Jahrgangsstufe 11/12 ohne Biophysik sind nicht Teil von Optoria.
 - **Übergangsschatten, Laserpointer in Physik 8, digitale Fotos als Dokumentation:** laut `CURRICULUM.md` nicht oder nur am Rand abgedeckt.
-- **Realversuche** sind nur genannt, nicht ausgearbeitet (Material, Aufbau, Sicherheit).
+- **Mittelschule, Realschule und andere Länder:** nicht abgedeckt.
 - **Barrierefreiheit:** technische Angaben sind aufgeführt, eine Erprobung mit betroffenen Schülerinnen und Schülern gab es noch nicht.
 
 ### Noch nicht abgenommen (laut Projektplanung)
@@ -597,15 +638,11 @@ Diese Punkte stehen in `optoria/PLANUNG.md` als offene Abnahme und betreffen Aus
 - Kollegentest ohne Anleitung und Unterrichtsstunde mit Schülern,
 - unabhängige Prüfung der Physikrechnungen und der Rätsellösungen im Unterrichtseinsatz.
 
-### Fragen an Sie (damit die nächste Fassung passt)
+### Offene Fragen für die nächste Fassung
 
-1. **Welche Jahrgangsstufen haben Vorrang?** (NT 5, NT 7, Physik 8, Physik 12 Biophysik, oder alle gleich?) Die Kapitel dazu würde ich als Nächstes zu vollständigen Stundenentwürfen ausbauen.
-2. **Welche Themen zuerst?** Zum Beispiel Reflexion, Brechung, Sammellinse und Bildentstehung, Auge, Schatten und Finsternisse.
-3. **Wer liest die Handreichung?** Nur Sie selbst, Fachschaftskolleginnen und -kollegen, oder auch die Schulleitung/Eltern? Davon hängt ab, wie ausführlich Datenschutz und Technik sein sollen.
-4. **Soll es eine Druckfassung mit Screenshots geben?** Die PDF in diesem Branch ist eine einfache Fassung ohne Bilder.
-5. **Wo soll die Handreichung liegen?** Aktuell nur im Repository unter `docs/` (nicht in der Pages-Auslieferung). Alternativ zusätzlich in der App verlinkt, oder bewusst nur privat?
-6. **Lehrerbegleitheft:** Soll der Zugang einfacher werden als „Download aus dem Actions-Lauf“?
-7. **Fertige Arbeitsblätter und Tafelbilder** pro Thema: Soll ich daraus als Nächstes Pakete bauen (Hefteintrag, Arbeitsblatt, Lösung)?
+1. Soll die Handreichung zusätzlich in der App verlinkt werden, oder bleibt sie im Repository (`docs/`) beziehungsweise als PDF an die Fachschaft?
+2. Wie soll das Lehrerbegleitheft die Kolleginnen und Kollegen erreichen (heute nur als Download aus dem Actions-Lauf)?
+3. Welche Rückmeldungen aus dem ersten Unterrichtseinsatz sollen in die Stundenentwürfe einfließen?
 
 ---
 
@@ -775,3 +812,240 @@ Erzeugt aus `src/app/optoria/tasks.js` mit `node optoria/build-handreichung-anha
 ---
 
 *Optoria ist eine eigenständige Weiterentwicklung von Ray Optics Simulation (Apache License 2.0, Copyright 2016–2026 The Ray Optics Simulation authors and contributors). Optoria ist kein offizielles Produkt des Originalprojekts. Herkunft und Lizenzen: siehe README und `optoria/LICENSE-COMPLIANCE.md`. Diese Handreichung: Entwurf, KI-gestützt erstellt.*
+
+## Anhang D: Stundenentwürfe
+
+Dreizehn Entwürfe quer durch alle Lernwege, jeweils für eine Unterrichtsstunde zu 45 Minuten (soweit nicht anders angegeben). Sie sind Vorschläge zum Anpassen, nicht erprobt. Die Aufgaben stehen mit Namen und Kennung, die Hefteinträge sind als Merksatz formuliert. Alle Entwürfe folgen demselben Dreischritt: **Vermuten, Versuch, Sichern**. Wo „Studio“ steht, ist die Lehrkraft am Beamer gemeint, wo „Lernwelt“ steht, arbeiten die Schüler zu zweit am Gerät.
+
+### D1 NT5: Licht bündeln und zerlegen
+
+**Lernziele.** Eine Sammellinse bündelt paralleles Licht in einem Punkt (Brennpunkt). Ein Prisma zerlegt weißes Licht in Farben.
+**Material.** Lupe, Prisma, Taschenlampe, Blatt Papier; Geräte für die Lernwelt. **Aufgaben.** `parallel`, `color`, `puzzle-burning-glass`.
+
+| Zeit | Phase | Inhalt | Optoria |
+| --- | --- | --- | --- |
+| 5 | Einstieg | Lupe über das Papier halten: Was passiert mit dem Licht des Fensters? Vermutungen sammeln | – |
+| 10 | Erarbeitung 1 | „Licht bündeln“ zu zweit; Stelle zeichnen, an der die Strahlen zusammenlaufen | Lernwelt |
+| 10 | Erarbeitung 2 | „Licht zerlegen“; Frage: Woher kommen die Farben? | Lernwelt |
+| 10 | Anwendung | Rätsel „Das Brennglas“: Lupe so schieben, dass fast alles Licht auf eine kleine Stelle trifft | Lernwelt |
+| 10 | Sicherung | Zwei Merksätze, Skizze beider Versuche; Sicherheitsregel nennen | – |
+
+**Hefteintrag.** *Eine Sammellinse lenkt paralleles Licht so ab, dass es sich in einem Punkt trifft: dem Brennpunkt. Ein Prisma zerlegt weißes Licht in Farben.* **Sicherheit:** nie durch Linsen in die Sonne schauen. **Differenzierung.** Schnelle: „Regenbogen“ (Mittel). **Hausaufgabe.** Zu Hause eine Lupe im Sonnenlicht auf Papier halten (nur mit Erwachsenen) und den Abstand Lupe–Papier messen.
+
+### D2 NT7: Sehen und Lichtweg
+
+**Lernziele.** Wir sehen Gegenstände, weil Licht von ihnen ins Auge fällt. Selbstleuchtende und beleuchtete Körper unterscheiden. **Aufgaben.** `source`, `seeing`, `diffuse`, `puzzle-card-holes`.
+
+| Zeit | Phase | Inhalt | Optoria |
+| --- | --- | --- | --- |
+| 5 | Einstieg | Im abgedunkelten Raum: Warum sehen wir die Tafel, aber nicht im ganz dunklen Raum? Vermutung schriftlich | – |
+| 10 | Erarbeitung 1 | „Lichtquelle oder beleuchteter Körper“ sortieren | Lernwelt |
+| 10 | Erarbeitung 2 | „Sehen und Lichtweg“: Lichtweg Lampe – Gegenstand – Auge zeichnen; Pfeile nur in Lichtrichtung | Lernwelt |
+| 10 | Vertiefung | Rätsel „Durch drei Löcher“; Begründung: Licht breitet sich geradlinig aus | Lernwelt |
+| 10 | Sicherung | Lichtwegskizze ins Heft; „Raue Oberflächen“ als Impuls (warum sieht man Papier aus allen Richtungen?) | Studio |
+
+**Hefteintrag.** *Wir sehen einen Gegenstand, wenn Licht von ihm in unser Auge gelangt. Selbstleuchtende Körper senden Licht aus, beleuchtete Körper werfen Licht zurück.* **Stolperstein.** Sehstrahl-Vorstellung; die Vermutung am Anfang ausdrücklich zurückholen. **Hausaufgabe.** Fünf Alltagsgegenstände nach Lichtquelle/beleuchtet sortieren.
+
+### D3 NT7: Farben durch Absorption
+
+**Lernziele.** Farbeindruck durch Absorption und Reflexion erklären. **Aufgaben.** `colour-paper`, `colour-filter`, `puzzle-colour-alarm`.
+
+| Zeit | Phase | Inhalt | Optoria |
+| --- | --- | --- | --- |
+| 5 | Einstieg | Rotes Papier: Wie sieht es im grünen Licht aus? Abstimmung | – |
+| 15 | Erarbeitung | „Warum ist rotes Papier rot?“ und „Rotes Papier im grünen Licht“; Szene „Farben durch Absorption und Reflexion“ | Lernwelt |
+| 10 | Anwendung | Rätsel „Die Farb-Alarmanlage“: Filter nur ihre Farbe durchlassen | Lernwelt |
+| 5 | Modellkritik | Wo stimmt das Modell nicht (reale Pigmente und Filter sind nicht ideal)? | Gespräch |
+| 10 | Sicherung | Hefteintrag; Realversuch mit Farbfolien als Kontrolle | – |
+
+**Hefteintrag.** *Ein roter Körper wirft vor allem rotes Licht zurück und absorbiert die übrigen Farben. Im grünen Licht ist kein Rotanteil vorhanden, er erscheint dunkel.* **Hinweis.** Den Modellcharakter der Szene ansprechen, nicht verstecken.
+
+### D4 NT7: Schatten und Halbschatten
+
+**Lernziele.** Kern- und Halbschatten bei zwei Lichtquellen oder ausgedehnter Quelle skizzieren und erklären. **Aufgaben.** `shadow2`, `puzzle-snail-shadow`, `puzzle-lamp-shadow`.
+
+| Zeit | Phase | Inhalt | Optoria |
+| --- | --- | --- | --- |
+| 5 | Einstieg | Hand im Licht von zwei Taschenlampen: Wie viele Schatten, wie dunkel? | real |
+| 10 | Erarbeitung | „Kern- und Halbschatten“: Lampe einzeln ein- und ausschalten, beobachten, welche Bereiche wann hell sind | Lernwelt |
+| 15 | Anwendung | Rätsel „Schatten für die Schnecke“ (Stein schieben, Schnecke im Kernschatten, Blume im Licht), danach „Schatten bis zur Tür“ | Lernwelt |
+| 10 | Sicherung | Skizze mit Randstrahlen; Begriffe Kern- und Halbschatten | Studio |
+| 5 | Ausblick | Wo begegnet uns das? (Sonnenfinsternis, nächste Stunde) | – |
+
+**Hefteintrag.** *Kernschatten: Von keiner Lichtquelle erreicht. Halbschatten: Von einem Teil der Lichtquelle erreicht.* **Stolperstein.** „Halbschatten ist ein zweiter, schwächerer Schatten.“
+
+### D5 NT7: Lochkamera (Rechnen mit ähnlichen Dreiecken)
+
+**Lernziele.** Bild der Lochkamera erklären und die Bildgröße mit B/G = b/g berechnen. **Aufgaben.** `camera`, `shadow-design`, `pinhole-size`, Varianten `practice-pinhole-1 … 6`.
+
+| Zeit | Phase | Inhalt | Optoria |
+| --- | --- | --- | --- |
+| 5 | Einstieg | Lochkamera aus Karton mit Pergamentpapier vorführen: Bild steht auf dem Kopf | real |
+| 10 | Erarbeitung | „Lochkamera“: Randstrahlen skizzieren; „Öffnung und Lichtmenge“: großes Loch, unscharfes Bild | Lernwelt |
+| 15 | Rechnen | „Bildgröße der Lochkamera“ (Beispiel: G = 12 cm, g = 60 cm, b = 20 cm, B = 4 cm); danach Variante pro Tischpaar mit anderen Zahlen | Lernwelt |
+| 10 | Sicherung | Rechenweg an der Tafel; Zusammenhang „je näher, desto größer“ | – |
+| 5 | Hausaufgabe | Varianten 4 bis 6 | Lernwelt |
+
+**Hefteintrag.** *Strahlensatz: B : G = b : g. Das Bild ist umgekehrt, seitenvertauscht und wird bei größerem Lochabstand zum Gegenstand kleiner.* **Hinweis.** g ist der Abstand Gegenstand–Loch, b der Abstand Loch–Schirm.
+
+### D6 NT7: Sonnenfinsternis, Mondfinsternis, Mondphasen
+
+**Lernziele.** Finsternisse als Schattenphänomen erklären; Mondphasen davon abgrenzen. **Aufgaben.** `eclipse`, `moon`, `phases`, `puzzle-eclipse`.
+
+| Zeit | Phase | Inhalt | Optoria |
+| --- | --- | --- | --- |
+| 5 | Einstieg | Frage: Warum hat der Mond Phasen? Antworten **ohne Kommentar** sammeln (oft: Erdschatten) | – |
+| 15 | Erarbeitung | „Sonnenfinsternis“, danach „Mondfinsternis abgrenzen“ | Lernwelt |
+| 10 | Klärung | „Mondphasen sind keine Finsternisse“; Vergleich mit den gesammelten Antworten | Lernwelt |
+| 10 | Anwendung | Rätsel „Eine Sonnenfinsternis machen“ | Lernwelt |
+| 5 | Sicherung | Zwei Skizzen im Heft, Merksatz | – |
+
+**Hefteintrag.** *Sonnenfinsternis: Der Mond steht zwischen Sonne und Erde (bei Neumond). Mondfinsternis: Die Erde steht zwischen Sonne und Mond (bei Vollmond). Mondphasen entstehen, weil wir von der Erde aus unterschiedlich viel von der beleuchteten Mondhälfte sehen.* **Sicherheit.** Nie ohne Schutzbrille in die Sonne schauen, auch nicht bei Finsternissen.
+
+### D7 Ph8: Reflexionsgesetz
+
+**Lernziele.** Reflexionsgesetz formulieren und anwenden; Winkel zum Lot messen. **Aufgaben.** `mirror`, `angle30`, `angle70`, `puzzle-laser-target`, `puzzle-around-corner`.
+
+| Zeit | Phase | Inhalt | Optoria |
+| --- | --- | --- | --- |
+| 5 | Einstieg | Laserpunkt oder Taschenlampe mit Spalt auf Spiegel (real). Vermutung: Wohin geht der Strahl? | real |
+| 15 | Erarbeitung | „Reflexion am Spiegel“ und „Reflexionswinkel“: Winkel ablesen, Tabelle füllen (Messwerte), Gitter und Einrasten an | Lernwelt |
+| 5 | Sicherung | Gemeinsam das Gesetz formulieren, Lot einzeichnen | Studio |
+| 10 | Anwendung | Rätsel „Laser ins Ziel“; „Um zwei Ecken“ für Schnelle | Lernwelt |
+| 10 | Vertiefung | „Winkel zur Spiegeloberfläche“: Wo liegt der Fehler? | Lernwelt |
+
+**Hefteintrag.** *Reflexionsgesetz: Einfallswinkel = Reflexionswinkel. Beide werden vom Lot aus gemessen. Einfallender Strahl, Lot und reflektierter Strahl liegen in einer Ebene.* **Hausaufgabe.** Reflexionsgesetz anwenden · 1 bis 3.
+
+### D8 Ph8: Spiegelbild und Spiegelgröße
+
+**Lernziele.** Entstehung des virtuellen Bildes am ebenen Spiegel erklären; Spiegelgröße bestimmen. **Aufgaben.** `mirrorimage`, `puzzle-hide-and-seek`, `puzzle-mirror-height`.
+
+| Zeit | Phase | Inhalt | Optoria |
+| --- | --- | --- | --- |
+| 5 | Einstieg | Vermutung: Wie groß muss ein Spiegel sein, damit man sich ganz sieht? Abstimmung | – |
+| 15 | Erarbeitung | „Virtuelles Spiegelbild“: Verlängerte Strahlen (Ansicht **Verlängert**) treffen sich hinter dem Spiegel | Lernwelt |
+| 10 | Rätsel | „Versteckspiel mit Spiegel“: Person sehen, ohne selbst gesehen zu werden; Umkehrbarkeit des Lichtweges | Lernwelt |
+| 10 | Rätsel | „Wie groß muss der Spiegel sein?“ | Lernwelt |
+| 5 | Sicherung | *Spiegelhöhe = halbe Körpergröße, unabhängig vom Abstand.* Real nachprüfen mit Klebeband auf einem Wandspiegel | – |
+
+**Stolperstein.** „Das Bild ist hinter dem Spiegel“ als Tatsache. Sprachregel: *Es sieht so aus, als ob das Licht von dort käme.*
+
+### D9 Ph8: Brechung
+
+**Lernziele.** Lichtbrechung beim Übergang Luft–Wasser/Glas beschreiben (zum Lot hin, vom Lot weg). **Aufgaben.** `pencil`, `refraction`, `depth`, `puzzle-fish`.
+
+| Zeit | Phase | Inhalt | Optoria |
+| --- | --- | --- | --- |
+| 5 | Einstieg | Stift im Wasserglas, Vermutung zum „Knick“ | real |
+| 15 | Erarbeitung | „Brechung“: Einfallswinkel verändern, Lot einzeichnen, Je-desto-Aussagen | Lernwelt |
+| 10 | Vertiefung | „Scheinbare Tiefe“: Strahlen rückwärts verlängern | Lernwelt |
+| 10 | Rätsel | „Den Fisch anleuchten“: auf den wirklichen Fisch zielen | Lernwelt |
+| 5 | Sicherung | Merksatz mit Skizze | Studio |
+
+**Hefteintrag.** *Beim Übergang in ein optisch dichteres Medium (zum Beispiel Luft → Wasser) wird das Licht zum Lot hin gebrochen, beim Übergang in ein optisch dünneres Medium vom Lot weg.* **Hinweis.** Keine Sinusformel in Ph8; sie steht unter **Zusatz**.
+
+### D10 Ph8: Bildentstehung an der Sammellinse (Doppelstunde)
+
+**Lernziele.** Bild je nach Gegenstandsweite beschreiben (reell/virtuell, vergrößert/verkleinert, aufrecht/umgekehrt); Konstruktion mit drei Strahlen. **Aufgaben.** `lens`, `image`, `virtual`, `model`, `puzzle-sharp-image`; Studio-Konstruktionen.
+
+| Zeit | Phase | Inhalt | Optoria |
+| --- | --- | --- | --- |
+| 10 | Einstieg | Kerze und Lupe (oder Taschenlampe) auf Schirm; Vermutung zu Bildgröße und Lage | real |
+| 20 | Konstruktion | Studio, Szenen „Sammellinse jenseits 2F, in 2F, zwischen F und 2F“: Gegenstand schieben, jeweils zuerst Vorhersage, dann Konstruktion | Studio |
+| 15 | Erarbeitung | „Sammellinse“ und „Bildentstehung“ in der Lernwelt, Messwerttabelle | Lernwelt |
+| 15 | Realexperiment | Optische Bank in Gruppen, Bildweite am Schirm messen | real |
+| 15 | Abgleich | „Modell und Realexperiment“: Wo weicht die Simulation ab? | Lernwelt |
+| 15 | Rätsel/Sicherung | „Ein scharfes Bild der Kerze“ (zwei Linsenstellungen); Tabelle der Bildarten ins Heft (Anhang C) | Lernwelt |
+
+**Hinweis.** Die **Lupe** (g < f) als eigener Abschnitt, mit „Virtuelles Bild“ und der Studio-Szene „Lupe“: Das Bild lässt sich nicht auf dem Schirm auffangen, aber sehen.
+
+### D11 Ph8: Auge und Sehhilfen
+
+**Lernziele.** Auge als optisches System; Kurz- und Weitsichtigkeit und ihre Korrektur. **Aufgaben.** `eye`, `accommodation`, `myopia`, `hyperopia`, `puzzle-myopia`.
+
+| Zeit | Phase | Inhalt | Optoria |
+| --- | --- | --- | --- |
+| 5 | Einstieg | Wer trägt Brille? Warum? Vermutungen | – |
+| 10 | Erarbeitung | „Auge und Netzhaut“, „Akkommodation“ | Lernwelt |
+| 15 | Partnerpuzzle | Hälfte der Klasse „Kurzsichtigkeit“, Hälfte „Weitsichtigkeit“, anschließend gegenseitig erklären | Lernwelt |
+| 10 | Anwendung | Rätsel „Eine Brille für Kurzsichtige“ (Schnelle: „Eine Brille für Weitsichtige“) | Lernwelt |
+| 5 | Sicherung | Tabelle: Fehler – Bild liegt – Linse | – |
+
+**Hefteintrag.** *Kurzsichtig: Das Bild entsteht vor der Netzhaut; Korrektur durch eine Zerstreuungslinse. Weitsichtig: Das Bild läge hinter der Netzhaut; Korrektur durch eine Sammellinse.* **Stolperstein.** Akkommodation ist die Formänderung der Augenlinse, keine Bewegung des Augapfels.
+
+### D12 Ph8: Totalreflexion
+
+**Lernziele.** Bedingungen der Totalreflexion; Anwendung im Lichtleiter. **Aufgaben.** `tir`, `fiber`, `puzzle-prisms`, `bag-underwater`.
+
+| Zeit | Phase | Inhalt | Optoria |
+| --- | --- | --- | --- |
+| 5 | Einstieg | Laser durch Wasserstrahl oder Plexiglasstab: Licht „folgt der Biegung“ | real |
+| 15 | Erarbeitung | „Totalreflexion“: Einfallswinkel vergrößern, beobachten, wann der gebrochene Strahl verschwindet | Lernwelt |
+| 10 | Anwendung | „Lichtleiter in der Technik“ | Lernwelt |
+| 10 | Rätsel | „Mit Glas über die Mauer“ | Lernwelt |
+| 5 | Sicherung | Bedingungen im Heft | – |
+
+**Hefteintrag.** *Totalreflexion tritt auf, wenn Licht aus einem optisch dichteren in ein optisch dünneres Medium läuft und der Einfallswinkel größer ist als der Grenzwinkel.* **Vertiefung (Zusatz).** `critical`.
+
+### D13 Ph12 Biophysik: Linsengleichung am Linse-Schirm-Modell
+
+**Lernziele.** Mit 1/f = 1/g + 1/b rechnen, Vorhersage und Messung vergleichen; Abbildungsmaßstab und Brechkraft. **Aufgaben.** `lens-b`, `lens-m`, `power`, Varianten; zur Modellkritik `eyemodel`, `eye-sources`.
+
+| Zeit | Phase | Inhalt | Optoria |
+| --- | --- | --- | --- |
+| 5 | Wiederholung | Konstruktion am Studio-Tafelbild (g > 2f) | Studio |
+| 15 | Erarbeitung | Linsengleichung herleiten oder als Fachmodell einführen, Beispiel f = 6 cm, g = 10 cm: b = 15 cm | Tafel |
+| 15 | Vorhersage und Messung | „Bildweite berechnen“, dann Bildweite am Schirm im Versuch prüfen; Abweichung besprechen (Ablesegenauigkeit) | Lernwelt |
+| 10 | Anwendung | „Abbildungsmaßstab“, „Brechkraft einer Linse“ mit je einer Variante pro Paar | Lernwelt |
+
+**Hefteintrag.** *1/f = 1/g + 1/b. Abbildungsmaßstab B/G = b/g. Brechkraft D = 1/f in dpt (Zerstreuungslinse: f < 0).* **Folgestunde (Modellkritik).** „Grenzen des Augenmodells“: drei Grenzen des Linse-Schirm-Modells benennen und mit `eye-sources` Quellen kritisch beurteilen.
+
+---
+
+## Anhang E: Hinweise für Fachschaft und Schul-IT
+
+Dieser Anhang richtet sich an Kolleginnen und Kollegen, die Optoria im Fachbereich einsetzen, und an die Schul-IT. Alle Angaben stammen aus der Entwicklungsdokumentation (`README.md`, `optoria/REQUIREMENTS.md`, `optoria/LICENSE-COMPLIANCE.md`); eine Prüfung im eigenen Schulnetz ersetzen sie nicht.
+
+### E1 Technische Voraussetzungen
+
+| Punkt | Angabe |
+| --- | --- |
+| Zugriff | Webbrowser mit aktuellem Chromium (Chrome, Edge), WebKit (Safari, iPadOS) oder Firefox. Getestet wird automatisch mit Chromium und WebKit |
+| Installation | keine; läuft im Browser. Eine Installation als App ist über den Browser möglich (Webmanifest vorhanden) |
+| Adresse | <https://tjrschmidbauer.github.io/optoria/> (Testhosting über GitHub Pages; ein eigener Server ist in der Planung vorgesehen) |
+| Netz | Nur Zugriff auf diese eine Adresse (HTTPS). Für Offlinebetrieb einmaliger Download von etwa 13 MB |
+| Geräte | iPad (quer/hoch), Desktop, Smartphone; Bedienelemente mindestens 44 × 44 Pixel |
+| Rechenleistung | Die Berechnung läuft lokal im Browser; es gibt keine Serverberechnung |
+
+**Firewall und Filter.** Für den Betrieb genügt es, die Adresse `tjrschmidbauer.github.io` freizugeben. Zur Laufzeit werden keine weiteren Hosts angesprochen (keine externen Schriften, Skripte, Bibliotheken oder Statistik). Das ist ein Entwicklungsziel und als Abnahmepunkt (Netzwerkmitschnitt) vorgesehen, aber noch nicht abgenommen.
+
+### E2 Datenschutz im Überblick
+
+- Keine Konten, keine Anmeldung, keine Telemetrie.
+- Antworten, Messwerte und Projekte liegen nur im Browser des Geräts (`localStorage`), und nur nach ausdrücklicher Zustimmung beim ersten Bearbeiten (Labor, Studio). Widerruf und Löschen unter **⋯ › Hilfe und Info**.
+- Die Aufgabenlösungen der eingebauten Aufgaben sind im Programmcode enthalten. Es gibt keine Lehrerdatei mit privaten Daten im öffentlichen Build.
+- Von Schülern erzeugte Dateien (Projekt, CSV, Aufgabendateien) enthalten nur das, was sie selbst eingegeben haben.
+- Die Content-Security-Policy erlaubt Skripte nur von der eigenen Herkunft (plus ein gehashtes Inline-Skript und `blob:` für Editor-Worker und Bildexport). Details stehen in `optoria/REQUIREMENTS.md`.
+
+**Empfehlung für die Schule.** Datenschutzbeauftragten die README und diesen Anhang vorlegen; die Einschätzung „keine personenbezogenen Daten werden übertragen“ sollte vor dem Einsatz mit einem eigenen Netzwerkmitschnitt (Browser-Entwicklerwerkzeuge, Reiter Netzwerk) bestätigt werden. Das dauert wenige Minuten und liefert einen eigenen Beleg.
+
+### E3 Offlinebetrieb und Updates
+
+1. Einmal mit Internet öffnen, Offline-Paket laden (Startseite „Für Offline-Nutzung laden“ oder **⋯ › Hilfe und Info › Offline verfügbar machen**).
+2. Danach laufen Lernwelt, Labor, Studio und alle Aufgaben ohne Netz.
+3. Der Cache gehört zur Adresse (Scope) und wird bei einer neuen Version ersetzt. Beim nächsten Öffnen mit Netz lädt die App die neue Version; manchmal ist dafür ein zweites Neuladen nötig.
+4. Vor dem Löschen von Browserdaten Projekte als `.optoria`-Datei sichern.
+
+**Für den Schulrechner mit Profilbereinigung** (Browserdaten werden beim Abmelden gelöscht): Projekte und Messwerte als Datei auf dem Schulserver sichern und das Offline-Paket nach jeder Bereinigung neu laden, oder ein Browserprofil ohne Bereinigung nutzen.
+
+### E4 Verteilung im Kollegium
+
+- **Link oder QR-Code** auf die App oder eine einzelne Aufgabe (`simulator/?de&task=<Kennung>`).
+- **Projektdateien** (`.optoria`) und **Aufgabendateien** lassen sich über mebis, ByCS oder den Schulserver teilen.
+- **Lizenz.** Optoria steht unter Apache-2.0 und baut auf Ray Optics Simulation auf. Weitergabe und eigene Anpassungen sind erlaubt; die Hinweise zur Herkunft müssen erhalten bleiben (`optoria/LICENSE-COMPLIANCE.md`). Der Hinweis zur Quelle gehört auch auf weitergegebene Bilder, wenn sie fremde Beispielszenen der Galerie zeigen.
+- **Schulträgerschaft.** Optoria ist ein privates Entwicklungsprojekt von Tobias Schmidbauer, keine offizielle Schul-Software.
+
+### E5 Rückmeldungen
+
+Fehler und Wünsche bitte im Repository als Issue melden (<https://github.com/TJRSchmidbauer/optoria/issues>) oder direkt an den Entwickler. Hilfreich sind: Gerät und Browser, Bereich (Lernwelt, Labor, Studio), Aufgabenkennung, was erwartet wurde und was passierte, gegebenenfalls ein Screenshot.
+
