@@ -5,10 +5,10 @@
       <div class="o-menu" role="menu" :style="{ right: right + 'px' }" @keydown.esc.stop="$emit('close')">
         <template v-for="(item, i) in items" :key="i">
           <div v-if="item.sep" class="o-menu-sep" role="separator"></div>
-          <label v-else-if="item.toggle" class="o-menu-item" role="menuitemcheckbox" :aria-checked="item.value">
+          <button v-else-if="item.toggle" class="o-menu-item" type="button" role="menuitemcheckbox" :aria-checked="item.value ? 'true' : 'false'" @click="item.action(); $emit('close')">
             <OptoriaIcon :name="item.icon" /><span>{{ item.label }}</span>
-            <input class="o-switch" type="checkbox" :checked="item.value" @change="item.action(); $emit('close')" />
-          </label>
+            <span class="o-switch" aria-hidden="true"></span>
+          </button>
           <button v-else class="o-menu-item" type="button" role="menuitem" :data-testid="item.id ? 'item-' + item.id : null" @click="item.action(); $emit('close')">
             <OptoriaIcon :name="item.icon" /><span>{{ item.label }}</span><span v-if="item.meta" class="o-meta">{{ item.meta }}</span>
           </button>

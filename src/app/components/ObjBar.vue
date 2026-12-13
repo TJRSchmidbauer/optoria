@@ -17,7 +17,7 @@
 
 <template>
   <div id="obj_bar" class="obj-bar" :style="[objBarStyle, { display: 'none' }]">
-    <span class="d-none d-lg-inline" id="obj_name"></span><span id="obj_bar_main">
+    <span class="d-none d-lg-inline" id="obj_name"></span><span v-if="ui.puzzleLock" class="obj-bar-lock-note d-none d-lg-inline">{{ L('In diesem Rätsel gesperrt', 'Locked in this puzzle') }}</span><span id="obj_bar_main">
     </span>
     <span>
       <nobr>
@@ -104,7 +104,8 @@ import { vTooltipPopover } from '../directives/tooltip-popover'
 import { usePreferencesStore } from '../store/preferences'
 import { useThemeStore } from '../store/theme'
 import { app } from '../services/app'
-import { t } from '../optoria/state.js'
+import { t, ui } from '../optoria/state.js'
+import { notify } from '../optoria/notice.mjs'
 
 export default {
   name: 'ObjBar',
@@ -153,14 +154,69 @@ export default {
       objBarStyle
     }
   },
+  data() {
+    return { ui, lockObserver: null }
+  },
+  watch: {
+    'ui.puzzleLock'() { this.$nextTick(() => this.applyPuzzleLock()) }
+  },
+  mounted() {
+    // The bar's controls are built imperatively (objBar.js); re-apply the puzzle lock after every rebuild.
+    this.lockObserver = new MutationObserver(() => this.applyPuzzleLock())
+    this.lockObserver.observe(this.$el, { childList: true, subtree: true })
+    this.$el.addEventListener('click', this.lockedClick, true)
+    this.applyPuzzleLock()
+  },
+  beforeUnmount() {
+    this.lockObserver?.disconnect()
+    this.$el?.removeEventListener('click', this.lockedClick, true)
+  },
   methods: {
     L: t,
+    lockMessage() { return t('In diesem Rätsel gesperrt', 'Locked in this puzzle') },
+    /** Puzzle scenes freeze everything but the freed movement: copy, delete and all properties stay visible but inactive, with a reason. */
+    applyPuzzleLock() {
+      const bar = this.$el
+      if (!bar || !bar.querySelectorAll) return
+      const locked = !!ui.puzzleLock
+      bar.classList.toggle('is-puzzle-locked', locked)
+      const msg = this.lockMessage()
+      const mark = (el, on) => {
+        if (on) {
+          if (el.dataset.puzzleLocked) return
+          el.dataset.puzzleLocked = '1'
+          el.dataset.puzzleTitle = el.getAttribute('title') || ''
+          el.setAttribute('aria-disabled', 'true')
+          el.setAttribute('title', msg)
+          if (el.matches('input[type=text], input[type=number], input:not([type]), textarea')) el.readOnly = true
+          else if (el.matches('input, select, button, textarea') && (el.closest('#obj_bar_main') || el.matches('input'))) el.disabled = true
+        } else if (el.dataset.puzzleLocked) {
+          delete el.dataset.puzzleLocked
+          el.removeAttribute('aria-disabled')
+          if (el.dataset.puzzleTitle) el.setAttribute('title', el.dataset.puzzleTitle); else el.removeAttribute('title')
+          delete el.dataset.puzzleTitle
+          if (el.matches('input[type=text], input[type=number], input:not([type]), textarea')) el.readOnly = false
+          else if (el.matches('input, select, button, textarea')) el.disabled = false
+        }
+      }
+      bar.querySelectorAll('#copy, #delete, #copy_mobile, #delete_mobile, #apply_to_all, #apply_to_all_mobile, #apply_to_all_label, #apply_to_all_mobile_label, #obj_bar_main input, #obj_bar_main select, #obj_bar_main textarea, #obj_bar_main button').forEach(el => mark(el, locked))
+    },
+    lockedClick(event) {
+      if (!ui.puzzleLock) return
+      const el = event.target.closest?.('[data-puzzle-locked], #copy, #delete, #copy_mobile, #delete_mobile, #apply_to_all_label, #apply_to_all_mobile_label')
+      if (!el) return
+      event.preventDefault()
+      event.stopPropagation()
+      notify(this.lockMessage())
+    },
     handleClone(event) {
       event.target.blur()
+      if (ui.puzzleLock) return notify(this.lockMessage())
       app.cloneSelectedObj()
     },
     handleDelete(event) {
       event.target.blur()
+      if (ui.puzzleLock) return notify(this.lockMessage())
       app.deleteSelectedObj()
     },
     handleUnselect(event) {
@@ -227,6 +283,10 @@ export default {
   text-align: center;
   border-radius: 0.5em;
 }
+
+.obj-bar.is-puzzle-locked [data-puzzle-locked] { opacity: 0.6; cursor: not-allowed; }
+.obj-bar.is-puzzle-locked #obj_bar_main { pointer-events: auto; }
+.obj-bar-lock-note { padding: 0 0.6em 0 0.4em; font-size: 14px; }
 
 .obj-bar .btn {
   padding-top: 0;

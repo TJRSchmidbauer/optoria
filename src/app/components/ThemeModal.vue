@@ -1,3 +1,4 @@
+<!-- Modified for Optoria by Tobias Schmidbauer. -->
 <!--
   Copyright 2025 The Ray Optics Simulation authors and contributors
 
@@ -21,7 +22,7 @@
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="staticBackdropLabel_theme" v-html="$t('simulator:themeModal.title')"></h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" :aria-label="$t('simulator:common.closeButton')"></button>
         </div>
         <div class="modal-body theme-modal-body">
           <ThemeOptionsList />
