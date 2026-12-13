@@ -8,7 +8,7 @@ Optoria is an independent adaptation of Ray Optics Simulation (https://github.co
 
 | Requirement | Status |
 | --- | --- |
-| 4(a) Give recipients a copy of the license | Root `LICENSE` is byte-identical to upstream (checked against branch `original`). The build copies it to `dist/LICENSE`; the Info panel and the landing page link to it. |
+| 4(a) Give recipients a copy of the license | Root `LICENSE` is byte-identical to upstream (checked against branch `original`). The build publishes it as `dist/LICENSE.txt` (text/plain, displayed in the browser; the bare `dist/LICENSE` that webpack copies is removed because GitHub Pages serves it as a download); the Info panel and the landing page link to it. |
 | 4(b) Modified files carry a prominent notice | Every changed upstream file (not `optoria/`, not new Optoria files) starts with `Modified for Optoria by Tobias Schmidbauer`. `node optoria/check-modification-notices.mjs` lists missing ones against `origin/original`; run it before each release. Files without comment syntax are listed below. |
 | 4(c) Keep copyright, patent, trademark and attribution notices | Upstream headers (`Copyright ... The Ray Optics Simulation authors and contributors`, license block) are untouched. `README.upstream.md` keeps the original README; `data/contributors.json` and the gallery credits are kept. |
 | 4(d) NOTICE file | Upstream has no NOTICE file (`git show original:NOTICE` fails, checked 2026-12-12), so none is shipped. Re-check on every upstream merge. |
@@ -62,5 +62,7 @@ src/app/manifest/optoria.svg and its PNG renderings are original Optoria artwork
 - Educational material (tasks, texts, German scene translations): license undecided; until then not released under a free license.
 - Name "Optoria": no trademark search done.
 - Copyright status of AI-assisted parts: AI assistance does not establish authorship or override third-party rights; the legal treatment is unclear.
-- `LICENSE` is served by GitHub Pages as `application/octet-stream` (download instead of display). Does not affect the obligation, but readability should be fixed (package core).
 - Production bundle and source archive have not been audited as a whole; only the files listed above were checked against the build of 2026-12-12.
+
+## Published website pages (build)
+`optoria/prepare-preview.mjs` removes the upstream website pages (home, about, gallery and module index pages, all other website languages) from `dist` because Optoria links to none of them and they pointed to thumbnails that the Pages build does not create. Retained: the Apache-2.0 text (`LICENSE.txt`), all notices, the gallery and module scene files (JSON, with their background images), the German scene translations, all locale files and the simulator. Source files and attribution in the repository are unchanged.

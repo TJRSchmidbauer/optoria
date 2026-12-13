@@ -6,6 +6,9 @@ const files=[];
 function collect(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())collect(p);else if(!p.endsWith('.map')&&!p.endsWith('sw.js')&&!p.endsWith('.tar'))files.push(p)}}
 collect('dist');
 const urls=files.map(p=>p.slice(5)).filter(p=>/^(simulator\/|locales\/(de|en)\/|img\/|gallery\/|de\/gallery\/|modules\/|thirdparty\/optoria\/|index\.html$|legacy\.html$|prototype\.html$|QR-LICENSE\.txt$|LICENSE(\.txt)?$|OPTORIA-)/.test(p));
+// ace-editor chunks (hashed names, written to dist/ root by webpack) that the JSON code editor loads at runtime: worker and json mode.
+const aceJson=files.filter(p=>/^dist[\\/][0-9a-f]{32}\.js$/.test(p)&&fs.readFileSync(p,'utf8').includes('ace/mode/json_worker')).map(p=>p.slice(5));
+for(const u of aceJson) if(!urls.includes(u)) urls.push(u);
 const core=urls.filter(p=>/^(index\.html$|thirdparty\/optoria\/fonts\/|QR-LICENSE\.txt$|LICENSE(\.txt)?$|prototype\.html$)/.test(p));
 const engine=urls.filter(p=>!core.includes(p));
 const hash=createHash('sha256');for(const u of urls.sort()){hash.update(u);hash.update(fs.readFileSync(path.join('dist',u)))}
