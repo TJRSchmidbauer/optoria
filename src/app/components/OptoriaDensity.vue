@@ -17,13 +17,18 @@
       <button type="button" class="o-density-btn" :aria-label="L('Mehr Strahlen', 'More rays')" @click="density += 0.1"><OptoriaIcon name="plus" :size="18" /></button>
     </div>
     <div v-if="menu" class="o-look-menu" role="menu" data-testid="look-menu" @keydown.esc.stop="menu = false">
+      <p class="o-look-h">{{ L('Ansicht für', 'Look for') }}</p>
       <button v-for="l in looks" :key="l.id" type="button" role="menuitemradio" class="o-look-item" :data-testid="'look-' + l.id" :aria-checked="look.id === l.id ? 'true' : 'false'" @click="setLook(l.id)">
         <span class="o-look-dot" :class="'is-' + l.id" aria-hidden="true"></span>{{ L(l.de, l.en) }}
       </button>
-      <div class="o-look-sep" role="separator"></div>
-      <button type="button" role="menuitemcheckbox" class="o-look-item" data-testid="look-big" :aria-checked="look.labels > 1 ? 'true' : 'false'" @click="setLook(look.id, look.labels > 1 ? 1 : 1.5)">
-        <span class="o-look-dot is-aa" aria-hidden="true">Aa</span>{{ L('Große Beschriftung', 'Large labels') }}
-      </button>
+      <p class="o-look-h">{{ L('Linienstärke', 'Line weight') }}</p>
+      <div class="o-look-seg" role="group" :aria-label="L('Linienstärke', 'Line weight')">
+        <button v-for="w in weights" :key="w.id" type="button" :data-testid="'weight-' + w.id" :aria-pressed="look.weight === w.id ? 'true' : 'false'" @click="setLook(look.id, look.labels, w.id)">{{ L(w.de, w.en) }}</button>
+      </div>
+      <p class="o-look-h">{{ L('Beschriftung', 'Labels') }}</p>
+      <div class="o-look-seg" role="group" :aria-label="L('Größe der Beschriftung', 'Label size')">
+        <button v-for="z in sizes" :key="z.v" type="button" :data-testid="'labels-' + z.v" :aria-pressed="look.labels === z.v ? 'true' : 'false'" @click="setLook(look.id, z.v)">{{ L(z.de, z.en) }}</button>
+      </div>
     </div>
   </div>
     <!-- Light on dark -> ink on white for the live ray layers (the export does the same pixel by pixel in export-profiles.mjs).
@@ -31,6 +36,13 @@
     <svg class="o-pbar-defs" width="0" height="0" aria-hidden="true" focusable="false">
       <filter id="o-pl-beamer" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
         <feComponentTransfer><feFuncR type="gamma" amplitude="0.28" exponent="3" offset="0" /><feFuncG type="gamma" amplitude="0.28" exponent="3" offset="0" /><feFuncB type="gamma" amplitude="0.28" exponent="3" offset="0" /><feFuncA type="linear" slope="12" intercept="0" /></feComponentTransfer>
+      </filter>
+      <filter id="o-pl-print" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feComponentTransfer><feFuncR type="gamma" amplitude="0.36" exponent="2.6" offset="0" /><feFuncG type="gamma" amplitude="0.36" exponent="2.6" offset="0" /><feFuncB type="gamma" amplitude="0.36" exponent="2.6" offset="0" /><feFuncA type="linear" slope="9" intercept="0" /></feComponentTransfer>
+      </filter>
+      <filter id="o-pl-gray" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feColorMatrix type="saturate" values="0" />
+        <feComponentTransfer><feFuncR type="gamma" amplitude="0.3" exponent="2.6" offset="0" /><feFuncG type="gamma" amplitude="0.3" exponent="2.6" offset="0" /><feFuncB type="gamma" amplitude="0.3" exponent="2.6" offset="0" /><feFuncA type="linear" slope="9" intercept="0" /></feComponentTransfer>
       </filter>
       <filter id="o-pl-bw" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
         <feComponentTransfer><feFuncR type="linear" slope="0" intercept="0" /><feFuncG type="linear" slope="0" intercept="0" /><feFuncB type="linear" slope="0" intercept="0" /><feFuncA type="linear" slope="14" intercept="0" /></feComponentTransfer>
@@ -45,13 +57,14 @@ import { useSceneStore } from '../store/scene';
 import { t } from '../optoria/state.js';
 import { look, setLook } from '../optoria/live-look.js';
 import { PRESENT_LOOKS } from '../optoria/present-look.mjs';
+import { WEIGHTS } from '../optoria/export-profiles.mjs';
 
 export default {
   name: 'OptoriaDensity',
   components: { OptoriaIcon },
   setup() { return { scene: reactive(useSceneStore()) }; },
   data() {
-    return { look, looks: PRESENT_LOOKS, menu: false, modes: [
+    return { look, looks: PRESENT_LOOKS, weights: WEIGHTS, sizes: [{ v: 1, de: 'Normal', en: 'Normal' }, { v: 1.5, de: 'Groß', en: 'Large' }, { v: 2, de: 'Sehr groß', en: 'Huge' }], menu: false, modes: [
       { id: 'rays', de: 'Strahlen', en: 'Rays', dde: 'Lichtwege, wie sie verlaufen', den: 'Light paths as they travel' },
       { id: 'extended', de: 'Verlängert', en: 'Extended', dde: 'Rückwärts verlängert, für virtuelle Bilder', den: 'Extended backwards, for virtual images' },
       { id: 'images', de: 'Bilder', en: 'Images', dde: 'Reelle und virtuelle Bildpunkte', den: 'Real and virtual image points' },
@@ -61,14 +74,14 @@ export default {
   mounted() { document.addEventListener('pointerdown', this.away, true); },
   beforeUnmount() { document.removeEventListener('pointerdown', this.away, true); },
   computed: {
-    lookLabel() { const l = PRESENT_LOOKS.find(x => x.id === look.id) || PRESENT_LOOKS[0]; return look.id === 'dark' ? { de: 'Ansicht', en: 'Look' } : { de: look.id === 'bw' ? 'Schwarz-Weiß' : 'Beamer', en: look.id === 'bw' ? 'B/W' : 'Projector' }; },
+    lookLabel() { const short = { dark: ['Ansicht', 'Look'], beamer: ['Beamer', 'Projector'], print: ['Arbeitsblatt', 'Worksheet'], gray: ['Grau', 'Gray'], bw: ['Schwarz-Weiß', 'B/W'] }[look.id] || ['Ansicht', 'Look']; return { de: short[0], en: short[1] }; },
     key() { return this.scene.mode === 'images' || this.scene.mode === 'observer' ? 'imageModeDensity' : 'rayModeDensity'; },
     density: {
       get() { return Math.log(this.scene[this.key]); },
       set(v) { this.scene[this.key] = Math.exp(Math.min(3, Math.max(-3, v))); },
     },
   },
-  methods: { L: t, setLook(id, labels) { setLook(id, labels); if (labels === undefined) this.menu = false; }, away(e) { if (this.menu && !e.target.closest?.('.o-look-menu, .o-look-btn')) this.menu = false; } },
+  methods: { L: t, setLook(id, labels, weight) { setLook(id, labels, weight); if (labels === undefined && weight === undefined) this.menu = false; }, away(e) { if (this.menu && !e.target.closest?.('.o-look-menu, .o-look-btn')) this.menu = false; } },
 };
 </script>
 
@@ -100,7 +113,7 @@ html.o-present .o-density { display: none; }
 .o-look-btn .o-icon { color: inherit; }
 .o-look-btn:hover, .o-look-btn[aria-expanded="true"] { background: rgba(251, 244, 236, 0.12); }
 .o-look-btn:focus-visible, .o-look-item:focus-visible { outline: 2px solid #F6B48F; outline-offset: 2px; }
-.o-look-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 3; min-width: 260px; padding: 6px; border-radius: 12px; box-sizing: border-box;
+.o-look-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 3; min-width: 280px; padding: 6px; border-radius: 12px; box-sizing: border-box;
   background: rgba(46, 42, 40, 0.96); border: 1px solid rgba(251, 244, 236, 0.2); display: flex; flex-direction: column; gap: 2px; }
 .o-look-item { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: #FBF4EC; font: 400 15px/20px var(--o-font); text-align: left; cursor: pointer; touch-action: manipulation; }
 .o-look-item:hover { background: rgba(251, 244, 236, 0.12); }
@@ -108,8 +121,16 @@ html.o-present .o-density { display: none; }
 .o-look-dot { display: inline-grid; place-items: center; width: 24px; height: 24px; flex-shrink: 0; border-radius: 6px; border: 1px solid rgba(251, 244, 236, 0.4); font: 700 12px/1 var(--o-font); }
 .o-look-dot.is-dark { background: #2E2A28; }
 .o-look-dot.is-beamer { background: #FFFFFF; border-color: #2E2A28; }
-.o-look-dot.is-bw { background: linear-gradient(90deg, #FFFFFF 50%, #000000 50%); }
-.o-look-sep { height: 1px; margin: 4px; background: rgba(251, 244, 236, 0.2); }
+.o-look-h { margin: 8px 10px 2px; font: 500 13px/18px var(--o-font); color: rgba(251, 244, 236, 0.72); }
+.o-look-h:first-child { margin-top: 4px; }
+.o-look-seg { display: flex; gap: 4px; padding: 2px 4px 6px; }
+.o-look-seg button { flex: 1 1 0; min-height: 44px; padding: 0 6px; border: 1px solid rgba(251, 244, 236, 0.3); border-radius: 8px; background: transparent; color: #FBF4EC; font: 500 14px/20px var(--o-font); cursor: pointer; touch-action: manipulation; }
+.o-look-seg button:hover { background: rgba(251, 244, 236, 0.12); }
+.o-look-seg button[aria-pressed="true"] { background: #F6B48F; border-color: #F6B48F; color: #2E2A28; }
+.o-look-seg button:focus-visible { outline: 2px solid #F6B48F; outline-offset: 2px; }
+.o-look-dot.is-print { background: #FFFFFF; border: 6px solid #8B3A1E; }
+.o-look-dot.is-gray { background: #FFFFFF; border: 6px solid #555555; }
+.o-look-dot.is-bw { background: #FFFFFF; border: 6px solid #000000; }
 @media (max-width: 1199px) {
   html.optoria { --o-vbar-h: 96px; }
   .o-density { flex-wrap: wrap; padding: 4px; width: calc(100% - var(--o-side-w) - 24px); }

@@ -330,13 +330,17 @@ export function applyProfile(app, id, opts = {}) {
   }
   // Objects that carry their own colour (e.g. the white object arrow of a construction) were meant for a dark stage: ink them as well.
   const styled = [];
-  if (sp.light) {
+  if (id !== 'screen' || opts.weight || opts.labelScale) {
+    const objFactor = sp.obj / sp.ls;   // style widths are drawn times lengthScale (see transformSceneJson)
     const walkStyles = objs => {
       for (const o of objs || []) {
         if (!o) continue;
         for (const k of ['lineStyle', 'strokeStyle']) {
           const st = o[k];
-          if (st && st.color && typeof st.color.r === 'number') { styled.push([st, st.color]); st.color = inkOnWhite(id, st.color); }
+          if (!st || typeof st !== 'object') continue;
+          styled.push([st, st.color, st.width]);
+          if (sp.light && st.color && typeof st.color.r === 'number') st.color = inkOnWhite(id, st.color);
+          if (typeof st.width === 'number') st.width = Math.round(st.width * objFactor * 100) / 100;
         }
         if (Array.isArray(o.objs)) walkStyles(o.objs);
       }
@@ -353,7 +357,7 @@ export function applyProfile(app, id, opts = {}) {
     Object.assign(scene.theme, saved.theme);
     scene.lengthScale = saved.lengthScale;
     for (const t of texts) t.o.fontSize = t.size;
-    for (const [st, c] of styled) st.color = c;
+    for (const [st, c, w] of styled) { st.color = c; st.width = w; }
     redraw();
   };
 }

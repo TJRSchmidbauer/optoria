@@ -26,7 +26,7 @@ export default {
 };
 </script>
 <style>
-.o-hint { position: fixed; z-index: 29; left: calc((100% - var(--o-side-w)) / 2); transform: translateX(-50%); bottom: calc(96px + var(--o-sheet-h, 0px) + env(safe-area-inset-bottom));
+.o-hint { position: fixed; z-index: 29; left: 0; right: var(--o-side-w); margin: 0 auto; width: max-content; bottom: calc(96px + var(--o-sheet-h, 0px) + env(safe-area-inset-bottom));
   display: flex; align-items: center; gap: 4px; max-width: calc(100% - var(--o-side-w) - 24px); padding: 2px 2px 2px 14px; border-radius: 22px; box-sizing: border-box;
   background: rgba(46, 42, 40, 0.78); color: #FBF4EC; border: 1px solid rgba(251, 244, 236, 0.16); font: 400 14px/20px var(--o-font); }
 .o-hint span { padding: 4px 0; }

@@ -123,7 +123,7 @@ html.optoria .obj-bar { align-self: center !important; transform: translateX(cal
   margin: calc(var(--o-stage-top) - 56px + var(--o-vbar-h, 44px) + 20px) auto 0 !important; max-width: calc(100% - var(--o-side-w) - 24px) !important; }
 html.optoria .o-density { z-index: 32; }
 
-.o-notice-region { position: fixed; z-index: 70; left: 50%; transform: translateX(-50%); bottom: calc(104px + env(safe-area-inset-bottom)); width: max-content; max-width: calc(100vw - 24px); pointer-events: none; }
+.o-notice-region { position: fixed; z-index: 70; left: 0; right: 0; margin: 0 auto; bottom: calc(104px + env(safe-area-inset-bottom)); width: max-content; max-width: calc(100vw - 24px); pointer-events: none; }
 .o-notice { margin: 0; padding: 12px 16px; border-radius: 12px; background: #2E2A28; color: #FBF4EC; border: 1px solid rgba(251, 244, 236, 0.24); font: 400 15px/22px var(--o-font); }
 
 #o-worksheet { display: none; }

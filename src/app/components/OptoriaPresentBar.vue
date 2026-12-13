@@ -12,7 +12,12 @@
       <div class="o-pbar-row" role="group" :aria-label="L('Beschriftungsgröße', 'Label size')">
         <span class="o-pbar-label">{{ L('Beschriftung', 'Labels') }}</span>
         <button type="button" class="o-pbar-btn" data-testid="present-labels-1" :aria-pressed="labels === 1 ? 'true' : 'false'" @click="setLabels(1)">{{ L('Normal', 'Normal') }}</button>
-        <button type="button" class="o-pbar-btn" data-testid="present-labels-big" :aria-pressed="labels > 1 ? 'true' : 'false'" @click="setLabels(1.5)">{{ L('Groß', 'Large') }}</button>
+        <button type="button" class="o-pbar-btn" data-testid="present-labels-big" :aria-pressed="labels === 1.5 ? 'true' : 'false'" @click="setLabels(1.5)">{{ L('Groß', 'Large') }}</button>
+        <button type="button" class="o-pbar-btn" data-testid="present-labels-huge" :aria-pressed="labels === 2 ? 'true' : 'false'" @click="setLabels(2)">{{ L('Sehr groß', 'Huge') }}</button>
+      </div>
+      <div class="o-pbar-row" role="group" :aria-label="L('Linienstärke', 'Line weight')">
+        <span class="o-pbar-label">{{ L('Linienstärke', 'Line weight') }}</span>
+        <button v-for="w in weights" :key="w.id" type="button" class="o-pbar-btn" :data-testid="'present-weight-' + w.id" :aria-pressed="weight === w.id ? 'true' : 'false'" @click="setWeight(w.id)">{{ L(w.de, w.en) }}</button>
       </div>
       <div class="o-pbar-row">
         <span class="o-pbar-label">{{ L('Zeiger', 'Pointer') }}</span>
@@ -30,6 +35,7 @@
 <script>
 import OptoriaIcon from './OptoriaIcon.vue';
 import { ui, t } from '../optoria/state.js';
+import { WEIGHTS } from '../optoria/export-profiles.mjs';
 import { PRESENT_LOOKS, ZOOM_STEP } from '../optoria/present-look.mjs';
 import { look as shared, setLook, controller } from '../optoria/live-look.js';
 
@@ -37,7 +43,7 @@ export default {
   name: 'OptoriaPresentBar',
   components: { OptoriaIcon },
   data() { return { open: true, pointer: false, x: -100, y: -100, seen: false, looks: PRESENT_LOOKS, step: ZOOM_STEP }; },
-  computed: { look() { return shared.id; }, labels() { return shared.labels; } },
+  computed: { look() { return shared.id; }, labels() { return shared.labels; }, weight() { return shared.weight; }, weights() { return WEIGHTS; } },
   mounted() {
     controller();
     window.addEventListener('pointermove', this.move, true);
@@ -55,6 +61,7 @@ export default {
     L: t,
     setLook(id) { setLook(id); },
     setLabels(v) { setLook(shared.id, v); },
+    setWeight(v) { setLook(shared.id, shared.labels, v); },
     zoom(f) { controller()?.zoom(f); },
     reset() { controller()?.resetView(); },
     move(e) { if (!this.pointer) return; this.x = e.clientX; this.y = e.clientY; this.seen = true; },
@@ -69,6 +76,8 @@ export default {
 .o-pbar-handle, .o-pbar-body { pointer-events: auto; }
 .o-pbar-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 html.o-pl-beamer :is(#canvasLight, #canvasLightWebGL, #canvasLightWebGPU) { filter: url(#o-pl-beamer); }
+html.o-pl-print :is(#canvasLight, #canvasLightWebGL, #canvasLightWebGPU) { filter: url(#o-pl-print); }
+html.o-pl-gray :is(#canvasLight, #canvasLightWebGL, #canvasLightWebGPU) { filter: url(#o-pl-gray); }
 html.o-pl-bw :is(#canvasLight, #canvasLightWebGL, #canvasLightWebGPU) { filter: url(#o-pl-bw); }
 .o-pbar-handle { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid rgba(251, 244, 236, 0.16); border-radius: 8px; background: rgba(46, 42, 40, 0.72); color: #FBF4EC; font: 500 16px/24px var(--o-font); cursor: pointer; touch-action: manipulation; }
 .o-pbar-handle .o-icon { color: inherit; }

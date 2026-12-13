@@ -60,8 +60,8 @@ export default {
 </script>
 
 <style>
-.o-capsule { position: fixed; z-index: 30; left: calc((100% - var(--o-side-w)) / 2); bottom: calc(16px + var(--o-sheet-h, 0px) + env(safe-area-inset-bottom));
-  transform: translateX(-50%); display: flex; align-items: center; gap: 4px; max-width: calc(100% - var(--o-side-w) - 24px); padding: 4px;
+.o-capsule { position: fixed; z-index: 30; left: 0; right: var(--o-side-w); margin: 0 auto; width: max-content; bottom: calc(16px + var(--o-sheet-h, 0px) + env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: 4px; max-width: calc(100% - var(--o-side-w) - 24px); padding: 4px;
   background: var(--o-bg); color: var(--o-text); border: 1px solid var(--o-line); border-radius: var(--o-r-xl); box-shadow: var(--o-shadow-float);
   transition: bottom var(--o-slow) var(--o-ease); }
 .o-capsule-tools { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
