@@ -14,12 +14,14 @@
 </nav>
 </template>
 <script>
-import {ui,t,download,chooseTool,replaceUrl} from '../optoria/state.js';
+import {ui,t,download,chooseTool,replaceUrl,projectBridge} from '../optoria/state.js';
 import {app} from '../services/app.js';
 import {exportInfo} from '../optoria/export-info.mjs';
 let serial=0;
 const fresh=(title,scene=null)=>({id:++serial,title,scene,history:null});
 export default {
+mounted(){projectBridge.get=()=>{if(!app.editor||!app.scene||app.editor.isInCropMode)return null;try{this.snapshot()}catch{return null}return {active:this.active,tabs:this.tabs.map(({title,scene})=>({title,scene}))}};projectBridge.restore=p=>{this.tabs=p.tabs.map(tab=>fresh(tab.title,tab.scene));this.load(p.active)}},
+beforeUnmount(){projectBridge.get=projectBridge.restore=null},
 data(){return {ui,tabs:[fresh('Versuch 1')],active:0,message:'',renaming:false,draft:''}},
 watch:{'tabs':{deep:true,immediate:true,handler(){exportInfo.title=this.tabs[this.active]?.title||''}},active(){exportInfo.title=this.tabs[this.active]?.title||''}},
 methods:{

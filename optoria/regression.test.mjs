@@ -64,3 +64,41 @@ test('puzzle lock: only the freed properties change, labels follow, delete/dupli
   const hider={type:'ModuleObj',module:'h',points:[{x:500,y:300}]};assert.equal(constrainObject(hider,{...hider,points:[{x:5000,y:300}]},{mode:'xy',bounds:{x:[115,1085],y:[115,625]}}).points[0].x,1085);
 });
 test('undo base: resetting the history makes the loaded scene the base and clears redo',async()=>{const {resetUndoBase}=await import('../src/app/optoria/puzzle.js');const ed={scene:{toJSON:()=>'{"objs":[1]}'},undoData:['{}','{"a":1}','{"b":1}'],undoIndex:1,undoLBound:0,undoUBound:2,lastActionJson:'x',lastActionTime:5};resetUndoBase(ed);assert.deepEqual(ed.undoData,['{"objs":[1]}']);assert.equal(ed.undoIndex,ed.undoLBound);assert.equal(ed.undoIndex,ed.undoUBound);assert.equal(ed.lastActionTime,0);});
+test('autosave: serialization carries format and version, parse rejects foreign or newer data',async()=>{
+  const {serializeProject,parseProject,AUTOSAVE_VERSION,hasContent}=await import('../src/app/optoria/autosave.js');
+  const scene={version:5,objs:[{type:'Mirror',p1:{x:0,y:0},p2:{x:1,y:1}}]};
+  const txt=serializeProject({workspace:'studio',active:1,tabs:[{title:'A',scene},{title:'B'.repeat(300),scene:null}]},1234);
+  const raw=JSON.parse(txt);
+  assert.equal(raw.format,'optoria-autosave');assert.equal(raw.version,AUTOSAVE_VERSION);assert.equal(raw.savedAt,1234);
+  const p=parseProject(txt);
+  assert.equal(p.active,1);assert.equal(p.tabs.length,2);assert.equal(p.tabs[1].title.length,100);assert.deepEqual(p.tabs[0].scene,scene);assert.deepEqual(p.tabs[1].scene,{version:5,objs:[]});
+  assert.equal(hasContent(p),true);assert.equal(hasContent({tabs:[{scene:{objs:[]}}]}),false);
+  for(const bad of ['',null,'x','{}',JSON.stringify({...raw,version:2}),JSON.stringify({...raw,format:'x'}),JSON.stringify({...raw,active:5}),JSON.stringify({...raw,tabs:[]}),JSON.stringify({...raw,tabs:[{title:'t',scene:{version:4,objs:[]}}]}),JSON.stringify({...raw,tabs:[{title:'t',scene:{version:5,objs:[],backgroundImage:'data:x'}}]})])assert.equal(parseProject(bad),null);
+  assert.equal(serializeProject({workspace:'lab',active:9,tabs:[{title:'t',scene}]}).includes('"active":0'),true);
+});
+test('autosave: nothing is written without consent; refusal stays in the session only; delete removes everything',async()=>{
+  const {createStore,CONSENT_KEY,DATA_PREFIX}=await import('../src/app/optoria/autosave.js');
+  const mem=()=>{const m=new Map();return {getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),key:i=>[...m.keys()][i]??null,get length(){return m.size}}};
+  const local=mem(),session=mem(),store=createStore(local,session);
+  const project={workspace:'lab',active:0,tabs:[{title:'x',scene:{version:5,objs:[{type:'Mirror'}]}}]};
+  assert.equal(store.consent(),'unset');
+  assert.equal(store.save(project),'no-consent');assert.equal(local.length,0);assert.equal(store.load('lab'),null);
+  store.setConsent(false);assert.equal(store.consent(),'off');assert.equal(local.length,0);assert.equal(store.save(project),'no-consent');assert.equal(local.length,0);
+  store.setConsent(true);assert.equal(store.consent(),'on');assert.equal(local.getItem(CONSENT_KEY),'on');
+  assert.equal(store.save(project),'saved');assert.equal(store.save({...project,workspace:'studio'}),'saved');
+  assert.equal(store.load('lab').tabs[0].title,'x');assert.ok(local.getItem(DATA_PREFIX+'studio'));
+  local.setItem('other','keep');store.clear();
+  assert.equal(local.length,1);assert.equal(local.getItem('other'),'keep');assert.equal(store.consent(),'unset');assert.equal(store.load('lab'),null);
+  store.setConsent(true);store.save(project);store.setConsent(false);assert.equal(store.has('lab'),false);assert.equal(local.length,1);
+  const s2=createStore(Object.assign(mem(),{setItem(k,v){if(k===CONSENT_KEY)this._c=v;else throw new Error('quota')},getItem(k){return k===CONSENT_KEY?this._c??null:null}}),mem());
+  s2.setConsent(true);assert.equal(s2.save(project),'failed');
+});
+test('studio start sheet opens only for an empty, fresh session',async()=>{
+  const {createStore,shouldOpenStarterSheet,markStarted}=await import('../src/app/optoria/autosave.js');
+  const mem=()=>{const m=new Map();return {getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),key:i=>[...m.keys()][i]??null,get length(){return m.size}}};
+  const local=mem(),session=mem(),store=createStore(local,session);
+  assert.equal(shouldOpenStarterSheet(session,store),true);
+  markStarted(session);assert.equal(shouldOpenStarterSheet(session,store),false);
+  const s2=mem();store.setConsent(true);store.save({workspace:'studio',active:0,tabs:[{title:'a',scene:{version:5,objs:[]}}]});
+  assert.equal(shouldOpenStarterSheet(s2,store),false);
+});
