@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: Apache-2.0. Optoria: optional local autosave. Off until the user agrees. Nothing leaves the device. -->
 <template>
-  <div v-if="mode === 'prompt' && (s.ask || s.offer)" class="o-autosave" role="region" :aria-label="L('Lokales Speichern', 'Local saving')">
+  <div v-if="mode === 'prompt' && (s.ask || s.offer) && !ui.sheet && !ui.present" class="o-autosave" role="region" :aria-label="L('Lokales Speichern', 'Local saving')">
     <template v-if="s.offer">
       <p class="o-autosave-text"><strong>{{ L('Letzten Stand wiederherstellen?', 'Restore the last state?') }}</strong> {{ L('Auf diesem Gerät liegt ein gesicherter Stand' + when + '.', 'A saved state' + when + ' is stored on this device.') }}</p>
       <div class="o-autosave-actions">
@@ -67,7 +67,7 @@ function resetUndoBase() {
 export default {
   name: 'OptoriaAutosave',
   props: { mode: { type: String, default: 'prompt' } },
-  data() { return { s }; },
+  data() { return { s, ui }; },
   computed: {
     when() {
       const p = store.load(ui.workspace);
