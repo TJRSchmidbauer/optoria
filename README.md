@@ -99,6 +99,23 @@ Die Oberfläche ist für die Bedienung mit dem Finger ausgelegt. Die Bedieneleme
 | --- | --- |
 | ![Fenster „Aufgaben“ mit Suche, Filtern nach Jahrgangsstufe und Niveau und den Aufgaben eines Lernwegs](optoria/screenshots/bibliothek.png) | ![Fenster „Werkzeuge“ mit Lichtquellen, Spiegeln, Gläsern und Linsen, Absorbern und Messwerkzeugen](optoria/screenshots/werkzeuge.png) |
 
+### Ansichten für Bildschirm, Beamer und Arbeitsblatt
+
+Der Knopf **Ansicht** oben links auf der Fläche (in **Präsentieren** der Knopf **Darstellung**) passt die Anzeige an das Ausgabegerät an. Die Ansicht ändert nur die Darstellung, nicht den Versuch, und bleibt auf diesem Gerät gespeichert.
+
+| Ansicht | Gedacht für |
+| --- | --- |
+| **Dunkel mit Farblinien** | Bildschirm und Tablet, warmes Licht auf dunklem Grund |
+| **Beamer (hell, kräftig)** | Beamer im hellen Raum: weißer Grund, kräftige Strahlen |
+| **Lehrbuch (weiß)** | Tafelbilder und Folien: weißer Grund, feine klare Farblinien |
+| **Arbeitsblatt farbig** | Druck in Farbe |
+| **Arbeitsblatt grau** | Druck in Graustufen |
+| **Schwarz-Weiß** | Kopierer und Heft: Strahlen unterscheiden sich durch das Linienmuster |
+
+Dazu kommen **Linienstärke** (fein, normal, kräftig) und **Beschriftung** (normal, groß, sehr groß). Der Export übernimmt die gerade gewählte Ansicht.
+
+![Studio in der Ansicht „Lehrbuch“: weißer Grund, drei farbige Konstruktionsstrahlen an der Sammellinse](optoria/screenshots/ansicht-lehrbuch.png)
+
 ### Einen Versuch aufbauen
 
 1. **Werkzeug wählen**, zum Beispiel Lampe, Spiegel oder Linse.
@@ -152,7 +169,7 @@ Im Studio steht **Bild exportieren** in der Kopfleiste, in den anderen Bereichen
 
 ## Für Lehrkräfte
 
-- **Konstruktionsstrahlen** (Menü **⋯**): zehn Tafelbilder mit nur drei Strahlen zum Rechnen und Abschätzen: Parallelstrahl, Mittelpunktstrahl und Brennpunktstrahl, farbig unterschieden. Dabei sind die Sammellinse mit Gegenstand außerhalb 2F, in 2F und zwischen F und 2F, die Lupe, die Zerstreuungslinse, der Hohlspiegel in drei Lagen, der Wölbspiegel und der ebene Spiegel. Gegenstandsspitze, Linsen- oder Spiegelmitte und F lassen sich ziehen; Strahlen, Bild und die Marken F, F', 2F oder M gehen mit. Ein virtuelles Bild und die rückwärts verlängerten Strahlen erscheinen gestrichelt. Zieht man F auf die andere Seite, wird aus der Sammellinse eine Zerstreuungslinse und aus dem Hohlspiegel ein Wölbspiegel. Die Szenen stehen auch in der Beispielsammlung.
+- **Konstruktionsstrahlen** (im Studio der Knopf **Konstruktion** in der Kopfleiste, sonst Menü **⋯**): zehn Tafelbilder mit nur drei Strahlen zum Rechnen und Abschätzen: Parallelstrahl, Mittelpunktstrahl und Brennpunktstrahl, farbig unterschieden. Dabei sind die Sammellinse mit Gegenstand außerhalb 2F, in 2F und zwischen F und 2F, die Lupe, die Zerstreuungslinse, der Hohlspiegel in drei Lagen, der Wölbspiegel und der ebene Spiegel. Gegenstandsspitze, Linsen- oder Spiegelmitte und F lassen sich ziehen; Strahlen, Bild und die Marken F, F', 2F oder M gehen mit. Ein virtuelles Bild und die rückwärts verlängerten Strahlen erscheinen gestrichelt. Zieht man F auf die andere Seite, wird aus der Sammellinse eine Zerstreuungslinse und aus dem Hohlspiegel ein Wölbspiegel. Die Szenen stehen auch in der Beispielsammlung.
 
 | Auswahl | Lupe mit virtuellem Bild |
 | --- | --- |
@@ -160,6 +177,7 @@ Im Studio steht **Bild exportieren** in der Kopfleiste, in den anderen Bereichen
 
 - **Aufgabe erstellen** (Menü **⋯**): einen Versuch auf der Fläche aufbauen, Titel, Frage zur Vermutung, Arbeitsauftrag, Tipp und Musterlösung eintragen und den Aufbau übernehmen. Daraus entstehen zwei Dateien: die Schüleraufgabe zum Verteilen und eine getrennte Lösungsdatei. Ein Arbeitsblatt lässt sich dort direkt drucken (**Aufgabe erstellen › Arbeitsblatt drucken**), mit der Abbildung des Aufbaus.
 - **Aufgaben verteilen:** Schülerinnen und Schüler öffnen eine Aufgabendatei unter **Aufgaben** › **Aufgabendatei öffnen**. Für die eingebauten Aufgaben gibt es in jeder Aufgabe einen Link und einen QR-Code.
+- **Lehrerhandreichung:** Eine ausführliche Handreichung mit Einsatzszenarien, Ansichten, Export und Konstruktionsstrahlen steht in [docs/lehrerhandreichung.md](docs/lehrerhandreichung.md).
 - **Lehrerbegleitheft:** Der automatische Build erzeugt ein Begleitheft mit allen Lösungen. Es wird nicht veröffentlicht, sondern liegt nur als Download im jeweiligen GitHub-Actions-Lauf.
 
 Wichtig: Die Musterlösungen der eingebauten Aufgaben stecken im Programmcode und sind damit für Neugierige auffindbar. Die Lösungsdatei selbst erstellter Aufgaben ist kein Zugriffsschutz und gehört nicht in Schülerhand.
@@ -205,7 +223,7 @@ node optoria/check-modification-notices.mjs                                     
 node optoria/browser-check.mjs                                                                # Browser-Abnahme; vorher `npm install --no-save playwright`
 ```
 
-Bei jedem Push auf `master` führt GitHub Actions die Optoria-Tests, die Jest-Suiten, die Lizenzprüfung und die Browser-Abnahme (Chromium und WebKit, Desktop, Tablet, Handy) aus, baut die App und veröffentlicht sie über GitHub Pages. Schlägt ein Schritt fehl, wird nicht veröffentlicht.
+Bei jedem Push auf `master` führt GitHub Actions die Optoria-Tests, die Jest-Suiten, die Lizenzprüfung und die Browser-Abnahme (Chromium und WebKit, Desktop, Tablet, Handy) aus, baut die App und veröffentlicht sie über GitHub Pages. Schlägt ein Schritt fehl, wird nicht veröffentlicht. Der Workflow läuft auf `ubuntu-24.04`, weil Playwright neuere Ubuntu-Versionen noch nicht unterstützt; wer ihn ändert, lässt das Runner-Image festgelegt.
 
 Wo was liegt:
 
