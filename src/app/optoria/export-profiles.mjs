@@ -2,7 +2,7 @@
  *
  * STABLE INTERFACE (used by the export dialog and by the follow-up package "Beamer/Präsentieren"):
  *
- *   PROFILES                 Array of { id, short, de, en, descDe, descEn }. ids: 'screen' | 'beamer' | 'print-color' | 'grayscale' | 'bw'.
+ *   PROFILES                 Array of { id, short, de, en, descDe, descEn }. ids: 'screen' | 'beamer' | 'textbook' | 'print-color' | 'grayscale' | 'bw'.
  *   WEIGHTS                  Array of { id: 'fine' | 'normal' | 'bold', factor, de, en } for the line weight option.
  *   profileById(id)          Entry of PROFILES (unknown id -> 'screen').
  *   profileSuffix(id)        Short suffix for file names: schirm, beamer, druck, grau, sw.
@@ -20,6 +20,7 @@
  * What the profiles do (Linienstärke is the factor on the ray width at 1x, i.e. in scene units; it scales with the export resolution):
  *   screen       as on screen, dark background.
  *   beamer       white background, saturated ray colours, lines 3 px, labels at least 24 px, strong contrast.
+ *   textbook     white background, saturated but dark ray colours, fine lines (1.2 px), nothing enlarged: the clean figure of a school textbook.
  *   print-color  white background, dark muted colours, medium lines, glass nearly without fill (little ink).
  *   grayscale    like print-color, every colour mapped through its luminance to gray (R = G = B), glass light gray.
  *   bw           black on white, no fills, text black. Rays are told apart by line pattern by their colour (wavelength):
@@ -28,8 +29,9 @@
  * Pure functions, no DOM needed (the canvas part only runs where a canvas exists). */
 
 export const PROFILES = [
-  { id: 'screen', short: 'schirm', de: 'Bildschirm', en: 'Screen', descDe: 'Wie auf dem Bildschirm: dunkler Hintergrund, leuchtende Strahlen.', descEn: 'As on screen: dark background, glowing rays.' },
+  { id: 'screen', short: 'schirm', de: 'Dunkel mit Farblinien', en: 'Dark with colour lines', descDe: 'Wie auf dem Bildschirm: schwarzer Hintergrund, leuchtende Farblinien.', descEn: 'As on screen: black background, glowing colour lines.' },
   { id: 'beamer', short: 'beamer', de: 'Beamer', en: 'Projector', descDe: 'Weißer Hintergrund, kräftige Farben, dicke Linien und große Beschriftung. Auch aus dem hinteren Raum lesbar.', descEn: 'White background, strong colours, thick lines and large labels. Readable from the back of the room.' },
+  { id: 'textbook', short: 'buch', de: 'Lehrbuch', en: 'Textbook', descDe: 'Weißer Hintergrund, klare Farblinien, feine Striche wie in einem Schulbuch. Gläser zart getönt.', descEn: 'White background, clear coloured lines, fine strokes like a school textbook. Glass lightly tinted.' },
   { id: 'print-color', short: 'druck', de: 'Druck farbig', en: 'Colour print', descDe: 'Weißer Hintergrund, dunkle gedeckte Farben, mittlere Linien. Spart Tinte.', descEn: 'White background, dark muted colours, medium lines. Saves ink.' },
   { id: 'grayscale', short: 'grau', de: 'Graustufen', en: 'Grayscale', descDe: 'Wie Druck farbig, aber alle Farben als Grautöne. Gläser hellgrau.', descEn: 'Like colour print, but all colours as shades of gray. Glass light gray.' },
   { id: 'bw', short: 'sw', de: 'Schwarz-Weiß', en: 'Black and white', descDe: 'Schwarz auf Weiß ohne Flächen. Strahlen unterscheiden sich durch das Linienmuster.', descEn: 'Black on white without fills. Rays differ by line pattern.' },
@@ -51,6 +53,7 @@ export const luminance = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 const SPEC = {
   screen: { light: false, ls: 1, obj: 1, minFont: 0 },
   beamer: { light: true, ls: 3, obj: 2, minFont: 24, sat: 1, colorL: 0.4, neutralL: 0.06, cut: 0, gain: 1.4, svgMin: 0.25 },
+  textbook: { light: true, ls: 1.2, obj: 1, minFont: 0, sat: 1, colorL: 0.5, neutralL: 0.1, cut: 0.02, gain: 1.5, svgMin: 0.2 },
   'print-color': { light: true, ls: 1.5, obj: 1.2, minFont: 0, sat: 0.8, colorL: 0.3, neutralL: 0.12, cut: 0.1, gain: 1.35, svgMin: 0.15 },
   grayscale: { light: true, ls: 1.5, obj: 1.2, minFont: 0, sat: 0.8, colorL: 0.3, neutralL: 0.1, cut: 0, gain: 1.2, svgMin: 0.15, gray: true },
   bw: { light: true, ls: 1.6, obj: 1.4, minFont: 0, bw: true, cut: 0.3, svgMin: 0.06 },

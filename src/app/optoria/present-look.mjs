@@ -7,11 +7,12 @@
 import { applyProfile, inkOnWhite } from './export-profiles.mjs';
 
 export const PRESENT_LOOKS = [
-  { id: 'dark', profile: 'screen', de: 'Bildschirm (dunkel)', en: 'Screen (dark)' },
-  { id: 'beamer', profile: 'beamer', de: 'Beamer (hell, kräftig)', en: 'Projector (bright, bold)' },
-  { id: 'print', profile: 'print-color', de: 'Arbeitsblatt farbig', en: 'Worksheet, colour' },
-  { id: 'gray', profile: 'grayscale', de: 'Arbeitsblatt grau', en: 'Worksheet, gray' },
-  { id: 'bw', profile: 'bw', de: 'Schwarz-Weiß', en: 'Black and white' },
+  { id: 'dark', profile: 'screen', de: 'Dunkel mit Farblinien', en: 'Dark, colour lines', dde: 'Schwarzer Hintergrund, leuchtende Strahlen', den: 'Black background, glowing rays' },
+  { id: 'beamer', profile: 'beamer', de: 'Beamer (hell, kräftig)', en: 'Projector (bright, bold)', dde: 'Weiß, dicke Linien, große Schrift', den: 'White, thick lines, large labels' },
+  { id: 'textbook', profile: 'textbook', de: 'Lehrbuch (weiß)', en: 'Textbook (white)', dde: 'Weiß, feine klare Farblinien', den: 'White, fine clear colour lines' },
+  { id: 'print', profile: 'print-color', de: 'Arbeitsblatt farbig', en: 'Worksheet, colour', dde: 'Weiß, gedeckte Farben, spart Tinte', den: 'White, muted colours, saves ink' },
+  { id: 'gray', profile: 'grayscale', de: 'Arbeitsblatt grau', en: 'Worksheet, gray', dde: 'Weiß, alles in Grautönen', den: 'White, all in shades of gray' },
+  { id: 'bw', profile: 'bw', de: 'Schwarz-Weiß', en: 'Black and white', dde: 'Nur Schwarz, Strahlen per Linienmuster', den: 'Black only, rays by line pattern' },
 ];
 export const ZOOM_STEP = 1.25, ZOOM_MIN = 0.2, ZOOM_MAX = 12;
 
@@ -54,7 +55,7 @@ export function createPresentLook(app, textClass = null) {
     if (!textClass || origDraw) return;
     origDraw = textClass.prototype.draw;
     textClass.prototype.draw = function (...args) {
-      if (!restore) return origDraw.apply(this, args);
+      if (!restore || (this.scene && this.scene !== app.scene)) return origDraw.apply(this, args);   // private scenes (export, preview) are drawn plain
       const size = this.fontSize, style = this.fillStyle, spec = PRESENT_LOOKS.find(l => l.id === current.look) || PRESENT_LOOKS[0];
       const light = spec.profile !== 'screen', ctx = args[0] && args[0].ctx;
       this.fontSize = fontFor(size);

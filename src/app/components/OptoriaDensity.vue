@@ -19,7 +19,7 @@
     <div v-if="menu" class="o-look-menu" role="menu" data-testid="look-menu" @keydown.esc.stop="menu = false">
       <p class="o-look-h">{{ L('Ansicht für', 'Look for') }}</p>
       <button v-for="l in looks" :key="l.id" type="button" role="menuitemradio" class="o-look-item" :data-testid="'look-' + l.id" :aria-checked="look.id === l.id ? 'true' : 'false'" @click="setLook(l.id)">
-        <span class="o-look-dot" :class="'is-' + l.id" aria-hidden="true"></span>{{ L(l.de, l.en) }}
+        <span class="o-look-dot" :class="'is-' + l.id" aria-hidden="true"></span><span class="o-look-txt">{{ L(l.de, l.en) }}<small>{{ L(l.dde, l.den) }}</small></span>
       </button>
       <p class="o-look-h">{{ L('Linienstärke', 'Line weight') }}</p>
       <div class="o-look-seg" role="group" :aria-label="L('Linienstärke', 'Line weight')">
@@ -36,6 +36,9 @@
     <svg class="o-pbar-defs" width="0" height="0" aria-hidden="true" focusable="false">
       <filter id="o-pl-beamer" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
         <feComponentTransfer><feFuncR type="gamma" amplitude="0.28" exponent="3" offset="0" /><feFuncG type="gamma" amplitude="0.28" exponent="3" offset="0" /><feFuncB type="gamma" amplitude="0.28" exponent="3" offset="0" /><feFuncA type="linear" slope="12" intercept="0" /></feComponentTransfer>
+      </filter>
+      <filter id="o-pl-textbook" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feComponentTransfer><feFuncR type="gamma" amplitude="0.72" exponent="1.7" offset="0" /><feFuncG type="gamma" amplitude="0.72" exponent="1.7" offset="0" /><feFuncB type="gamma" amplitude="0.72" exponent="1.7" offset="0" /><feFuncA type="linear" slope="10" intercept="0" /></feComponentTransfer>
       </filter>
       <filter id="o-pl-print" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
         <feComponentTransfer><feFuncR type="gamma" amplitude="0.36" exponent="2.6" offset="0" /><feFuncG type="gamma" amplitude="0.36" exponent="2.6" offset="0" /><feFuncB type="gamma" amplitude="0.36" exponent="2.6" offset="0" /><feFuncA type="linear" slope="9" intercept="0" /></feComponentTransfer>
@@ -74,7 +77,7 @@ export default {
   mounted() { document.addEventListener('pointerdown', this.away, true); },
   beforeUnmount() { document.removeEventListener('pointerdown', this.away, true); },
   computed: {
-    lookLabel() { const short = { dark: ['Ansicht', 'Look'], beamer: ['Beamer', 'Projector'], print: ['Arbeitsblatt', 'Worksheet'], gray: ['Grau', 'Gray'], bw: ['Schwarz-Weiß', 'B/W'] }[look.id] || ['Ansicht', 'Look']; return { de: short[0], en: short[1] }; },
+    lookLabel() { const short = { dark: ['Dunkel', 'Dark'], beamer: ['Beamer', 'Projector'], textbook: ['Lehrbuch', 'Textbook'], print: ['Arbeitsblatt', 'Worksheet'], gray: ['Grau', 'Gray'], bw: ['Schwarz-Weiß', 'B/W'] }[look.id] || ['Ansicht', 'Look']; return { de: short[0], en: short[1] }; },
     key() { return this.scene.mode === 'images' || this.scene.mode === 'observer' ? 'imageModeDensity' : 'rayModeDensity'; },
     density: {
       get() { return Math.log(this.scene[this.key]); },
@@ -115,7 +118,7 @@ html.o-present .o-density { display: none; }
 .o-look-btn:focus-visible, .o-look-item:focus-visible { outline: 2px solid #F6B48F; outline-offset: 2px; }
 .o-look-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 3; min-width: 280px; padding: 6px; border-radius: 12px; box-sizing: border-box;
   background: rgba(46, 42, 40, 0.96); border: 1px solid rgba(251, 244, 236, 0.2); display: flex; flex-direction: column; gap: 2px; }
-.o-look-item { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: #FBF4EC; font: 400 15px/20px var(--o-font); text-align: left; cursor: pointer; touch-action: manipulation; }
+.o-look-item { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 10px; border: 0; border-radius: 8px; background: transparent; color: #FBF4EC; font: 400 15px/20px var(--o-font); text-align: left; cursor: pointer; touch-action: manipulation; }
 .o-look-item:hover { background: rgba(251, 244, 236, 0.12); }
 .o-look-item[aria-checked="true"] { background: #F6B48F; color: #2E2A28; }
 .o-look-dot { display: inline-grid; place-items: center; width: 24px; height: 24px; flex-shrink: 0; border-radius: 6px; border: 1px solid rgba(251, 244, 236, 0.4); font: 700 12px/1 var(--o-font); }
@@ -128,6 +131,9 @@ html.o-present .o-density { display: none; }
 .o-look-seg button:hover { background: rgba(251, 244, 236, 0.12); }
 .o-look-seg button[aria-pressed="true"] { background: #F6B48F; border-color: #F6B48F; color: #2E2A28; }
 .o-look-seg button:focus-visible { outline: 2px solid #F6B48F; outline-offset: 2px; }
+.o-look-txt { display: flex; flex-direction: column; }
+.o-look-txt small { font: 400 12px/16px var(--o-font); opacity: 0.78; }
+.o-look-dot.is-textbook { background: #FFFFFF; border: 6px solid #2F5FA8; }
 .o-look-dot.is-print { background: #FFFFFF; border: 6px solid #8B3A1E; }
 .o-look-dot.is-gray { background: #FFFFFF; border: 6px solid #555555; }
 .o-look-dot.is-bw { background: #FFFFFF; border: 6px solid #000000; }
