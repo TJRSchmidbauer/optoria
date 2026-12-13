@@ -1,3 +1,4 @@
+/* Modified for Optoria by Tobias Schmidbauer. Ray line patterns by wavelength (theme.colorRay.dashRanges). */
 /*
  * Copyright 2026 The Ray Optics Simulation authors and contributors
  *
@@ -562,7 +563,7 @@ class PrimitiveBasedSimulator {
           this.wavelengthToColor(wavelength, brightness, transform),
         getThemeRayColor: (rayType, alpha) =>
           this.getThemeRayColor(rayType, alpha),
-        getThemeRayDash: rayType => this.getThemeRayDash(rayType),
+        getThemeRayDash: (rayType, wavelength) => this.getThemeRayDash(rayType, wavelength),
         getThemeImageColor: (imageType, alpha) =>
           this.getThemeImageColor(imageType, alpha),
         getThemeImageSize: imageType =>
@@ -1131,7 +1132,10 @@ class PrimitiveBasedSimulator {
     return [color.r, color.g, color.b, alpha];
   }
 
-  getThemeRayDash(rayType) {
+  getThemeRayDash(rayType, wavelength) {
+    const ranges = rayType === 'colorRay' && wavelength !== undefined ? this.scene.theme.colorRay?.dashRanges : null;
+    const hit = ranges && ranges.find(r => wavelength <= r.max);
+    if (hit) return hit.dash;
     return this.scene.theme[rayType]?.dash || this.scene.theme.ray.dash;
   }
 

@@ -1,3 +1,4 @@
+/* Modified for Optoria by Tobias Schmidbauer. Ray line patterns by wavelength. */
 /*
  * Copyright 2026 The Ray Optics Simulation authors and contributors
  *
@@ -432,7 +433,7 @@ function getRayAppearance(ray, power, renderer, rendering) {
     );
     return {
       rayColor: color,
-      rayDash: rendering.getThemeRayDash('colorRay'),
+      rayDash: rendering.getThemeRayDash('colorRay', ray.wavelength),
       extendedRayColor: color,
       extendedRayDash:
         rendering.getThemeRayDash('colorExtendedRay'),
