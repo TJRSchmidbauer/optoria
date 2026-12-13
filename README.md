@@ -7,6 +7,8 @@ Optoria ist eine eigenständige Weiterentwicklung von Ray Optics Simulation (sie
 
 **Ausprobieren:** <https://tjrschmidbauer.github.io/optoria/>, im Browser, ohne Konto und ohne Installation.
 
+**Anleitung für Lehrkräfte:** die [Lehrerhandreichung als PDF](docs/lehrerhandreichung-design.pdf) (gestaltet, zum Lesen und Drucken) oder als [Markdown](docs/lehrerhandreichung.md).
+
 ![Aufgabe „Dispersion“: Weißes Licht wird im Prisma in Farben zerlegt. Rechts die Aufgabe mit den Schritten Vermuten, Versuch und Auswerten](optoria/screenshots/aufgabe.png)
 
 ## Inhalt
@@ -177,7 +179,7 @@ Im Studio steht **Bild exportieren** in der Kopfleiste, in den anderen Bereichen
 
 - **Aufgabe erstellen** (Menü **⋯**): einen Versuch auf der Fläche aufbauen, Titel, Frage zur Vermutung, Arbeitsauftrag, Tipp und Musterlösung eintragen und den Aufbau übernehmen. Daraus entstehen zwei Dateien: die Schüleraufgabe zum Verteilen und eine getrennte Lösungsdatei. Ein Arbeitsblatt lässt sich dort direkt drucken (**Aufgabe erstellen › Arbeitsblatt drucken**), mit der Abbildung des Aufbaus.
 - **Aufgaben verteilen:** Schülerinnen und Schüler öffnen eine Aufgabendatei unter **Aufgaben** › **Aufgabendatei öffnen**. Für die eingebauten Aufgaben gibt es in jeder Aufgabe einen Link und einen QR-Code.
-- **Lehrerhandreichung:** Eine ausführliche Handreichung mit Einsatzszenarien, Ansichten, Export und Konstruktionsstrahlen steht in [docs/lehrerhandreichung.md](docs/lehrerhandreichung.md).
+- **Lehrerhandreichung:** Eine ausführliche Handreichung mit Einsatzszenarien, Ansichten, Export und Konstruktionsstrahlen gibt es als [gestaltetes PDF](docs/lehrerhandreichung-design.pdf), als [schlichtes PDF](docs/lehrerhandreichung.pdf) und als [Markdown](docs/lehrerhandreichung.md).
 - **Lehrerbegleitheft:** Der automatische Build erzeugt ein Begleitheft mit allen Lösungen. Es wird nicht veröffentlicht, sondern liegt nur als Download im jeweiligen GitHub-Actions-Lauf.
 
 Wichtig: Die Musterlösungen der eingebauten Aufgaben stecken im Programmcode und sind damit für Neugierige auffindbar. Die Lösungsdatei selbst erstellter Aufgaben ist kein Zugriffsschutz und gehört nicht in Schülerhand.
