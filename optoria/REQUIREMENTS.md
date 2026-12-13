@@ -29,3 +29,7 @@ Keine Anfragen an fremde Origins zur Laufzeit, keine Telemetrie, keine Konten, k
 Architektur-/Upstream-Audit → UI-Shell und Moduswechsel → Datenschutz-Härtung → Versuchsbibliothek → Lernwerkstatt → Editor und Export → PWA/Deployment → Regression und Abnahme.
 
 Status: Anforderungen erfasst; Umsetzung und Tests ausstehend.
+
+## Content-Security-Policy (Stand 2026-12-13)
+- `script-src 'self' 'sha256-…' blob:` für alle ausgelieferten Seiten, auch den Simulator. Das Inline-Skript (Locale-Daten) wird von `optoria/prepare-preview.mjs` gehasht; kein `unsafe-inline`, kein `unsafe-eval`. `style-src` behält `'unsafe-inline'` (Vue/Bootstrap setzen Inline-Styles). `blob:` bleibt für den ace-JSON-Worker und Bild-Exporte.
+- Ohne `unsafe-eval` geprüft (Chromium, CSP-Verstöße per `securitypolicyviolation` mitgeschrieben, keine Konsolenfehler): alle 109 Galerie-/Optoria-Szenen im Expertenmodus (CustomMirror/CustomGlass/ParamCurve/Module mit evaluatex und mathjs), MathQuill-Eingabe einer Spiegelgleichung, ace-Code-Editor, Modul erstellen, Aufgabe erstellen, PNG-/SVG-Export, Link per lzma erzeugen und laden, QR-Code. evaluatex und mathjs werten Ausdrücke über Syntaxbäume/Closures aus, nicht über `eval`/`new Function`. Der einzige `new Function`-Aufruf im Bundle (`new Function("Vue", …)`, Laufzeit-Template-Compiler) wurde in keinem Test ausgelöst. Sollte eine Bibliothek künftig eval brauchen: Build mit `OPTORIA_CSP_EVAL=1` ergänzt `'unsafe-eval'` testweise.
