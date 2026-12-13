@@ -1,3 +1,4 @@
+/* Modified for Optoria by Tobias Schmidbauer. Faster colour transformation (no canvas reallocation per frame, lookup table). */
 /*
  * Copyright 2024 The Ray Optics Simulation authors and contributors
  *
@@ -303,18 +304,26 @@ class CanvasRenderer {
    * Apply color transformation to simulate 'lighter' composition with less color saturation.
    */
   applyColorTransformation() {
-    this.ctxVirtual.canvas.width = this.canvas.width;
-    this.ctxVirtual.canvas.height = this.canvas.height;
+    // Interactive dragging (Optoria): skip the full-canvas pixel pass, it is applied by the final render after the release.
+    if (CanvasRenderer.deferColorTransform) return;
+    const vc = this.ctxVirtual.canvas;
+    // Setting width or height reallocates and clears the canvas: only do it when the size really changed.
+    if (vc.width !== this.canvas.width) vc.width = this.canvas.width;
+    if (vc.height !== this.canvas.height) vc.height = this.canvas.height;
+    this.ctxVirtual.clearRect(0, 0, vc.width, vc.height);
     this.ctxVirtual.drawImage(this.canvas, 0, 0);
 
-    const imageData = this.ctxVirtual.getImageData(0, 0, this.ctxVirtual.canvas.width, this.ctxVirtual.canvas.height);
+    const imageData = this.ctxVirtual.getImageData(0, 0, vc.width, vc.height);
     const data = imageData.data;
+    // -log(1 - v/256) for the 256 channel values, computed once.
+    const lut = CanvasRenderer.colorLut || (CanvasRenderer.colorLut = Float32Array.from({ length: 256 }, (_, v) => -Math.log(1 - v / 256)));
     for (let i = 0; i < data.length; i += 4) {
-      if (data[i + 3] === 0) continue; // Skip transparent pixels
-      const a0 = data[i + 3] / 256;
-      const R = -Math.log(1 - (data[i] / 256)) * a0;
-      const G = -Math.log(1 - (data[i + 1] / 256)) * a0;
-      const B = -Math.log(1 - (data[i + 2] / 256)) * a0;
+      const alpha = data[i + 3];
+      if (alpha === 0) continue; // Skip transparent pixels
+      const a0 = alpha / 256;
+      const R = lut[data[i]] * a0;
+      const G = lut[data[i + 1]] * a0;
+      const B = lut[data[i + 2]] * a0;
       const factor = Math.max(R, G, B);
       data[i] = 255 * R / factor;
       data[i + 1] = 255 * G / factor;
@@ -328,5 +337,8 @@ class CanvasRenderer {
     this.ctx.drawImage(this.ctxVirtual.canvas, 0, 0);
   }
 }
+
+/** @type {boolean} When true, applyColorTransformation does nothing (set while an object is dragged, to keep the frame rate up). */
+CanvasRenderer.deferColorTransform = false;
 
 export default CanvasRenderer;

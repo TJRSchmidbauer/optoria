@@ -328,6 +328,21 @@ export function applyProfile(app, id, opts = {}) {
     styleScene(scene, id, opts);
     for (const t of texts) t.o.fontSize = newFont(t.size, sp, labels);
   }
+  // Objects that carry their own colour (e.g. the white object arrow of a construction) were meant for a dark stage: ink them as well.
+  const styled = [];
+  if (sp.light) {
+    const walkStyles = objs => {
+      for (const o of objs || []) {
+        if (!o) continue;
+        for (const k of ['lineStyle', 'strokeStyle']) {
+          const st = o[k];
+          if (st && st.color && typeof st.color.r === 'number') { styled.push([st, st.color]); st.color = inkOnWhite(id, st.color); }
+        }
+        if (Array.isArray(o.objs)) walkStyles(o.objs);
+      }
+    };
+    walkStyles(scene.objs);
+  }
   const redraw = () => { if (opts.redraw !== false && app.simulator && typeof app.simulator.updateSimulation === 'function') app.simulator.updateSimulation(true, true); };
   redraw();
   let done = false;
@@ -338,6 +353,7 @@ export function applyProfile(app, id, opts = {}) {
     Object.assign(scene.theme, saved.theme);
     scene.lengthScale = saved.lengthScale;
     for (const t of texts) t.o.fontSize = t.size;
+    for (const [st, c] of styled) st.color = c;
     redraw();
   };
 }

@@ -121,11 +121,11 @@ export function createPresentLook(app, textClass = null) {
       app.simulator?.updateSimulation?.(false, false);
     },
     /** End of the presentation: everything exactly as before. */
-    end() {
+    end(opts = {}) {
       clear();
       unhook();
       unhookText();
-      if (app.scene === scene) { this.resetView(); redraw(); }
+      if (app.scene === scene) { if (!opts.keepView) this.resetView(); redraw(); }
       current = { look: 'dark', labels: 1 };
     },
   };

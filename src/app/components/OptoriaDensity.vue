@@ -1,15 +1,41 @@
 <!-- SPDX-License-Identifier: Apache-2.0. Optoria stage bar: how the light is shown (rays, extensions, images, observer) and how many rays. Always in reach on the stage; the density slider uses the same log scale (-3 to 3) as the Ray Optics Simulation toolbar. -->
 <template>
   <div class="o-density" role="group" :aria-label="L('Darstellung auf der Fläche', 'Stage display')" data-testid="stage-bar">
-    <div class="o-modes" role="radiogroup" :aria-label="L('Darstellung', 'Display')">
-      <button v-for="m in modes" :key="m.id" type="button" role="radio" :data-testid="'mode-' + m.id" :aria-checked="scene.mode === m.id ? 'true' : 'false'" :title="L(m.dde, m.den)" @click="scene.mode = m.id">{{ L(m.de, m.en) }}</button>
+    <div class="o-sb-row">
+      <div class="o-modes" role="radiogroup" :aria-label="L('Darstellung', 'Display')">
+        <button v-for="m in modes" :key="m.id" type="button" role="radio" :data-testid="'mode-' + m.id" :aria-checked="scene.mode === m.id ? 'true' : 'false'" :title="L(m.dde, m.den)" @click="scene.mode = m.id">{{ L(m.de, m.en) }}</button>
+      </div>
+      <button ref="lookBtn" type="button" class="o-look-btn" data-testid="look-btn" aria-haspopup="menu" :aria-expanded="menu ? 'true' : 'false'" :title="L('Ansicht für den Beamer: hell, kräftig, Schwarz-Weiß, große Beschriftung', 'Projector look: bright, bold, black and white, large labels')" @click="menu = !menu">
+        <OptoriaIcon name="present" :size="18" /><span>{{ L(lookLabel.de, lookLabel.en) }}</span>
+      </button>
     </div>
     <span class="o-density-sep" aria-hidden="true"></span>
-    <span class="o-density-label">{{ L('Anzahl', 'Count') }}</span>
-    <button type="button" class="o-density-btn" :aria-label="L('Weniger Strahlen', 'Fewer rays')" @click="density -= 0.1"><OptoriaIcon name="minus" :size="18" /></button>
-    <input v-model.number="density" class="o-density-range" type="range" min="-3" max="3" step="0.01" :aria-label="L('Anzahl der Lichtstrahlen', 'Number of rays')" />
-    <button type="button" class="o-density-btn" :aria-label="L('Mehr Strahlen', 'More rays')" @click="density += 0.1"><OptoriaIcon name="plus" :size="18" /></button>
+    <div class="o-sb-dens">
+      <span class="o-density-label">{{ L('Anzahl', 'Count') }}</span>
+      <button type="button" class="o-density-btn" :aria-label="L('Weniger Strahlen', 'Fewer rays')" @click="density -= 0.1"><OptoriaIcon name="minus" :size="18" /></button>
+      <input v-model.number="density" class="o-density-range" type="range" min="-3" max="3" step="0.01" :aria-label="L('Anzahl der Lichtstrahlen', 'Number of rays')" />
+      <button type="button" class="o-density-btn" :aria-label="L('Mehr Strahlen', 'More rays')" @click="density += 0.1"><OptoriaIcon name="plus" :size="18" /></button>
+    </div>
+    <div v-if="menu" class="o-look-menu" role="menu" data-testid="look-menu" @keydown.esc.stop="menu = false">
+      <button v-for="l in looks" :key="l.id" type="button" role="menuitemradio" class="o-look-item" :data-testid="'look-' + l.id" :aria-checked="look.id === l.id ? 'true' : 'false'" @click="setLook(l.id)">
+        <span class="o-look-dot" :class="'is-' + l.id" aria-hidden="true"></span>{{ L(l.de, l.en) }}
+      </button>
+      <div class="o-look-sep" role="separator"></div>
+      <button type="button" role="menuitemcheckbox" class="o-look-item" data-testid="look-big" :aria-checked="look.labels > 1 ? 'true' : 'false'" @click="setLook(look.id, look.labels > 1 ? 1 : 1.5)">
+        <span class="o-look-dot is-aa" aria-hidden="true">Aa</span>{{ L('Große Beschriftung', 'Large labels') }}
+      </button>
+    </div>
   </div>
+    <!-- Light on dark -> ink on white for the live ray layers (the export does the same pixel by pixel in export-profiles.mjs).
+         Rays are stored as bright colour with a small alpha: darken and saturate the colour, push the alpha up so every ray reads as a clear line. -->
+    <svg class="o-pbar-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="o-pl-beamer" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feComponentTransfer><feFuncR type="gamma" amplitude="0.28" exponent="3" offset="0" /><feFuncG type="gamma" amplitude="0.28" exponent="3" offset="0" /><feFuncB type="gamma" amplitude="0.28" exponent="3" offset="0" /><feFuncA type="linear" slope="12" intercept="0" /></feComponentTransfer>
+      </filter>
+      <filter id="o-pl-bw" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+        <feComponentTransfer><feFuncR type="linear" slope="0" intercept="0" /><feFuncG type="linear" slope="0" intercept="0" /><feFuncB type="linear" slope="0" intercept="0" /><feFuncA type="linear" slope="14" intercept="0" /></feComponentTransfer>
+      </filter>
+    </svg>
 </template>
 
 <script>
@@ -17,27 +43,32 @@ import OptoriaIcon from './OptoriaIcon.vue';
 import { reactive } from 'vue';
 import { useSceneStore } from '../store/scene';
 import { t } from '../optoria/state.js';
+import { look, setLook } from '../optoria/live-look.js';
+import { PRESENT_LOOKS } from '../optoria/present-look.mjs';
 
 export default {
   name: 'OptoriaDensity',
   components: { OptoriaIcon },
   setup() { return { scene: reactive(useSceneStore()) }; },
   data() {
-    return { modes: [
+    return { look, looks: PRESENT_LOOKS, menu: false, modes: [
       { id: 'rays', de: 'Strahlen', en: 'Rays', dde: 'Lichtwege, wie sie verlaufen', den: 'Light paths as they travel' },
       { id: 'extended', de: 'Verlängert', en: 'Extended', dde: 'Rückwärts verlängert, für virtuelle Bilder', den: 'Extended backwards, for virtual images' },
       { id: 'images', de: 'Bilder', en: 'Images', dde: 'Reelle und virtuelle Bildpunkte', den: 'Real and virtual image points' },
       { id: 'observer', de: 'Beobachter', en: 'Observer', dde: 'Was ein Auge an einer Stelle sieht', den: 'What an eye sees from one place' },
     ] };
   },
+  mounted() { document.addEventListener('pointerdown', this.away, true); },
+  beforeUnmount() { document.removeEventListener('pointerdown', this.away, true); },
   computed: {
+    lookLabel() { const l = PRESENT_LOOKS.find(x => x.id === look.id) || PRESENT_LOOKS[0]; return look.id === 'dark' ? { de: 'Ansicht', en: 'Look' } : { de: look.id === 'bw' ? 'Schwarz-Weiß' : 'Beamer', en: look.id === 'bw' ? 'B/W' : 'Projector' }; },
     key() { return this.scene.mode === 'images' || this.scene.mode === 'observer' ? 'imageModeDensity' : 'rayModeDensity'; },
     density: {
       get() { return Math.log(this.scene[this.key]); },
       set(v) { this.scene[this.key] = Math.exp(Math.min(3, Math.max(-3, v))); },
     },
   },
-  methods: { L: t },
+  methods: { L: t, setLook(id, labels) { setLook(id, labels); if (labels === undefined) this.menu = false; }, away(e) { if (this.menu && !e.target.closest?.('.o-look-menu, .o-look-btn')) this.menu = false; } },
 };
 </script>
 
@@ -62,12 +93,31 @@ html.o-present .o-density { display: none; }
   cursor: pointer; touch-action: manipulation; transition: background-color var(--o-fast) var(--o-ease); }
 .o-density-btn:hover { background: rgba(251, 244, 236, 0.1); }
 .o-density-btn:focus-visible, .o-density-range:focus-visible { outline: 2px solid #F6B48F; outline-offset: 2px; }
-@media (max-width: 719px) {
+@media (max-width: 519px) { .o-look-btn span { display: none; } .o-look-btn { padding: 0 10px; } }
+.o-sb-row, .o-sb-dens { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.o-look-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-left: 2px; padding: 0 12px; border: 1px solid rgba(251, 244, 236, 0.3); border-radius: 18px; background: transparent; color: #FBF4EC;
+  font: 500 14px/20px var(--o-font); cursor: pointer; touch-action: manipulation; white-space: nowrap; }
+.o-look-btn .o-icon { color: inherit; }
+.o-look-btn:hover, .o-look-btn[aria-expanded="true"] { background: rgba(251, 244, 236, 0.12); }
+.o-look-btn:focus-visible, .o-look-item:focus-visible { outline: 2px solid #F6B48F; outline-offset: 2px; }
+.o-look-menu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 3; min-width: 260px; padding: 6px; border-radius: 12px; box-sizing: border-box;
+  background: rgba(46, 42, 40, 0.96); border: 1px solid rgba(251, 244, 236, 0.2); display: flex; flex-direction: column; gap: 2px; }
+.o-look-item { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: #FBF4EC; font: 400 15px/20px var(--o-font); text-align: left; cursor: pointer; touch-action: manipulation; }
+.o-look-item:hover { background: rgba(251, 244, 236, 0.12); }
+.o-look-item[aria-checked="true"] { background: #F6B48F; color: #2E2A28; }
+.o-look-dot { display: inline-grid; place-items: center; width: 24px; height: 24px; flex-shrink: 0; border-radius: 6px; border: 1px solid rgba(251, 244, 236, 0.4); font: 700 12px/1 var(--o-font); }
+.o-look-dot.is-dark { background: #2E2A28; }
+.o-look-dot.is-beamer { background: #FFFFFF; border-color: #2E2A28; }
+.o-look-dot.is-bw { background: linear-gradient(90deg, #FFFFFF 50%, #000000 50%); }
+.o-look-sep { height: 1px; margin: 4px; background: rgba(251, 244, 236, 0.2); }
+@media (max-width: 1199px) {
   html.optoria { --o-vbar-h: 96px; }
-  .o-density { flex-wrap: wrap; border-radius: 22px; padding: 4px; width: calc(100% - var(--o-side-w) - 24px); }
-  .o-modes { width: 100%; overflow-x: auto; scrollbar-width: none; }
-  .o-modes button { flex: 1 0 auto; padding: 0 10px; }
+  .o-density { flex-wrap: wrap; padding: 4px; width: calc(100% - var(--o-side-w) - 24px); }
   .o-density-sep { display: none; }
+  .o-sb-row { width: 100%; }
+  .o-modes { flex: 1; overflow-x: auto; scrollbar-width: none; }
+  .o-modes button { flex: 1 0 auto; }
+  .o-sb-dens { width: 100%; }
   .o-density-range { flex: 1; width: auto; }
 }
 </style>
