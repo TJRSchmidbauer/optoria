@@ -180,3 +180,16 @@ test('presentation look: labels grow only while drawing (at least 24 px on scree
   ctl.set('dark',1);label.draw();assert.equal(Label.drawn.at(-1),16,'dark and normal: untouched');
   ctl.set('bw',1);ctl.end();label.draw();assert.equal(Label.drawn.at(-1),16);assert.equal(Label.prototype.draw,origDraw,'draw restored');assert.equal(scene.toJSON(),before);
 });
+test('construction scenes: repeated module objects differ per copy, so the scene check "two identical optical elements" stays quiet',()=>{
+  // Scene.validateDelayed compares serialised optical objects; copies made by `for` must therefore carry the loop variable.
+  let n=0;
+  for(const dir of ['./scenes/','./scenes/de/'])for(const f of fs.readdirSync(new URL(dir,import.meta.url)).filter(f=>f.startsWith('construction-')&&f.endsWith('.json'))){
+    const scene=JSON.parse(fs.readFileSync(new URL(dir+f,import.meta.url),'utf8'));
+    for(const [name,m] of Object.entries(scene.modules||{}))for(const o of m.objs){
+      if(!o.for)continue;n++;
+      const v=o.for.split('=')[0].trim();const {for:_,...rest}=o;
+      assert.match(JSON.stringify(rest),new RegExp('\\b'+v+'\\b'),f+':'+name+':'+o.type+' copies would be identical');
+    }
+  }
+  assert.ok(n>=20);
+});
