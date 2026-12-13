@@ -144,7 +144,7 @@ body { font-family: var(--o-font); -webkit-tap-highlight-color: transparent; }
 html:not(.o-expert) #sidebar, html:not(.o-expert) .drawer-hover-region { display: none !important; }   /* hidden = out of tab order and AT */
 
 /* Expert mode: the upstream drawer (tabs Visuell/Code) starts below the ray-density pill (pill = stage top + 12 .. + 56), so the pill never covers its tabs. */
-html.o-expert #sidebar { top: calc(var(--o-stage-top, 56px) + 64px) !important; height: calc(100% - var(--o-stage-top, 56px) - 64px) !important; }
+html.o-expert #sidebar { top: calc(var(--o-stage-top, 56px) + var(--o-vbar-h, 44px) + 20px) !important; height: calc(100% - var(--o-stage-top, 56px) - var(--o-vbar-h, 44px) - 20px) !important; }
 
 /* Upstream modals and popovers adopt the palette */
 .modal-content { background: var(--o-bg); color: var(--o-text); border: 1px solid var(--o-line); border-radius: var(--o-r-xl); font-family: var(--o-font); }

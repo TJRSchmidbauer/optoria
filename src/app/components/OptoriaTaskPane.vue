@@ -190,7 +190,7 @@ export default {
       const open = !!(ui.taskId || ui.localTask);
       el.textContent = open
         ? t('Lade rechts den Versuch der Aufgabe, dann erscheint der Aufbau hier.', 'Load the task\'s experiment on the right, then the setup appears here.')
-        : t('Wähle unten ein Werkzeug und ziehe auf der Fläche, um etwas aufzubauen. Oder öffne oben eine Aufgabe.', 'Choose a tool below and drag on the stage to build something. Or open a task above.');
+        : t('Wähle unten ein Werkzeug und ziehe auf der Fläche, um etwas aufzubauen. Eine Aufgabe öffnest du über „Datei“ oder in der Lernwelt.', 'Choose a tool below and drag on the stage to build something. Open a task via “File” or in the Learning area.');
     },
     /** After a reload the stage is empty although the task was started: bring the setup back. */
     resume() {

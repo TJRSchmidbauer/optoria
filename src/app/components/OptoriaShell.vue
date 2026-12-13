@@ -4,6 +4,7 @@
   <OptoriaPanel @library="openSheet('library')" />
   <OptoriaCapsule v-if="!ui.present" @all="openSheet('tools')" />
   <OptoriaDensity />
+  <OptoriaHint v-if="!ui.present && !ui.sheet" />
   <OptoriaTransform />
   <OptoriaProjects />
   <OptoriaPrint />
@@ -34,6 +35,7 @@ import OptoriaAutosave from './OptoriaAutosave.vue';
 import OptoriaProjects from './OptoriaProjects.vue';
 import OptoriaTransform from './OptoriaTransform.vue';
 import OptoriaDensity from './OptoriaDensity.vue';
+import OptoriaHint from './OptoriaHint.vue';
 import OptoriaIcon from './OptoriaIcon.vue';
 import OptoriaPresentBar from './OptoriaPresentBar.vue';
 import { ui, t, openSheet, bindEditor } from '../optoria/state.js';
@@ -43,7 +45,7 @@ import { notice, installDownloadNotice } from '../optoria/notice.mjs';
 
 export default {
   name: 'OptoriaShell',
-  components: { OptoriaHeader, OptoriaPanel, OptoriaCapsule, OptoriaLibrary, OptoriaToolSheet, OptoriaTeacher, OptoriaInfo, OptoriaExamples, OptoriaDensity, OptoriaPresentBar, OptoriaTransform, OptoriaProjects, OptoriaPrint, OptoriaAutosave, OptoriaIcon },
+  components: { OptoriaHeader, OptoriaPanel, OptoriaCapsule, OptoriaLibrary, OptoriaToolSheet, OptoriaTeacher, OptoriaInfo, OptoriaExamples, OptoriaDensity, OptoriaHint, OptoriaPresentBar, OptoriaTransform, OptoriaProjects, OptoriaPrint, OptoriaAutosave, OptoriaIcon },
   data() { return { ui, notice, narrow: false, timer: null, observer: null, mq: null }; },
   watch: {
     'ui.sidebarOpen': 'layout',
@@ -116,13 +118,9 @@ html.o-present .o-autosave { display: none; }   /* no question on the projector;
 html.optoria { --o-stage-top: 56px; }
 html.optoria:has(.o-project-tabs) { --o-stage-top: 110px; }
 
-/* Object property bar (the "popover" with focal length, duplicate, delete): never over the ray pill.
-   Narrow and medium screens: below the pill. Wide screens: next to it. Always inside the stage, left of the docked panel. */
+/* Object property bar (the "popover" with focal length, duplicate, delete): never over the stage bar, always below it. Always inside the stage, left of the docked panel. */
 html.optoria .obj-bar { align-self: center !important; transform: translateX(calc(var(--o-side-w) / -2)) !important;
-  margin: calc(var(--o-stage-top) - 56px + 64px) auto 0 !important; max-width: calc(100% - var(--o-side-w) - 24px) !important; }
-@media (min-width: 1380px) {
-  html.optoria .obj-bar { align-self: flex-start !important; transform: none !important; margin: calc(var(--o-stage-top) - 56px + 12px) 0 0 324px !important; max-width: calc(100% - var(--o-side-w) - 336px) !important; }
-}
+  margin: calc(var(--o-stage-top) - 56px + var(--o-vbar-h, 44px) + 20px) auto 0 !important; max-width: calc(100% - var(--o-side-w) - 24px) !important; }
 html.optoria .o-density { z-index: 32; }
 
 .o-notice-region { position: fixed; z-index: 70; left: 50%; transform: translateX(-50%); bottom: calc(104px + env(safe-area-inset-bottom)); width: max-content; max-width: calc(100vw - 24px); pointer-events: none; }

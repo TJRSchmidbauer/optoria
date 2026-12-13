@@ -4,7 +4,7 @@
     <div class="o-panel-head">
       <button class="o-panel-grip" type="button" :title="L('Leiste schließen', 'Close panel')" :aria-label="L('Leiste schließen', 'Close panel')" @click="close"><span></span></button>
       <div class="o-seg" role="tablist" :aria-label="L('Bereiche', 'Sections')">
-        <button v-for="p in panes" :key="p.id" type="button" role="tab" :aria-selected="panel === p.id" @click="panel = p.id">{{ L(p.de, p.en) }}</button>
+        <button v-for="p in shown" :key="p.id" type="button" role="tab" :aria-selected="panel === p.id" @click="panel = p.id">{{ L(p.de, p.en) }}</button>
       </div>
     </div>
     <div class="o-panel-body">
@@ -36,9 +36,16 @@ export default {
     ] };
   },
   computed: {
+    /** Only what the current area needs: the task tab belongs to the Lernwelt (or an opened task); Lab and Studio start with the view. */
+    shown() {
+      const has = ui.workspace === 'learn' || !!ui.taskId || !!ui.localTask;
+      const order = has ? ['task', 'measure', 'glossary', 'view'] : ['view', 'measure', 'glossary'];
+      return order.map(id => this.panes.find(p => p.id === id));
+    },
     open() { return ui.sidebarOpen && !ui.present; },
     panel: { get() { return ui.panel; }, set(v) { ui.panel = v; } },
   },
+  watch: { shown(list) { if (!list.some(p => p.id === ui.panel)) ui.panel = list[0].id; } },
   methods: { L: t, close() { ui.sidebarOpen = false; } },
 };
 </script>

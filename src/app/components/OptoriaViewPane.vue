@@ -1,14 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0. Optoria view settings, bound to the Ray Optics Simulation scene store. The ray slider lives on the stage (OptoriaDensity.vue). -->
 <template>
   <div class="o-view">
-    <h3 class="o-label">{{ L('Darstellung', 'Display') }}</h3>
-    <div class="o-view-modes" role="radiogroup" :aria-label="L('Darstellung', 'Display')">
-      <button v-for="m in modes" :key="m.id" type="button" role="radio" class="o-view-mode" :aria-checked="scene.mode === m.id" @click="scene.mode = m.id">
-        <strong>{{ L(m.de, m.en) }}</strong>
-        <span class="o-meta">{{ L(m.dde, m.den) }}</span>
-      </button>
-    </div>
-
+    <p class="o-view-hint">{{ L('Strahlen, Verlängerungen, Bilder und Beobachter schaltest du oben auf der Fläche um.', 'Switch between rays, extensions, images and observer at the top of the stage.') }}</p>
+    <h3 class="o-label">{{ L('Hilfen auf der Fläche', 'Stage aids') }}</h3>
     <div class="o-view-list o-card">
       <label v-for="opt in toggles" :key="opt.key" class="o-row">
         <span>{{ L(opt.de, opt.en) }}</span>
@@ -87,7 +81,8 @@ export default {
 .o-view-mode[aria-checked="true"] { border-color: var(--o-accent); background: var(--o-accent-tint); }
 .o-view-mode:focus-visible { outline: 2px solid var(--o-accent); outline-offset: 2px; }
 .o-view .o-view-gap { margin-top: 24px; }
-.o-view-list { margin-top: 24px; overflow: hidden; }
+.o-view-hint { margin: 0 0 16px; font: 400 15px/22px var(--o-font); color: var(--o-text-2); }
+.o-view-list { margin-top: 8px; overflow: hidden; }
 .o-view-list .o-row { justify-content: space-between; min-height: 52px; border-bottom: 1px solid var(--o-line); font: 400 15px/20px var(--o-font); cursor: pointer; }
 .o-view-list .o-row:last-child { border-bottom: 0; }
 .o-view-link { width: 100%; border: 0; background: transparent; color: var(--o-text); text-align: left; }

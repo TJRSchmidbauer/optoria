@@ -30,7 +30,7 @@ for(const [name,engine,viewport,touch] of [['desktop',chromium,{width:1440,heigh
  // Start page: opens the lab, language toggle works
  await page.goto(base+'/?de');
  await click(page.locator('a[data-ws="lab"]'));
- await page.getByTestId('workspace').waitFor({timeout:60000});
+ await page.locator('[data-testid=workspace]:visible').waitFor({timeout:60000});
  await page.locator('.o-capsule').waitFor();
  assert.match(page.url(),/\?de(&|$)/,'bare ?de language token');
  // Undo after drawing
@@ -60,17 +60,17 @@ for(const [name,engine,viewport,touch] of [['desktop',chromium,{width:1440,heigh
  const task=query().get('task');
  await menuItem('more','language');
  await page.waitForFunction(()=>document.documentElement.lang==='en',null,{timeout:30000});
- await page.getByTestId('workspace').waitFor({timeout:60000});
+ await page.locator('[data-testid=workspace]:visible').waitFor({timeout:60000});
  assert.match(page.url(),/\?en(&|$)/);assert.equal(query().get('workspace'),'learn');assert.equal(query().get('task'),task);
- await page.reload();await page.getByTestId('workspace').waitFor({timeout:60000});
+ await page.reload();await page.locator('[data-testid=workspace]:visible').waitFor({timeout:60000});
  assert.equal(await page.evaluate(()=>document.documentElement.lang),'en','language survives reload');
- assert.equal(await page.getByTestId('workspace').inputValue(),'learn');
+ assert.equal(await page.locator('[data-testid=workspace]:visible').evaluate(el=>el.tagName==='SELECT'?el.value:el.querySelector('[aria-checked=true]').dataset.ws),'learn');
  await page.getByTestId('task-title').waitFor();
  // Back to German via a legacy-style URL (?de=) also works
- await page.goto(base+'/simulator/?de=&workspace=lab');await page.getByTestId('workspace').waitFor({timeout:60000});
+ await page.goto(base+'/simulator/?de=&workspace=lab');await page.locator('[data-testid=workspace]:visible').waitFor({timeout:60000});
  assert.equal(await page.evaluate(()=>document.documentElement.lang),'de');
  // Studio: tabs and project file
- await page.getByTestId('workspace').selectOption('studio');await page.locator('.o-ex-group .o-lib-card').first().waitFor();
+ await page.locator('[data-testid=workspace]:visible').evaluate(el=>el.tagName==='SELECT'||true);{const w=page.locator('select[data-testid=workspace]:visible');if(await w.count())await w.selectOption('studio');else await click(page.locator('.o-wseg button[data-ws=studio]'));}await page.locator('.o-ex-group .o-lib-card').first().waitFor();
  await click(page.locator('.o-ex-group .o-lib-card').first());
  await page.locator('.o-project-tabs').waitFor();
  await click(page.getByTestId('project-new'));

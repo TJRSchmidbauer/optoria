@@ -27,9 +27,9 @@ Die Startseite bietet drei Einstiege. Alle drei laufen in derselben App und lass
 
 | Bereich | Wofür | Direktlink (Endung der Adresse) |
 | --- | --- | --- |
-| **Lernwelt** | Aufgaben nach Jahrgangsstufe und Lernweg, mit Vermuten, Versuch und Auswerten. Der Einstieg für Schülerinnen und Schüler. | `simulator/?de&workspace=learn` |
-| **Labor** | Freier Aufbau mit allen Bauteilen, ohne Aufgabe. | `simulator/?de&workspace=lab` |
-| **Studio** | Für Lehrkräfte: Konstruktionsstrahlen, Tafelbilder, Bildexport, Arbeitsblätter, mehrere Versuche in Tabs. | `simulator/?de&workspace=studio` |
+| **Lernwelt** | Aufgaben lösen: nach Jahrgangsstufe und Lernweg, mit Vermuten, Versuch und Auswerten. Der Einstieg für Schülerinnen und Schüler. | `simulator/?de&workspace=learn` |
+| **Labor** | Frei experimentieren: Aufbau mit allen Bauteilen, ohne Aufgabe. | `simulator/?de&workspace=lab` |
+| **Studio** | Unterricht vorbereiten: Konstruktionsstrahlen, Tafelbilder, Bildexport, Aufgaben erstellen, mehrere Versuche in Tabs. | `simulator/?de&workspace=studio` |
 
 `?de` stellt Deutsch ein, `?en` Englisch. Eine einzelne Aufgabe öffnet `simulator/?de&task=<Kennung>`; diesen Link und einen QR-Code gibt es in jeder Aufgabe.
 
@@ -89,10 +89,11 @@ Die Oberfläche ist für die Bedienung mit dem Finger ausgelegt. Die Bedieneleme
 
 ### Aufbau der Oberfläche
 
-- **Kopfleiste oben:** Bereichswechsel (Lernwelt, Labor, Studio), Titel der geöffneten Aufgabe, Rückgängig und Wiederholen, das Menü **Datei**, ein Knopf zum Ein- und Ausblenden der Seitenleiste, das Menü **⋯** und der Knopf **Aufgaben**.
+- **Kopfleiste oben:** der Bereichswechsel **Lernwelt | Labor | Studio** mit einer Zeile dazu, was der Bereich ist, Rückgängig und Wiederholen, **Präsentieren**, das Menü **Datei**, der Knopf für die Seitenleiste und das Menü **⋯**. Je nach Bereich kommt dazu: in der Lernwelt der Knopf **Aufgaben**, im Studio **Konstruktion** und **Bild exportieren**. Aufgaben öffnet man im Labor und im Studio über **Datei › Aufgabe öffnen …**.
+- **Leiste oben links auf der Fläche:** schaltet um, wie das Licht gezeigt wird (**Strahlen**, **Verlängert**, **Bilder**, **Beobachter**) und stellt mit **Anzahl** die Zahl der Lichtstrahlen ein. Beides ist immer in Reichweite.
+- **Hinweiszeile unten auf der Fläche:** sagt kurz, was mit dem gerade Gewählten möglich ist (antippen, ziehen, drehen). Mit dem ✕ lässt sie sich ausblenden.
 - **Werkzeugleiste unten:** Bewegen, Strahl, Bündel, Lampe, Spiegel, Linse, Glas, Schirm und Winkel, dazu Zoom. Unter **Alle** liegen die übrigen Werkzeuge. Auf dem Handy zeigt die Leiste die fünf wichtigsten.
-- **Regler „Strahlen“ oben links auf der Fläche:** stellt wie im Original die Anzahl der Lichtstrahlen ein, mit Schieberegler und Minus/Plus. Er bleibt auch beim Präsentieren sichtbar.
-- **Seitenleiste rechts:** die Bereiche **Aufgabe**, **Messwerte**, **Ansicht** und **Lexikon**. Im Hochformat wird sie zu einem Fenster am unteren Rand, und der Versuch wird automatisch in die freie Fläche darüber eingepasst.
+- **Seitenleiste rechts:** nur, was der Bereich braucht. In der Lernwelt **Aufgabe**, **Messwerte**, **Lexikon** und **Ansicht**, im Labor und im Studio **Ansicht**, **Messwerte** und **Lexikon**. Unter **Ansicht** liegen Gitter, Einrasten, Festhalten, Pfeile und Farben. Im Hochformat wird sie zu einem Fenster am unteren Rand, und der Versuch wird automatisch in die freie Fläche darüber eingepasst.
 
 | Aufgaben | Alle Werkzeuge |
 | --- | --- |
@@ -103,13 +104,13 @@ Die Oberfläche ist für die Bedienung mit dem Finger ausgelegt. Die Bedieneleme
 1. **Werkzeug wählen**, zum Beispiel Lampe, Spiegel oder Linse.
 2. **Auf der Fläche tippen oder ziehen.** Punktförmige Bauteile entstehen mit einem Tipp. Strahl, Spiegel, Linse und andere Bauteile mit Ausdehnung zieht man von Anfang bis Ende auf.
 3. Mit **Bewegen** ein Bauteil antippen. Es lässt sich ziehen, und am Griff **↻** oder mit den Knöpfen **↶ 15°** und **↷ 15°** drehen. Die Pfeilknöpfe schieben es in kleinen Schritten, **Genau** öffnet ein Feld für einen Drehwinkel in Grad.
-4. Mit dem Regler **Strahlen** die Zahl der Lichtstrahlen so wählen, dass der Verlauf gut zu erkennen ist.
+4. Oben links auf der Fläche die Darstellung wählen und mit **Anzahl** die Zahl der Lichtstrahlen so einstellen, dass der Verlauf gut zu erkennen ist.
 5. **Rückgängig** und **Wiederholen** in der Kopfleiste nehmen jeden Schritt zurück, auch nach dem Drehen oder Löschen.
-6. In der Seitenleiste unter **Messwerte** lassen sich Werte in eine Tabelle eintragen und als CSV sichern, unter **Ansicht** die Darstellung ändern (Strahlen, mit Verlängerungen, Bilder, Beobachter, Gitter), unter **Lexikon** Begriffe nachschlagen.
+6. In der Seitenleiste unter **Messwerte** lassen sich Werte in eine Tabelle eintragen und als CSV sichern, unter **Ansicht** Gitter und weitere Hilfen schalten, unter **Lexikon** Begriffe nachschlagen.
 
 ### Bild exportieren
 
-In der Kopfleiste des Studios steht **Bild exportieren**, in den anderen Bereichen im Menü **Datei** (**Bild exportieren …**).
+Im Studio steht **Bild exportieren** in der Kopfleiste, in den anderen Bereichen im Menü **Datei** (**Bild exportieren …**).
 
 - Ein weißer Rahmen auf der Fläche legt den Ausschnitt fest; die Ecken lassen sich ziehen. Im Dialog wählt man PNG (für Heft, Folie, Präsentation) oder SVG, den Dateinamen, die Breite in Zentimetern und die Auflösung in dpi. Eine Vorschau zeigt das Ergebnis. Optional gibt es einen transparenten Hintergrund und ein aufklappbares „Maßstab festlegen“, damit ein Ausdruck die Originalgröße trifft.
 - **Darstellung für:** Bildschirm (dunkler Grund), Beamer (weißer Grund, kräftige Strahlen), Druck farbig, Graustufen oder Schwarz-Weiß. Im Schwarz-Weiß-Profil unterscheiden sich Strahlen durch das Linienmuster statt durch die Farbe. Die **Strichstärke** (fein, normal, kräftig) lässt sich getrennt wählen. Das Profil steht im Dateinamen (zum Beispiel `Versuch-1-druck.png`). Die Szene auf der Fläche bleibt unverändert; exportiert wird eine Kopie.
@@ -118,15 +119,15 @@ In der Kopfleiste des Studios steht **Bild exportieren**, in den anderen Bereich
 | --- | --- |
 | ![Exportdialog mit Profil „Druck farbig“](optoria/screenshots/export-profil.png) | ![Exportdialog mit Profil „Schwarz-Weiß“ und gestrichelten Strahlen](optoria/screenshots/export-sw.png) |
 
-![Kopfleiste des Studios mit den Knöpfen „Bild exportieren“ und „Darstellung“](optoria/screenshots/studio-kopf.png)
+![Studio mit Konstruktion, Bild exportieren und Präsentieren in der Kopfleiste und der Darstellungsleiste auf der Fläche](optoria/screenshots/studio-kopf.png)
 
 ### Weitere Funktionen
 
 - **Beispielsammlung** (Menü **Datei**): rund 80 Szenen aus der Galerie von Ray Optics Simulation, direkt in der App, nach Themen geordnet und mit den Namen ihrer Autorinnen und Autoren. Titel und Beschriftungen sind ins Deutsche übersetzt.
 - **Fertige Aufbauten für den Unterricht:** In **Aufgaben** hat jede Karte rechts unten ein Augensymbol. Ein Tipp darauf lädt den Versuchsaufbau sofort, ohne vorher eine Vermutung zu schreiben. So lässt sich ein Versuch direkt am Beamer zeigen und nur noch im Detail anpassen. In der Aufgabe selbst ist **Versuch laden** jederzeit verfügbar; der Hinweis „erst vermuten, dann laden“ bleibt als Empfehlung stehen.
 - **Menü ⋯:**
-  - **Präsentieren:** blendet alles außer der Versuchsfläche aus, für Beamer und Tafel. Die Leiste unten bietet die Darstellungen **Dunkel**, **Hell kräftig (Beamer)** und **Schwarz-Weiß**, die Beschriftungsgröße **Normal/Groß**, einen **Zeiger** zum Hervorheben und **Zoom** mit „Ansicht zurücksetzen“. Die Darstellung ändert nur die Anzeige, nicht den Versuch. Im Studio öffnet der Knopf **Darstellung** dieselbe Auswahl; sie wird pro Versuchs-Tab gespeichert.
-  - **Konstruktionsstrahlen** und **Aufgabe erstellen:** siehe [Für Lehrkräfte](#für-lehrkräfte).
+  - **Präsentieren** (auch als Knopf in der Kopfleiste): blendet alles außer der Versuchsfläche aus, für Beamer und Tafel. Die Leiste unten bietet die Darstellungen **Dunkel**, **Hell kräftig (Beamer)** und **Schwarz-Weiß**, die Beschriftungsgröße **Normal/Groß**, einen **Zeiger** zum Hervorheben und **Zoom** mit „Ansicht zurücksetzen“. Die Darstellung ändert nur die Anzeige, nicht den Versuch. Die Leiste ist beim Start offen. **Präsentieren** steht in der Kopfleiste jedes Bereichs. Das Profil für den Export wählt man im Exportdialog; im Studio wird es pro Versuchs-Tab gespeichert.
+  - **Aufgabe erstellen** (Studio): siehe [Für Lehrkräfte](#für-lehrkräfte). **Konstruktion** (Konstruktionsstrahlen) hat im Studio einen eigenen Knopf in der Kopfleiste.
   - **Sprache:** Deutsch oder Englisch. Bereich und Aufgabe bleiben beim Umschalten und beim Neuladen erhalten.
   - **Hilfe und Info:** Lizenzen, Herkunft und der Knopf zum [Offlinebetrieb](#datenschutz-und-offlinebetrieb).
   - **Expertenmodus:** schaltet den vollen Funktionsumfang von Ray Optics Simulation frei, zum Beispiel Flächen aus Gleichungen, Gradientenglas, Gitter und die ursprünglichen Einstellungsdialoge.

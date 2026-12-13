@@ -47,7 +47,7 @@ import { createPresentLook, PRESENT_LOOKS, ZOOM_STEP } from '../optoria/present-
 export default {
   name: 'OptoriaPresentBar',
   components: { OptoriaIcon },
-  data() { return { open: false, look: 'dark', labels: 1, pointer: false, x: -100, y: -100, seen: false, looks: PRESENT_LOOKS, step: ZOOM_STEP, ctl: null, alive: true }; },
+  data() { return { open: true, look: 'dark', labels: 1, pointer: false, x: -100, y: -100, seen: false, looks: PRESENT_LOOKS, step: ZOOM_STEP, ctl: null, alive: true }; },
   mounted() {
     this.ctl = createPresentLook(app, TextLabel);
     const again = () => { if (this.alive) this.ctl?.refresh(); };

@@ -33,6 +33,9 @@ export const ui = reactive({
   /** Task opened from a local file (not part of the built-in library). */
   localTask: null,
   tool: '',
+  /** An object is selected / how many objects the scene has (for the stage hint). */
+  selected: false,
+  objCount: 0,
   canUndo: false,
   canRedo: false,
   completedVersion: 0,
@@ -80,6 +83,8 @@ export function bindEditor() {
     ui.canUndo = editor.undoIndex !== editor.undoLBound;
     ui.canRedo = editor.undoIndex !== editor.undoUBound;
     ui.tool = editor.addingObjType || '';
+    ui.selected = editor.selectedObjIndex >= 0;
+    ui.objCount = app.scene?.objs?.length || 0;
   };
   for (const ev of ['newUndoPoint', 'undo', 'redo', 'sceneLoaded', 'newAction', 'selectionChange']) editor.on(ev, sync);
   // A scene was chosen or drawn: the Studio start sheet must not open again after a reload in this session.
