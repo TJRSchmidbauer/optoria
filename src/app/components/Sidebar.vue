@@ -499,50 +499,49 @@ export default {
   right: -6px;
 }
 
-/* Hidden state hover region */
+/* Hidden state hover region. Optoria: only present while the drawer is collapsed; vertically centred so it never sits on the ray-density pill or the project tabs. */
 .drawer-hover-region {
   position: absolute;
   top: 46px;
   left: 0;
-  width: 10px;
+  width: 44px;
   height: calc(100% - 46px);
   z-index: 1000;
-  opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: flex-start;
-  padding-top: 8px;
 }
 
+.drawer-hover-region .sidebar-mobile-height-diff { display: none; }
+
 .drawer-hover-region-active {
-  opacity: 1;
-  pointer-events: auto;
+  visibility: visible;
+  pointer-events: none;
 }
 
 .drawer-toggle-expand {
   position: relative;
   left: 0;
   background-color: #2E2A28;
-  border: 1px solid #FBF4EC;
+  border: 2px solid #FBF4EC;
+  border-left: 0;
   border-radius: 0 8px 8px 0;
   width: 44px;
+  min-width: 44px;
   height: 44px;
-  margin-top: 18px;
-  padding: 0 3px;
+  flex: 0 0 44px;
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #FBF4EC;
   cursor: pointer;
-  /* Ease-out fades when the post-collapse hint ends; hover still feels responsive via width/color. */
-  transition:
-    opacity 0.4s ease-out,
-    background-color 0.4s ease-out,
-    color 0.4s ease-out,
-    width 0.2s ease-out;
-  opacity: 0.9;
+  pointer-events: auto;
+  transition: background-color 0.2s ease-out;
 }
 
 .drawer-toggle-expand svg {
@@ -552,27 +551,13 @@ export default {
   height: 14px;
 }
 
-.drawer-toggle-expand.drawer-toggle-expand--hint {
-  opacity: 1;
-  background-color: rgba(52, 56, 60, 0.72);
-  color: rgba(255, 255, 255, 0.52);
-}
-
-.drawer-hover-region:hover .drawer-toggle-expand,
-.drawer-toggle-expand:focus-visible {
-  opacity: 1;
-  background-color: rgba(60, 65, 70, 0.85);
-  color: rgba(255, 255, 255, 0.7);
-}
-
 .drawer-toggle-expand:hover,
 .drawer-toggle-expand:focus-visible {
-  background-color: rgba(70, 75, 80, 0.95);
-  color: rgba(255, 255, 255, 0.9);
+  background-color: #4A4441;
 }
 
 .drawer-toggle-expand:active {
-  background-color: rgba(85, 90, 95, 1);
+  background-color: #5A5350;
 }
 
 /* Optoria: the JSON sidebar belongs to expert mode; outside it the expand control is neither visible nor focusable. */

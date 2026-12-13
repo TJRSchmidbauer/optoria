@@ -1,3 +1,4 @@
+<!-- Modified for Optoria by Tobias Schmidbauer. -->
 <!--
   Copyright 2025 The Ray Optics Simulation authors and contributors
 
@@ -201,15 +202,25 @@ export default {
           { curveId }
         )
       }
+      const de = String(i18next.language).startsWith('de')
       return status.activeErrors.value
-        .map((line, lineIdx) =>
-          formatStatusLineHtml(String(line), {
+        .map((line, lineIdx) => {
+          let text = String(line)
+          // Optoria: raw JavaScript exceptions get a plain sentence; the technical text stays behind "Details".
+          const technical = /^(?:App|Scene|Simulator):\s*(?:\w+\.)?\w*(?:Error|Exception)\b/.test(text)
+          if (!technical) text = text.replace(/^App:\s+(?=[A-ZÄÖÜ„"'(])/, '')
+          const html = formatStatusLineHtml(text, {
             expanded: expandedJsonErrors.value,
             keyPrefix: 'e',
             lineIdx,
             labels
           })
-        )
+          if (!technical) return html
+          const lead = de
+            ? 'Diese Datei enthält keine gültige Szene. Öffne eine in Optoria gespeicherte Datei (.json) oder wähle ein Beispiel.'
+            : 'This file does not contain a valid scene. Open a file saved in Optoria (.json) or pick an example.'
+          return `<span class="status-alert__lead">${lead}</span> <details class="status-alert__details"><summary>Details</summary>${html}</details>`
+        })
         .join('<br>')
     })
 

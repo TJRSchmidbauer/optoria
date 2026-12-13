@@ -1,3 +1,4 @@
+<!-- Modified for Optoria by Tobias Schmidbauer. -->
 <!--
   Copyright 2026 The Ray Optics Simulation authors and contributors
 
@@ -21,7 +22,7 @@
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="staticBackdropLabel_importShapes" v-text="$t('simulator:importShapesModal.title')"></h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" @click="reset"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" :aria-label="$t('simulator:common.closeButton')" @click="reset"></button>
         </div>
         <div class="modal-body import-shapes-modal-body">
           <div v-if="errorMessage" class="alert alert-danger">
