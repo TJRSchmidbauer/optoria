@@ -78,6 +78,7 @@ for(const [name,engine,viewport,touch] of [['desktop',chromium,{width:1440,heigh
  await click(page.getByTestId('project-new'));
  assert.equal(await page.getByTestId('project-tab').count(),2);
  await click(page.getByTestId('project-tab').first());
+ if(await page.getByTestId('studio-construction').isVisible()){await click(page.getByTestId('studio-construction'));await page.locator('.o-sheet-scrim .o-ex-group').first().waitFor();await page.keyboard.press('Escape');await page.locator('.o-sheet-scrim').waitFor({state:'detached'})}
  const download=page.waitForEvent('download');await click(page.getByTestId('project-save'));const file=await download;await file.saveAs('browser-results/'+name+'.optoria');const saved=JSON.parse(await fs.readFile('browser-results/'+name+'.optoria','utf8'));assert.equal(saved.tabs.length,2);assert.ok(saved.tabs[0].scene.objs.length>0);assert.equal(saved.tabs[1].scene.objs.length,0);
  await page.screenshot({path:'browser-results/'+name+'-studio.png'});
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'horizontal viewport overflow');

@@ -88,7 +88,7 @@ export default {
       return [
         { id: 'info', icon: 'help', label: t('Hilfe und Info', 'Help and info'), action: () => openSheet('info') },
         { icon: 'present', label: t('Präsentieren', 'Present'), action: () => { ui.present = true; } },
-        ...(ui.workspace === 'studio' ? [{ icon: 'teacher', label: t('Aufgabe erstellen', 'Create task'), action: () => openSheet('teacher') }] : []),
+        ...(ui.workspace === 'studio' ? [{ icon: 'lens', label: t('Konstruktionsstrahlen', 'Construction rays'), action: () => openSheet('construction') }, { icon: 'teacher', label: t('Aufgabe erstellen', 'Create task'), action: () => openSheet('teacher') }] : []),
         { sep: true },
         { id: 'language', icon: 'globe', label: ui.lang === 'en' ? 'Deutsch' : 'English', action: () => this.switchLanguage() },
         { icon: 'expert', label: t('Expertenmodus', 'Expert mode'), toggle: true, value: ui.expert, action: () => { ui.expert = !ui.expert; } },
@@ -98,6 +98,7 @@ export default {
   methods: {
     L: t,
     changeWorkspace: switchWorkspace,
+    openSheet,
     openExport(look) {
       if (look) ui.look = look;
       ui.menu = false;
