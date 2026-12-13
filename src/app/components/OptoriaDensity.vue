@@ -93,7 +93,7 @@ html.o-present .o-density { display: none; }
   cursor: pointer; touch-action: manipulation; transition: background-color var(--o-fast) var(--o-ease); }
 .o-density-btn:hover { background: rgba(251, 244, 236, 0.1); }
 .o-density-btn:focus-visible, .o-density-range:focus-visible { outline: 2px solid #F6B48F; outline-offset: 2px; }
-@media (max-width: 519px) { .o-look-btn span { display: none; } .o-look-btn { padding: 0 10px; } }
+@media (max-width: 519px) { .o-look-btn span { display: none; } .o-look-btn { padding: 0 10px; } .o-modes button { padding: 0 6px; font-size: 13px; } }
 .o-sb-row, .o-sb-dens { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .o-look-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-left: 2px; padding: 0 12px; border: 1px solid rgba(251, 244, 236, 0.3); border-radius: 18px; background: transparent; color: #FBF4EC;
   font: 500 14px/20px var(--o-font); cursor: pointer; touch-action: manipulation; white-space: nowrap; }
