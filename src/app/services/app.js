@@ -1436,16 +1436,31 @@ function openFile(readFile) {
     var fileString = evt.target.result;
 
     let isJSON = true;
+    let sceneShapeOk = true;
     try {
       const parsed = JSON.parse(fileString);
       if (typeof parsed !== 'object' || parsed === null) {
         isJSON = false;
+      } else if (Array.isArray(parsed) || ('objs' in parsed && !Array.isArray(parsed.objs))
+        || ('modules' in parsed && (typeof parsed.modules !== 'object' || parsed.modules === null || Array.isArray(parsed.modules)))) {
+        // Valid JSON, but not shaped like a scene (e.g. objs is not a list). Do not hand it to the engine.
+        sceneShapeOk = false;
       }
     } catch (e) {
       isJSON = false;
     }
 
+    error = null;
+    if (isJSON && !sceneShapeOk) {
+      error = String(i18next.language).startsWith('de')
+        ? 'Diese Datei enthält keine gültige Szene. Öffne eine in Optoria gespeicherte Datei (.json) oder ein Bild (PNG/JPG). Aufgabendateien öffnest du über „Aufgaben“.'
+        : 'This file does not contain a valid scene. Open a file saved in Optoria (.json) or an image (PNG/JPG). Open task files via “Tasks”.';
+      updateErrorAndWarning();
+      return;
+    }
+
     if (isJSON) {
+      updateErrorAndWarning();
       // Load the scene file
       editor.loadJSON(fileString);
       hasUnsavedChange = false;
@@ -1461,7 +1476,9 @@ function openFile(readFile) {
         }
         scene.backgroundImage.onerror = function (e1) {
           scene.backgroundImage = null;
-          error = "openFile: " + i18next.t('simulator:appErrors.invalidFile');
+          error = String(i18next.language).startsWith('de')
+            ? 'Die Datei konnte nicht geöffnet werden: Sie ist weder eine Szene (.json) noch ein Bild. Wähle eine in Optoria gespeicherte Datei oder ein PNG/JPG. Aufgabendateien öffnest du über „Aufgaben".'
+            : "openFile: " + i18next.t('simulator:appErrors.invalidFile');
           updateErrorAndWarning();
         }
       }

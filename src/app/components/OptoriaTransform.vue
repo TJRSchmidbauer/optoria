@@ -1,12 +1,12 @@
 <!-- SPDX-License-Identifier: Apache-2.0. Touch controls for the native editor. -->
 <template>
-  <button v-if="handle && available && !ui.present && !ui.sheet && !ui.menu" class="o-rotate-handle" :style="{left:handle.x+'px',top:handle.y+'px'}" type="button" :aria-label="L('Drehgriff: ziehen oder Eingabetaste für 15 Grad','Rotation handle: drag or press Enter for 15 degrees')" @pointerdown.stop.prevent="begin" @pointermove.stop="dragRotate" @pointerup.stop="finish" @pointercancel.stop="cancel" @lostpointercapture="finish" @keydown.enter.prevent="rotate(15)" @keydown.space.prevent="rotate(15)">↻</button>
+  <button v-if="handle && available && lock.rotate && !ui.present && !ui.sheet && !ui.menu" class="o-rotate-handle" :style="{left:handle.x+'px',top:handle.y+'px'}" type="button" :aria-label="L('Drehgriff: ziehen oder Eingabetaste für 15 Grad','Rotation handle: drag or press Enter for 15 degrees')" @pointerdown.stop.prevent="begin" @pointermove.stop="dragRotate" @pointerup.stop="finish" @pointercancel.stop="cancel" @lostpointercapture="finish" @keydown.enter.prevent="rotate(15)" @keydown.space.prevent="rotate(15)">↻</button>
   <div v-if="available && !ui.present && !ui.sheet" class="o-transform" role="group" :aria-label="L('Bauteil bearbeiten','Edit object')">
-    <button type="button" :aria-label="L('15 Grad nach links drehen','Rotate left 15 degrees')" @click="rotate(-15)">↶ 15°</button>
-    <button type="button" :aria-label="L('15 Grad nach rechts drehen','Rotate right 15 degrees')" @click="rotate(15)">↷ 15°</button>
-    <button v-for="d in directions" :key="d.label" type="button" :aria-label="L(d.de,d.en)" @click="move(d.x,d.y)">{{d.label}}</button>
-    <button type="button" :aria-expanded="precise" @click="precise=!precise">{{L('Genau','Exact')}}</button>
-    <div v-if="precise" class="o-transform-exact">
+    <button v-if="lock.rotate" type="button" :aria-label="L('15 Grad nach links drehen','Rotate left 15 degrees')" @click="rotate(-15)">↶ 15°</button>
+    <button v-if="lock.rotate" type="button" :aria-label="L('15 Grad nach rechts drehen','Rotate right 15 degrees')" @click="rotate(15)">↷ 15°</button>
+    <button v-for="d in shownDirections" :key="d.label" type="button" :aria-label="L(d.de,d.en)" @click="move(d.x,d.y)">{{d.label}}</button>
+    <button v-if="lock.rotate" type="button" :aria-expanded="precise" @click="precise=!precise">{{L('Genau','Exact')}}</button>
+    <div v-if="precise && lock.rotate" class="o-transform-exact">
       <label>{{L('Drehung (°)','Rotation (°)')}} <input v-model.number="angle" type="number" step="1" min="-360" max="360" inputmode="decimal"></label>
       <button type="button" @click="rotate(angle)">{{L('Drehen','Rotate')}}</button>
     </div>
@@ -17,13 +17,18 @@ import {markRaw} from 'vue';
 import {ui,t} from '../optoria/state.js';
 import {app} from '../services/app.js';
 export default {
- data(){return {ui,available:false,handle:null,gesture:null,precise:false,angle:5,timer:null,directions:[{label:'←',de:'Nach links',en:'Left',x:-1,y:0},{label:'↑',de:'Nach oben',en:'Up',x:0,y:-1},{label:'↓',de:'Nach unten',en:'Down',x:0,y:1},{label:'→',de:'Nach rechts',en:'Right',x:1,y:0}]}},
+ data(){return {ui,available:false,selName:'',handle:null,gesture:null,precise:false,angle:5,timer:null,directions:[{label:'←',de:'Nach links',en:'Left',x:-1,y:0},{label:'↑',de:'Nach oben',en:'Up',x:0,y:-1},{label:'↓',de:'Nach unten',en:'Down',x:0,y:1},{label:'→',de:'Nach rechts',en:'Right',x:1,y:0}]}},
+ computed:{
+ // In a puzzle only the movements the puzzle frees are offered (the lock in optoria/puzzle.js enforces them anyway).
+ lock(){const f=ui.puzzleLock?.free;if(!f)return {rotate:true,x:true,y:true};const m=f.filter(r=>r.name===this.selName).map(r=>r.mode);const has=(...k)=>m.some(x=>k.includes(x));return {rotate:has('rigid','geom','p2'),x:has('x','xy','geom','rigid','p2'),y:has('y','xy','geom','geomY','rigid','p2')}},
+ shownDirections(){return this.directions.filter(d=>d.x?this.lock.x:this.lock.y)}
+ },
  mounted(){this.timer=setInterval(this.sync,150);this.sync()},
  beforeUnmount(){this.finish();clearInterval(this.timer)},
  methods:{
  L:t,
  selected(){const e=app.editor,i=e?.selectedObjIndex,o=app.scene?.objs?.[i];return o&&i>=0&&!e.isObjLocked(i)&&!e.isConstructing&&!e.isInCropMode&&ui.tool===''&&o.getDefaultCenter?.()?{e,i,o}:null},
- sync(){const s=this.selected();this.available=!!s;if(!s){this.handle=null;return}const c=s.o.getDefaultCenter(),sc=app.scene,rect=document.getElementById('canvasAboveLight')?.getBoundingClientRect();if(!rect||!Number.isFinite(c.x)||!Number.isFinite(c.y)){this.handle=null;return}const x=rect.left+sc.origin.x+c.x*sc.scale,y=rect.top+sc.origin.y+c.y*sc.scale;const right=innerWidth-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--o-side-w'))||0),bottom=document.querySelector('.o-capsule')?.getBoundingClientRect().top||innerHeight;const hx=x+58,hy=y-58;this.handle=hx>24&&hx<right-24&&hy>100&&hy<bottom-24?{x:hx,y:hy,cx:x,cy:y}:null},
+ sync(){const s=this.selected();this.selName=s?(s.o.name||''):'';this.available=!!s&&(!ui.puzzleLock||(this.lock.rotate||this.lock.x||this.lock.y));if(!s){this.handle=null;return}const c=s.o.getDefaultCenter(),sc=app.scene,rect=document.getElementById('canvasAboveLight')?.getBoundingClientRect();if(!rect||!Number.isFinite(c.x)||!Number.isFinite(c.y)){this.handle=null;return}const x=rect.left+sc.origin.x+c.x*sc.scale,y=rect.top+sc.origin.y+c.y*sc.scale;const right=innerWidth-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--o-side-w'))||0);const blocked=['.o-header','.o-project-tabs','.o-density','.obj-bar','.o-capsule','.o-transform'].map(q=>document.querySelector(q)).filter(e=>e&&getComputedStyle(e).display!=='none').map(e=>e.getBoundingClientRect());const free=(hx,hy)=>hx>24&&hx<right-24&&hy>24&&hy<innerHeight-24&&blocked.every(r=>hx+26<r.left||hx-26>r.right||hy+26<r.top||hy-26>r.bottom);const spots=[[58,-58],[58,58],[-58,-58],[-58,58],[0,-80],[0,80],[84,0],[-84,0]];const hit=spots.map(([dx,dy])=>[x+dx,y+dy]).find(([hx,hy])=>free(hx,hy));this.handle=hit?{x:hit[0],y:hit[1],cx:x,cy:y}:null},
  begin(ev){const s=this.selected();if(!s||!this.handle)return;const {cx,cy}=this.handle;this.gesture={id:ev.pointerId,i:s.i,obj:markRaw(s.o),cx,cy,last:Math.atan2(ev.clientY-cy,ev.clientX-cx),total:0};ev.currentTarget.setPointerCapture(ev.pointerId)},
  dragRotate(ev){const g=this.gesture,s=this.selected();if(!g||ev.pointerId!==g.id||!s||s.o!==g.obj)return;const a=Math.atan2(ev.clientY-g.cy,ev.clientX-g.cx),delta=Math.atan2(Math.sin(a-g.last),Math.cos(a-g.last));g.last=a;if(Math.abs(delta)<1e-6)return;if(s.o.rotate(delta)){g.total+=delta;app.simulator?.updateSimulation(!s.o.constructor.isOptical,true)}},
  finish(){const g=this.gesture;if(!g)return;this.gesture=null;const s=this.selected();if(s&&s.o===g.obj&&Math.abs(g.total)>1e-6){s.e.selectObj(s.i);s.e.onActionComplete(false,true)}this.sync()},

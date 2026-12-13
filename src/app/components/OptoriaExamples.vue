@@ -15,7 +15,7 @@
     <section v-for="g in groups" :key="g.id" class="o-lib-group o-ex-group">
       <header class="o-lib-group-head">
         <OptoriaDiagram :kind="g.name[2]" />
-        <h4>{{ g.name[i] }}</h4>
+        <h3>{{ g.name[i] }}</h3>
         <span class="o-meta">{{ g.items.length }}</span>
       </header>
       <div class="o-lib-grid">
@@ -34,7 +34,7 @@ import OptoriaSheet from './OptoriaSheet.vue';
 import OptoriaIcon from './OptoriaIcon.vue';
 import OptoriaDiagram from './OptoriaDiagram.vue';
 import { exampleCategories } from '../optoria/examples.js';
-import { ui, t, centerStageInFreeArea } from '../optoria/state.js';
+import { ui, t, centerStageInFreeArea, replaceUrl } from '../optoria/state.js';
 import { app } from '../services/app.js';
 
 export default {
@@ -63,9 +63,7 @@ export default {
         const json = await app.loadOptoriaScene(id, ui.lang);
         ui.localTask = null;
         ui.taskId = '';
-        const u = new URL(location.href);
-        u.searchParams.delete('task');
-        history.replaceState(history.state, '', u.href);
+        replaceUrl(p => p.delete('task'));
         this.$emit('close');
         centerStageInFreeArea(json);
       } catch {

@@ -8,9 +8,9 @@ export function readRecord(id) {
   try {
     const r = JSON.parse(localStorage.getItem(KEY + id) || '{}');
     const s = v => (typeof v === 'string' ? v : '');
-    return { prediction: s(r.prediction), answer: s(r.answer), numericAnswer: s(r.numericAnswer), started: r.started === true, solved: r.solved === true };
+    return { prediction: s(r.prediction), answer: s(r.answer), numericAnswer: s(r.numericAnswer), numericChecked: r.numericChecked === true, started: r.started === true, solved: r.solved === true };
   } catch {
-    return { prediction: '', answer: '', numericAnswer: '', started: false, solved: false };
+    return { prediction: '', answer: '', numericAnswer: '', numericChecked: false, started: false, solved: false };
   }
 }
 

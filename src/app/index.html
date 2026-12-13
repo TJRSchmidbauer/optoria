@@ -19,6 +19,7 @@
 <html>
   <head>
     <meta charset="utf-8">
+    <!-- Development default. The Pages build (optoria/prepare-preview.mjs) replaces script-src by the SHA-256 hash of the inline script below and drops unsafe-inline and unsafe-eval. -->
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; frame-src 'self'; base-uri 'self'; form-action 'self'">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -52,7 +53,14 @@
       var localeData = { /* LOCALE DATA */ };
 
       var lang = 'de';
-      var url_lang = location.search.substr(1).split('&')[0];
+      var url_lang = '';
+      // Accepts ?de, ?de=, ?de&..., ?lang=de (first match wins)
+      (location.search.replace(/^\?/, '').split('&').some(function (kv) {
+        var parts = kv.split('='), k = decodeURIComponent(parts[0] || '').toLowerCase(), v = decodeURIComponent(parts[1] || '').toLowerCase();
+        if (k === 'de' || k === 'en') { url_lang = k; return true; }
+        if (k === 'lang' && (v === 'de' || v === 'en')) { url_lang = v; return true; }
+        return false;
+      }));
       if ((url_lang === "de" || url_lang === "en") && localeData[url_lang]) {
         lang = url_lang;
       } else if (navigator.language && navigator.language.toLowerCase().startsWith("en")) {
@@ -63,7 +71,7 @@
 
       var route = (localeData[lang].route !== undefined) ? localeData[lang].route : '/' + lang;
       document.getElementById("welcome_title").textContent = lang === "en" ? "No setup yet" : "Noch kein Aufbau";
-      document.getElementById("welcome_instruction").textContent = lang === "en" ? "Choose a tool below and tap the stage, or open a task above." : "Wähle unten ein Werkzeug und tippe auf die Fläche oder öffne oben eine Aufgabe.";
+      document.getElementById("welcome_instruction").textContent = lang === "en" ? "Choose a tool below and drag on the stage to build something. Open a task via “File” or in the Learning area." : "Wähle unten ein Werkzeug und ziehe auf der Fläche, um etwas aufzubauen. Eine Aufgabe öffnest du über „Datei“ oder in der Lernwelt.";
       document.getElementById("welcome_loading").innerHTML = (localeData[lang].welcome && localeData[lang].welcome.loading) || localeData.en.welcome.loading;
       
       if (location.hash) {

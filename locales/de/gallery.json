@@ -8,32 +8,633 @@
       "refraction": "Brechung",
       "lens": "Linse",
       "combinationOfLenses": "Kombination von Linsen",
-      "miscellaneous": "Verschiedenes"
+      "miscellaneous": "Verschiedenes",
+      "grinOptics": "Gradientenoptik"
     },
-    "openInSimulator": "Im Simulator öffnen"
+    "openInSimulator": "Im Simulator öffnen",
+    "contributors_one": "Beitrag von: {{contributors}}",
+    "contributors_other": "Beiträge von: {{contributors}}"
   },
   "galleryData": {
     "common": {
       "warningthesequenceof": "Warnung: Die Geschwindigkeit, in der Licht ankommt, entspricht nicht der tatsächlichen Lichtgeschwindigkeit - nur das Endbild ist aussagekräftig."
     },
     "imagesFormedByTwoMirrors": {
-      "title": "Bilder von zwei Spiegeln"
+      "title": "Bilder von zwei Spiegeln",
+      "description": "Diese Simulation zeigt die Bilder, die zwei Spiegel erzeugen. Das grüne „L“ ist der Gegenstand. Beträgt der Winkel zwischen den beiden Spiegeln \\(\\frac{360^\\circ}{n}\\), entstehen \\(n-1\\) virtuelle Bilder (die orangen L). Sie können den Endpunkt eines Spiegels ziehen, um den Winkel zwischen den Spiegeln zu ändern."
     },
     "parabolicMirror": {
-      "title": "Parabolspiegel"
+      "title": "Parabolspiegel",
+      "description": "Diese Simulation zeigt, wie ein Parabolspiegel Licht bündelt."
     },
     "hyperbolicMirror": {
       "title": "Hyperbolischer Spiegel",
-      "pointlightsourceaton": "Punktlichtquelle an einem Fokuspunkt"
+      "pointlightsourceaton": "Punktlichtquelle an einem Fokuspunkt",
+      "theorangeraysareimag": "Die orangen Strahlen sind gedachte Verlängerungen der reflektierten gelben Strahlen.\nDiese gedachten Strahlen treffen sich im anderen Brennpunkt.",
+      "description": "Diese Simulation zeigt die Reflexionseigenschaft des Hyperbolspiegels: Lichtstrahlen, die von einem Brennpunkt auf den Hyperbolspiegel treffen, werden so reflektiert, als kämen sie vom anderen Brennpunkt.\n\nDie beiden Brennpunkte der Hyperbel sind aplanatische Punkte (siehe [Aplanatische Punkte](/gallery/aplanatic-points))."
     },
     "apparentDepth": {
-      "observer": "Beobachter"
+      "observer": "Beobachter",
+      "title": "Scheinbare Tiefe",
+      "observedimageorange": "Gesehenes Bild (orange)",
+      "objectunderwatergree": "Gegenstand unter Wasser (grün)",
+      "description": "Betrachtet man einen Gegenstand unter Wasser von der Luft aus, erscheint er weniger tief, als er tatsächlich liegt. Das liegt an der Brechung des Lichts und wird in dieser Simulation gezeigt. Die scheinbare Tiefe hängt von der Position des Beobachters ab; ziehen Sie dazu den blauen Kreis."
     },
     "aplanaticPoints": {
-      "yaxis": "Y-Achse"
+      "yaxis": "Y-Achse",
+      "title": "Aplanatische Punkte",
+      "clickontheextendedra": "Schalte „Mit Verlängerungen“ ein. Dann siehst du: Licht aus der Quelle in der Kugellinse (Punkt A)\nläuft so auseinander, als käme es von einem anderen Punkt auf der Achse außerhalb der Linse (Punkt B), ohne sphärische Aberration.\nA und B sind aplanatische Punkte der Kugel mit (k1, k2, n1, n2, x1, x2, E) = (1, -1, 1.5, 1, 3 * 20, -4.5 * 20, 0) bezogen auf die markierte Y-Achse.\nDabei sind x1 und x2 die waagerechten Koordinaten von A und B (ein Gitterkästchen ist 20 mal 20 groß).\nEbenso sind die Brennpunkte der Ellipse (C und D) aplanatische Punkte der Ellipse mit (k1, k2, n1, n2, E) = (1, 1, 1.5, 1.5, > 0).",
+      "sphericallens": "Kugellinse",
+      "ellipticallens": "Elliptische Linse",
+      "description": "Aplanatische Punkte eines optischen Systems sind besondere Punkte auf seiner optischen Achse, für die gilt: „Alle Strahlen, die von einem der Punkte ausgehen, laufen im anderen Punkt zusammen oder scheinen von ihm auszugehen.“\n\n- Ellipse: Die beiden Brennpunkte einer elliptischen Linse oder eines elliptischen Spiegels sind aplanatische Punkte, da Licht, das von einem Brennpunkt ausgeht, im anderen zusammenläuft.\n- Kugel: Eine Kugellinse hat zwei aplanatische Punkte, einen innerhalb und einen außerhalb der Kugel. Näheres siehe Simulation.\n- Hyperbel: Auch die beiden Brennpunkte in der Simulation [Hyperbolischer Spiegel](/gallery/hyperbolic-mirror) sind aplanatische Punkte.\n\nGegeben seien zwei Punkte mit den horizontalen Koordinaten \\(x_1\\) und \\(x_2\\) und gleicher vertikaler Koordinate sowie die Brechungsindizes \\(n_1\\) außerhalb und \\(n_2\\) innerhalb des optischen Elements. Damit die beiden Punkte aplanatisch sind, muss der Rand des Elements die Gleichung\\begin{equation}k_1 n_1 \\sqrt{ (x - x_1)^2 + y^2} + k_2 n_2 \\sqrt{  (x - x_2)^2 + y^2} = E\\end{equation}erfüllen. Dabei ist \\(k_i=1\\) oder \\(-1\\), je nachdem, ob der Strahl zwischen \\(x_i\\) und dem Rand reell oder gedacht ist, und \\(E\\) eine Konstante, für die die Gleichung eine nichttriviale Lösung hat. Diese Gleichung (die sich mit dem Fermatschen Prinzip herleiten lässt) beschreibt ein kartesisches Oval, dessen Spezialfälle die Kegelschnitte sind."
     },
     "virtualImageFormation": {
-      "object2": "Objekt"
+      "object2": "Objekt",
+      "title": "Virtuelle Bilder",
+      "converginglensf1000u": "Sammellinse (f = 1000 Einheiten)",
+      "virtualimagehighlyen": "Virtuelles Bild\nstark vergrößert\naufrecht",
+      "description": "Diese Simulation zeigt, wie mit einer Sammellinse ein virtuelles Bild entsteht, und welche Eigenschaften es hat."
+    },
+    "retroreflectors": {
+      "title": "Rückstrahler",
+      "dragtorotatethebeam": "Ziehen, um das\nBündel zu drehen",
+      "catseyeretroreflecto": "Katzenaugen-Rückstrahler",
+      "cornerretroreflector": "Winkel-Rückstrahler",
+      "description": "Diese Simulation zeigt zwei Arten von Rückstrahlern (Retroreflektoren):\n\n1. Tripelspiegel (Corner-Reflektor).\n2. Katzenauge."
+    },
+    "periscope": {
+      "title": "Periskop",
+      "observerseyenottosca": "Auge des Beobachters (nicht maßstabsgetreu)",
+      "description": "Diese Simulation zeigt ein Periskop aus zwei ebenen Spiegeln und einigen Absorbern."
+    },
+    "newtonianTelescope": {
+      "title": "Newton-Teleskop",
+      "description": "Dies ist ein Modell eines Newton-Teleskops mit Plössl-Okular."
+    },
+    "classicalCassegrainTelescopes": {
+      "title": "Cassegrain-Teleskope",
+      "concaveparabolicmirr": "konkaver Parabolspiegel",
+      "convexhyperbolicmirr": "konvexer Hyperbelspiegel",
+      "convexparabolicmirro": "konvexer Parabolspiegel",
+      "classicalcassegrain": "klassischer Cassegrain",
+      "collimator": "Kollimator",
+      "description": "Diese Simulation zeigt zwei Bauformen des klassischen Cassegrain-Teleskops."
+    },
+    "penroseUnilluminableRoom": {
+      "title": "Penroses unbeleuchtbarer Raum",
+      "nomatterwhereyouputt": "Egal, wo du die Punktlichtquelle hinsetzt: Sie beleuchtet nie den ganzen Raum.",
+      "description": "Der unbeleuchtbare Raum nach Penrose besteht aus elliptischen, kreisförmigen und geraden Spiegeln. Er hat die bemerkenswerte Eigenschaft, dass eine Punktlichtquelle (grün) im Raum ihn nie vollständig ausleuchtet, egal wo sie steht. Sie können den grünen Punkt ziehen, um die Quelle zu verschieben."
+    },
+    "opticalCavity": {
+      "title": "Resonator aus zwei Spiegeln",
+      "clickholdleftmouseto": "Gedrückt halten und ziehen,\num den Strahl zu bewegen",
+      "dragtomovetheidealmi": "Ziehen, um den idealen\nSpiegel zu verschieben",
+      "d400intheresonatorsb": "d = 400 in den Resonatoren unten",
+      "confocalresonator": "Konfokaler Resonator",
+      "concentricresonator": "Konzentrischer Resonator",
+      "concaveconvexresonat": "Konkav-konvexer Resonator",
+      "planoconcaveresonato": "Plan-konkaver Resonator",
+      "description": "Diese Simulation zeigt Lichtstrahlen in einem optischen Resonator aus zwei Spiegeln. Hat der Resonator die Länge \\(d\\) und haben seine Spiegel die Krümmungsradien \\(R_1\\) bzw. \\(R_2\\) (mit der Konvention \\(R>0\\) für einen Hohlspiegel), ist er genau dann stabil, wenn \\(0\\leq (1-\\frac {d}{R_1})(1-\\frac {d}{R_2})\\leq 1\\) gilt. Stabil heißt: Für jeden Strahl, der von einem Spiegel zum anderen läuft, ist bei ausreichend hohen Spiegeln ein nicht divergenter Verlauf gesichert. In dieser Simulation sind die Spiegel ideale gekrümmte Spiegel mit \\(f=\\frac{R}{2}\\); die Stabilitätsbedingung lautet damit \\(0\\leq (1-\\frac {d}{2f_1})(1-\\frac {d}{2f_2})\\leq 1\\). [Hier](/gallery/resonator) finden Sie eine ähnliche Simulation mit sphärischen Spiegeln, bei der die erste Stabilitätsbedingung in paraxialer Näherung gilt."
+    },
+    "resonator": {
+      "title": "Plan-konkaver Resonator",
+      "flatmirror": "Ebener Spiegel",
+      "sphericalconcavemirr": "Sphärischer Hohlspiegel",
+      "unstableresonator": "Instabiler Resonator",
+      "stableresonator": "Stabiler Resonator",
+      "description": "Diese Simulation zeigt einen plan-konkaven Resonator. Ist der Abstand der Spiegel größer als der Krümmungsradius, ist der Resonator instabil. Ist der Abstand kleiner oder gleich dem Krümmungsradius, bildet sich eine stabile Resonatormode."
+    },
+    "mazeSolution": {
+      "title": "Spiegellabyrinth",
+      "controltherayorigina": "Startpunkt und Richtung des Strahls steuerst du,\nindem du die obere und die untere Markierung ziehst.",
+      "notethatthesimulatio": "Die Berechnung ist erst fertig, wenn die Meldung\nunten links verschwunden ist.",
+      "mazeexit": "Ausgang",
+      "description": "Diese Simulation zeigt einen Lichtstrahl, der in einem Labyrinth startet und von den Wänden mehrfach reflektiert wird. Das größere und das kleinere rote Quadrat im Labyrinth (siehe Bild unten) stehen für den Ursprung bzw. die Anfangsrichtung des Strahls. Bei manchen Anfangsrichtungen verlässt der Strahl das Labyrinth; verfolgt man seinen Weg zurück, lässt sich so im Prinzip eine Lösung des Labyrinths berechnen."
+    },
+    "specularAndDiffuseReflection": {
+      "title": "Gerichtete und diffuse Reflexion",
+      "specular": "Gerichtet",
+      "diffuse": "Diffus",
+      "description": "Gleiche Lichtbündel treffen auf eine glatte und eine raue Fläche. So wird der Unterschied zwischen gerichteter und diffuser Reflexion sichtbar."
+    },
+    "chaffCountermeasure": {
+      "title": "Radar-Täuschkörper",
+      "plane": "Flugzeug",
+      "radar": "Radar",
+      "chaff": "Täuschkörper",
+      "selectthechafftochan": "Wähle die Täuschkörper aus, um ihre Anzahl (N) und Länge (L) zu ändern.",
+      "description": "Dies ist eine qualitative Simulation der Wirkung von Düppeln (Radar-Täuschkörpern) auf ein Radar (Beugungseffekte bleiben unberücksichtigt)."
+    },
+    "stealthAircraft": {
+      "title": "Tarnkappenflugzeug",
+      "radarreciever": "Radarempfänger",
+      "emitter": "Sender",
+      "conventionalaircraft": "Herkömmliches Flugzeug",
+      "stealthaircraft": "Tarnkappenflugzeug",
+      "receivedraysexposesp": "Empfangene Strahlen verraten\ndie Position des Flugzeugs",
+      "norayreceivedplaneno": "Kein Strahl empfangen,\nFlugzeug nicht entdeckt",
+      "description": "Diese Simulation zeigt, wie Tarnkappenflugzeuge (etwa die F-117) der Radarortung entgehen: Sie haben ebene, schräg gestellte Flächen statt der gewölbten Flächen üblicher Flugzeuge."
+    },
+    "causticsFromAReflectiveSphere": {
+      "title": "Brennlinien an einer Spiegelkugel",
+      "movethepointsourcear": "Verschiebe die Punktlichtquelle\nund beobachte, wie sich Brennlinien und Knoten\nin der Kugel verändern.\nÄndere Größe und Lage der Absorber\nund die Öffnung der Kugel,\num weitere Effekte zu sehen.",
+      "description": "Eine verspiegelte Hohlkugel (Ulbricht-Kugel, nicht streuend) mit Eintrittsöffnung. Das Modell passt auch zu den Reflexionen im Inneren eines Flüssigkeitstropfens (etwa eines Regentropfens). Wenn Sie die Punktquelle verschieben, entstehen schöne Muster dort, wo sich Brennlinien (Kaustiken) bilden."
+    },
+    "theMirascope": {
+      "title": "Mirascope",
+      "object1": "Gegenstand",
+      "realimage1": "Reelles Bild",
+      "description": "Ein **Mirascope** ist ein faszinierendes optisches Spielzeug, das mit zwei gegenüberliegenden Parabolspiegeln die Illusion eines frei schwebenden dreidimensionalen Bildes erzeugt. Es besteht aus:\n1. **Zwei Parabolspiegeln** gleicher Größe, von denen einer nach oben und einer nach unten zeigt, sodass eine muschelartige Form entsteht. Die Spiegel bündeln Licht in einem bestimmten Punkt. Der obere Spiegel hat im Scheitel ein Loch, durch das das Licht eintritt.\n2. **Einem kleinen Gegenstand**: Er liegt im Inneren, üblicherweise nahe dem Brennpunkt des oberen Spiegels, der sehr dicht am Scheitel des unteren Spiegels liegt.\n\nWird das Licht des Gegenstands zwischen den Spiegeln reflektiert, wird es so umgelenkt, dass es wie ein lebensechtes, dreidimensionales Bild über dem Mirascope zu schweben scheint. Die Täuschung ist so überzeugend, dass viele versuchen, das Bild zu berühren, und ins Leere greifen.\n\nMirascopes werden gern in Experimenten, als Spielzeug und als Neuheit eingesetzt, um die Grundlagen der Optik, die Reflexion und das Verhalten des Lichts zu veranschaulichen."
+    },
+    "reflect": {
+      "title": "Reflexion und Brechung",
+      "description": "Diese Simulation zeigt Reflexion und Brechung an einer Grenzfläche."
+    },
+    "internalReflection": {
+      "title": "Totalreflexion",
+      "description": "Diese Simulation zeigt Brechung und Totalreflexion an einer Grenzfläche."
+    },
+    "prisms": {
+      "title": "Prismen",
+      "rhomboid": "Rhomboid",
+      "rightangle": "rechtwinklig",
+      "porro": "Porro",
+      "dove": "Dove",
+      "pentaprism": "Pentaprisma",
+      "description": "Diese Simulation zeigt das rechtwinklige Prisma, das Porro-Prisma, das Parallelepiped-Prisma (Rhomboid-Prisma), das Dove-Prisma und das Pentaprisma."
+    },
+    "beamDirectors": {
+      "title": "Umlenkprismen",
+      "thisfresnelbiprismwa": "Dieses Fresnel-Biprisma entstand aus dem Biprisma darüber.\nWähle das Biprisma aus und ändere den Parameter N_slice.",
+      "fresnelbiprism": "Fresnel-Biprisma",
+      "biprism": "Biprisma",
+      "description": "Diese Simulation zeigt ein gewöhnliches Biprisma und ein Fresnel-Biprisma. Je nach Spitzenwinkel lenkt ein Biprisma ein paralleles Lichtbündel in zwei Richtungen ab."
+    },
+    "distortionInWindowsAndBacksideMirrors": {
+      "title": "Verzerrung in Fenstern und Spiegeln",
+      "source": "Quelle",
+      "glass": "Glas",
+      "mirror": "Spiegel",
+      "image": "Bild",
+      "observer3": "Beobachter",
+      "window": "Fenster",
+      "description": "Betrachtet man einen Gegenstand schräg durch eine Glasscheibe, erscheint das Bild seitlich versetzt und näher am Beobachter, als es sein sollte. Die Simulation zeigt diesen Effekt an einer dicken Fensterscheibe und an einem Rückflächenspiegel. In der Ansicht „Alle Abbildungen“ sieht man, dass die Bildpunkte eigentlich Bögen sind; je nach Größe des Detektors kann das Bild daher unscharf werden.\n\nRechts im Bild sehen Sie außerdem, wie sich ein Keil auf die scheinbare Größe auswirkt."
+    },
+    "bendedPencil": {
+      "title": "Geknickter Stift",
+      "bentpencilyellowimag": "geknickter Stift (gelb):\nBild auf der Netzhaut",
+      "dielectricmaterial": "durchsichtiger Stoff",
+      "originalpencilgreen": "echter Stift (grün)",
+      "observerseye": "Auge des Beobachters",
+      "ignoretheorangesquar": "Die orangen Quadrate nicht beachten",
+      "description": "Diese Simulation zeigt, was wir mit dem Auge sehen, wenn wir von oben auf einen teilweise eingetauchten Stift in einem Wasserglas schauen. Der Sprung des Brechungsindex zwischen Luft und Wasser lässt den Stift geknickt und gebogen erscheinen. In dieser Simulation ist die Biegung stärker ausgeprägt. In der Simulation [Gebrochener Stift](/gallery/broken-pencil) ist stattdessen der Knick stärker ausgeprägt."
+    },
+    "brokenPencil": {
+      "title": "Gebrochener Stift",
+      "brokenpencilyellowim": "gebrochener Stift (gelb):\nBild auf der Netzhaut",
+      "description": "Diese Simulation zeigt, was wir mit dem Auge sehen, wenn wir von der Seite auf einen teilweise eingetauchten Stift in einem Wasserglas schauen. Der Sprung des Brechungsindex zwischen Luft und Wasser lässt den Stift geknickt und gebogen erscheinen. In dieser Simulation ist der Knick stärker ausgeprägt. In der Simulation [Geknickter Stift](/gallery/bended-pencil) ist stattdessen die Biegung stärker ausgeprägt."
+    },
+    "chromaticDispersion": {
+      "title": "Farbzerlegung",
+      "dragheretoadjustbeam": "Hier ziehen, um die\nBündelbreite zu ändern",
+      "dragheretorotatethep": "Hier ziehen, um das\nPrisma zu drehen",
+      "description": "Diese Simulation zeigt die Dispersion (Farbzerlegung) mit einem weißen Lichtbündel und einem dreieckigen Prisma. Das Weiß entsteht hier durch Mischen von Rot, Orange, Gelb, Grün, Cyan, Blau und Violett."
+    },
+    "rainbows": {
+      "title": "Regenbogen",
+      "thesearethecolorspro": "Das sind die Farben, die ein einzelner Regentropfen erzeugt.\nDer Regenbogen, den wir sehen, entsteht aus sehr vielen Tropfen am Himmel.\nJeder Tropfen schickt dem Beobachter unter seinem Winkel genau eine Farbe.",
+      "secondaryrainbow": "Nebenregenbogen",
+      "alexandersdarkband": "Alexanders dunkles Band",
+      "raindrop": "Regentropfen",
+      "primaryrainbow": "Hauptregenbogen",
+      "sunlight": "Sonnenlicht",
+      "description": "Diese Simulation zeigt die Entstehung des Haupt- und des Nebenregenbogens sowie des Alexanderschen Dunkelbands. Das Spektrum des Sonnenlichts wird dabei durch Mischen von Rot, Orange, Gelb, Grün, Cyan, Blau und Violett angenähert. Die austretenden Strahlen des Haupt- bzw. Nebenregenbogens entstehen durch eine bzw. zwei Reflexionen im Inneren des Regentropfens (das sehen Sie, wenn Sie die Strahl-Anzahldichte klein einstellen und den Regentropfen ziehen). Es handelt sich dabei nicht um Totalreflexion; die austretenden Strahlen sind daher viel schwächer als die einfallenden. Da die [Winkel der minimalen Ablenkung](/gallery/minimum-deviation-angle) von der Wellenlänge abhängen, häufen sich die Farben bei unterschiedlichen Winkeln. So entstehen die Farben des Regenbogens. Abseits der Winkel der minimalen Ablenkung häufen sich die Strahlen nicht; alle Farben sind schwach und mischen sich zu mattem Weiß (oder „Grau“) knapp außerhalb der beiden Regenbögen. Zwischen den beiden Regenbögen gelangen dagegen keine Strahlen hin; dort entsteht das Alexandersche Dunkelband."
+    },
+    "minimumDeviationAngle": {
+      "title": "Minimale Ablenkung",
+      "inexamplesaandbbyrot": "In den Beispielen A und B drehst du die Prismen zwischen A1 und A2 bzw. B1 und B2. Dadurch ändert sich\nder Einfallswinkel des Strahls. Irgendwo zwischen den beiden Punkten wird der Ablenkwinkel\nam kleinsten.\n(In Beispiel A wird der Ablenkwinkel gegen die Waagerechte gemessen, in Beispiel B\ngegen die Senkrechte.)\n\nVergrößere jetzt Beispiel C mit dem Zoom und verbreitere die beiden Bündel (rot und violett,\nwo sie sich überlagern, wirkt es rosa). Das entspricht dem Drehen des kugelförmigen Prismas aus\nBeispiel B. Von C1 bis C2 sammeln sich die rückwärts austretenden Strahlen zu zwei getrennten\nroten und violetten Strahlen („Brennlinien“). Der kleinste Ablenkwinkel liegt etwa bei C2 und hängt\nvon der Wellenlänge (Farbe) ab. Verbreiterst du die Bündel weiter von C2 bis C3, kehren die\nrückwärts austretenden Strahlen ihre Richtung nach oben um.",
+      "examplea": "Beispiel A",
+      "examplec": "Beispiel C",
+      "exampleb": "Beispiel B",
+      "dragtorotate": "Ziehen zum Drehen",
+      "dragtoadjustbeamwidt": "Ziehen, um die Bündelbreiten zu ändern",
+      "usethebuiltinzoomtob": "Mit dem Zoom lässt sich die Szene besser bedienen",
+      "deviationangle": "Ablenkwinkel",
+      "incidenceangle": "Einfallswinkel",
+      "description": "Wie der Ablenkwinkel eines Strahls an einem optischen Element definiert ist, hängt vom Zusammenhang ab. Im Bild unten sehen Sie die Definition für ein dreieckiges und ein kugelförmiges Prisma. In den Beispielen dieser Simulation hat der Ablenkwinkel als Funktion des Einfallswinkels ein lokales Minimum; dieser Wert heißt „Winkel der minimalen Ablenkung“. Das erklärt optische Erscheinungen wie [Regenbögen](/gallery/rainbows) und Halos: Wegen dieses Minimums häufen sich die abgelenkten Strahlen in bestimmten Richtungen und bilden „optische Kaustiken“ (siehe Beispiel C in der Simulation), die wir als Regenbogen oder Halo wahrnehmen."
+    },
+    "concaveLens": {
+      "title": "Zerstreuungslinse",
+      "description": "Diese Simulation zeigt eine Zerstreuungslinse (konkave Linse), die ein Lichtbündel auseinanderlaufen lässt."
+    },
+    "convexLens": {
+      "title": "Sammellinse",
+      "description": "Diese Simulation zeigt eine Sammellinse (konvexe Linse), die ein Lichtbündel bündelt."
+    },
+    "lensImages": {
+      "title": "Bilder einer Linse",
+      "description": "Diese Simulation zeigt die Bilder eines Lichtbündels und von Punktquellen, die ideale Linsen erzeugen."
+    },
+    "transverseAndLongitudinalMagnification": {
+      "title": "Quer- und Längsvergrößerung",
+      "inthisexamplewehavey": "Hier gilt y'_j - y'_k = M_T * (y_j - y_k) mit j,k ∈ {0,1,2,3,4,5}.\nDie Quervergrößerung des Gegenstandspunkts (x_0,y_0) ist also M_T = -3, und man erhält:\n(x'_0 - x'_1)/(x_1 - x_0) ≈ -0.3699\n(x'_0 - x'_2)/(x_2 - x_0) ≈ -0.7297\n(x'_0 - x'_3)/(x_3 - x_0) ≈ -1.4211\n(x'_0 - x'_4)/(x_4 - x_0) ≈ -2.4545\n(x'_0 - x'_5)/(x_5 - x_0) = -5.4\n.\n.\n.\n(Das Verhältnis nähert sich der Längsvergrößerung M_L = -(M_T)^2 = -9.)",
+      "rightclickonarealobj": "Rechtsklick auf einen (reellen) Gegenstand zeigt seine Koordinaten.\nDie grünen Quadrate sind echte Punktlichtquellen, die gelben sind Bildpunkte.",
+      "description": "Diese Simulation zeigt die Quer- und die Längsvergrößerung einer idealen Linse mit der Brennweite \\(f\\). Die Quervergrößerung (auch lineare Vergrößerung) beträgt \\(M_T=1-\\frac{u}{f}\\), die Längsvergrößerung \\(M_L=\\frac{dv}{du}\\); dabei sind \\(u\\) und \\(v\\) die Abstände von Gegenstand bzw. Bild zur idealen Linse. Für eine ideale Linse gilt außerdem \\(M_L=-(M_T)^2\\)."
+    },
+    "vanishingPoint": {
+      "title": "Fluchtpunkt",
+      "youcanverifythatapai": "Prüfe nach: Ein Paar paralleler Geraden mit Steigung m wird von der idealen Linse im Punkt (f, m∙f) vereinigt.\nSchalte dazu das Gitter ein; ein Kästchen ist 20 mal 20 groß.\nDu kannst auch beobachten, wie die Brennweite f die Schnittpunkte (Fluchtpunkte) verschiebt.",
+      "thesepairofparallell": "Diese parallelen Geraden treffen sich in Punkt B",
+      "thesepairofparallell1": "Diese parallelen Geraden treffen sich in Punkt A",
+      "notethatthesepairsof": "Diese parallelen Geraden sind in Wirklichkeit nicht unendlich lang.",
+      "description": "Manche optischen Systeme bilden unendlich lange parallele Geraden auf Geraden in der Bildebene ab, die sich in einem einzigen Punkt treffen. Das erweckt den Eindruck, die Parallelen schnitten sich „im Unendlichen“. Dieser Punkt heißt Fluchtpunkt.\n\nBei einem optischen System aus einer idealen Linse mit der Brennweite \\(f\\) in der \\(XY\\)-Ebene, deren optische Achse mit der (horizontalen) \\(X\\)-Achse zusammenfällt und deren Linsenebene mit der \\(Y\\)-Achse zusammenfällt, hat der Fluchtpunkt einer Geraden mit der Steigung \\(m\\) bei \\(x<0\\) die Koordinaten \\((x,y)\\) = \\((f,m f)\\)."
+    },
+    "monochromaticAberrations": {
+      "title": "Abbildungsfehler",
+      "defocusaberration": "Unschärfe durch Defokus",
+      "sphericalaberration": "Sphärische Aberration",
+      "screen": "Schirm",
+      "fieldcurvatureaberra": "Bildfeldwölbung",
+      "commaaberration": "Koma",
+      "description": "Diese Simulation zeigt verschiedene monochromatische Abbildungsfehler:\n\n1. Sphärische Aberration (Öffnungsfehler).\n2. Koma.\n3. Defokussierung.\n4. Bildfeldwölbung."
+    },
+    "chromaticAberration": {
+      "title": "Farbfehler",
+      "dragtoadjustbeamwidt1": "Ziehen, um die Bündelbreite zu ändern",
+      "description": "Diese Simulation zeigt den Farbfehler (chromatische Aberration) einer sphärischen Linse. Das Weiß entsteht hier durch Mischen von Rot, Orange, Gelb, Grün, Cyan, Blau und Violett. Rotes Licht hat die größte Brennweite, violettes Licht die kleinste."
+    },
+    "orientationsOfPlanoConvexLens": {
+      "title": "Plankonvexlinse richtig herum",
+      "description": "Diese Simulation vergleicht die beiden Ausrichtungen einer plankonvexen Linse, die ein Lichtbündel bündelt, und zeigt die unterschiedlich großen sphärischen Aberrationen."
+    },
+    "hyperbolicLens": {
+      "title": "Hyperbolische Linse",
+      "thefocallengthofthis": "Die Brennweite dieser Kugellinse (für achsennahe Strahlen) ist:\nf = R/(n-1) = 200/(1.5-1) = 400",
+      "thefocallengthofthis1": "Die Brennweite dieser hyperbolischen Linse ist:\nf = |C| ∙ sqrt(n^2 - 1) / (n - 1) = K ∙ sqrt(0.8) ∙ sqrt(1.5^2 - 1) / (1.5 - 1) = 400\nDie Hyperbel hat die Gleichung:\ny(x) = (a/K) - sqrt( ((x/K)^2 + (C/K)^2) / (n^2 - 1) )\n= 1.5 - sqrt( (0.8 + (x / 200)^2) / (1.5^2 - 1) )\nK rechnet die Einheiten der Gleichung in Gittereinheiten um, hier ist K = 200.\n(Zum Beispiel wird 0 < y < Y zu einer Platte der Höhe K ∙ Y.)",
+      "selectthishyperbolic": "(Wähle die Linse aus, um ihre Gleichung zu sehen.)",
+      "description": "Diese Simulation vergleicht eine hyperbolische mit einer sphärischen Linse. Beide Linsen haben dieselbe Brennweite. Anders als die sphärische Linse kann die hyperbolische Linse ein paralleles Bündel monochromatischen Lichts ohne sphärische Aberration in einem einzigen Punkt bündeln (unter Vernachlässigung der Wellennatur des Lichts, also in der Näherung der geometrischen Optik)."
+    },
+    "fresnelLens": {
+      "title": "Fresnel-Linse",
+      "thisfresnellensismad": "Diese Fresnel-Linse entstand aus dem Halbkreis aus Glas darunter.\nWähle die Linse aus und ändere den Parameter N_slice.",
+      "description": "Diese Simulation vergleicht eine sphärische Linse mit einer Fresnel-Linse. Ein Vorteil der Fresnel-Linse ist gut zu erkennen: Sie wirkt ähnlich wie eine gewöhnliche sphärische Linse, braucht aber viel weniger Platz und wiegt daher weniger."
+    },
+    "augustinFresnelsLighthouseOptics": {
+      "title": "Leuchtturm-Optik nach Fresnel",
+      "augustinfresnelsmagi": "Augustin Fresnels Leuchtturm-Optik",
+      "t1athinnedlensmakesab": "1. Eine dünn geschliffene Linse erzeugt mit weniger Glas ein helles Bündel\n ",
+      "comparetheperformanc": "Vergleiche die obere Hälfte, eine dünn geschliffene Ringlinse,\nmit der unteren Hälfte, einer vollen Linse.\n\nUm 1820 war Glas so schlecht, dass eine volle Linse\nweniger Licht zum Schiff schickte als gar keine Linse.\nEine dünne Linse war viel besser als keine.",
+      "amagnifyinglenscanon": "Eine Lupe schickt nur etwa 1/6, also 15 %,\ndes Lichts zum Schiff.",
+      "mirrorsorreflectorsc": "Spiegel können steil austretendes Licht umlenken, aber Spiegel um 1820 verloren dabei die Hälfte.",
+      "t2totalinternalreflec": "2. Prismen mit Totalreflexion schicken auch das steil austretende Licht vollständig zum Schiff",
+      "inthepigeonpointligh": "In der Whiteboard-Demo zum Leuchtturm Pigeon Point\nschickt Fresnels Trick das ganze Licht einer Halbkugel zum Schiff",
+      "howitworks": "So funktioniert es",
+      "description": "Hier sehen Sie die Leuchtturmoptik von Augustin Fresnel:\n\n1. Eine [dünne Linse](/gallery/fresnel-lens) ersetzt die dickere Sammellinse. Sie lenkt den zentralen Lichtkern durch Brechung an zwei Flächen zu den Schiffen. Zusätzlich nimmt der Krümmungsradius der Segmente nach außen ab, um die sphärische Aberration der Linse voller Dicke zu verringern. Asphären gab es im 19. Jahrhundert noch nicht.\n2. Prismen mit Totalreflexion lenken Strahlen mit großem Winkel zu den Schiffen. Das sind katadioptrische Elemente: Das Licht wird beim Eintritt und Austritt gebrochen und an der Rückseite total reflektiert. In den 1820er-Jahren waren Silberspiegel die besten Reflektoren, reflektierten aber nur etwa 50 %. Die verrußende Öllampe machte eine tägliche Reinigung der Optik nötig. Totalreflexion ist theoretisch zu 100 % wirksam, und Glas lässt sich leichter reinigen.\n\nDiese Strahlverfolgung überprüft einen Satz aus Prismen und Linsen, der für eine Whiteboard-Vorführung der Fresnel-Optik in der Pigeon Point Light Station (California State Parks) gebaut wurde.\n\n- Die Lichtquelle ist eine H11-Scheinwerfer-LED hinter einer geschlitzten Maske. Die LED strahlt nur etwa 160 Grad aus, keine volle Halbkugel von 180 Grad. Eine Glühlampe könnte volle 360 Grad ausleuchten, aber weniger hell und mit deutlich mehr Wärme.\n- Die Optiken bestehen aus etwa 0,5 Zoll (12 mm) dickem Acryl mit weiß lackierter Unterseite.\n- Alle Objekte haften magnetisch am Whiteboard. Weitere Spiegel, Prismen und eine Linse voller Dicke sind auf dem Foto zu sehen und werden im Vortrag gezeigt.\n- Die echten Leuchtturmlinsen benötigten oben einen Abzugsschacht und häufig unten eine drehbare Konstruktion. Sie versuchten nicht, die vollen 180 Grad des Lichts einzufangen."
+    },
+    "opticsOfHumanEye": {
+      "title": "Optik des Auges",
+      "description": "Diese Simulation zeigt, wie das Auge funktioniert. Sie können die Pupillengröße und die Brennweite der Linse ändern.\n\nEine genauere Simulation finden Sie unter [Schematisches Auge](/gallery/schematic-eye)."
+    },
+    "schematicEye": {
+      "title": "Schematisches Auge",
+      "description": "Vereinfachtes Modell des menschlichen Auges, auch schematisches Auge genannt.\n\nAufgebaut mit Daten aus _Optics of the Human Eye_ von David A. Atchison und George Smith (http://dx.doi.org/10.1201/9781003128601)"
+    },
+    "zoomLens": {
+      "title": "Zoomobjektiv",
+      "dragtomovethelens": "Ziehen, um die Linse zu verschieben",
+      "zoom": "← Zoom →",
+      "description": "Diese Simulation zeigt ein Zoomobjektiv. Sie ändern den Zoom, indem Sie die Zerstreuungslinse in der Mitte ziehen."
+    },
+    "compoundMicroscope": {
+      "title": "Mikroskop",
+      "objective": "Objektiv",
+      "eyepiece": "Okular",
+      "description": "Ein Mikroskop besteht aus zwei Linsen, dem Objektiv und dem Okular. Der Gegenstand (grün) liegt sehr nah an der Achse und stellt ein kleines Objekt dar. Die beiden Linsen vergrößern ihn, sodass ein großes, umgekehrtes virtuelles Bild entsteht (der Schnittpunkt der letzten orangen Verlängerungen)."
+    },
+    "telescope": {
+      "title": "Fernrohr",
+      "lightfromstar2": "Licht von Stern 2",
+      "lightfromstar1": "Licht von Stern 1",
+      "withagallileanbeamex": "Mit Galilei-Strahlaufweiter (beide Sterne besser getrennt)",
+      "screen1": "Schirm",
+      "withoutabeamexpander": "Ohne Strahlaufweiter",
+      "description": "Diese Simulation zeigt ein Fernrohr in Grundform aus einer Sammellinse und einem galileischen [Strahlaufweiter](/gallery/beam-expanders). Der Strahlaufweiter erhöht das Auflösungsvermögen des Fernrohrs, sodass sich das einfallende Licht zweier ferner Sterne besser trennen lässt.\n\nIm Bild unten können Sie die Leistung des Fernrohrs mit der Version ohne Strahlaufweiter (nur mit einer Sammellinse) vergleichen."
+    },
+    "keplerianTelescope": {
+      "title": "Kepler-Fernrohr",
+      "lightfromstar": "Licht vom Stern",
+      "virtualimage": "Virtuelles Bild",
+      "realimage": "Reelles Bild",
+      "thekepleriantelescop": "Das Kepler-Fernrohr",
+      "eye": "Auge",
+      "description": "Diese Simulation zeigt den Strahlengang des keplerschen Fernrohrs."
+    },
+    "beamExpanders": {
+      "title": "Strahlaufweiter",
+      "keplerianbeamexpande": "Kepler-Strahlaufweiter",
+      "gallileanbeamexpande": "Galilei-Strahlaufweiter",
+      "inbothcasesthedistan": "In beiden Fällen ist der Linsenabstand gleich der Summe der Brennweiten",
+      "description": "Diese Simulation zeigt zwei Arten von Strahlaufweitern: den keplerschen und den galileischen Strahlaufweiter. Ein Strahlaufweiter weitet den Durchmesser eines parallelen Lichtbündels auf oder verkleinert ihn. Der galileische Strahlaufweiter besteht aus einer Sammellinse und einer Zerstreuungslinse, der keplersche aus zwei Sammellinsen. In beiden Fällen ist der Abstand der Linsen gleich der Summe ihrer Brennweiten."
+    },
+    "rayRelaying": {
+      "title": "Bildweiterleitung",
+      "youcanselectanylenst": "Wähle eine Linse aus, um die Einstellungen der Anordnung zu sehen und zu ändern.",
+      "description": "Diese Simulation zeigt die Weiterleitung von Strahlen durch eine Reihe identischer idealer Linsen mit der Brennweite \\(f\\) und dem Abstand \\(d\\) zwischen aufeinanderfolgenden Linsen. Der Strahlverlauf bleibt genau dann nicht divergent, wenn \\(d\\leq 4f\\) gilt."
+    },
+    "rochesterCloak": {
+      "title": "Rochester-Tarnkappe",
+      "observerdoesntseethe": "Beobachter (sieht die Gegenstände\nim teilweise unsichtbaren Bereich nicht,\naber den Gegenstand im sichtbaren Bereich)",
+      "partialinvisibilitya": "Teilweise unsichtbarer Bereich",
+      "object": "Gegenstand",
+      "t8objects": "8 Gegenstände",
+      "visibilityarea": "Sichtbarer Bereich",
+      "description": "Die Rochester-Tarnkappe ist eine Art Tarnvorrichtung, die nur 4 Linsen benötigt. In der hier gezeigten Version haben die beiden äußeren Linsen die Brennweite \\(f_1\\) und die beiden mittleren die Brennweite \\(f_2\\). Der Abstand aufeinanderfolgender Linsen mit den Brennweiten \\(f_1\\) und \\(f_2\\) beträgt \\(t_1=f_1+f_2\\), der Abstand der beiden mittleren Linsen \\(t_2=2f_2\\frac{f1+f2}{f1-f2}\\)."
+    },
+    "simpleDoubleGaussLens": {
+      "title": "Doppel-Gauß-Objektiv",
+      "description": "Diese Simulation zeigt ein Doppel-Gauß-Objektiv in Grundform."
+    },
+    "pairOfAxiconsMakingARainbowRing": {
+      "title": "Regenbogenring aus zwei Axicons",
+      "leftaxicon": "Linkes Axicon",
+      "whitelightsource": "Weiße\nLicht-\nquelle",
+      "rightaxicon": "Rechtes Axicon",
+      "ringaperture": "Ringblende",
+      "description": "Diese Simulation erzeugt mit zwei plankonvexen Axicons, einer Weißlichtquelle und einer Blende einen kreisförmigen Regenbogen. Axicons sind kegelförmige Linsen. Das einfallende weiße Licht muss ein Ring sein, den eine schmale Ringblende erzeugt.\n\nVerschieben Sie das rechte Axicon nach links oder rechts, um die Größe des Regenbogenrings zu ändern."
+    },
+    "koehlerIllumination": {
+      "title": "Köhlersche Beleuchtung",
+      "spatiallyextendedand": "ausgedehnte, ungleichmäßig\nleuchtende Lichtquelle",
+      "collectorlens": "Kollektorlinse",
+      "aperture1changesinte": "Blende 1\nändert Helligkeit\nund NA",
+      "fieldlens": "Feldlinse",
+      "aperture2changesfiel": "Blende 2\nändert das\nGesichtsfeld",
+      "condensorlens": "Kondensorlinse",
+      "objectivelens": "Objektiv",
+      "sample": "Probe",
+      "sampleisnowilluminat": "Die Probe ist jetzt\ngleichmäßig beleuchtet",
+      "description": "Dieser 1893 von August Köhler erfundene Aufbau ist in jeder Art von Mikroskopie sehr nützlich. Er beleuchtet eine Probe gleichmäßig, auch wenn die Lichtquelle ungleichmäßig strahlt. Das Bild der Lichtquelle (z. B. des Lampenwendels) ist daher auf der Probe nicht zu sehen. Mit den beiden Blenden lassen sich entweder die Intensität und die numerische Apertur (NA) oder das Sehfeld der Beleuchtung ändern. Die zweite Blende ist besonders praktisch: Wenn Sie sie schließen, können Sie auf die Probe scharfstellen. Sind die Ränder der Blende scharf, ist auch die Probe scharf. Der Aufbau wird auch 4f-Aufbau genannt, weil er vier Brennweiten Abstand benötigt."
+    },
+    "transmissionLightMicroscope": {
+      "title": "Durchlichtmikroskop",
+      "condenserlens": "Kondensor",
+      "aperture1": "Blende",
+      "tubelens": "Tubuslinse",
+      "collectorlens1": "Kollektor",
+      "fielddiaphragm": "Leuchtfeldblende",
+      "transmittedlightsour": "Durchlicht-Quelle",
+      "fieldlens1": "Feldlinse",
+      "specimen": "Präparat",
+      "backfocalplane": "Hintere Brennebene",
+      "virtualimageplane": "Virtuelle Bildebene",
+      "description": "Diese interaktive Szene zeigt den optischen Aufbau eines modernen Durchlichtmikroskops mit Unendlich-Optik. Zu sehen sind der Beleuchtungs- und der Abbildungsstrahlengang mit Vergrößerung der Probe, [Köhlerscher Beleuchtung](/gallery/koehler-illumination), verstellbaren Blenden, einem Unendlich-Objektiv und den zugehörigen Tubuslinsen, die das Zwischenbild erzeugen. Die Szene zeigt auch die beiden grundlegenden Sätze konjugierter Ebenen in der Mikroskopoptik: die feldkonjugierten Ebenen (Leuchtfeldblende → Präparat → Zwischenbild) und die aperturkonjugierten Ebenen (Lichtquelle → Kondensorblende → hintere Brennebene des Objektivs). Sie lassen sich in dieser Szene an der Anzahl der Bildpunkte unterscheiden. Durch Verschieben oder Verstellen der Blenden sehen Sie, wie sich jedes Bauteil auf Beleuchtung und Bildentstehung auswirkt. Um die optischen Grundprinzipien in den Vordergrund zu stellen, sind alle Bauteile in dieser Simulation als ideale, fehlerfreie Linsen modelliert. Der detaillierte optische Entwurf und die Fehlerkorrektur realer Mikroskopbauteile bleiben bewusst außen vor."
+    },
+    "achromaticDoublet": {
+      "title": "Achromat",
+      "regularlens": "Gewöhnliche Linse",
+      "achromaticdoublet": "Achromat",
+      "objecthasvisiblecolo": "Gegenstand hat sichtbare Farbsäume",
+      "objectappearsmuchsha": "Gegenstand erscheint viel schärfer",
+      "crownglass": "Kronglas",
+      "flintglass": "Flintglas",
+      "highabbenumber5860": "Hohe Abbe-Zahl (58–60)",
+      "normalrefractiveinde": "Üblicher Brechungsindex (~1,52)",
+      "lowabbenumber50": "Niedrige Abbe-Zahl (<50)",
+      "higherrefractiveinde": "Höherer Brechungsindex (>1,52)",
+      "eye3": "Auge",
+      "description": "Ein Achromat setzt eine Sammellinse aus Kronglas in eine Zerstreuungslinse aus Flintglas, um den Farbfehler auszugleichen und das Bild schärfer zu machen."
+    },
+    "apochromat": {
+      "title": "Apochromat",
+      "single": "Einzellinse",
+      "achromat": "Achromat",
+      "apochromat": "Apochromat",
+      "sphericalaberrationc": "- Sphärische Aberration\n- Farbfehler",
+      "sphericalaberration1": "- Sphärische Aberration",
+      "noaberration": "- Keine Aberration\n",
+      "description": "Apochromate korrigieren sowohl die [sphärische Aberration](/gallery/monochromatic-aberrations) als auch den [Farbfehler](/gallery/chromatic-aberration) und liefern ein deutlich schärferes Bild als ein [Achromat](/gallery/achromatic-doublet) oder eine einzelne Linse."
+    },
+    "grinSlab": {
+      "title": "Gradientenplatte",
+      "approximatedmultilay": "Gradientenplatte aus Schichten (N = Zahl der Schichten, auswählen und ändern)",
+      "classicalgrinslabyou": "Klassische Gradientenplatte (Schrittweite des Rechenverfahrens auswählen und ändern)",
+      "description": "Diese Simulation zeigt eine rechteckige dielektrische Platte mit dem Brechungsindex \\(n(\\rho) = n_0 \\sqrt{1-(\\alpha \\rho)^2}\\). Dabei ist \\(n_0=2\\) der Brechungsindex auf der Mittelachse und \\(\\rho \\) der radiale Abstand von der Mittelachse, mit \\(\\alpha=\\frac{\\sqrt{3}}{2R} \\) und \\(R=100 \\) als Radius. Das obere Dielektrikum besteht aus dünnen dielektrischen Rechtecken mit jeweils konstantem Brechungsindex gemäß \\(n(\\rho)\\), das untere ist ein Gradientenindex-Material mit dem Brechungsindex \\(n(\\rho)\\)."
+    },
+    "inferiorMirage": {
+      "title": "Luftspiegelung über heißer Straße",
+      "airwithoutinferiormi": "Luft (ohne Luftspiegelung)",
+      "airwithinferiormirag": "Luft (mit Luftspiegelung)",
+      "ground": "Boden",
+      "raysemittedreflected": "Strahlen, die ein Gegenstand\naussendet oder zurückwirft",
+      "observerseyenottosca1": "Auge des Beobachters (nicht maßstabsgetreu)",
+      "description": "Diese Simulation zeigt qualitativ eine Luftspiegelung nach unten. Der Brechungsindex der Luft wird in diesem Beispiel durch die Funktion \\(n(y)=\\sqrt{1 + (\\frac{y}{h})^2 }\\) angenähert, wobei \\(h=600\\) die Höhe eines Licht aussendenden oder reflektierenden Objekts über dem Boden ist."
+    },
+    "seaMirage": {
+      "title": "Luftspiegelung über dem Meer",
+      "earthssurface": "Erdoberfläche",
+      "atmosphere": "Atmosphäre",
+      "architecturealpine": "Gebäude / Berge",
+      "observer1": "Beobachter",
+      "vacuum": "Vakuum",
+      "virtualimage1": "Virtuelles Bild",
+      "description": "Diese Simulation zeigt qualitativ, wie ein Objekt jenseits des Horizonts als Luftspiegelung nach oben sichtbar werden kann."
+    },
+    "logarithmicSpiralLens": {
+      "title": "Lichtweg als Spirale",
+      "thecircularblockeris": "Der runde Absorber in der Mitte verhindert,\ndass der Brechungsindex dort unendlich wird",
+      "dragtochangetheiniti": "Ziehen, um die Anfangsrichtung\ndes Strahls zu ändern",
+      "youcanselectthegring": "Wähle das Gradientenglas aus, um die\nSchrittweite des Rechenverfahrens zu ändern",
+      "description": "Die Brechungsindex-Funktion, die logarithmische Spiralen als Strahlwege ermöglicht, hat die Form \\(r(θ) = r_0\\,e^{-k\\theta}\\) mit \\(r_0,k > 0\\). Dabei ist \\(\\alpha = \\arctan k\\) der konstante Winkel zwischen den beiden Tangenten im Schnittpunkt der logarithmischen Spirale mit einem konzentrischen Kreis (wie in [dieser](https://en.wikipedia.org/wiki/Logarithmic_spiral#/media/File:Logspiral.gif) Animation zu sehen), und es gilt \\(n(r)\\propto\\frac{1}{r} \\) (das folgt, wenn man den optischen Weg in Polarkoordinaten schreibt und das Fermatsche Prinzip anwendet)."
+    },
+    "luneburgLens": {
+      "title": "Luneburg-Linse",
+      "approximatedmultilay1": "Luneburg-Linse aus Schichten (N = Zahl der Schichten, auswählen und ändern)",
+      "classicalluneburglen": "Klassische Luneburg-Linse (Schrittweite des Rechenverfahrens auswählen und ändern)",
+      "description": "Diese Simulation zeigt eine Luneburg-Linse, eine kugelförmige dielektrische Linse mit dem Brechungsindex \\(n(r) = \\sqrt{n_0-(\\frac{r}{R})^2} \\). Dabei ist \\(n_0=2\\) der Brechungsindex in der Mitte der Linse, \\(R=100\\) der Radius der Linse und \\(r\\) der radiale Abstand vom Mittelpunkt.\n\nDas obere Dielektrikum besteht aus \\(N=20\\) konzentrischen Kugellinsen mit dem Radius \\(R_i=5(N+1-i)\\) und dem Brechungsindex \\(n_i = \\sqrt{n_0-(\\frac{R_i}{R})^2} \\) mit \\(i=1,\\ldots,N\\). Da dieser Simulator den effektiven Brechungsindex eines optischen Elements aber als Produkt aus dessen eigenem numerischen Brechungsindex und den numerischen Brechungsindizes der darin eingebetteten Elemente berechnet, ist der numerische Brechungsindex der \\(i\\)-ten konzentrischen Kugellinse \\(n_{i}^\\text{numerical}=\\frac{n_i}{n_{i-1}}\\).\n\nDas untere Dielektrikum ist ein Gradientenindex-Material mit dem Brechungsindex \\(n(r)\\)."
+    },
+    "maxwellFisheyeLens": {
+      "title": "Maxwells Fischauge",
+      "approximatedmultilay2": "Maxwells Fischauge aus Schichten (N = Zahl der Schichten, auswählen und ändern)",
+      "classicalmaxwellfish": "Klassisches Maxwell-Fischauge (Schrittweite des Rechenverfahrens auswählen und ändern)",
+      "description": "Diese Simulation zeigt ein Maxwellsches Fischauge, eine kugelförmige dielektrische Linse mit dem Brechungsindex \\(n(r) = \\frac{n_0}{1+(\\frac{r}{R})^2} \\). Dabei ist \\(n_0=2\\) der Brechungsindex in der Mitte der Linse, \\(R=100\\) der Radius der Linse und \\(r\\) der radiale Abstand vom Mittelpunkt.\n\nDas obere Dielektrikum besteht aus \\(N=20\\) konzentrischen Kugellinsen mit dem Radius \\(R_i=5(N+1-i)\\) und dem Brechungsindex \\(n_i = \\frac{n_0}{1+(\\frac{R_i}{R})^2} \\) mit \\(i=1,\\ldots,N\\). Da dieser Simulator den effektiven Brechungsindex eines optischen Elements aber als Produkt aus dessen eigenem numerischen Brechungsindex und den numerischen Brechungsindizes der darin eingebetteten Elemente berechnet, ist der numerische Brechungsindex der \\(i\\)-ten konzentrischen Kugellinse \\(n_{i}^\\text{numerical}=\\frac{n_i}{n_{i-1}}\\).\n\nDas untere Dielektrikum ist ein Gradientenindex-Material mit dem Brechungsindex \\(n(r)\\)."
+    },
+    "branchedFlow": {
+      "title": "Verzweigter Lichtfluss",
+      "description": "Läuft Licht durch ein Medium, dessen Brechungsindex zufällige räumliche Schwankungen hat (mit einer Korrelationslänge, die viel größer ist als die Wellenlänge des Lichts), entsteht ein baumartiges Muster, das verzweigter Lichtfluss (branched flow) heißt. Diese Simulation zeigt das Phänomen mit einer Brechungsindex-Funktion, die eine Summe mehrerer Kosinusfunktionen mit zufällig wirkenden Amplituden, Wellenvektoren und Phasen ist."
+    },
+    "singleRayDemo": {
+      "title": "Einzelner Lichtstrahl",
+      "description": "Diese Simulation zeigt Reflexion und Brechung eines einzelnen Lichtstrahls."
+    },
+    "sphericalLensAndMirror": {
+      "title": "Kugellinse und Kugelspiegel",
+      "description": "Diese Simulation zeigt ein kontinuierliches Lichtbündel, das durch eine Kugellinse und an einem Kugelspiegel läuft."
+    },
+    "interrogationRoom": {
+      "title": "Einwegspiegel",
+      "pressonallimagestose": "Schalte „Bilder“ ein, um zu sehen, wo die Lampe\ngespiegelt wird und wo die Gegenstände\nin den Bildebenen von Verdächtigem und Beobachter liegen",
+      "darkroom": "Dunkler Raum",
+      "twowaymirror": "Einwegspiegel",
+      "lamp": "Lampe",
+      "interrogationroom": "Verhörraum",
+      "observerseyeris": "Auge des Beobachters",
+      "suspectseyeris": "Auge des Verdächtigen",
+      "thelampobjectinthesu": "Die Lampe in der Bildebene des Verdächtigen",
+      "thelampsreflectionin": "Spiegelbild der Lampe in der Bildebene des Verdächtigen",
+      "thelampsreflection": "Spiegelbild der Lampe",
+      "thelampobjectintheob": "Die Lampe in der Bildebene des Beobachters",
+      "description": "Diese Simulation zeigt einen Einwegspiegel in einem Verhörraum. Der Beobachter im dunklen Raum (idealerweise sendet und reflektiert das Innere des dunklen Raums kein Licht und absorbiert alles Licht aus dem Verhörraum) kann in den Verhörraum sehen, weil das Licht der Lampe im Verhörraum gestreut wird und den Beobachter durch den Einwegspiegel erreicht. Der Verdächtige dagegen sieht nur den Verhörraum sowie sein eigenes Spiegelbild und das der Lampe, denn aus dem dunklen Raum erreicht ihn kein Licht."
+    },
+    "cameraObscura": {
+      "title": "Lochkamera",
+      "observer2": "Beobachter",
+      "objectsoutside": "Gegenstände draußen",
+      "darkroom1": "Dunkler Raum",
+      "description": "Diese Simulation zeigt eine Lochkamera (Camera obscura). Der Beobachter im dunklen Raum sieht ein umgekehrtes Bild der Gegenstände draußen, das (ohne zusätzliche Linse) auf die Wand vor ihm projiziert wird."
+    },
+    "thePrincipleOfCameraImaging": {
+      "title": "So bildet eine Kamera ab",
+      "camera": "Kamera",
+      "cmos": "Bildsensor",
+      "description": "Diese Vorlage erklärt interaktiv die Grundlagen der Kamera-Abbildung. Sie behandelt wesentliche Themen wie Brennweite, Blende, Sensorempfindlichkeit und Hintergrundunschärfe und eignet sich für Lernende wie für Hobbyfotografen."
+    },
+    "digitalCamera": {
+      "title": "Digitalkamera",
+      "description": "Schaubild zu Fokus und Blende einer Digitalkamera."
+    },
+    "nlSimulation": {
+      "title": "Fernglas",
+      "description": "Diese Simulation zeigt eine grobe Skizze eines Swarovski-NL-Fernglases."
+    },
+    "einsteinRingRefocusedToSingleImageViaEyepiece": {
+      "title": "Einsteinring durch ein Okular",
+      "description": "Dies ist ein Modell eines Okulars bzw. einer Linse, die an jedem wissenschaftlichen Teleskop verwendet werden könnte. Sie kehrt den „Halo“ um und fokussiert einen Einsteinring wieder in seine ursprüngliche Form, während das Licht des Sterns oder massereichen Objekts, das den Ring erzeugt, gestreut wird."
+    },
+    "blackCatBecomesWhite": {
+      "title": "Die schwarze Katze wird weiß",
+      "whenthebagisunderwat": "Ist die Tüte unter Wasser, erreicht das Licht vom Papier die Augen nicht.\nWir sehen nur die Figur, die auf die Plastikfolie gemalt ist.",
+      "lightfromtheplastics": "Licht von der Plastikfolie",
+      "lightfromthepaper": "Licht vom Papier",
+      "eyes": "Augen",
+      "dragtomovethebagouto": "Ziehen, um die Tüte aus dem Wasser zu holen",
+      "description": "„Die schwarze Katze wird weiß“ ist ein beliebtes Experiment, bei dem ein Teil einer Figur im Wasser verschwindet. So wird es aufgebaut:\n\n1. Zeichnen Sie eine Figur (z. B. eine schwarze Katze) auf ein Blatt Papier.\n2. Stecken Sie das Papier in einen durchsichtigen Gefrierbeutel mit Zip-Verschluss.\n3. Zeichnen Sie einen Teil der Figur (z. B. den Umriss der Katze) oder eine andere Figur auf die Plastikfläche. Taucht man den Beutel ins Wasser, verschwindet die Figur auf dem Papier, nicht aber der auf das Plastik gezeichnete Teil.\n\nDiese Simulation erklärt, wie das funktioniert."
+    },
+    "dichroicRbgSplitterAndCombiner": {
+      "title": "Farbteiler für Rot, Grün und Blau",
+      "rgbcomponentsplitter": "Farbteiler und -vereiniger für Rot, Grün, Blau",
+      "lightsource": "Lichtquelle",
+      "dichroiccube": "Dichroitischer Würfel",
+      "beamcombiner": "Strahlvereiniger",
+      "description": "Diese Simulation zeigt, wie mit dichroitischen Spiegeln Lichtbündel in Rot, Grün und Blau aufgespalten und wieder zusammengeführt werden."
+    },
+    "ganBasedLcdPixel": {
+      "title": "LCD-Pixel",
+      "pixelsaresosmallthel": "Die Pixel sind so klein, dass sich\ndas Licht für unser Auge mischt",
+      "changetherateoftrans": "Ändere die Durchlässigkeit,\num jede RGB-Farbe zu mischen",
+      "blueledbacklight": "Blaue LED-Hintergrundbeleuchtung",
+      "yellowphosphor": "Gelber Leuchtstoff",
+      "liquidcrystal": "Flüssigkristall",
+      "lightfilters": "Farbfilter",
+      "pixelasvisibletoview": "Pixel, wie man es sieht",
+      "notpartoflcddisplay": "Nicht Teil des LCD",
+      "description": "Dies ist ein Modell eines LCD-Pixels. Es simuliert, wie neue Micro-LED-Anzeigeschichten funktionieren und wie unser Auge den Pixel wahrnimmt."
+    },
+    "concaveMirrorWearableDisplay": {
+      "title": "Datenbrille mit Hohlspiegel",
+      "tft09display": "TFT-Display 0,9 Zoll",
+      "concavemirror": "Hohlspiegel",
+      "eye1": "Auge",
+      "nose": "Nase",
+      "pointsourcetomeasure": "Punktquelle zum Messen des Radius",
+      "t15readingglasses": "Lesebrille +1,5",
+      "description": "Eine schlichte tragbare Anzeige (Datenbrille). Viele Entwürfe verwenden zwei Spiegel und eine Sammellinse; dies ist eine Version mit nur einem optischen Element. Der Maßstab beträgt etwa 5:1 mm.\n\nCC0: Dieses Werk wurde als gemeinfrei gekennzeichnet."
+    },
+    "typesOfSpectrometerDispersiveElements": {
+      "title": "Spektrometer im Vergleich",
+      "grismgratedprism": "Grism (Prisma mit Gitter)",
+      "diffractiongratingre": "Beugungsgitter (Reflexion)",
+      "diffractiongratingtr": "Beugungsgitter (Durchlicht)",
+      "prism": "Prisma",
+      "description": "Dieses Schaubild zeigt die in Spektrometern verwendeten dispergierenden Elemente, vom klassischen Prisma über Gitterprismen (Grisms) bis zum Beugungsgitter."
+    },
+    "reflectingMonochromator": {
+      "title": "Spiegel-Monochromator",
+      "reflectingmonochroma": "Spiegel-Monochromator",
+      "rotatediffractiongra": "Gitter drehen,\num aus gemischtem Licht\neinen schmalen\nWellenlängenbereich zu holen",
+      "exitslitmonochromati": "Austrittsspalt\n\nEinfarbiges Licht",
+      "description": "Diese Simulation zeigt einen Spiegel-Monochromator. Er nutzt ein reflektierendes Beugungsgitter und einen Spalt im Brennpunkt, um aus gemischtem Licht einen schmalen Wellenlängenbereich herauszufiltern."
+    },
+    "gratingPulseCompressor": {
+      "title": "Gitter-Pulskompressor",
+      "description": "Ein gefalteter Treacy-Pulskompressor mit einem Transmissionsgitter. Die Wellenlängen liegen im Infrarotbereich und sind in Falschfarben dargestellt."
+    },
+    "solarEclipses": {
+      "title": "Sonnenfinsternis",
+      "nottoscale": "(Nicht maßstabsgetreu)",
+      "sun": "Sonne",
+      "moon": "Mond",
+      "partialeclipse": "Partielle Finsternis",
+      "annulareclipse": "Ringförmige Finsternis",
+      "earth": "Erde",
+      "totaleclipse": "Totale Finsternis",
+      "description": "Diese Simulation zeigt die verschiedenen Arten von Sonnenfinsternissen. Das Schaubild oben rechts zeigt eine Sonnenfinsternis, bei der der Mondschatten die Sonne bedeckt: In der Mitte ist sie total, in der Umgebung partiell. Das Schaubild unten rechts zeigt eine ringförmige Sonnenfinsternis: Der Mond ist zu weit von der Erde entfernt, um die Sonne vollständig zu bedecken, sodass in der Mitte ein heller Ring bleibt (in diesem 2D-Simulator wird der „Ring“ dadurch dargestellt, dass das Sonnenlicht nur vom oberen und vom unteren Teil der Sonne kommt). In der Umgebung ist die Finsternis partiell."
+    },
+    "reflexSight": {
+      "title": "Leuchtpunktvisier",
+      "led": "LED",
+      "aperture": "Blende",
+      "curvedglasswithredfi": "Gewölbtes Glas mit Rotfilter",
+      "eyeswitchtoobserverm": "Auge (zum Sehen auf „Beobachter“ schalten)",
+      "reflexsight": "Leuchtpunktvisier",
+      "collimatedbeamreticl": "Paralleles Bündel (Zielmarke)",
+      "description": "Leuchtpunktvisiere nutzen eine LED, die auf eine gekrümmte Glasscheibe leuchtet und als paralleles Bündel reflektiert wird. Für den Nutzer erscheint das als feststehendes Absehen. So lässt sich schnell zielen."
+    },
+    "holographicSight": {
+      "title": "Holografisches Visier",
+      "target": "Ziel",
+      "collimatingmirror": "Kollimationsspiegel",
+      "laser": "Laser",
+      "holographicgrating": "Holografisches Gitter",
+      "holographicopticalel": "Holografisches Element\n(für das Auge unsichtbar)",
+      "lightnotusedpassesth": "Ungenutztes Licht geht hindurch",
+      "eye2": "Auge",
+      "switchtoobservermode": "(Zum Sehen auf „Beobachter“ schalten)",
+      "divergingmirror": "Zerstreuender Spiegel",
+      "holographicsight": "Holografisches Visier",
+      "description": "Der Entwurf zeigt, wie ein holografisches Visier wie das EOTech funktioniert, und enthält die Bauteile, die dafür nötig sind."
+    },
+    "telescopicSight": {
+      "title": "Zielfernrohr",
+      "objectiveassembly": "Objektiv",
+      "ocularassembly": "Okular",
+      "crosshairfirstfocalp": "Fadenkreuz (erste Bildebene)",
+      "imagereversalassembl": "Umkehrsystem",
+      "aperturesecondfocalp": "Blende (zweite Bildebene)",
+      "targetappearsfaraway": "Ziel wirkt weit weg,\nZielen unmöglich",
+      "targetismagnifiedcro": "Ziel vergrößert,\nFadenkreuz sichtbar,\nauf dem Kopf",
+      "targetismagnifiedcro1": "Ziel vergrößert,\nFadenkreuz sichtbar,\nrichtig herum",
+      "riflescope": "Zielfernrohr",
+      "description": "Ausführliche Darstellung eines üblichen Zielfernrohrs für Gewehre."
+    },
+    "greenMirrorTunnel": {
+      "title": "Grüner Spiegeltunnel",
+      "mirror1": "Spiegel 1",
+      "mirror2": "Spiegel 2",
+      "light": "Licht",
+      "thegreenmirrortunnel": "Der grüne Spiegeltunnel",
+      "instandardsodalimemi": "Bei üblichen Spiegeln liegt eine Glasschicht\nals Schutz über der spiegelnden Fläche.\n\nBei jeder Reflexion schlucken Spiegelschicht und Glas\nein wenig Licht.\n\nWegen Verunreinigungen im Glas wird Grün etwas weniger\ngeschluckt, das Licht wird grünlich.\n\nIm Spiegeltunnel fällt das besonders auf, weil das Licht\nsehr oft reflektiert wird und sich der Effekt\nverstärkt.",
+      "reflectivesurface": "Spiegelnde Fläche",
+      "glass1": "Glas",
+      "description": "In gewöhnlichen Kalk-Natron-Spiegeln wird grünes Licht etwas schwächer absorbiert als Licht anderer Wellenlängen, was einen Grünstich erzeugt. Am deutlichsten ist der Effekt, wenn man zwischen zwei einander gegenüberliegende Spiegel schaut."
+    },
+    "emissionSpectraOfGasLamps": {
+      "title": "Spektren von Gaslampen",
+      "hydrogen": "Wasserstoff",
+      "neon": "Neon",
+      "mercury": "Quecksilber",
+      "whenanelectriccurren": "Fließt Strom durch bestimmte Gase,\nleuchten sie.\n\nJedes Gas hat sein eigenes\nLinienspektrum.",
+      "spectroscope": "Spektroskop",
+      "description": "Fließt ein elektrischer Strom durch bestimmte Gase, können sie Licht aussenden. Jedes Gas hat sein eigenes Emissionsspektrum; drei Beispiele sind gezeigt."
     }
   }
 }

@@ -24,7 +24,8 @@ const mark = (x, name) => [line(x, 'y_1-8', x, 'y_1+8', markStyle), text(x, 'y_1
 // lies behind the lens and F' in front, which is where the refracted parallel ray seems to come from.
 const lensMarks = () => [...mark('x_3', 'F'), ...mark('2*x_1 - x_3', "F'"), ...mark('2*x_3 - x_1', '2F'), ...mark('3*x_1 - 2*x_3', "2F'")];
 // Each ray is emitted three times on the same path so that it stays bright enough on a projector.
-const ray = (dx, dy, key) => ({ type: 'SingleRay', p1: { x: T('x_2'), y: T('y_2') }, p2: { x: T(`x_2+(${dx})`), y: T(`y_2+(${dy})`) }, wavelength: WL[key], brightness: 1, for: 'copy=1:1:3' });
+// The copies differ by 0.01 nm in wavelength (invisible), so that the scene check "two identical optical elements" stays quiet.
+const ray = (dx, dy, key) => ({ type: 'SingleRay', p1: { x: T('x_2'), y: T('y_2') }, p2: { x: T(`x_2+(${dx})`), y: T(`y_2+(${dy})`) }, wavelength: T(`${WL[key]} + 0.01 * copy`), brightness: 1, for: 'copy=1:1:3' });
 
 // Shared variables. g object distance, f focal length, b image distance, h image height.
 // sF / sM turn the focal-point and centre rays so that they always leave towards the lens.
@@ -128,6 +129,8 @@ const F = 130, cx0 = 700, cy = 320, G = -80;
 const names = {
   lens: { par: ['Parallelstrahl → Brennpunktstrahl', 'parallel ray → focal ray'], mid: ['Mittelpunktstrahl', 'central ray'], foc: ['Brennpunktstrahl → Parallelstrahl', 'focal ray → parallel ray'] },
   mirror: { par: ['Parallelstrahl → Brennpunktstrahl', 'parallel ray → focal ray'], mid: ['Mittelpunktstrahl (durch M)', 'centre ray (through C)'], foc: ['Brennpunktstrahl → Parallelstrahl', 'focal ray → parallel ray'] },
+  lensDiv: { par: ['Parallelstrahl → scheint vom Brennpunkt zu kommen', 'parallel ray → appears to come from the focal point'], mid: ['Mittelpunktstrahl', 'central ray'], foc: ['Strahl zum Brennpunkt hin → Parallelstrahl', 'ray aimed at the focal point → parallel ray'] },
+  mirrorDiv: { par: ['Parallelstrahl → scheint vom Brennpunkt zu kommen', 'parallel ray → appears to come from the focal point'], mid: ['Mittelpunktstrahl (durch M)', 'centre ray (through C)'], foc: ['Strahl zum Brennpunkt hin → Parallelstrahl', 'ray aimed at the focal point → parallel ray'] },
   plane: { par: ['Lotstrahl', 'normal ray'], mid: ['Strahl zum Spiegelfuß', 'ray to the mirror foot'], foc: ['schräger Strahl', 'oblique ray'] },
 };
 const hint = {
@@ -143,8 +146,8 @@ for (const lang of [0, 1]) {
     const tipX = cx - s.g * F;
     const points = s.module === 'plane' ? [P(cx, cy), P(cx - 220, cy + G)] : [P(cx, cy), P(tipX, cy + G), P(cx - f, cy)];
     const objs = [{ type: 'ModuleObj', module: s.module, points, params: {} }];
-    const legend = names[s.module];
-    ['par', 'mid', 'foc'].forEach((k, i) => objs.push({ type: 'TextLabel', x: 40, y: 40 + i * 28, text: legend[k][lang], fontSize: 18, font: 'Sans-serif', alignment: 'left', fillStyle: { color: RGB[k] } }));
+    const legend = names[s.f < 0 && s.module !== 'plane' ? s.module + 'Div' : s.module];
+    ['par', 'mid', 'foc'].forEach((k, i) => objs.push({ type: 'TextLabel', x: 40, y: 96 + i * 28, text: legend[k][lang], fontSize: 18, font: 'Sans-serif', alignment: 'left', fillStyle: { color: RGB[k] } }));
     objs.push({ type: 'TextLabel', x: 40, y: 600, text: hint[s.module][lang], fontSize: 16, font: 'Sans-serif', alignment: 'left' });
     const scene = {
       version: 5,

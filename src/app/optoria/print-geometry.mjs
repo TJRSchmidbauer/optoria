@@ -11,3 +11,18 @@ export function printPixels(widthCm,aspect,dpi){
  if(width<1||height<1||width>10000||height>10000||width*height>30000000)throw Error('Image too large');
  return {width,height};
 }
+
+/** Keeps file names safe and readable: no path characters, no dots at the start, bounded length. */
+export function fileSlug(title, fallback = 'Optoria-Aufbau') {
+  const s = String(title ?? '')
+    .replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ')
+    .replace(/\s+/g, '-')
+    .replace(/^[.\-]+|[.\-]+$/g, '')
+    .slice(0, 80);
+  return s || fallback;
+}
+/** Name for an export file: slug plus the extension, extension never doubled. */
+export function exportFileName(title, ext) {
+  const base = fileSlug(String(title ?? '').replace(new RegExp('\\.' + ext + '$', 'i'), ''));
+  return base + '.' + ext;
+}

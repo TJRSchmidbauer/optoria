@@ -1,3 +1,4 @@
+# Modified for Optoria by Tobias Schmidbauer.
 /node_modules
 /dist
 /dist-node
@@ -6,3 +7,4 @@
 .hintrc
 /optoria/qr-build/
 /teacher-material/
+/browser-results/

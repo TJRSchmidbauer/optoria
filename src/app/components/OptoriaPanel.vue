@@ -2,9 +2,9 @@
 <template>
   <aside class="o-panel" :class="{ 'is-open': open }" :aria-hidden="open ? null : 'true'" :aria-label="L('Seitenleiste', 'Side panel')">
     <div class="o-panel-head">
-      <button class="o-panel-grip" type="button" :aria-label="L('Leiste schließen', 'Close panel')" @click="close"><span></span></button>
+      <button class="o-panel-grip" type="button" :title="L('Leiste schließen', 'Close panel')" :aria-label="L('Leiste schließen', 'Close panel')" @click="close"><span></span></button>
       <div class="o-seg" role="tablist" :aria-label="L('Bereiche', 'Sections')">
-        <button v-for="p in panes" :key="p.id" type="button" role="tab" :aria-selected="panel === p.id" @click="panel = p.id">{{ L(p.de, p.en) }}</button>
+        <button v-for="p in shown" :key="p.id" type="button" role="tab" :aria-selected="panel === p.id" @click="panel = p.id">{{ L(p.de, p.en) }}</button>
       </div>
     </div>
     <div class="o-panel-body">
@@ -36,9 +36,16 @@ export default {
     ] };
   },
   computed: {
+    /** Only what the current area needs: the task tab belongs to the Lernwelt (or an opened task); Lab and Studio start with the view. */
+    shown() {
+      const has = ui.workspace === 'learn' || !!ui.taskId || !!ui.localTask;
+      const order = has ? ['task', 'measure', 'glossary', 'view'] : ['view', 'measure', 'glossary'];
+      return order.map(id => this.panes.find(p => p.id === id));
+    },
     open() { return ui.sidebarOpen && !ui.present; },
     panel: { get() { return ui.panel; }, set(v) { ui.panel = v; } },
   },
+  watch: { shown(list) { if (!list.some(p => p.id === ui.panel)) ui.panel = list[0].id; } },
   methods: { L: t, close() { ui.sidebarOpen = false; } },
 };
 </script>
@@ -57,7 +64,7 @@ export default {
   .o-panel { top: auto; left: 0; width: auto; height: var(--o-sheet-h-open); border-left: 0; border-top: 1px solid var(--o-line);
     border-radius: var(--o-r-xl) var(--o-r-xl) 0 0; box-shadow: var(--o-shadow-sheet); transform: translateY(100%); }
   .o-panel-head { padding-top: 4px; }
-  .o-panel-grip { display: flex; justify-content: center; align-items: center; width: 100%; height: 24px; margin-bottom: 4px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+  .o-panel-grip { display: flex; justify-content: center; align-items: center; width: 100%; height: 44px; margin-bottom: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
   .o-panel-grip span { width: 40px; height: 4px; border-radius: 2px; background: var(--o-text-3); }
 }
 @media (prefers-reduced-motion: reduce) { .o-panel, .o-panel.is-open { transition: none; } }

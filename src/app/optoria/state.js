@@ -1,9 +1,17 @@
 /* SPDX-License-Identifier: Apache-2.0. Optoria shared UI state. */
 import { reactive, watch } from 'vue';
 import { app } from '../services/app.js';
+import { createStore, shouldOpenStarterSheet, markStarted } from './autosave.js';
 
 const narrow = () => window.matchMedia('(max-width: 899px)').matches;
 const params = new URL(location.href).searchParams;
+
+/** Local autosave: only active after the user agreed (see OptoriaAutosave.vue). */
+export const autosaveStore = (() => { try { return createStore(localStorage, sessionStorage); } catch { return createStore({ getItem() { return null; }, setItem() { throw new Error('off'); }, removeItem() {}, key() { return null; }, length: 0 }, { getItem() { return null; }, setItem() {}, removeItem() {} }); } })();
+export const autosaveState = reactive({ consent: autosaveStore.consent(), ask: false, offer: false, savedAt: 0, error: false });
+/** Studio tabs register here so autosave can read and restore the whole project. */
+export const projectBridge = { get: null, restore: null };
+const starterSheet = () => { try { return shouldOpenStarterSheet(sessionStorage, autosaveStore); } catch { return true; } };
 
 const workspace = ['studio','lab','learn'].includes(params.get('workspace')) ? params.get('workspace') : 'lab';
 export const ui = reactive({
@@ -13,9 +21,11 @@ export const ui = reactive({
   sidebarOpen: !narrow() || params.has('task'),
   panel: workspace==='learn'||params.has('task')?'task':'view',
   /** Modal sheet: null | 'library' | 'examples' | 'construction' | 'tools' | 'teacher' | 'info' */
-  sheet: params.has('task')?null:workspace==='learn'?'library':workspace==='studio'?'construction':null,
+  sheet: params.has('task')?null:workspace==='learn'?'library':workspace==='studio'&&starterSheet()?'construction':null,
   menu: false,
   present: false,
+  /** Look chosen in the Studio header for this experiment (export profile id, '' = none). Preselected in the export dialog, kept per tab. */
+  look: '',
   expert: false,
   taskId: params.get('task') || '',
   /** Task id whose setup should load right away (teacher shortcut from the library). */
@@ -23,6 +33,9 @@ export const ui = reactive({
   /** Task opened from a local file (not part of the built-in library). */
   localTask: null,
   tool: '',
+  /** An object is selected / how many objects the scene has (for the stage hint). */
+  selected: false,
+  objCount: 0,
   canUndo: false,
   canRedo: false,
   completedVersion: 0,
@@ -70,8 +83,13 @@ export function bindEditor() {
     ui.canUndo = editor.undoIndex !== editor.undoLBound;
     ui.canRedo = editor.undoIndex !== editor.undoUBound;
     ui.tool = editor.addingObjType || '';
+    ui.selected = editor.selectedObjIndex >= 0;
+    ui.objCount = app.scene?.objs?.length || 0;
   };
   for (const ev of ['newUndoPoint', 'undo', 'redo', 'sceneLoaded', 'newAction', 'selectionChange']) editor.on(ev, sync);
+  // A scene was chosen or drawn: the Studio start sheet must not open again after a reload in this session.
+  const started = () => { try { if (app.scene?.objs?.length) markStarted(sessionStorage); } catch { /* storage blocked */ } };
+  editor.on('newUndoPoint', started); editor.on('sceneLoaded', started);
   sync();
 }
 
@@ -111,4 +129,16 @@ export function download(name, blob) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function switchWorkspace(name){if(!['studio','lab','learn'].includes(name))return;ui.workspace=name;ui.menu=false;ui.present=false;const u=new URL(location.href);u.searchParams.set('workspace',name);history.replaceState(history.state,'',u.href);if(name==='learn'){showPanel('task');openSheet('library')}else if(name==='studio'){showPanel('view');openSheet('construction')}else{ui.sheet=null;showPanel('view')}}
+/** Central URL rewriting: keeps the language as the first bare `?de`/`?en` token, applies `mutate` to the other parameters. */
+export function buildUrl(mutate, { fresh = false, clearHash = false, lang = ui.lang } = {}) {
+  const u = new URL(location.href);
+  const p = fresh ? new URLSearchParams() : u.searchParams;
+  mutate(p);
+  p.delete('de'); p.delete('en'); p.delete('lang');
+  if (clearHash) u.hash = '';
+  const rest = p.toString();
+  u.search = '?' + (lang === 'en' ? 'en' : 'de') + (rest ? '&' + rest : '');
+  return u;
+}
+export function replaceUrl(mutate, opts) { history.replaceState(history.state, '', buildUrl(mutate, opts).href); }
+export function switchWorkspace(name){if(!['studio','lab','learn'].includes(name))return;ui.workspace=name;ui.menu=false;ui.present=false;replaceUrl(p=>p.set('workspace',name));if(name==='learn'){showPanel('task');openSheet('library')}else if(name==='studio'){showPanel('view');openSheet('construction')}else{ui.sheet=null;showPanel('view')}}

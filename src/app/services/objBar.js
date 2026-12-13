@@ -1,4 +1,7 @@
 /*
+ * Modified for Optoria by Tobias Schmidbauer.
+ */
+/*
  * Copyright 2024 The Ray Optics Simulation authors and contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -27,6 +30,13 @@ const MQ = MathQuill.getInterface(2);
  * The object bar class, which is used to create the options/controls for the selected scene object.
  * @class
  */
+/** Plain-text accessible name from an object-bar label (labels may contain HTML or entities). */
+function plainLabel(label) {
+  const d = document.createElement('div');
+  d.innerHTML = String(label || '');
+  return (d.textContent || '').replace(/\u00a0/g, ' ').replace(/[:：]\s*$/, '').trim();
+}
+
 class ObjBar {
   /**
    * Initialize the object bar.
@@ -177,6 +187,7 @@ class ObjBar {
       objOption_text.value = Math.round(value * 1000000) / 1000000;
     }
     objOption_text.className = 'obj-bar-editable obj-bar-number';
+    objOption_text.setAttribute('aria-label', plainLabel(label));
     nobr.appendChild(objOption_text);
 
     var objOption_range = document.createElement('input');
@@ -186,6 +197,7 @@ class ObjBar {
     objOption_range.step = step;
     objOption_range.value = value;
     objOption_range.className = 'form-range';
+    objOption_range.setAttribute('aria-label', plainLabel(label));
     if (hideSlider) {
       objOption_range.style.display = 'none';
     }
@@ -270,6 +282,7 @@ class ObjBar {
     objOption_text.type = 'text';
     objOption_text.value = value;
     objOption_text.style.width = '100px';
+    objOption_text.setAttribute('aria-label', plainLabel(label));
     objOption_text.className = 'obj-bar-editable';
     nobr.appendChild(objOption_text);
 
@@ -306,6 +319,7 @@ class ObjBar {
     this.elem.appendChild(p_name);
     var objOption_text = document.createElement('textarea');
     objOption_text.className = 'obj-bar-editable';
+    objOption_text.setAttribute('aria-label', plainLabel(label));
     objOption_text.value = value;
     objOption_text.cols = 25;
     objOption_text.rows = 1;
@@ -377,6 +391,7 @@ class ObjBar {
     var objOption_checkbox = document.createElement('input');
     objOption_checkbox.className = 'form-check-input';
     objOption_checkbox.type = 'checkbox';
+    objOption_checkbox.setAttribute('aria-label', plainLabel(label));
     objOption_checkbox.checked = value;
 
     wrapper.appendChild(objOption_checkbox);
@@ -510,6 +525,7 @@ class ObjBar {
     const isArray = Array.isArray(options);
     var dropdown = document.createElement('select');
     dropdown.className = 'obj-bar-editable';
+    dropdown.setAttribute('aria-label', plainLabel(label));
     for (let key in options) {
       var option = document.createElement('option');
       option.value = isArray ? options[key] : key;
@@ -556,6 +572,8 @@ class ObjBar {
       button.style.paddingRight = '4px';
       button.setAttribute('data-bs-toggle', 'tooltip');
       button.setAttribute('title', label);
+      button.setAttribute('aria-label', label);
+      button.type = 'button';
       button.setAttribute('data-bs-placement', 'bottom');
       new bootstrap.Tooltip(button);
     } else {
