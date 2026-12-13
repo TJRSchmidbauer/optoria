@@ -1585,13 +1585,34 @@ class Editor {
    */
   /** Optoria print export: retain the native simulation, add physical output dimensions. */
   exportPrint(cropBox, options = {}) {
-    const cm = Number(options.widthCm), dpi = Number(options.dpi);
+    const cm = Number(options.widthCm), dpi = Number(options.dpi), px = Number(options.widthPx);
     const w = cropBox.p4.x - cropBox.p1.x, h = cropBox.p4.y - cropBox.p1.y;
-    if (!(w > 0 && h > 0 && cm > 0 && cm <= 100 && [150,300,600].includes(dpi))) throw Error('Invalid print dimensions');
-    const width = Math.round(cm / 2.54 * dpi), height = Math.round(width * h / w);
+    const byPixels = px > 0;   // size given in pixels (slides, screens) instead of cm at a resolution
+    if (!(w > 0 && h > 0 && (byPixels ? px >= 16 && px <= 10000 : cm > 0 && cm <= 100 && [150,300,600].includes(dpi)))) throw Error('Invalid print dimensions');
+    const width = byPixels ? Math.round(px) : Math.round(cm / 2.54 * dpi), height = Math.round(width * h / w);
     if (width < 1 || height < 1 || width > 10000 || height > 10000 || width * height > 30000000) throw Error('Image too large');
-    const spec = {p1:{...cropBox.p1},p4:{...cropBox.p4},width,transparent:!!options.transparent,rayCountLimit:cropBox.rayCountLimit,printWidthCm:cm,printDpi:dpi,fileName:options.fileName||null,profile:options.profile||null};
-    if (options.format === 'svg') this.exportSVG(spec); else this.exportImage(spec);
+    const spec = {p1:{...cropBox.p1},p4:{...cropBox.p4},width,transparent:!!options.transparent,rayCountLimit:cropBox.rayCountLimit,printWidthCm:byPixels?null:cm,printDpi:byPixels?null:dpi,fileName:options.fileName||null,profile:options.profile||null};
+    if (options.target === 'clipboard') this.copyImage(spec, options.onDone);
+    else if (options.format === 'svg') this.exportSVG(spec); else this.exportImage(spec);
+  }
+
+  /** Render the crop as PNG and put it on the clipboard (paste into Word, Impress, mebis). Falls back to a download where the browser refuses. */
+  copyImage(spec, onDone) {
+    const self = this;
+    this.renderImage(spec, function (finalCanvas) {
+      finalCanvas.toBlob(async function (blob) {
+        if (!blob) { if (onDone) onDone(false); return; }
+        let ok = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== 'undefined') {
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+            ok = true;
+          }
+        } catch (e) { ok = false; }
+        if (!ok) saveAs(blob, spec.fileName || ((self.scene.name || 'export') + '.png'));
+        if (onDone) onDone(ok);
+      });
+    });
   }
 
   exportSVG(cropBox) {

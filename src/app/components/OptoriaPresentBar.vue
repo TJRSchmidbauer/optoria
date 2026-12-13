@@ -76,6 +76,7 @@ export default {
 .o-pbar-handle, .o-pbar-body { pointer-events: auto; }
 .o-pbar-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 html.o-pl-beamer :is(#canvasLight, #canvasLightWebGL, #canvasLightWebGPU) { filter: url(#o-pl-beamer); }
+html.o-pl-textbook :is(#canvasLight, #canvasLightWebGL, #canvasLightWebGPU) { filter: url(#o-pl-textbook); }
 html.o-pl-print :is(#canvasLight, #canvasLightWebGL, #canvasLightWebGPU) { filter: url(#o-pl-print); }
 html.o-pl-gray :is(#canvasLight, #canvasLightWebGL, #canvasLightWebGPU) { filter: url(#o-pl-gray); }
 html.o-pl-bw :is(#canvasLight, #canvasLightWebGL, #canvasLightWebGPU) { filter: url(#o-pl-bw); }

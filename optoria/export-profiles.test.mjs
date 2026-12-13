@@ -6,9 +6,9 @@ import {
   mapPixels, mapSvgColors, mapCssColor, parseCssColor, transformSceneJson, addSvgBackground, BW_DASH_RANGES,
 } from '../src/app/optoria/export-profiles.mjs';
 
-const ids = ['screen', 'beamer', 'print-color', 'grayscale', 'bw'];
+const ids = ['screen', 'beamer', 'textbook', 'print-color', 'grayscale', 'bw'];
 
-test('profile list: five profiles with German and English text and a file suffix', () => {
+test('profile list: six profiles with German and English text and a file suffix', () => {
   assert.deepEqual(PROFILES.map(p => p.id), ids);
   for (const p of PROFILES) {
     for (const k of ['de', 'en', 'descDe', 'descEn', 'short']) assert.ok(p[k] && p[k].length > 1, p.id + '.' + k);
@@ -30,7 +30,7 @@ test('screen keeps every colour', () => {
 });
 
 test('light on dark becomes dark ink: white light is near black, red stays red', () => {
-  for (const id of ['beamer', 'print-color', 'grayscale']) {
+  for (const id of ['beamer', 'textbook', 'print-color', 'grayscale']) {
     const white = inkColor(id, [1, 1, 1]);
     assert.ok(luminance(white.r, white.g, white.b) < 0.2, id + ' white light dark');
     assert.equal(white.a, 1);
@@ -234,4 +234,16 @@ test('applyProfile inks objects with their own light colour (object arrow) and r
   const keep = applyProfile(app, 'screen', {});
   assert.equal(arrow.lineStyle.color.r, 0.98);
   keep();
+});
+
+test('textbook: white background, fine strokes, colours stay clearly coloured', () => {
+  const red = inkColor('textbook', [1, 0.1, 0.05]), blue = inkColor('textbook', [0.3, 0.55, 1]);
+  assert.ok(red.r > 0.5 && red.g < 0.3 && red.a > 0.9, 'red stays red');
+  assert.ok(blue.b > blue.r && blue.a > 0.9, 'blue stays blue');
+  assert.equal(inkColor('textbook', [0, 0, 0]).a, 0, 'no light = no ink');
+  const p = buildExportProfile('textbook', {});
+  assert.equal(p.background, '#ffffff');
+  const sc = { lengthScale: 1, theme: {} };
+  p.prepareScene(sc);
+  assert.ok(sc.lengthScale > 1 && sc.lengthScale < 1.5, 'finer than the projector look');
 });
