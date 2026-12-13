@@ -107,12 +107,11 @@ Die Oberfläche ist für die Bedienung mit dem Finger ausgelegt. Die Bedieneleme
 5. **Rückgängig** und **Wiederholen** in der Kopfleiste nehmen jeden Schritt zurück, auch nach dem Drehen oder Löschen.
 6. In der Seitenleiste unter **Messwerte** lassen sich Werte in eine Tabelle eintragen und als CSV sichern, unter **Ansicht** die Darstellung ändern (Strahlen, mit Verlängerungen, Bilder, Beobachter, Gitter), unter **Lexikon** Begriffe nachschlagen.
 
-### Bild exportieren und Arbeitsblatt drucken
+### Bild exportieren
 
-Im Menü **Datei** gibt es **Bild exportieren …** und **Arbeitsblatt drucken**. Beides steht in allen drei Bereichen zur Verfügung.
+Im Menü **Datei** gibt es **Bild exportieren …**. Das steht in allen drei Bereichen zur Verfügung.
 
 - **Bild exportieren:** Ein weißer Rahmen auf der Fläche legt den Ausschnitt fest; die Ecken lassen sich ziehen. Im Dialog wählt man PNG (für Heft, Folie, Präsentation) oder SVG, den Dateinamen, die Breite in Zentimetern und die Auflösung in dpi. Eine Vorschau zeigt das Ergebnis. Optional gibt es einen transparenten Hintergrund und ein aufklappbares „Maßstab festlegen“, damit ein Ausdruck die Originalgröße trifft. Nach dem Speichern erscheint eine Bestätigung.
-- **Arbeitsblatt drucken:** Druckt die aktuelle Aufgabe mit der Abbildung des Aufbaus, ohne Pop-up-Fenster und in hellen Farben, um Tinte zu sparen.
 
 ### Weitere Funktionen
 
@@ -147,7 +146,7 @@ Im Menü **Datei** gibt es **Bild exportieren …** und **Arbeitsblatt drucken**
 | --- | --- |
 | ![Fenster „Konstruktionsstrahlen“ mit zehn Szenen für Linsen und Spiegel](optoria/screenshots/konstruktion-auswahl.png) | ![Lupe: Gegenstand innerhalb F, drei Konstruktionsstrahlen und gestrichelt das vergrößerte virtuelle Bild](optoria/screenshots/konstruktion-lupe.png) |
 
-- **Aufgabe erstellen** (Menü **⋯**): einen Versuch auf der Fläche aufbauen, Titel, Frage zur Vermutung, Arbeitsauftrag, Tipp und Musterlösung eintragen und den Aufbau übernehmen. Daraus entstehen zwei Dateien: die Schüleraufgabe zum Verteilen und eine getrennte Lösungsdatei. Ein Arbeitsblatt lässt sich direkt drucken.
+- **Aufgabe erstellen** (Menü **⋯**): einen Versuch auf der Fläche aufbauen, Titel, Frage zur Vermutung, Arbeitsauftrag, Tipp und Musterlösung eintragen und den Aufbau übernehmen. Daraus entstehen zwei Dateien: die Schüleraufgabe zum Verteilen und eine getrennte Lösungsdatei. Ein Arbeitsblatt lässt sich dort direkt drucken (**Aufgabe erstellen › Arbeitsblatt drucken**), mit der Abbildung des Aufbaus.
 - **Aufgaben verteilen:** Schülerinnen und Schüler öffnen eine Aufgabendatei unter **Aufgaben** › **Aufgabendatei öffnen**. Für die eingebauten Aufgaben gibt es in jeder Aufgabe einen Link und einen QR-Code.
 - **Lehrerbegleitheft:** Der automatische Build erzeugt ein Begleitheft mit allen Lösungen. Es wird nicht veröffentlicht, sondern liegt nur als Download im jeweiligen GitHub-Actions-Lauf.
 
@@ -158,6 +157,7 @@ Wichtig: Die Musterlösungen der eingebauten Aufgaben stecken im Programmcode un
 - Kein Konto, keine Anmeldung, kein Tracking.
 - Optoria lädt nichts von fremden Servern. Schriften, QR-Code-Erzeugung und alle Versuche kommen von derselben Adresse wie die App.
 - Antworten und Messwerte bleiben im Browser des Geräts und lassen sich als Datei sichern.
+- **Lokal speichern** (Labor und Studio) ist standardmäßig aus. Beim ersten Bearbeiten fragt Optoria nach, mit zwei gleichwertigen Knöpfen. Nur nach Zustimmung landen Tabs und Szenen im `localStorage` dieses Browsers; beim nächsten Start wird angeboten, den letzten Stand wiederherzustellen. Unter **⋯ › Hilfe und Info** lässt sich die Zustimmung widerrufen und **Lokale Daten löschen** entfernt alles. Es gibt keine Netzanfragen.
 - Auf Wunsch lässt sich ein Offline-Paket (ca. 14 MB) laden, auf der Startseite („Für Offline-Nutzung laden“) oder im Simulator unter **⋯** › **Hilfe und Info** › **Offline verfügbar machen**. Danach laufen Lernwelt, Labor, Studio und alle Aufgaben ohne Internet. Ohne ausdrückliche Zustimmung wird nichts vorab geladen, damit kein Datenvolumen verbraucht wird.
 
 Die vollständigen Anforderungen stehen in [optoria/REQUIREMENTS.md](optoria/REQUIREMENTS.md).

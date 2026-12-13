@@ -1,9 +1,17 @@
 /* SPDX-License-Identifier: Apache-2.0. Optoria shared UI state. */
 import { reactive, watch } from 'vue';
 import { app } from '../services/app.js';
+import { createStore, shouldOpenStarterSheet, markStarted } from './autosave.js';
 
 const narrow = () => window.matchMedia('(max-width: 899px)').matches;
 const params = new URL(location.href).searchParams;
+
+/** Local autosave: only active after the user agreed (see OptoriaAutosave.vue). */
+export const autosaveStore = (() => { try { return createStore(localStorage, sessionStorage); } catch { return createStore({ getItem() { return null; }, setItem() { throw new Error('off'); }, removeItem() {}, key() { return null; }, length: 0 }, { getItem() { return null; }, setItem() {}, removeItem() {} }); } })();
+export const autosaveState = reactive({ consent: autosaveStore.consent(), ask: false, offer: false, savedAt: 0, error: false });
+/** Studio tabs register here so autosave can read and restore the whole project. */
+export const projectBridge = { get: null, restore: null };
+const starterSheet = () => { try { return shouldOpenStarterSheet(sessionStorage, autosaveStore); } catch { return true; } };
 
 const workspace = ['studio','lab','learn'].includes(params.get('workspace')) ? params.get('workspace') : 'lab';
 export const ui = reactive({
@@ -13,7 +21,7 @@ export const ui = reactive({
   sidebarOpen: !narrow() || params.has('task'),
   panel: workspace==='learn'||params.has('task')?'task':'view',
   /** Modal sheet: null | 'library' | 'examples' | 'construction' | 'tools' | 'teacher' | 'info' */
-  sheet: params.has('task')?null:workspace==='learn'?'library':workspace==='studio'?'construction':null,
+  sheet: params.has('task')?null:workspace==='learn'?'library':workspace==='studio'&&starterSheet()?'construction':null,
   menu: false,
   present: false,
   expert: false,
@@ -72,6 +80,9 @@ export function bindEditor() {
     ui.tool = editor.addingObjType || '';
   };
   for (const ev of ['newUndoPoint', 'undo', 'redo', 'sceneLoaded', 'newAction', 'selectionChange']) editor.on(ev, sync);
+  // A scene was chosen or drawn: the Studio start sheet must not open again after a reload in this session.
+  const started = () => { try { if (app.scene?.objs?.length) markStarted(sessionStorage); } catch { /* storage blocked */ } };
+  editor.on('newUndoPoint', started); editor.on('sceneLoaded', started);
   sync();
 }
 

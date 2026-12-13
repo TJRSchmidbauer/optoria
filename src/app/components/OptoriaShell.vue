@@ -7,6 +7,7 @@
   <OptoriaTransform />
   <OptoriaProjects />
   <OptoriaPrint />
+  <OptoriaAutosave mode="prompt" />
   <div class="o-notice-region" role="status" aria-live="polite"><p v-if="notice.text" :key="notice.id" class="o-notice">{{ notice.text }}</p></div>
   <button v-if="ui.present" class="o-btn o-present-exit" type="button" @click="ui.present = false"><OptoriaIcon name="close" />{{ L('Präsentation beenden', 'End presentation') }}</button>
 
@@ -28,6 +29,7 @@ import OptoriaTeacher from './OptoriaTeacher.vue';
 import OptoriaInfo from './OptoriaInfo.vue';
 import OptoriaExamples from './OptoriaExamples.vue';
 import OptoriaPrint from './OptoriaPrint.vue';
+import OptoriaAutosave from './OptoriaAutosave.vue';
 import OptoriaProjects from './OptoriaProjects.vue';
 import OptoriaTransform from './OptoriaTransform.vue';
 import OptoriaDensity from './OptoriaDensity.vue';
@@ -39,7 +41,7 @@ import { notice, installDownloadNotice } from '../optoria/notice.mjs';
 
 export default {
   name: 'OptoriaShell',
-  components: { OptoriaHeader, OptoriaPanel, OptoriaCapsule, OptoriaLibrary, OptoriaToolSheet, OptoriaTeacher, OptoriaInfo, OptoriaExamples, OptoriaDensity, OptoriaTransform, OptoriaProjects, OptoriaPrint, OptoriaIcon },
+  components: { OptoriaHeader, OptoriaPanel, OptoriaCapsule, OptoriaLibrary, OptoriaToolSheet, OptoriaTeacher, OptoriaInfo, OptoriaExamples, OptoriaDensity, OptoriaTransform, OptoriaProjects, OptoriaPrint, OptoriaAutosave, OptoriaIcon },
   data() { return { ui, notice, narrow: false, timer: null, observer: null, mq: null }; },
   watch: {
     'ui.sidebarOpen': 'layout',

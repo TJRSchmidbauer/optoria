@@ -16,6 +16,7 @@
         <p>{{ L('Datenschutz: Optoria lädt nichts von fremden Servern, legt keine Konten an und speichert Antworten nur in diesem Browser.', 'Privacy: Optoria loads nothing from other servers, creates no accounts and keeps answers in this browser only.') }}</p>
       </section>
       <OptoriaOffline />
+      <OptoriaAutosave v-if="ui.workspace !== 'learn'" mode="section" />
       <section>
         <h3 class="o-group-title">{{ L('Lizenz und Quellen', 'License and sources') }}</h3>
         <ul class="o-info-links o-card">
@@ -37,15 +38,16 @@
 <script>
 import OptoriaSheet from './OptoriaSheet.vue';
 import OptoriaOffline from './OptoriaOffline.vue';
-import { t } from '../optoria/state.js';
+import OptoriaAutosave from './OptoriaAutosave.vue';
+import { ui, t } from '../optoria/state.js';
 
 export default {
   name: 'OptoriaInfo',
-  components: { OptoriaSheet, OptoriaOffline },
+  components: { OptoriaSheet, OptoriaOffline, OptoriaAutosave },
   props: { open: Boolean },
   emits: ['close'],
   data() {
-    return { howto: [
+    return { ui, howto: [
       ['Bauteil setzen', 'Place an object', 'Werkzeug unten wählen, auf die dunkle Fläche tippen und ziehen', 'Choose a tool below, tap the dark stage and drag'],
       ['Bauteil ändern', 'Edit an object', 'Antippen, dann die Werte in der Leiste oben anpassen', 'Tap it, then adjust the values in the bar at the top'],
       ['Verschieben', 'Move', '„Bewegen“ wählen und Bauteile oder Griffpunkte ziehen', 'Choose “Move” and drag objects or handles'],
