@@ -7,6 +7,8 @@ Optoria ist eine eigenständige Weiterentwicklung von Ray Optics Simulation (sie
 
 **Ausprobieren:** <https://tjrschmidbauer.github.io/optoria/>, im Browser, ohne Konto und ohne Installation.
 
+**Für Lehrkräfte:** [Lehrerhandreichung als PDF](docs/lehrerhandreichung-design.pdf) (gestaltete Fassung) · [als Markdown](docs/lehrerhandreichung.md)
+
 ![Aufgabe „Dispersion“: Weißes Licht wird im Prisma in Farben zerlegt. Rechts die Aufgabe mit den Schritten Vermuten, Versuch und Auswerten](optoria/screenshots/aufgabe.png)
 
 ## Inhalt
