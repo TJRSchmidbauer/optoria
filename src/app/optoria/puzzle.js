@@ -158,10 +158,14 @@ export function createPuzzleGuard(host, free) {
       if (host.editor.isConstructing) { host.editor.isConstructing = false; repaired = true; }
     }
     if (JSON.stringify(scene.modules || {}) !== baseModules) { scene.modules = JSON.parse(baseModules); repaired = true; }
-    const cur = scene.objs.map((o) => o.serialize());
+    // The export frame (CropBox) is a tool, not a part of the puzzle: it may come and go, everything else stays locked.
+    const all = scene.objs.map((o) => o.serialize());
+    const idx = all.map((_, i) => i).filter((i) => all[i].type !== 'CropBox');
+    const crops = scene.objs.filter((_, i) => all[i].type === 'CropBox');
+    const cur = idx.map((i) => all[i]);
     if (sig(cur) !== baseSig) {
       // Something was deleted, duplicated or added: put every part back as it was last allowed.
-      scene.objs.splice(0, scene.objs.length, ...good.map((j) => host.rebuild(clone(j))));
+      scene.objs.splice(0, scene.objs.length, ...good.map((j) => host.rebuild(clone(j))), ...crops);
       host.editor?.selectObj?.(-1);
       return true;
     }
@@ -175,7 +179,7 @@ export function createPuzzleGuard(host, free) {
       const want = translated(base[l], to.x - from.x, to.y - from.y);
       if (!closeJson(want, next[l])) next[l] = want;
     }
-    next.forEach((j, i) => { if (j !== cur[i]) { scene.objs[i] = host.rebuild(j); repaired = true; } });
+    next.forEach((j, i) => { if (j !== cur[i]) { scene.objs[idx[i]] = host.rebuild(j); repaired = true; } });
     good = next.map(clone);
     return repaired;
   }

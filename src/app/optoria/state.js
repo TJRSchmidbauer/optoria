@@ -24,6 +24,8 @@ export const ui = reactive({
   sheet: params.has('task')?null:workspace==='learn'?'library':workspace==='studio'&&starterSheet()?'construction':null,
   menu: false,
   present: false,
+  /** Look chosen in the Studio header for this experiment (export profile id, '' = none). Preselected in the export dialog, kept per tab. */
+  look: '',
   expert: false,
   taskId: params.get('task') || '',
   /** Task id whose setup should load right away (teacher shortcut from the library). */

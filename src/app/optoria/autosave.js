@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: Apache-2.0. Optoria local autosave: pure logic (no DOM, no Vue).
  * Nothing is stored unless the user agreed. The data never leaves the device. */
 
+import { sanitizeLook } from './export-profiles.mjs';
+
 export const AUTOSAVE_FORMAT = 'optoria-autosave';
 export const AUTOSAVE_VERSION = 1;
 export const CONSENT_KEY = 'optoria-autosave-consent';
@@ -27,7 +29,7 @@ function inspect(v, depth = 0) {
  * @returns {string} JSON text with format marker and version field.
  */
 export function serializeProject(project, now = Date.now()) {
-  const tabs = project.tabs.slice(0, MAX_TABS).map(tab => ({ title: String(tab.title ?? '').slice(0, 100), scene: tab.scene || { version: 5, objs: [] } }));
+  const tabs = project.tabs.slice(0, MAX_TABS).map(tab => ({ title: String(tab.title ?? '').slice(0, 100), scene: tab.scene || { version: 5, objs: [] }, ...(sanitizeLook(tab.look) ? { look: tab.look } : {}) }));
   const active = Number.isInteger(project.active) && project.active >= 0 && project.active < tabs.length ? project.active : 0;
   return JSON.stringify({ format: AUTOSAVE_FORMAT, version: AUTOSAVE_VERSION, workspace: project.workspace, savedAt: now, active, tabs });
 }
@@ -48,7 +50,7 @@ export function parseProject(text) {
       if (typeof tab.title !== 'string' || tab.scene?.version !== 5 || !Array.isArray(tab.scene.objs) || tab.scene.objs.length > MAX_OBJS) return null;
       inspect(tab.scene);
     }
-    return { workspace: String(p.workspace), savedAt: Number(p.savedAt) || 0, active: p.active, tabs: p.tabs.map(({ title, scene }) => ({ title, scene })) };
+    return { workspace: String(p.workspace), savedAt: Number(p.savedAt) || 0, active: p.active, tabs: p.tabs.map(({ title, scene, look }) => ({ title, scene, look: sanitizeLook(look) })) };
   } catch { return null; }
 }
 

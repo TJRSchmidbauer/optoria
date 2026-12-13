@@ -9,6 +9,7 @@
   <OptoriaPrint />
   <OptoriaAutosave mode="prompt" />
   <div class="o-notice-region" role="status" aria-live="polite"><p v-if="notice.text" :key="notice.id" class="o-notice">{{ notice.text }}</p></div>
+  <OptoriaPresentBar v-if="ui.present" />
   <button v-if="ui.present" class="o-btn o-present-exit" type="button" @click="ui.present = false"><OptoriaIcon name="close" />{{ L('Präsentation beenden', 'End presentation') }}</button>
 
   <OptoriaLibrary :open="ui.sheet === 'library'" @close="ui.sheet = null" />
@@ -34,6 +35,7 @@ import OptoriaProjects from './OptoriaProjects.vue';
 import OptoriaTransform from './OptoriaTransform.vue';
 import OptoriaDensity from './OptoriaDensity.vue';
 import OptoriaIcon from './OptoriaIcon.vue';
+import OptoriaPresentBar from './OptoriaPresentBar.vue';
 import { ui, t, openSheet, bindEditor } from '../optoria/state.js';
 import { tasks } from '../optoria/tasks.js';
 import { app } from '../services/app.js';
@@ -41,7 +43,7 @@ import { notice, installDownloadNotice } from '../optoria/notice.mjs';
 
 export default {
   name: 'OptoriaShell',
-  components: { OptoriaHeader, OptoriaPanel, OptoriaCapsule, OptoriaLibrary, OptoriaToolSheet, OptoriaTeacher, OptoriaInfo, OptoriaExamples, OptoriaDensity, OptoriaTransform, OptoriaProjects, OptoriaPrint, OptoriaAutosave, OptoriaIcon },
+  components: { OptoriaHeader, OptoriaPanel, OptoriaCapsule, OptoriaLibrary, OptoriaToolSheet, OptoriaTeacher, OptoriaInfo, OptoriaExamples, OptoriaDensity, OptoriaPresentBar, OptoriaTransform, OptoriaProjects, OptoriaPrint, OptoriaAutosave, OptoriaIcon },
   data() { return { ui, notice, narrow: false, timer: null, observer: null, mq: null }; },
   watch: {
     'ui.sidebarOpen': 'layout',
@@ -106,6 +108,7 @@ export default {
 
 <style>
 .o-btn.o-present-exit { position: fixed; z-index: 50; top: max(12px, env(safe-area-inset-top)); right: 12px; background: rgba(46, 42, 40, 0.72); color: #FBF4EC; border: 1px solid rgba(251, 244, 236, 0.16); }
+html.o-present .o-autosave { display: none; }   /* no question on the projector; it comes back after the presentation */
 .o-btn.o-present-exit:hover { background: rgba(46, 42, 40, 0.9); }
 .o-btn.o-present-exit .o-icon { color: inherit; }
 
