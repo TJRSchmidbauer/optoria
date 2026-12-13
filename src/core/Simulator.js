@@ -1,3 +1,4 @@
+/* Modified for Optoria by Tobias Schmidbauer. Ray line patterns by wavelength (theme.colorRay.dashRanges) for black-and-white export. */
 /*
  * Copyright 2024 The Ray Optics Simulation authors and contributors
  *
@@ -196,8 +197,13 @@ class Simulator {
    * @param {string} rayType - The type of ray ('ray', 'extendedRay', 'forwardExtendedRay', 'colorRay', 'colorExtendedRay', 'colorForwardExtendedRay')
    * @returns {Array<number>} Dash pattern array
    */
-  getThemeRayDash(rayType) {
+  getThemeRayDash(rayType, wavelength) {
     const theme = this.scene.theme;
+    const ranges = rayType === 'colorRay' && wavelength !== undefined ? theme.colorRay?.dashRanges : null;
+    if (ranges) {
+      const hit = ranges.find(r => wavelength <= r.max);
+      if (hit) return hit.dash;
+    }
     const dash = theme[rayType]?.dash || theme.ray.dash;
     return dash;
   }
@@ -751,7 +757,7 @@ class Simulator {
           if (this.canvasRendererMain) {
             if (this.scene.mode == 'rays' || this.scene.mode == 'extended') {
               if (this.scene.simulateColors) {
-                this.canvasRendererMain.drawRay(this.pendingRays[j], color, this.scene.showRayArrows, this.getThemeRayDash('colorRay')); // Draw the ray
+                this.canvasRendererMain.drawRay(this.pendingRays[j], color, this.scene.showRayArrows, this.getThemeRayDash('colorRay', this.pendingRays[j].wavelength)); // Draw the ray
               } else {
                 this.canvasRendererMain.drawRay(this.pendingRays[j], this.getThemeRayColor('ray', alpha), this.scene.showRayArrows, this.getThemeRayDash('ray')); // Draw the ray
               }
@@ -780,7 +786,7 @@ class Simulator {
           if (this.canvasRendererMain) {
             if (this.scene.mode == 'rays' || this.scene.mode == 'extended') {
               if (this.scene.simulateColors) {
-                this.canvasRendererMain.drawSegment(geometry.line(this.pendingRays[j].p1, s_point), color, this.scene.showRayArrows, this.getThemeRayDash('colorRay')); // Draw the ray
+                this.canvasRendererMain.drawSegment(geometry.line(this.pendingRays[j].p1, s_point), color, this.scene.showRayArrows, this.getThemeRayDash('colorRay', this.pendingRays[j].wavelength)); // Draw the ray
               } else {
                 this.canvasRendererMain.drawSegment(geometry.line(this.pendingRays[j].p1, s_point), this.getThemeRayColor('ray', alpha), this.scene.showRayArrows, this.getThemeRayDash('ray')); // Draw the ray
               }

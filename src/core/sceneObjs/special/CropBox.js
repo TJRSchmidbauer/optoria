@@ -1,3 +1,4 @@
+/* Modified for Optoria by Tobias Schmidbauer. Only the active crop box is drawn and editable (gallery scenes may carry stray ones). */
 /*
  * Copyright 2024 The Ray Optics Simulation authors and contributors
  *
@@ -134,8 +135,14 @@ class CropBox extends BaseSceneObj {
     }
   }
 
+  /** True while the editor is in crop mode and this is the crop box in use (a scene may hold more than one). */
+  isActiveCropBox() {
+    const ed = this.scene.editor;
+    return !!(ed && ed.isInCropMode && (!ed.activeCropBox || ed.activeCropBox === this));
+  }
+
   draw(canvasRenderer, isAboveLight, isHovered) {
-    if (!(this.scene.editor && this.scene.editor.isInCropMode)) return;
+    if (!this.isActiveCropBox()) return;
 
     const ctx = canvasRenderer.ctx;
     const ls = canvasRenderer.lengthScale;
@@ -205,7 +212,7 @@ class CropBox extends BaseSceneObj {
   }
 
   checkMouseOver(mouse) {
-    if (!(this.scene.editor && this.scene.editor.isInCropMode)) return false;
+    if (!this.isActiveCropBox()) return false;
     if (mouse.isOnPoint(this.p1)) {
       return { part: 1, targetPoint: geometry.point(this.p1.x, this.p1.y), cursor: 'nwse-resize', requiresObjBarUpdate: true };
     }

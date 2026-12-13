@@ -1,4 +1,4 @@
-/* Modified for Optoria by Tobias Schmidbauer. Export: optional file name (cropBox.fileName) and an "export" event after saving. */
+/* Modified for Optoria by Tobias Schmidbauer. Export: optional file name (cropBox.fileName), an "export" event after saving, export profiles (cropBox.profile) and one active crop box. */
 /*
  * Copyright 2024 The Ray Optics Simulation authors and contributors
  *
@@ -1521,7 +1521,7 @@ class Editor {
   enterCropMode() {
     this.isInCropMode = true;
 
-    // Search objs for existing cropBox
+    // Use the first existing crop box (gallery scenes may carry several, only this one is drawn and edited)
     var cropBoxIndex = -1;
     for (var i = 0; i < this.scene.objs.length; i++) {
       if (this.scene.objs[i].constructor.type == 'CropBox') {
@@ -1529,17 +1529,33 @@ class Editor {
         break;
       }
     }
+    this.createdCropBox = null;
     if (cropBoxIndex == -1) {
       // Create a new cropBox
-      this.scene.pushObj(new sceneObjs['CropBox'](this.scene, {
+      this.createdCropBox = new sceneObjs['CropBox'](this.scene, {
         p1: geometry.point((this.canvas.width * 0.2 / this.simulator.dpr - this.scene.origin.x) / this.scene.scale, ((120 + (this.canvas.height - 120) * 0.2) / this.simulator.dpr - this.scene.origin.y) / this.scene.scale),
         p4: geometry.point((this.canvas.width * 0.8 / this.simulator.dpr - this.scene.origin.x) / this.scene.scale, ((120 + (this.canvas.height - 120) * 0.8) / this.simulator.dpr - this.scene.origin.y) / this.scene.scale),
-      }));
+      });
+      this.scene.pushObj(this.createdCropBox);
       cropBoxIndex = this.scene.objs.length - 1;
     }
+    this.activeCropBox = this.scene.objs[cropBoxIndex];
 
     this.selectObj(cropBoxIndex);
 
+    this.simulator.updateSimulation(true, true);
+  }
+
+  /** Leave the crop mode: forget the active crop box and remove the one this mode created, so the scene stays as it was. */
+  leaveCropMode() {
+    this.isInCropMode = false;
+    this.selectObj(-1);
+    this.activeCropBox = null;
+    if (this.createdCropBox) {
+      const i = this.scene.objs.indexOf(this.createdCropBox);
+      if (i >= 0) this.scene.objs.splice(i, 1);
+      this.createdCropBox = null;
+    }
     this.simulator.updateSimulation(true, true);
   }
 
@@ -1553,18 +1569,14 @@ class Editor {
     } else {
       this.exportImage(cropBox);
     }
-    this.isInCropMode = false;
-    this.selectObj(-1);
-    this.simulator.updateSimulation(true, true);
+    this.leaveCropMode();
   }
 
   /**
    * Exit the crop mode without exporting the cropped scene.
    */
   cancelCrop() {
-    this.isInCropMode = false;
-    this.selectObj(-1);
-    this.simulator.updateSimulation(true, true);
+    this.leaveCropMode();
   }
 
   /**
@@ -1578,7 +1590,7 @@ class Editor {
     if (!(w > 0 && h > 0 && cm > 0 && cm <= 100 && [150,300,600].includes(dpi))) throw Error('Invalid print dimensions');
     const width = Math.round(cm / 2.54 * dpi), height = Math.round(width * h / w);
     if (width < 1 || height < 1 || width > 10000 || height > 10000 || width * height > 30000000) throw Error('Image too large');
-    const spec = {p1:{...cropBox.p1},p4:{...cropBox.p4},width,transparent:!!options.transparent,rayCountLimit:cropBox.rayCountLimit,printWidthCm:cm,printDpi:dpi,fileName:options.fileName||null};
+    const spec = {p1:{...cropBox.p1},p4:{...cropBox.p4},width,transparent:!!options.transparent,rayCountLimit:cropBox.rayCountLimit,printWidthCm:cm,printDpi:dpi,fileName:options.fileName||null,profile:options.profile||null};
     if (options.format === 'svg') this.exportSVG(spec); else this.exportImage(spec);
   }
 
@@ -1586,10 +1598,12 @@ class Editor {
     const self = this;
     const exportingScene = new Scene();
     exportingScene.backgroundImage = this.scene.backgroundImage;
-    exportingScene.loadJSON(this.scene.toJSON(), function (needFullUpdate, completed) {
+    const profile = cropBox.profile || null;
+    exportingScene.loadJSON(profile && profile.prepareJson ? profile.prepareJson(this.scene.toJSON()) : this.scene.toJSON(), function (needFullUpdate, completed) {
       if (!completed) {
         return;
       }
+      if (profile && profile.prepareScene) profile.prepareScene(exportingScene);
 
       exportingScene.scale = 1;
       exportingScene.origin = { x: -cropBox.p1.x * exportingScene.scale, y: -cropBox.p1.y * exportingScene.scale };
@@ -1599,7 +1613,7 @@ class Editor {
 
       const ctxSVG = new C2S(imageWidth, imageHeight);
 
-      if (!cropBox.transparent) {
+      if (!cropBox.transparent && !(profile && profile.finishSvg)) {
         ctxSVG.fillStyle = `rgb(${Math.round(exportingScene.theme.background.color.r * 255)}, ${Math.round(exportingScene.theme.background.color.g * 255)}, ${Math.round(exportingScene.theme.background.color.b * 255)})`;
         ctxSVG.fillRect(0, 0, imageWidth, imageHeight);
       }
@@ -1611,8 +1625,12 @@ class Editor {
         return canvas;
       });
 
+      let svgDone = false;
       function onSimulationEnd() {
+        if (svgDone) return;
+        svgDone = true;
         let svg = ctxSVG.getSerializedSvg();
+        if (profile && profile.finishSvg) svg = profile.finishSvg(svg, { width: imageWidth, height: imageHeight, transparent: !!cropBox.transparent });
         if (cropBox.printWidthCm) {
           const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
           const root = doc.documentElement;
@@ -1639,12 +1657,34 @@ class Editor {
    */
   exportImage(cropBox) {
     const self = this;
+    this.renderImage(cropBox, function (finalCanvas) {
+      finalCanvas.toBlob(async function (blob) {
+        if (!blob) return;
+        if (cropBox.printDpi) {
+          const {withPngDpi} = await import('../app/optoria/png-dpi.mjs');
+          blob = new Blob([withPngDpi(new Uint8Array(await blob.arrayBuffer()),cropBox.printDpi)],{type:'image/png'});
+        }
+        saveAs(blob, cropBox.fileName || ((self.scene.name || "export") + ".png"));
+        self.emit('export', { name: cropBox.fileName || ((self.scene.name || "export") + ".png"), format: 'png' });
+      });
+    });
+  }
+
+  /**
+   * Render the cropped scene into a canvas (also used for the live preview of the export dialog). Works on a private copy of the scene.
+   * @param {CropBox|object} cropBox - Crop box or spec: p1, p4, width (pixels), transparent, rayCountLimit, profile.
+   * @param {function(HTMLCanvasElement)} done - Called with the finished canvas.
+   */
+  renderImage(cropBox, done) {
+    const self = this;
     const exportingScene = new Scene();
     exportingScene.backgroundImage = this.scene.backgroundImage;
-    exportingScene.loadJSON(this.scene.toJSON(), function (needFullUpdate, completed) {
+    const profile = cropBox.profile || null;
+    exportingScene.loadJSON(profile && profile.prepareJson ? profile.prepareJson(this.scene.toJSON()) : this.scene.toJSON(), function (needFullUpdate, completed) {
       if (!completed) {
         return;
       }
+      if (profile && profile.prepareScene) profile.prepareScene(exportingScene);
 
       exportingScene.scale = cropBox.width / (cropBox.p4.x - cropBox.p1.x);
       exportingScene.origin = { x: -cropBox.p1.x * exportingScene.scale, y: -cropBox.p1.y * exportingScene.scale };
@@ -1689,35 +1729,39 @@ class Editor {
         return canvas;
       });
 
+      let imageDone = false;
       function onSimulationEnd() {
+        if (imageDone) return;
+        imageDone = true;
         const finalCanvas = document.createElement('canvas');
         finalCanvas.width = imageWidth;
         finalCanvas.height = imageHeight;
         const finalCtx = finalCanvas.getContext('2d');
 
         if (!cropBox.transparent) {
-          finalCtx.fillStyle = `rgb(${Math.round(exportingScene.theme.background.color.r * 255)}, ${Math.round(exportingScene.theme.background.color.g * 255)}, ${Math.round(exportingScene.theme.background.color.b * 255)})`;
+          finalCtx.fillStyle = (profile && profile.background) || `rgb(${Math.round(exportingScene.theme.background.color.r * 255)}, ${Math.round(exportingScene.theme.background.color.g * 255)}, ${Math.round(exportingScene.theme.background.color.b * 255)})`;
           finalCtx.fillRect(0, 0, cropBox.width, cropBox.width * (cropBox.p4.y - cropBox.p1.y) / (cropBox.p4.x - cropBox.p1.x));
         }
 
-        finalCtx.drawImage(canvases[1], 0, 0);
-        finalCtx.drawImage(canvases[3], 0, 0);
-        if (self.scene.colorMode == 'default') {
-          finalCtx.drawImage(canvases[0], 0, 0);
-        } else {
-          finalCtx.drawImage(canvasGl, 0, 0);
+        const mapLayer = profile && profile.mapLayer ? profile.mapLayer : (c => c);
+        let glLayer = canvasGl;
+        if (profile && profile.mapLayer && self.scene.colorMode != 'default') {
+          // The WebGL canvas cannot be read back reliably: copy it to a 2D canvas first.
+          glLayer = document.createElement('canvas');
+          glLayer.width = imageWidth;
+          glLayer.height = imageHeight;
+          glLayer.getContext('2d').drawImage(canvasGl, 0, 0);
         }
-        finalCtx.drawImage(canvases[2], 0, 0);
+        finalCtx.drawImage(mapLayer(canvases[1]), 0, 0);
+        finalCtx.drawImage(mapLayer(canvases[3]), 0, 0);
+        if (self.scene.colorMode == 'default') {
+          finalCtx.drawImage(mapLayer(canvases[0]), 0, 0);
+        } else {
+          finalCtx.drawImage(mapLayer(glLayer), 0, 0);
+        }
+        finalCtx.drawImage(mapLayer(canvases[2]), 0, 0);
 
-        finalCanvas.toBlob(async function (blob) {
-          if (!blob) return;
-          if (cropBox.printDpi) {
-            const {withPngDpi} = await import('../app/optoria/png-dpi.mjs');
-            blob = new Blob([withPngDpi(new Uint8Array(await blob.arrayBuffer()),cropBox.printDpi)],{type:'image/png'});
-          }
-          saveAs(blob, cropBox.fileName || ((self.scene.name || "export") + ".png"));
-          self.emit('export', { name: cropBox.fileName || ((self.scene.name || "export") + ".png"), format: 'png' });
-        });
+        done(finalCanvas);
       }
 
       exportSimulator.on('simulationComplete', onSimulationEnd);
