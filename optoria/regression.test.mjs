@@ -102,3 +102,81 @@ test('studio start sheet opens only for an empty, fresh session',async()=>{
   const s2=mem();store.setConsent(true);store.save({workspace:'studio',active:0,tabs:[{title:'a',scene:{version:5,objs:[]}}]});
   assert.equal(shouldOpenStarterSheet(s2,store),false);
 });
+test('puzzle lock: the export frame (CropBox) is allowed in a puzzle, everything else stays locked',async()=>{
+  const {createPuzzleGuard,closeJson}=await import('../src/app/optoria/puzzle.js');
+  const src=fs.readFileSync(new URL('../src/app/optoria/tasks.js',import.meta.url),'utf8');
+  const tasks=JSON.parse(src.slice(src.indexOf('['),src.lastIndexOf(']')+1)).filter(t=>t.puzzle);
+  assert.equal(tasks.length,15);
+  const clone=o=>JSON.parse(JSON.stringify(o));
+  const mk=(j)=>({json:clone(j),serialize(){return clone(this.json)}});
+  const crop={type:'CropBox',p1:{x:0,y:0},p2:{x:9,y:0},p3:{x:0,y:9},p4:{x:9,y:9}};
+  for(const t of tasks){
+    const scene=JSON.parse(fs.readFileSync(new URL('./scenes/'+t.scene+'.json',import.meta.url),'utf8'));
+    const host={scene:{objs:scene.objs.map(mk),modules:clone(scene.modules||{})},editor:{addingObjType:'',isConstructing:false,selectObj(){}},rebuild:mk};
+    const g=createPuzzleGuard(host,t.puzzle.free);
+    const n=scene.objs.length;
+    // the frame appears (export dialog opens): nothing is repaired, the frame stays
+    const frame=mk(crop);host.scene.objs.push(frame);
+    assert.equal(g.enforce(),false,t.id+' crop alone is no violation');
+    assert.equal(host.scene.objs.length,n+1,t.id);assert.ok(host.scene.objs.includes(frame),t.id+' frame kept');
+    // the frame is dragged: still fine
+    frame.json.p1.x=3;assert.equal(g.enforce(),false,t.id);assert.equal(frame.json.p1.x,3);
+    // a locked part moves while the frame is open: repaired, the frame stays
+    const lockedIdx=scene.objs.findIndex((o,i)=>!t.puzzle.free.some(r=>r.name===o.name)&&!t.puzzle.free.some(r=>(r.labels||[]).includes(i))&&o.p1&&typeof o.p1.x==='number');
+    if(lockedIdx>=0){host.scene.objs[lockedIdx].json.p1.x+=11;assert.equal(g.enforce(),true,t.id);assert.ok(closeJson(host.scene.objs[lockedIdx].serialize(),scene.objs[lockedIdx]),t.id);assert.ok(host.scene.objs.includes(frame),t.id+' frame survives repair');}
+    // a part is deleted while the frame is open: put back, the frame stays
+    const gone=host.scene.objs.splice(0,1);assert.equal(g.enforce(),true,t.id);assert.equal(host.scene.objs.length,n+1,t.id);assert.ok(host.scene.objs.includes(frame),t.id);
+    assert.equal(host.scene.objs.filter(o=>o.serialize().type!=='CropBox').length,n,t.id);
+    // the frame is removed again: fine too
+    host.scene.objs.splice(host.scene.objs.indexOf(frame),1);assert.equal(g.enforce(),false,t.id);
+  }
+});
+test('export look is kept per experiment tab and in project files; old files without it stay valid',async()=>{
+  const {sanitizeLook,PROFILES}=await import('../src/app/optoria/export-profiles.mjs');
+  const {serializeProject,parseProject}=await import('../src/app/optoria/autosave.js');
+  for(const p of PROFILES)assert.equal(sanitizeLook(p.id),p.id);
+  for(const bad of [undefined,null,'',7,'Beamer','__proto__',{},'screen '])assert.equal(sanitizeLook(bad),'');
+  const scene={version:5,objs:[]};
+  const text=serializeProject({workspace:'studio',active:1,tabs:[{title:'a',scene,look:'beamer'},{title:'b',scene},{title:'c',scene,look:'evil'}]},1);
+  const raw=JSON.parse(text);assert.equal(raw.version,1,'format version unchanged');assert.equal(raw.tabs[0].look,'beamer');assert.ok(!('look' in raw.tabs[1]));assert.ok(!('look' in raw.tabs[2]));
+  const back=parseProject(text);assert.deepEqual(back.tabs.map(t=>t.look),['beamer','','']);
+  // a file written before the look existed
+  const old=JSON.stringify({format:'optoria-autosave',version:1,workspace:'studio',savedAt:1,active:0,tabs:[{title:'x',scene}]});
+  assert.deepEqual(parseProject(old).tabs.map(t=>t.look),['']);
+});
+test('presentation look: live scene changes, toJSON stays untouched, end restores everything',async()=>{
+  const {createPresentLook}=await import('../src/app/optoria/present-look.mjs');
+  class Scene{constructor(){this.scale=1.5;this.origin={x:10,y:20};this.lengthScale=1;this.theme={background:{color:{r:0,g:0,b:0}},ray:{color:{r:1,g:0.2,b:0.1},width:1},grid:{color:{r:0.3,g:0.3,b:0.3},width:1}};this.objs=[{constructor:{type:'TextLabel'},fontSize:14}]}
+    toJSON(){return JSON.stringify({scale:this.scale,origin:this.origin,lengthScale:this.lengthScale,theme:this.theme,fs:this.objs[0].fontSize})}
+    setScaleWithCenter(v,cx,cy){const d=v-this.scale;this.origin.x*=v/this.scale;this.origin.y*=v/this.scale;this.origin.x-=cx*d;this.origin.y-=cy*d;this.scale=v}}
+  const scene=new Scene();let draws=0;
+  const app={scene,simulator:{updateSimulation(){draws++}},editor:{canvas:{clientWidth:800,clientHeight:600},setScaleWithCenter(v,x,y){scene.setScaleWithCenter(v,x,y)},emit(){}}};
+  const before=scene.toJSON();
+  const ctl=createPresentLook(app);
+  ctl.set('beamer',1.5);
+  assert.notEqual(JSON.stringify(scene.theme.background),'{"color":{"r":0,"g":0,"b":0}}','live theme is bright');
+  assert.ok(scene.objs[0].fontSize>=24,'labels at least 24');
+  assert.ok(scene.lengthScale>1,'rays thicker');
+  assert.equal(scene.toJSON(),before,'data stays the original while the look is on');
+  assert.ok(scene.lengthScale>1,'look is still on after toJSON');
+  ctl.set('bw');ctl.set('dark',1);
+  assert.equal(scene.lengthScale,1);assert.equal(scene.objs[0].fontSize,14);
+  ctl.set('beamer',1);ctl.zoom(1.25);assert.ok(scene.scale>1.5);
+  ctl.end();
+  assert.equal(scene.toJSON(),before,'exactly as before the presentation');
+  assert.ok(draws>0);assert.ok(!Object.prototype.hasOwnProperty.call(scene,'toJSON'),'hook removed');
+});
+test('presentation look: labels grow only while drawing (at least 24 px on screen), the objects keep their size',async()=>{
+  const {createPresentLook}=await import('../src/app/optoria/present-look.mjs');
+  class Label{constructor(){this.fontSize=16}draw(){Label.drawn.push(this.fontSize)}}
+  Label.type='TextLabel';Label.drawn=[];
+  const label=new Label();
+  const scene={scale:0.5,origin:{x:0,y:0},lengthScale:1,theme:{background:{color:{r:0,g:0,b:0}}},objs:[label],toJSON(){return JSON.stringify({fs:label.fontSize,ls:this.lengthScale})}};
+  const app={scene,simulator:{updateSimulation(){}}};
+  const before=scene.toJSON(),origDraw=Label.prototype.draw;
+  const ctl=createPresentLook(app,Label);
+  ctl.set('beamer',1);label.draw();assert.ok(Label.drawn.at(-1)*scene.scale>=24-1e-9,'24 px on screen at scale 0.5');assert.equal(label.fontSize,16);
+  ctl.set('beamer',1.5);label.draw();assert.ok(Label.drawn.at(-1)*scene.scale>=36-1e-9);
+  ctl.set('dark',1);label.draw();assert.equal(Label.drawn.at(-1),16,'dark and normal: untouched');
+  ctl.set('bw',1);ctl.end();label.draw();assert.equal(Label.drawn.at(-1),16);assert.equal(Label.prototype.draw,origDraw,'draw restored');assert.equal(scene.toJSON(),before);
+});

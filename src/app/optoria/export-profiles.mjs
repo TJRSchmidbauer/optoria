@@ -41,6 +41,8 @@ export const WEIGHTS = [
   { id: 'bold', factor: 1.7, de: 'Kräftig', en: 'Bold' },
 ];
 
+/** Saved choice of look (per experiment tab) -> a valid profile id, or '' if there is none or it is unknown (older files, damaged files). */
+export const sanitizeLook = v => (typeof v === 'string' && PROFILES.some(p => p.id === v) ? v : '');
 export const profileById = id => PROFILES.find(p => p.id === id) || PROFILES[0];
 export const profileSuffix = id => profileById(id).short;
 export const luminance = (r, g, b) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
@@ -276,6 +278,15 @@ export function buildExportProfile(id, opts = {}) {
 }
 
 /* ---------- live scene, temporary ---------- */
+
+/** One colour the simulation draws as light on dark ({ r, g, b, a } in 0..1, a optional) -> the same colour as ink on white paper, with the alpha mixed in. */
+export function inkOnWhite(id, color) {
+  if (!specOf(id).light || !color || typeof color.r !== 'number') return color;
+  const ink = inkColor(id, [color.r, color.g, color.b], 'svg');
+  const a = (typeof color.a === 'number' ? color.a : 1) * ink.a;
+  const mix = v => 1 - a + v * a;
+  return { ...color, r: mix(ink.r), g: mix(ink.g), b: mix(ink.b), a: 1 };
+}
 
 function liveTheme(theme, id) {
   const sp = specOf(id);

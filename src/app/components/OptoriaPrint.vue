@@ -87,7 +87,7 @@ export default {
       if (v === 'print') this.opened();
       else { clearInterval(this.timer); this.restoreView(); }
     },
-    profile() { this.remember(); this.retitle(); this.update(); },
+    profile() { if (ui.workspace === 'studio' && ui.look !== this.profile) ui.look = this.profile; this.remember(); this.retitle(); this.update(); },
     weight() { this.remember(); this.update(); },
     labelScale() { this.remember(); this.update(); },
     name() { if (this.name !== this.autoName) this.nameTouched = true; },
@@ -112,6 +112,7 @@ export default {
     },
     look() { return buildExportProfile(this.profile, { weight: this.weight, labelScale: this.labelScale }); },
     opened() {
+      if (ui.look && PROFILES.some(p => p.id === ui.look)) this.profile = ui.look;   // quick pick from the Studio header
       this.message = '';
       this.nameTouched = false;
       this.previewKey = '';

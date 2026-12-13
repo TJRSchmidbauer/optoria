@@ -12,6 +12,11 @@
       <button class="o-btn is-icon" data-testid="undo" type="button" :disabled="!ui.canUndo" :title="L('Rückgängig (Strg+Z)', 'Undo (Ctrl+Z)')" :aria-label="L('Rückgängig', 'Undo')" @click="undo"><OptoriaIcon name="undo" /></button>
       <button class="o-btn is-icon" data-testid="redo" type="button" :disabled="!ui.canRedo" :title="L('Wiederholen (Strg+Y)', 'Redo (Ctrl+Y)')" :aria-label="L('Wiederholen', 'Redo')" @click="redo"><OptoriaIcon name="redo" /></button>
       <span class="o-header-sep" aria-hidden="true"></span>
+      <template v-if="ui.workspace === 'studio'">
+        <button class="o-btn" data-testid="studio-export" type="button" :title="L('Bild exportieren', 'Export image')" :aria-label="L('Bild exportieren', 'Export image')" @click="openExport()"><OptoriaIcon name="image" /><span class="o-hide-narrow">{{ L('Bild exportieren', 'Export image') }}</span></button>
+        <button ref="look" class="o-btn o-header-look" data-testid="studio-look" type="button" :aria-expanded="ui.menu === 'look'" aria-haspopup="menu" :title="L('Darstellung für den Export', 'Look for the export')" :aria-label="L('Darstellung für den Export', 'Look for the export')" @click="toggleMenu('look')"><OptoriaIcon name="present" /><span class="o-hide-narrow">{{ L('Darstellung', 'Look') }}</span></button>
+        <span class="o-header-sep" aria-hidden="true"></span>
+      </template>
       <button ref="file" data-testid="menu-file" class="o-btn" type="button" :title="L('Datei', 'File')" :aria-label="L('Datei', 'File')" :aria-expanded="ui.menu === 'file'" aria-haspopup="menu" @click="toggleMenu('file')"><OptoriaIcon name="folder" /><span class="o-hide-narrow">{{ L('Datei', 'File') }}</span></button>
       <button class="o-btn is-icon" type="button" :aria-pressed="ui.sidebarOpen ? 'true' : 'false'" :title="L('Seitenleiste', 'Side panel')" :aria-label="L('Seitenleiste', 'Side panel')" @click="ui.sidebarOpen = !ui.sidebarOpen"><OptoriaIcon name="panel" /></button>
       <button ref="more" data-testid="menu-more" class="o-btn is-icon" type="button" :aria-expanded="ui.menu === 'more'" aria-haspopup="menu" :title="L('Mehr', 'More')" :aria-label="L('Mehr', 'More')" @click="toggleMenu('more')"><OptoriaIcon name="more" /></button>
@@ -19,6 +24,7 @@
     </div>
   </header>
   <OptoriaMenu :open="ui.menu === 'file'" :items="fileItems" :right="fileRight" @close="ui.menu = false" />
+  <OptoriaMenu :open="ui.menu === 'look'" :items="lookItems" :right="lookRight" @close="ui.menu = false" />
   <OptoriaMenu :open="ui.menu === 'more'" :items="moreItems" :right="moreRight" @close="ui.menu = false" />
 </template>
 
@@ -28,6 +34,7 @@ import OptoriaMenu from './OptoriaMenu.vue';
 import { app } from '../services/app.js';
 import { jsonEditorService } from '../services/jsonEditor.js';
 import { tasks } from '../optoria/tasks.js';
+import { PROFILES } from '../optoria/export-profiles.mjs';
 import { ui, t, showPanel, clickUpstream, openSheet, switchWorkspace, buildUrl } from '../optoria/state.js';
 import { installRoving } from '../optoria/roving.js';
 
@@ -35,7 +42,7 @@ export default {
   name: 'OptoriaHeader',
   components: { OptoriaIcon, OptoriaMenu },
   emits: ['library'],
-  data() { return { ui, fileRight: 12, moreRight: 12 }; },
+  data() { return { ui, fileRight: 12, moreRight: 12, lookRight: 12 }; },
   mounted() { installRoving(); },
   watch: {
     // Esc or a pick closes the menu: hand focus back to the button that opened it (unless a sheet takes over).
@@ -60,12 +67,16 @@ export default {
         { icon: 'folder', label: t('Öffnen', 'Open'), action: () => document.getElementById('openfile')?.click() },
         { icon: 'save', label: t('Speichern', 'Save'), action: () => clickUpstream('save') },
         { sep: true },
-        { id: 'export', icon: 'image', label: t('Bild exportieren …', 'Export image …'), action: () => { app.editor?.enterCropMode(); openSheet('print'); } },
+        { id: 'export', icon: 'image', label: t('Bild exportieren …', 'Export image …'), action: () => this.openExport() },
         { icon: 'link', label: t('Link zum Aufbau kopieren', 'Copy link to setup'), action: () => app.getLink?.() },
         { icon: 'library', label: t('Beispielsammlung', 'Example gallery'), action: () => openSheet('examples') },
       ];
       if (ui.expert) items.push({ sep: true }, { icon: 'upload', label: t('Formen importieren', 'Import shapes'), action: () => app.startImportShapes?.() });
       return items;
+    },
+    /** The five export looks as quick pick (Studio): choosing one preselects it in the export dialog and opens it. */
+    lookItems() {
+      return PROFILES.map(p => ({ id: 'look-' + p.id, icon: ui.look === p.id ? 'check' : 'image', label: t(p.de, p.en), meta: ui.look === p.id ? t('gewählt', 'selected') : '', action: () => this.openExport(p.id) }));
     },
     moreItems() {
       return [
@@ -82,10 +93,17 @@ export default {
   methods: {
     L: t,
     changeWorkspace: switchWorkspace,
+    openExport(look) {
+      if (look) ui.look = look;
+      ui.menu = false;
+      app.editor?.enterCropMode();
+      openSheet('print');
+    },
     showTask() { showPanel('task'); },
     anchor(ref) { const r = this.$refs[ref]?.getBoundingClientRect(); return r ? Math.max(12, Math.round(window.innerWidth - r.right)) : 12; },
     toggleMenu(name) {
       if (name === 'file') this.fileRight = this.anchor('file');
+      else if (name === 'look') this.lookRight = this.anchor('look');
       else this.moreRight = this.anchor('more');
       ui.menu = ui.menu === name ? false : name;
     },
@@ -119,7 +137,7 @@ export default {
 .o-header .o-btn[aria-pressed="true"] .o-icon { color: var(--o-text); }
 @media (max-width: 899px) { .o-hide-narrow { display: none; } .o-context { max-width: 200px; } }
 @media (max-width: 699px) { .o-brand-tag, .o-context, .o-header-sep { display: none; } .o-header { gap: 4px; } }
-@media (max-width: 519px) { .o-hide-phone { display: none; } .o-header-tasks { min-width: 44px; padding: 0 10px; } .o-header-actions { gap: 0; } }
+@media (max-width: 519px) { .o-header .o-header-look, .o-header [data-testid=studio-export] { display: none; } .o-hide-phone { display: none; } .o-header-tasks { min-width: 44px; padding: 0 10px; } .o-header-actions { gap: 0; } }
 @media (max-width: 359px) { .o-wordmark-name { display: none; } }
 .o-workspace{min-height:44px;max-width:126px;border:1px solid var(--o-line);border-radius:8px;background:var(--o-bg);color:var(--o-text);font:500 16px var(--o-font);padding:4px 8px;touch-action:manipulation}.o-workspace:focus-visible{outline:2px solid var(--o-accent)}@media(max-width:519px){.o-wordmark-name{display:none}.o-workspace{max-width:104px;font-size:14px;padding:4px}.o-header .o-header-actions{gap:0}.o-header .o-btn{min-width:44px;padding:0 6px}.o-header .o-header-tasks{display:none}}
 </style>
