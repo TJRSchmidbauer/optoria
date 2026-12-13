@@ -109,16 +109,23 @@ Die Oberfläche ist für die Bedienung mit dem Finger ausgelegt. Die Bedieneleme
 
 ### Bild exportieren
 
-Im Menü **Datei** gibt es **Bild exportieren …**. Das steht in allen drei Bereichen zur Verfügung.
+In der Kopfleiste des Studios steht **Bild exportieren**, in den anderen Bereichen im Menü **Datei** (**Bild exportieren …**).
 
-- **Bild exportieren:** Ein weißer Rahmen auf der Fläche legt den Ausschnitt fest; die Ecken lassen sich ziehen. Im Dialog wählt man PNG (für Heft, Folie, Präsentation) oder SVG, den Dateinamen, die Breite in Zentimetern und die Auflösung in dpi. Eine Vorschau zeigt das Ergebnis. Optional gibt es einen transparenten Hintergrund und ein aufklappbares „Maßstab festlegen“, damit ein Ausdruck die Originalgröße trifft. Nach dem Speichern erscheint eine Bestätigung.
+- Ein weißer Rahmen auf der Fläche legt den Ausschnitt fest; die Ecken lassen sich ziehen. Im Dialog wählt man PNG (für Heft, Folie, Präsentation) oder SVG, den Dateinamen, die Breite in Zentimetern und die Auflösung in dpi. Eine Vorschau zeigt das Ergebnis. Optional gibt es einen transparenten Hintergrund und ein aufklappbares „Maßstab festlegen“, damit ein Ausdruck die Originalgröße trifft.
+- **Darstellung für:** Bildschirm (dunkler Grund), Beamer (weißer Grund, kräftige Strahlen), Druck farbig, Graustufen oder Schwarz-Weiß. Im Schwarz-Weiß-Profil unterscheiden sich Strahlen durch das Linienmuster statt durch die Farbe. Die **Strichstärke** (fein, normal, kräftig) lässt sich getrennt wählen. Das Profil steht im Dateinamen (zum Beispiel `Versuch-1-druck.png`). Die Szene auf der Fläche bleibt unverändert; exportiert wird eine Kopie.
+
+| Druck farbig | Schwarz-Weiß |
+| --- | --- |
+| ![Exportdialog mit Profil „Druck farbig“](optoria/screenshots/export-profil.png) | ![Exportdialog mit Profil „Schwarz-Weiß“ und gestrichelten Strahlen](optoria/screenshots/export-sw.png) |
+
+![Kopfleiste des Studios mit den Knöpfen „Bild exportieren“ und „Darstellung“](optoria/screenshots/studio-kopf.png)
 
 ### Weitere Funktionen
 
 - **Beispielsammlung** (Menü **Datei**): rund 80 Szenen aus der Galerie von Ray Optics Simulation, direkt in der App, nach Themen geordnet und mit den Namen ihrer Autorinnen und Autoren. Titel und Beschriftungen sind ins Deutsche übersetzt.
 - **Fertige Aufbauten für den Unterricht:** In **Aufgaben** hat jede Karte rechts unten ein Augensymbol. Ein Tipp darauf lädt den Versuchsaufbau sofort, ohne vorher eine Vermutung zu schreiben. So lässt sich ein Versuch direkt am Beamer zeigen und nur noch im Detail anpassen. In der Aufgabe selbst ist **Versuch laden** jederzeit verfügbar; der Hinweis „erst vermuten, dann laden“ bleibt als Empfehlung stehen.
 - **Menü ⋯:**
-  - **Präsentieren:** blendet alles außer der Versuchsfläche aus, für Beamer und Tafel. Nur der Strahlenregler und „Präsentation beenden“ bleiben.
+  - **Präsentieren:** blendet alles außer der Versuchsfläche aus, für Beamer und Tafel. Die Leiste unten bietet die Darstellungen **Dunkel**, **Hell kräftig (Beamer)** und **Schwarz-Weiß**, die Beschriftungsgröße **Normal/Groß**, einen **Zeiger** zum Hervorheben und **Zoom** mit „Ansicht zurücksetzen“. Die Darstellung ändert nur die Anzeige, nicht den Versuch. Im Studio öffnet der Knopf **Darstellung** dieselbe Auswahl; sie wird pro Versuchs-Tab gespeichert.
   - **Konstruktionsstrahlen** und **Aufgabe erstellen:** siehe [Für Lehrkräfte](#für-lehrkräfte).
   - **Sprache:** Deutsch oder Englisch. Bereich und Aufgabe bleiben beim Umschalten und beim Neuladen erhalten.
   - **Hilfe und Info:** Lizenzen, Herkunft und der Knopf zum [Offlinebetrieb](#datenschutz-und-offlinebetrieb).
@@ -158,7 +165,7 @@ Wichtig: Die Musterlösungen der eingebauten Aufgaben stecken im Programmcode un
 - Optoria lädt nichts von fremden Servern. Schriften, QR-Code-Erzeugung und alle Versuche kommen von derselben Adresse wie die App.
 - Antworten und Messwerte bleiben im Browser des Geräts und lassen sich als Datei sichern.
 - **Lokal speichern** (Labor und Studio) ist standardmäßig aus. Beim ersten Bearbeiten fragt Optoria nach, mit zwei gleichwertigen Knöpfen. Nur nach Zustimmung landen Tabs und Szenen im `localStorage` dieses Browsers; beim nächsten Start wird angeboten, den letzten Stand wiederherzustellen. Unter **⋯ › Hilfe und Info** lässt sich die Zustimmung widerrufen und **Lokale Daten löschen** entfernt alles. Es gibt keine Netzanfragen.
-- Auf Wunsch lässt sich ein Offline-Paket (ca. 14 MB) laden, auf der Startseite („Für Offline-Nutzung laden“) oder im Simulator unter **⋯** › **Hilfe und Info** › **Offline verfügbar machen**. Danach laufen Lernwelt, Labor, Studio und alle Aufgaben ohne Internet. Ohne ausdrückliche Zustimmung wird nichts vorab geladen, damit kein Datenvolumen verbraucht wird.
+- Auf Wunsch lässt sich ein Offline-Paket (ca. 13 MB) laden, auf der Startseite („Für Offline-Nutzung laden“) oder im Simulator unter **⋯** › **Hilfe und Info** › **Offline verfügbar machen**. Danach laufen Lernwelt, Labor, Studio und alle Aufgaben ohne Internet. Ohne ausdrückliche Zustimmung wird nichts vorab geladen, damit kein Datenvolumen verbraucht wird.
 
 Die vollständigen Anforderungen stehen in [optoria/REQUIREMENTS.md](optoria/REQUIREMENTS.md).
 
