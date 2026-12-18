@@ -1,6 +1,6 @@
 # Optoria – Abgleich mit dem LehrplanPLUS
 
-Stand 12.12.2026. Zuordnung der 108 Aufgaben zu den Lernbereichen des LehrplanPLUS Gymnasium Bayern, mit der Reihenfolge, in der die Aufgaben in der App erscheinen. Die Zuordnung ist eine didaktische Einschätzung, keine amtliche Zertifizierung.
+Stand 18.12.2026. Zuordnung der 127 Aufgaben zu den Lernbereichen des LehrplanPLUS Gymnasium Bayern, mit der Reihenfolge, in der die Aufgaben in der App erscheinen. Die Zuordnung ist eine didaktische Einschätzung, keine amtliche Zertifizierung.
 
 ## Quellen
 
@@ -49,9 +49,10 @@ Die Tabellen erzeugt `node optoria/curriculum-tables.mjs` aus `src/app/optoria/t
 | Nr. | Aufgabe | Thema | Niveau | Einordnung | Lehrplanbezug |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Licht bündeln | Linsen und Abbildung | Grundlagen | Kerninhalt | Inhalt: Abbilden mit Linsen |
-| 2 | Licht zerlegen | Farben | Grundlagen | Kerninhalt | Inhalt: Lichtzerlegung |
-| 3 | Regenbogen | Farben | Mittel | Erweiterung | Inhalt: Lichtzerlegung |
-| 4 | Rätsel: Das Brennglas | Linsen und Abbildung | Grundlagen | Kerninhalt | Inhalt: Abbilden mit Linsen |
+| 2 | Ein Bild mit der Linse | Linsen und Abbildung | Grundlagen | Kerninhalt | Inhalt: Abbilden mit Linsen |
+| 3 | Licht zerlegen | Farben | Grundlagen | Kerninhalt | Inhalt: Lichtzerlegung |
+| 4 | Regenbogen | Farben | Mittel | Erweiterung | Inhalt: Lichtzerlegung |
+| 5 | Rätsel: Das Brennglas | Linsen und Abbildung | Grundlagen | Kerninhalt | Inhalt: Abbilden mit Linsen |
 
 ### Natur und Technik 7 · Optische Phänomene (NT7 1.2)
 
@@ -63,7 +64,7 @@ Die Tabellen erzeugt `node optoria/curriculum-tables.mjs` aus `src/app/optoria/t
 | 4 | Raue Oberflächen | Sehen | Mittel | Kerninhalt | KE: Sehvorgang mit einfachem Modell der Lichtausbreitung erklären |
 | 5 | Warum ist rotes Papier rot? | Farben | Grundlagen | Kerninhalt | Inhalt: Farben durch Absorption und Reflexion; Kompetenzerwartung: Farben erkunden |
 | 6 | Rotes Papier im grünen Licht | Farben | Mittel | Kerninhalt | Inhalt: Farben durch Absorption und Reflexion; Kompetenzerwartung: Farben erkunden |
-| 7 | Kern- und Halbschatten | Schatten | Grundlagen | Kerninhalt | KE: Entstehung von Schattenbereichen erklären und skizzieren; Inhalt: Kern-, Halb- und Übergangsschatten |
+| 7 | Kern-, Halb- und Übergangsschatten | Schatten | Grundlagen | Kerninhalt | KE: Entstehung von Schattenbereichen erklären und skizzieren; Inhalt: Kern-, Halb- und Übergangsschatten |
 | 8 | Lochkamera | Schatten | Mittel | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
 | 9 | Öffnung und Lichtmenge | Schatten | Mittel | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
 | 10 | Bildgröße der Lochkamera | Schatten | Vertiefung | Erweiterung | KE: Phänomene zu Schatten experimentell erkunden, Vermutungen formulieren (Anwendung geradlinige Ausbreitung) |
@@ -116,26 +117,27 @@ Die Tabellen erzeugt `node optoria/curriculum-tables.mjs` aus `src/app/optoria/t
 | 26 | Versuchsplanung zur Bildweite | Linsen und Abbildung | Vertiefung | Kerninhalt | KE: Schülerexperiment zur Abbildung mit Sammellinse planen und dokumentieren, halbquantitative Je-desto-Aussagen |
 | 27 | Modell und Realexperiment | Linsen und Abbildung | Mittel | Kerninhalt | KE: Lichtausbreitung an der Sammellinse mit Simulationssoftware analysieren; reelle und virtuelle Bilder |
 | 28 | Gefahren einer Sammellinse | Linsen und Abbildung | Grundlagen | Kerninhalt | KE: Risiken beim Umgang mit Sammellinsen benennen, Sicherheitshinweise reflektieren |
-| 29 | Kamera und Schärfe | Linsen und Abbildung | Mittel | Erweiterung | KE: reelle und virtuelle Bilder bei Sammellinsen (Erweiterung: optische Geräte) |
-| 30 | Mikroskop: Zwischenbild | Linsen und Abbildung | Vertiefung | Erweiterung | KE: reelle und virtuelle Bilder bei Sammellinsen (Erweiterung: optische Geräte) |
-| 31 | Kepler-Fernrohr | Linsen und Abbildung | Vertiefung | Erweiterung | KE: reelle und virtuelle Bilder bei Sammellinsen (Erweiterung: optische Geräte) |
-| 32 | Auge und Netzhaut | Auge und Sehhilfen | Grundlagen | Kerninhalt | Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen |
-| 33 | Akkommodation | Auge und Sehhilfen | Mittel | Unterstützung | Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen |
-| 34 | Zerstreuungslinse | Auge und Sehhilfen | Mittel | Kerninhalt | Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen |
-| 35 | Sammel- und Zerstreuungslinse vergleichen | Auge und Sehhilfen | Mittel | Kerninhalt | Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen |
-| 36 | Kurzsichtigkeit | Auge und Sehhilfen | Mittel | Kerninhalt | Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen |
-| 37 | Weitsichtigkeit | Auge und Sehhilfen | Mittel | Kerninhalt | Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen |
-| 38 | Totalreflexion | Totalreflexion | Grundlagen | Kerninhalt | KE: technische Anwendungen der Totalreflexion beschreiben (Medizin, Nachrichtentechnik); Inhalt: Lichtleiter |
-| 39 | Die verschwindende Katze | Totalreflexion | Mittel | Erweiterung | KE: Vermutungen und Erklärungsansätze zu optischen Phänomenen; Inhalt: Totalreflexion (Alltagsphänomen) |
-| 40 | Lichtleiter in der Technik | Totalreflexion | Mittel | Kerninhalt | KE: technische Anwendungen der Totalreflexion beschreiben (Medizin, Nachrichtentechnik); Inhalt: Lichtleiter |
-| 41 | Rätsel: Laser ins Ziel | Reflexion | Grundlagen | Kerninhalt | KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären |
-| 42 | Rätsel: Um zwei Ecken | Reflexion | Mittel | Kerninhalt | KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären |
-| 43 | Rätsel: Versteckspiel mit Spiegel | Reflexion | Mittel | Kerninhalt | KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären |
-| 44 | Rätsel: Wie groß muss der Spiegel sein? | Reflexion | Vertiefung | Erweiterung | KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären |
-| 45 | Rätsel: Den Fisch anleuchten | Brechung | Grundlagen | Kerninhalt | KE: Vermutungen und Erklärungsansätze zu optischen Phänomenen (Spiegelbilder, Brechung) |
-| 46 | Rätsel: Mit Glas über die Mauer | Totalreflexion | Mittel | Kerninhalt | KE: technische Anwendungen der Totalreflexion beschreiben (Medizin, Nachrichtentechnik); Inhalt: Lichtleiter |
-| 47 | Rätsel: Ein scharfes Bild der Kerze | Linsen und Abbildung | Mittel | Kerninhalt | KE: Lichtausbreitung an der Sammellinse mit Simulationssoftware analysieren; reelle und virtuelle Bilder |
-| 48 | Rätsel: Eine Brille für Kurzsichtige | Auge und Sehhilfen | Mittel | Kerninhalt | Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen |
+| 29 | Sicher mit Lasern | Sicherheit | Grundlagen | Kerninhalt | KE: Risiken intensiver Lichtquellen und optischer Geräte benennen und Sicherheitshinweise reflektieren |
+| 30 | Kamera und Schärfe | Linsen und Abbildung | Mittel | Erweiterung | KE: reelle und virtuelle Bilder bei Sammellinsen (Erweiterung: optische Geräte) |
+| 31 | Mikroskop: Zwischenbild | Linsen und Abbildung | Vertiefung | Erweiterung | KE: reelle und virtuelle Bilder bei Sammellinsen (Erweiterung: optische Geräte) |
+| 32 | Kepler-Fernrohr | Linsen und Abbildung | Vertiefung | Erweiterung | KE: reelle und virtuelle Bilder bei Sammellinsen (Erweiterung: optische Geräte) |
+| 33 | Auge und Netzhaut | Auge und Sehhilfen | Grundlagen | Kerninhalt | Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen |
+| 34 | Akkommodation | Auge und Sehhilfen | Mittel | Unterstützung | Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen |
+| 35 | Zerstreuungslinse | Auge und Sehhilfen | Mittel | Kerninhalt | Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen |
+| 36 | Sammel- und Zerstreuungslinse vergleichen | Auge und Sehhilfen | Mittel | Kerninhalt | Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen |
+| 37 | Kurzsichtigkeit | Auge und Sehhilfen | Mittel | Kerninhalt | Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen |
+| 38 | Weitsichtigkeit | Auge und Sehhilfen | Mittel | Kerninhalt | Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen |
+| 39 | Totalreflexion | Totalreflexion | Grundlagen | Kerninhalt | KE: technische Anwendungen der Totalreflexion beschreiben (Medizin, Nachrichtentechnik); Inhalt: Lichtleiter |
+| 40 | Die verschwindende Katze | Totalreflexion | Mittel | Erweiterung | KE: Vermutungen und Erklärungsansätze zu optischen Phänomenen; Inhalt: Totalreflexion (Alltagsphänomen) |
+| 41 | Lichtleiter in der Technik | Totalreflexion | Mittel | Kerninhalt | KE: technische Anwendungen der Totalreflexion beschreiben (Medizin, Nachrichtentechnik); Inhalt: Lichtleiter |
+| 42 | Rätsel: Laser ins Ziel | Reflexion | Grundlagen | Kerninhalt | KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären |
+| 43 | Rätsel: Um zwei Ecken | Reflexion | Mittel | Kerninhalt | KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären |
+| 44 | Rätsel: Versteckspiel mit Spiegel | Reflexion | Mittel | Kerninhalt | KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären |
+| 45 | Rätsel: Wie groß muss der Spiegel sein? | Reflexion | Vertiefung | Erweiterung | KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären |
+| 46 | Rätsel: Den Fisch anleuchten | Brechung | Grundlagen | Kerninhalt | KE: Vermutungen und Erklärungsansätze zu optischen Phänomenen (Spiegelbilder, Brechung) |
+| 47 | Rätsel: Mit Glas über die Mauer | Totalreflexion | Mittel | Kerninhalt | KE: technische Anwendungen der Totalreflexion beschreiben (Medizin, Nachrichtentechnik); Inhalt: Lichtleiter |
+| 48 | Rätsel: Ein scharfes Bild der Kerze | Linsen und Abbildung | Mittel | Kerninhalt | KE: Lichtausbreitung an der Sammellinse mit Simulationssoftware analysieren; reelle und virtuelle Bilder |
+| 49 | Rätsel: Eine Brille für Kurzsichtige | Auge und Sehhilfen | Mittel | Kerninhalt | Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen |
 
 ### Physik 12 · Biophysik: Das Auge (Ph12 Biophysik 1)
 
@@ -194,13 +196,13 @@ Die Tabellen erzeugt `node optoria/curriculum-tables.mjs` aus `src/app/optoria/t
 | 12 | Grenzwinkel · 4 | Totalreflexion | Vertiefung | Über den Lehrplan hinaus | Über den Lehrplan hinaus: Brechungsgesetz mit Sinus ist im LehrplanPLUS Gymnasium nicht gefordert (Ph8 nur halbquantitativ); setzt Trigonometrie voraus |
 | 13 | Grenzwinkel · 5 | Totalreflexion | Vertiefung | Über den Lehrplan hinaus | Über den Lehrplan hinaus: Brechungsgesetz mit Sinus ist im LehrplanPLUS Gymnasium nicht gefordert (Ph8 nur halbquantitativ); setzt Trigonometrie voraus |
 
-## Lücken
+## Abdeckung, Lücken und Grenzen
 
 - **NT7, Farben durch Absorption und Reflexion:** Seit der eigenen Szene „Farben durch Absorption und Reflexion“ (`optoria/scenes/`) abgedeckt. Die Szene ist ein Modell: Papier wirft Licht in der Simulation gerichtet zurück, in Wirklichkeit streut es. Ein Realexperiment mit Farbfiltern bleibt sinnvoll.
-- **NT7, Übergangsschatten:** nur über Kern- und Halbschatten mitbehandelt, keine eigene Aufgabe.
+- **NT7, Übergangsschatten:** in der überarbeiteten Aufgabe „Kern-, Halb- und Übergangsschatten“ mit einer ausgedehnten Modelllichtquelle (sieben diskrete Quellpunkte) behandelt; Realexperiment und Unterrichtsabnahme stehen an.
 - **NT7, digitale Fotos als Dokumentation:** liegt beim Realexperiment, nicht in der Simulation.
 - **Ph8, Schülerexperiment zur Sammellinse:** Die Simulation unterstützt die Planung („Versuchsplanung zur Bildweite“), ersetzt das Experiment aber nicht.
-- **Ph8, Laserpointer:** nur in NT7 („Sicher mit Lichtquellen“) aufgegriffen, keine eigene Aufgabe in Physik 8.
+- **Ph8, Laserpointer:** eigene modellbasierte Aufgabe „Sicher mit Lasern“ vorhanden; Sicherheitsprüfung konkreter Realversuche bleibt Aufgabe der Lehrkraft.
 - **Ph12 Biophysik, Auflösungsvermögen und Farbsehen:** Beugung und additive Farbmischung lassen sich mit dem Strahlenmodell nicht darstellen. Die Aufgabe „Grenzen des Augenmodells“ benennt diese Grenze.
 
 Die Simulation ergänzt Schülerexperimente, sie ersetzt sie nicht. Alle Aufgaben vor dem Unterrichtseinsatz mit den tatsächlichen Szenen prüfen. Die App ruft keine Lehrplanseiten ab.

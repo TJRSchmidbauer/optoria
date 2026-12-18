@@ -3,13 +3,15 @@ name: Optoria preview
 on:
   push:
     branches: [master]
+  pull_request:
+    branches: [master]
   workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: optoria-pages
+  group: optoria-pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
@@ -22,7 +24,7 @@ jobs:
         with:
           node-version: '22'
       - name: Optoria regression tests
-        run: node --test optoria/regression.test.mjs optoria/scene-bridge.test.mjs optoria/print.test.mjs
+        run: node --test optoria/regression.test.mjs optoria/scene-bridge.test.mjs optoria/print.test.mjs optoria/export-profiles.test.mjs optoria/classroom.test.mjs
       - name: System dependencies
         run: |
           sudo apt-get update
@@ -64,6 +66,7 @@ jobs:
         with:
           path: dist
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-24.04
     environment:

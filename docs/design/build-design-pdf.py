@@ -6,7 +6,7 @@ Aufruf (im Repo-Wurzelordner):  python3 docs/design/build-design-pdf.py
 Voraussetzungen: pandoc, Node mit playwright (Chromium). Schriften kommen aus src/app/optoria/fonts.
 Ausgabe: docs/lehrerhandreichung-design.pdf (und docs/design/lehrerhandreichung-design.html als Quelle).
 """
-import base64, re, subprocess, pathlib, html, sys
+import base64, re, subprocess, pathlib, html, sys, os
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DOCS = ROOT / 'docs'
@@ -25,7 +25,7 @@ frag = subprocess.run(['pandoc', '-f', 'gfm', '-t', 'html5', '--wrap=none'], inp
                       capture_output=True, text=True, check=True).stdout
 
 # Bildpfade: ../optoria/screenshots/x.png -> absolut
-frag = frag.replace('src="../optoria/screenshots/', f'src="file://{ROOT}/optoria/screenshots/')
+frag = frag.replace('src="../optoria/screenshots/', 'src="../../optoria/screenshots/')
 
 # Bilder mit Alt-Text als Abbildung mit Bildunterschrift
 frag = re.sub(r'<p><img src="([^"]+)" alt="([^"]*)" ?/?></p>',
@@ -96,7 +96,7 @@ LEDE = {
  '2': 'In fünf Minuten von der Adresse zum Beamerbild.',
  '3': 'Lernwelt, Labor und Studio: wer wofür arbeitet.',
  '4': 'Aufbau der Oberfläche, Versuche bauen, Aufgaben und Rätsel bearbeiten.',
- '5': '125 Aufgaben nach LehrplanPLUS: Lernwege, Niveaus, Lösungen.',
+ '5': '127 Aufgaben nach LehrplanPLUS: Lernwege, Niveaus, Lösungen.',
  '6': 'Lernziele, Einsatzideen und Stolpersteine für NT 5, NT 7, Physik 8, Physik 12 Biophysik.',
  '7': 'Zehn Tafelbilder mit drei Strahlen: Sammellinse, Lupe, Hohlspiegel und mehr.',
  '8': 'Dunkel, Beamer, Lehrbuch, Arbeitsblatt, Schwarz-Weiß: die richtige Ansicht für jedes Medium.',
@@ -156,7 +156,7 @@ doc = f'''<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Opto
 <div class="c-kicker">Optoria · Optik-Lernwerkstatt</div>
 <h1>Lehrer&shy;hand&shy;reichung</h1>
 <p class="c-sub">Optik im Physikunterricht am bayerischen Gymnasium: Bedienung, Einsatz, Stundenentwürfe, Technik.</p>
-<div class="c-meta"><div><b>Stand</b>13.12.2026</div><div><b>Fassung</b>1.0 für die Fachschaft</div><div><b>Zu</b>Optoria, Vorschauversion</div></div>
+<div class="c-meta"><div><b>Stand</b>18.12.2026</div><div><b>Fassung</b>1.0 für die Fachschaft</div><div><b>Zu</b>Optoria, Vorschauversion</div></div>
 <div class="c-bar"><i style="background:#FBF4EC"></i><i style="background:#F6B48F"></i><i style="background:#E8836B"></i><i style="background:#2E2A28"></i></div></section>
 <section class="front"><h2 class="toch">Inhalt</h2>{toc_html}
 <aside class="hinweis"><strong>Wie diese Handreichung zu lesen ist.</strong> Sie beschreibt, was Optoria kann und wie sich das im Unterricht nutzen lässt. Die Unterrichtsvorschläge sind noch nicht in der Klasse erprobt. Fertige Stundenverläufe stehen in Anhang D, Technik und Datenschutz in Anhang E.</aside>
@@ -168,7 +168,7 @@ OUT_HTML.write_text(doc, encoding='utf-8')
 
 js = f'''
 const {{chromium}}=require('playwright');
-(async()=>{{const b=await chromium.launch();const p=await b.newPage();
+(async()=>{{const b=await chromium.launch({{... (process.env.OPTORIA_CHROMIUM ? {{executablePath:process.env.OPTORIA_CHROMIUM}} : {{}})}});const p=await b.newPage();
 await p.goto('file://{OUT_HTML}');await p.evaluate(()=>document.fonts.ready);
 await p.pdf({{path:'{OUT_PDF}',format:'A4',preferCSSPageSize:true,printBackground:true}});await b.close()}})();
 '''

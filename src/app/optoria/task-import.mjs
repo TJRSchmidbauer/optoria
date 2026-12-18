@@ -2,12 +2,19 @@
 export class TaskImportError extends Error {
  constructor(code,detail=''){super(code+(detail?': '+detail:''));this.name='TaskImportError';this.code=code;this.detail=detail}
 }
+export const MAX_TASK_BYTES = 2 * 1024 * 1024;
 const SAFE_TYPES=new Set(['SingleRay','Beam','PointSource','AngleSource','Mirror','ArcMirror','PlaneGlass','CircleGlass','Glass','IdealLens','SphericalLens','Blocker','CircleBlocker','Aperture','Ruler','Protractor','Detector','TextLabel','LineArrow','Handle','CropBox']);
 /** Read the text of a chosen file as a task: parse, then validate. Throws TaskImportError. */
 export function parseTaskFile(text){
+ if(new TextEncoder().encode(text).length > MAX_TASK_BYTES)throw new TaskImportError('size');
  let data;
  try{data=JSON.parse(text)}catch{throw new TaskImportError('notjson')}
  return validateTask(data);
+}
+export function serializeStudentTask(fields) {
+ const text = JSON.stringify({format:'optoria-task',version:1,title:fields.title,prediction:fields.prediction,activity:fields.activity,hint:fields.hint,scene:fields.scene},null,2);
+ parseTaskFile(text);
+ return text;
 }
 export function validateTask(data) {
  if(!data||typeof data!=='object'||Array.isArray(data))throw new TaskImportError('notobject');

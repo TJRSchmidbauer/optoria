@@ -34,6 +34,39 @@ export const tasks = [
     }
   },
   {
+    "id": "nt5-image",
+    "scene": "classroom-image",
+    "level": 1,
+    "curriculum": {
+      "unit": "nt5",
+      "grade": 5,
+      "ref": "NT5 1.2",
+      "order": 2,
+      "topic": "lens",
+      "scope": "core",
+      "expectation": "Inhalt: Abbilden mit Linsen",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Ein Bild mit der Linse",
+      "prediction": "Kann eine Lupe ein umgekehrtes Bild auf einem Schirm erzeugen?",
+      "activity": "Verfolge die drei Lichtpunkte durch die Linse. Verschiebe den Schirm nach links und rechts. Skizziere die Lage der scharfen Abbildung und vergleiche oben und unten.",
+      "hint": "Jeder Lichtpunkt sammelt sich hinter der Linse wieder an einem eigenen Bildpunkt.",
+      "solution": "Bei einem genügend weit entfernten Gegenstand erzeugt die Sammellinse ein umgekehrtes Bild auf dem Schirm. Nur an der passenden Stelle ist es scharf."
+    },
+    "en": {
+      "title": "An image with a lens",
+      "prediction": "Can a magnifying lens form an inverted image on a screen?",
+      "activity": "Follow the three light points through the lens. Move the screen left and right. Sketch the sharp image and compare top and bottom.",
+      "hint": "Each object point has its own image point behind the lens.",
+      "solution": "For an object far enough away, a converging lens produces an inverted image on a screen. It is sharp only in the correct position."
+    }
+  },
+  {
     "id": "color",
     "scene": "chromatic-dispersion",
     "de": {
@@ -55,7 +88,7 @@ export const tasks = [
       "unit": "nt5",
       "grade": 5,
       "ref": "NT5 1.2",
-      "order": 2,
+      "order": 3,
       "topic": "colour",
       "scope": "core",
       "expectation": "Inhalt: Lichtzerlegung",
@@ -73,7 +106,7 @@ export const tasks = [
       "unit": "nt5",
       "grade": 5,
       "ref": "NT5 1.2",
-      "order": 3,
+      "order": 4,
       "topic": "colour",
       "scope": "extension",
       "expectation": "Inhalt: Lichtzerlegung",
@@ -294,7 +327,7 @@ export const tasks = [
   },
   {
     "id": "shadow2",
-    "scene": "solar-eclipses",
+    "scene": "classroom-shadow",
     "level": 1,
     "curriculum": {
       "unit": "nt7",
@@ -310,18 +343,18 @@ export const tasks = [
       ]
     },
     "de": {
-      "title": "Kern- und Halbschatten",
-      "prediction": "Warum ist ein Schatten nicht überall gleich dunkel?",
-      "activity": "Markiere Bereiche, von denen die Sonne vollständig, teilweise oder gar nicht sichtbar wäre. Skizziere die Randstrahlen.",
-      "hint": "Die Lichtquelle ist ausgedehnt.",
-      "solution": "Im Kernschatten ist die Lichtquelle vollständig verdeckt, im Halbschatten nur teilweise."
+      "title": "Kern-, Halb- und Übergangsschatten",
+      "prediction": "Warum ist der Schatten eines Körpers nicht überall gleich dunkel?",
+      "activity": "Verfolge die Strahlen der sieben Lichtpunkte bis zum Schirm. Skizziere Kernschatten und Übergangsschatten. Verschiebe das Hindernis und vergleiche die Breite der Bereiche.",
+      "hint": "Im Kernschatten kommt Licht von keinem Quellpunkt an. Im Übergangsbereich sind unterschiedlich viele Quellpunkte verdeckt.",
+      "solution": "Im Kernschatten ist die Lichtquelle vollständig verdeckt. Im Übergangsschatten nimmt der sichtbare Anteil einer ausgedehnten Lichtquelle allmählich zu. Die sieben Punkte sind eine diskrete Modellierung einer ausgedehnten Quelle."
     },
     "en": {
-      "title": "Umbra and penumbra",
-      "prediction": "Why is a shadow not equally dark everywhere?",
-      "activity": "Identify regions from which the Sun would be fully, partly or not visible. Sketch boundary rays.",
-      "hint": "The light source is extended.",
-      "solution": "The source is fully obscured in the umbra and partly obscured in the penumbra."
+      "title": "Umbra, penumbra and transition shadow",
+      "prediction": "Why is the shadow of an object not equally dark everywhere?",
+      "activity": "Follow the rays from the seven light points to the screen. Sketch the umbra and transition region. Move the obstacle and compare the width of the regions.",
+      "hint": "No source points reach the umbra. Different numbers of source points are hidden in the transition region.",
+      "solution": "In the umbra the source is completely blocked. In the transition shadow the visible portion of an extended source gradually increases. The seven points are a discrete model of an extended source."
     }
   },
   {
@@ -1777,6 +1810,39 @@ export const tasks = [
     }
   },
   {
+    "id": "ph8-laser-safety",
+    "scene": "periscope",
+    "level": 1,
+    "curriculum": {
+      "unit": "ph8",
+      "grade": 8,
+      "ref": "Ph8 2",
+      "order": 29,
+      "topic": "safety",
+      "scope": "core",
+      "expectation": "KE: Risiken intensiver Lichtquellen und optischer Geräte benennen und Sicherheitshinweise reflektieren",
+      "competencies": [
+        "F",
+        "E",
+        "K"
+      ]
+    },
+    "de": {
+      "title": "Sicher mit Lasern",
+      "prediction": "Warum kann auch reflektiertes Laserlicht gefährlich sein?",
+      "activity": "Verfolge den Lichtweg im Modell eines Periskops. Markiere gedanklich direkte und reflektierte Strahlen. Begründe zwei Schutzregeln. Arbeite ausschließlich mit dem Modell; kein eigener Laserversuch.",
+      "hint": "Spiegel ändern die Richtung des Lichts; sie machen einen gefährlichen Strahl nicht automatisch ungefährlich.",
+      "solution": "Laserstrahlen können Augen schädigen, auch nach einer Reflexion. Niemals auf Menschen, Tiere oder reflektierende Flächen richten. Schulversuche sind nur nach Freigabe und Sicherheitsprüfung durch die Lehrkraft zulässig."
+    },
+    "en": {
+      "title": "Laser safety",
+      "prediction": "Why can reflected laser light also be dangerous?",
+      "activity": "Follow the light path in the periscope model. Identify direct and reflected rays. Explain two safety rules. Use the model only; do not perform your own laser experiment.",
+      "hint": "Mirrors change the direction of light; they do not automatically make a hazardous beam safe.",
+      "solution": "Laser light can damage eyes, including after reflection. Never aim at people, animals or reflective surfaces. School experiments require teacher approval and a safety review."
+    }
+  },
+  {
     "id": "camera2",
     "scene": "the-principle-of-camera-imaging",
     "level": 2,
@@ -1798,7 +1864,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 29,
+      "order": 30,
       "topic": "lens",
       "scope": "extension",
       "expectation": "KE: reelle und virtuelle Bilder bei Sammellinsen (Erweiterung: optische Geräte)",
@@ -1816,7 +1882,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 30,
+      "order": 31,
       "topic": "lens",
       "scope": "extension",
       "expectation": "KE: reelle und virtuelle Bilder bei Sammellinsen (Erweiterung: optische Geräte)",
@@ -1863,7 +1929,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 31,
+      "order": 32,
       "topic": "lens",
       "scope": "extension",
       "expectation": "KE: reelle und virtuelle Bilder bei Sammellinsen (Erweiterung: optische Geräte)",
@@ -1895,7 +1961,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 32,
+      "order": 33,
       "topic": "eye",
       "scope": "core",
       "expectation": "Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen",
@@ -1913,7 +1979,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 33,
+      "order": 34,
       "topic": "eye",
       "scope": "support",
       "expectation": "Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen",
@@ -1960,7 +2026,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 34,
+      "order": 35,
       "topic": "eye",
       "scope": "core",
       "expectation": "Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen",
@@ -1978,7 +2044,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 35,
+      "order": 36,
       "topic": "eye",
       "scope": "core",
       "expectation": "Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen",
@@ -2011,7 +2077,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 36,
+      "order": 37,
       "topic": "eye",
       "scope": "core",
       "expectation": "Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen",
@@ -2044,7 +2110,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 37,
+      "order": 38,
       "topic": "eye",
       "scope": "core",
       "expectation": "Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen",
@@ -2091,7 +2157,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 38,
+      "order": 39,
       "topic": "tir",
       "scope": "core",
       "expectation": "KE: technische Anwendungen der Totalreflexion beschreiben (Medizin, Nachrichtentechnik); Inhalt: Lichtleiter",
@@ -2123,7 +2189,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 39,
+      "order": 40,
       "topic": "tir",
       "scope": "extension",
       "expectation": "KE: Vermutungen und Erklärungsansätze zu optischen Phänomenen; Inhalt: Totalreflexion (Alltagsphänomen)",
@@ -2142,7 +2208,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 40,
+      "order": 41,
       "topic": "tir",
       "scope": "core",
       "expectation": "KE: technische Anwendungen der Totalreflexion beschreiben (Medizin, Nachrichtentechnik); Inhalt: Lichtleiter",
@@ -2169,7 +2235,7 @@ export const tasks = [
   },
   {
     "id": "lens-b",
-    "scene": "lens-images",
+    "scene": "classroom-lens-15-10",
     "level": 2,
     "curriculum": {
       "unit": "ph12bio",
@@ -2193,14 +2259,14 @@ export const tasks = [
     "de": {
       "title": "Bildweite berechnen",
       "prediction": "Eine ideale Sammellinse hat f=10 cm, g=15 cm. Wo entsteht das Bild?",
-      "activity": "Untersuche zunächst den Trend der Bildweite im Modell. Berechne dann b für die angegebenen Daten.",
+      "activity": "Berechne b zunächst für f = 10 cm und g = 15 cm. Verschiebe den Schirm auf den Schnittpunkt der Strahlen. Lies die Bildweite an der Skala ab (10 LE = 1 cm). Vergleiche Rechnung und Modell.",
       "hint": "1/f = 1/g + 1/b.",
       "solution": "b = fg/(g−f) = 30 cm."
     },
     "en": {
       "title": "Calculate image distance",
       "prediction": "An ideal converging lens has f=10 cm, g=15 cm. Where does the image form?",
-      "activity": "First investigate the image-distance trend in the model. Then calculate b for the given data.",
+      "activity": "Calculate b for f = 10 cm and g = 15 cm first. Move the screen to the intersection of the rays. Read the image distance from the ruler (10 LU = 1 cm). Compare calculation and model.",
       "hint": "1/f = 1/g + 1/b.",
       "solution": "b = fg/(g−f) = 30 cm."
     }
@@ -3865,7 +3931,7 @@ export const tasks = [
       "unit": "nt5",
       "grade": 5,
       "ref": "NT5 1.2",
-      "order": 4,
+      "order": 5,
       "topic": "lens",
       "scope": "core",
       "expectation": "Inhalt: Abbilden mit Linsen",
@@ -4270,7 +4336,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 41,
+      "order": 42,
       "topic": "reflection",
       "scope": "core",
       "expectation": "KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären",
@@ -4324,7 +4390,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 42,
+      "order": 43,
       "topic": "reflection",
       "scope": "core",
       "expectation": "KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären",
@@ -4382,7 +4448,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 43,
+      "order": 44,
       "topic": "reflection",
       "scope": "core",
       "expectation": "KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären",
@@ -4449,7 +4515,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 44,
+      "order": 45,
       "topic": "reflection",
       "scope": "extension",
       "expectation": "KE: Bildentstehung am Spiegel mit Modell der Lichtausbreitung und Reflexionsgesetz erklären",
@@ -4500,7 +4566,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 45,
+      "order": 46,
       "topic": "refraction",
       "scope": "core",
       "expectation": "KE: Vermutungen und Erklärungsansätze zu optischen Phänomenen (Spiegelbilder, Brechung)",
@@ -4554,7 +4620,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 46,
+      "order": 47,
       "topic": "tir",
       "scope": "core",
       "expectation": "KE: technische Anwendungen der Totalreflexion beschreiben (Medizin, Nachrichtentechnik); Inhalt: Lichtleiter",
@@ -4612,7 +4678,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 47,
+      "order": 48,
       "topic": "lens",
       "scope": "core",
       "expectation": "KE: Lichtausbreitung an der Sammellinse mit Simulationssoftware analysieren; reelle und virtuelle Bilder",
@@ -4677,7 +4743,7 @@ export const tasks = [
       "unit": "ph8",
       "grade": 8,
       "ref": "Ph8 2",
-      "order": 48,
+      "order": 49,
       "topic": "eye",
       "scope": "core",
       "expectation": "Inhalt: Auge, Fehlsichtigkeit, Zerstreuungslinsen",

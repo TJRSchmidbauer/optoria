@@ -6,11 +6,12 @@ import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {puzzles} from './scenes/make-puzzle-scenes.mjs';
 const root=path.resolve('dist');
 const mime={'.html':'text/html','.js':'application/javascript','.mjs':'application/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png','.wasm':'application/wasm','.txt':'text/plain'};
-let server,base=(process.env.OPTORIA_BASE||'').replace(/\/$/,'');
+let server,networkBlocked=false,base=(process.env.OPTORIA_BASE||'').replace(/\/$/,'');
 if(!base){
- server=createServer(async(req,res)=>{try{const u=new URL(req.url,'http://localhost');let p=path.resolve(root,'.'+decodeURIComponent(u.pathname));if(p!==root&&!p.startsWith(root+path.sep))throw Error('path');if((await fs.stat(p)).isDirectory())p=path.join(p,'index.html');res.setHeader('Content-Type',mime[path.extname(p)]||'application/octet-stream');res.end(await fs.readFile(p))}catch{res.statusCode=404;res.end('Not found')}});
+ server=createServer(async(req,res)=>{if(networkBlocked){req.socket.destroy();return}try{const u=new URL(req.url,'http://localhost');let p=path.resolve(root,'.'+decodeURIComponent(u.pathname));if(p!==root&&!p.startsWith(root+path.sep))throw Error('path');if((await fs.stat(p)).isDirectory())p=path.join(p,'index.html');res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type',mime[path.extname(p)]||'application/octet-stream');res.end(await fs.readFile(p))}catch{res.statusCode=404;res.end('Not found')}});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  base='http://127.0.0.1:'+server.address().port;
 }
@@ -21,7 +22,7 @@ const only=process.env.OPTORIA_ONLY;
 for(const [name,engine,viewport,touch] of [['desktop',chromium,{width:1440,height:900},false],['tablet-landscape',webkit,{width:1180,height:820},true],['tablet-portrait',webkit,{width:820,height:1180},true],['phone',chromium,{width:390,height:844},true]].filter(d=>!only||only.split(',').includes(d[0]))){
  let browser;
  try{
- browser=await engine.launch({headless:true});const context=await browser.newContext({viewport,hasTouch:touch,acceptDownloads:true,locale:'de-DE'});const page=await context.newPage();const errors=[],external=[];
+ browser=await engine.launch({headless:true,...(engine===chromium&&process.env.OPTORIA_CHROMIUM?{executablePath:process.env.OPTORIA_CHROMIUM}: {})});const context=await browser.newContext({viewport,hasTouch:touch,acceptDownloads:true,locale:'de-DE'});const page=await context.newPage();const errors=[],external=[];
  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&/Content Security Policy|Refused to/i.test(m.text()))errors.push(m.text())});page.on('request',r=>{if(/^https?:/.test(r.url())&&!r.url().startsWith(origin+'/'))external.push(r.url())});
  page.on('dialog',d=>d.accept());
  const click=async locator=>{await locator.waitFor({state:'visible',timeout:30000});if(touch)await locator.tap();else await locator.click()};
@@ -68,6 +69,61 @@ for(const [name,engine,viewport,touch] of [['desktop',chromium,{width:1440,heigh
  assert.equal(await page.evaluate(()=>document.documentElement.lang),'en','language survives reload');
  assert.equal(await page.locator('[data-testid=workspace]:visible').evaluate(el=>el.tagName==='SELECT'?el.value:el.querySelector('[aria-checked=true]').dataset.ws),'learn');
  await page.getByTestId('task-title').waitFor();
+ // School workflow: verify opt-in, deletion and a genuinely offline restart on the desktop.
+ if(name==='desktop'){
+   await page.goto(base+'/simulator/?de&workspace=learn&task=nt5-image');
+   const pred=page.locator('textarea[id^="o-pred-"]');
+   await pred.waitFor();await pred.fill('Sitzungstest');
+   assert.equal(await page.evaluate(()=>localStorage.getItem('optoria-task-nt5-image')),null);
+   await menuItem('more','info');
+   await click(page.getByTestId('autosave-enable'));
+   await page.waitForFunction(()=>localStorage.getItem('optoria-task-nt5-image')?.includes('Sitzungstest'));
+   await click(page.getByTestId('autosave-delete'));
+   assert.equal(await page.evaluate(()=>localStorage.getItem('optoria-task-nt5-image')),null);
+   await page.keyboard.press('Escape');
+   assert.equal(await pred.inputValue(),'');
+   await page.goto(base+'/?de');
+   await click(page.locator('#offline'));
+   await page.waitForFunction(async()=>{const r=await navigator.serviceWorker.getRegistration();if(!r?.active)return false;const c=new MessageChannel();return await new Promise(resolve=>{const t=setTimeout(()=>resolve(false),1500);c.port1.onmessage=e=>{clearTimeout(t);resolve(e.data.complete===true)};r.active.postMessage({type:'INFO'},[c.port2])})},null,{timeout:300000});
+   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:30000});
+   await page.goto(base+'/simulator/?de&workspace=learn&task=nt5-image');
+   await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:30000});
+   if(server)networkBlocked=true;else await context.setOffline(true);
+   const offlineResponse=await page.goto(base+'/simulator/?de&workspace=learn&task=nt5-image');
+   assert.ok(offlineResponse?.fromServiceWorker(),'offline navigation served by service worker');
+   await page.getByTestId('task-title').waitFor();
+   await click(page.locator('.o-task-load'));
+   await page.locator('textarea[id^="o-ans-"]').waitFor({timeout:30000});
+   networkBlocked=false;await context.setOffline(false);
+   // Known solutions are only used by this test, never included in the public build.
+   for(const puzzle of puzzles.filter(p=>!process.env.OPTORIA_PUZZLES||process.env.OPTORIA_PUZZLES.split(',').includes(p.id))){
+     await page.goto(base+'/simulator/?de&workspace=learn&task='+puzzle.id+'&debug');
+     await page.getByTestId('task-title').waitFor();
+     await click(page.locator('.o-task-load'));
+     await page.waitForFunction(()=>window.__optoriaPuzzle?.state().locked);
+     await page.evaluate(()=>window.__optoriaPuzzle.idle());
+     assert.equal(await page.evaluate(()=>window.__optoriaPuzzle.goals().solved),false,puzzle.id+' starts unsolved');
+     const scene=JSON.parse(await fs.readFile('optoria/scenes/de/'+puzzle.id+'.json','utf8'));
+     puzzle.solve(scene.objs);
+     const original=JSON.parse(await fs.readFile('optoria/scenes/de/'+puzzle.id+'.json','utf8'));
+     for(let i=0;i<scene.objs.length;i++) if(JSON.stringify(scene.objs[i])!==JSON.stringify(original.objs[i])){
+       await page.evaluate(([i,obj])=>window.__optoriaPuzzle.replace(i,obj),[i,scene.objs[i]]);
+     }
+     const goals=await page.evaluate(()=>window.__optoriaPuzzle.goals());
+     if(goals.results.length){
+       await page.waitForFunction(()=>window.__optoriaPuzzle.goals().solved,null,{timeout:15000});
+     }else{
+       // The mirror-height puzzle is explicitly a numerical exercise, without an optical auto-goal.
+       assert.equal(puzzle.id,'puzzle-mirror-height');
+       const mirror=await page.evaluate(()=>window.__optoriaPuzzle.state().objs.find(o=>o.name==='mirror'));
+       assert.equal(Math.abs(mirror.p2.y-mirror.p1.y)/2,90);
+       await page.locator('input[id^="o-num-"]').fill('90');
+       await click(page.locator('.o-task-numeric-row button'));
+       await page.locator('.o-task-numeric').getByText(/richtig|stimmt/i).waitFor();
+     }
+     console.log('PASS puzzle',puzzle.id);
+   }
+ }
  // Back to German via a legacy-style URL (?de=) also works
  await page.goto(base+'/simulator/?de=&workspace=lab');await page.locator('[data-testid=workspace]:visible').waitFor({timeout:60000});
  assert.equal(await page.evaluate(()=>document.documentElement.lang),'de');
@@ -86,6 +142,6 @@ for(const [name,engine,viewport,touch] of [['desktop',chromium,{width:1440,heigh
  const lic=await page.request.get(base+'/LICENSE.txt');assert.ok((lic.headers()['content-type']||'').startsWith('text/plain')||!process.env.OPTORIA_BASE,'LICENSE.txt is text');assert.ok((await lic.text()).includes('Apache License'));
  assert.deepEqual(external,[],'no external requests');assert.deepEqual(errors,[],'no uncaught browser errors');
  console.log('PASS',name);
- }catch(e){failures.push(name+': '+e.stack);console.error(failures.at(-1))}finally{await browser?.close()}
+ }catch(e){failures.push(name+': '+e.stack);console.error(failures.at(-1))}finally{networkBlocked=false;await browser?.close()}
 }
 server?.close();if(failures.length)process.exitCode=1;

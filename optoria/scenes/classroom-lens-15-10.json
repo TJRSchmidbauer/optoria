@@ -1,0 +1,86 @@
+{
+  "version": 5,
+  "objs": [
+    {
+      "type": "PointSource",
+      "x": 180,
+      "y": 240,
+      "brightness": 0.6
+    },
+    {
+      "type": "IdealLens",
+      "p1": {
+        "x": 330,
+        "y": 90
+      },
+      "p2": {
+        "x": 330,
+        "y": 410
+      },
+      "focalLength": 100
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 730,
+        "y": 90
+      },
+      "p2": {
+        "x": 730,
+        "y": 410
+      }
+    },
+    {
+      "type": "Ruler",
+      "p1": {
+        "x": 330,
+        "y": 440
+      },
+      "p2": {
+        "x": 830,
+        "y": 440
+      },
+      "scaleInterval": 10
+    },
+    {
+      "type": "TextLabel",
+      "x": 125,
+      "y": 190,
+      "text": "Object",
+      "fontSize": 18,
+      "font": "Sans-serif"
+    },
+    {
+      "type": "TextLabel",
+      "x": 280,
+      "y": 65,
+      "text": "f = 10 cm",
+      "fontSize": 18,
+      "font": "Sans-serif"
+    },
+    {
+      "type": "TextLabel",
+      "x": 670,
+      "y": 65,
+      "text": "Move screen",
+      "fontSize": 18,
+      "font": "Sans-serif"
+    },
+    {
+      "type": "TextLabel",
+      "x": 275,
+      "y": 475,
+      "text": "Scale: 10 LU = 1 cm; origin at lens",
+      "fontSize": 18,
+      "font": "Sans-serif"
+    }
+  ],
+  "width": 960,
+  "height": 540,
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "scale": 1,
+  "rayModeDensity": 0.18
+}

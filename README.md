@@ -8,6 +8,7 @@ Optoria ist eine eigenständige Weiterentwicklung von Ray Optics Simulation (sie
 **Ausprobieren:** <https://tjrschmidbauer.github.io/optoria/>, im Browser, ohne Konto und ohne Installation.
 
 **Anleitung für Lehrkräfte:** die [Lehrerhandreichung als PDF](docs/lehrerhandreichung-design.pdf) (gestaltet, zum Lesen und Drucken) oder als [Markdown](docs/lehrerhandreichung.md).
+**Freigabestand:** zur [Unterrichtsabnahme](optoria/UNTERRICHTSABNAHME.md) mit konkreten Prüfungen und Pilotkriterien.
 
 ![Aufgabe „Dispersion“: Weißes Licht wird im Prisma in Farben zerlegt. Rechts die Aufgabe mit den Schritten Vermuten, Versuch und Auswerten](optoria/screenshots/aufgabe.png)
 
@@ -37,13 +38,13 @@ Die Startseite bietet drei Einstiege. Alle drei laufen in derselben App und lass
 
 ## Aufgaben
 
-Optoria enthält 125 Aufgaben, davon 15 Rätsel, auf Deutsch und Englisch. Sie sind den Lernbereichen des LehrplanPLUS zugeordnet und stehen dort in einer festen Reihenfolge, dem Lernweg:
+Optoria enthält 127 Aufgaben, davon 15 Rätsel, auf Deutsch und Englisch. Sie sind den Lernbereichen des LehrplanPLUS zugeordnet und stehen dort in einer festen Reihenfolge, dem Lernweg:
 
 | Lernweg | Lernbereich | Aufgaben |
 | --- | --- | --- |
-| Natur und Technik 5 · Licht und Farben | NT5 1.2 | 4 |
+| Natur und Technik 5 · Licht und Farben | NT5 1.2 | 5 |
 | Natur und Technik 7 · Optische Phänomene | NT7 1.2 | 26 |
-| Physik 8 · Optik | Ph8 2 | 48 |
+| Physik 8 · Optik | Ph8 2 | 49 |
 | Physik 12 · Biophysik: Das Auge | Ph12 Biophysik 1 | 34 |
 | Zusatz · über den Lehrplan hinaus | – | 13 |
 
@@ -189,7 +190,7 @@ Wichtig: Die Musterlösungen der eingebauten Aufgaben stecken im Programmcode un
 - Kein Konto, keine Anmeldung, kein Tracking.
 - Optoria lädt nichts von fremden Servern. Schriften, QR-Code-Erzeugung und alle Versuche kommen von derselben Adresse wie die App.
 - Antworten und Messwerte bleiben im Browser des Geräts und lassen sich als Datei sichern.
-- **Lokal speichern** (Labor und Studio) ist standardmäßig aus. Beim ersten Bearbeiten fragt Optoria nach, mit zwei gleichwertigen Knöpfen. Nur nach Zustimmung landen Tabs und Szenen im `localStorage` dieses Browsers; beim nächsten Start wird angeboten, den letzten Stand wiederherzustellen. Unter **⋯ › Hilfe und Info** lässt sich die Zustimmung widerrufen und **Lokale Daten löschen** entfernt alles. Es gibt keine Netzanfragen.
+- **Lokal speichern** ist standardmäßig aus. Antworten und Messwerte bleiben ohne ausdrückliche Zustimmung nur bis zum Neuladen im Arbeitsspeicher. Im Labor und Studio fragt Optoria beim ersten Bearbeiten nach, mit zwei gleichwertigen Knöpfen. Nur nach Zustimmung landen Projekte, Antworten und Messwerte im `localStorage` dieses Browsers; beim nächsten Start wird angeboten, den letzten Stand wiederherzustellen. Unter **⋯ › Hilfe und Info** lässt sich die Zustimmung widerrufen und **Lokale Daten löschen** entfernt alles. Es gibt keine Netzanfragen.
 - Auf Wunsch lässt sich ein Offline-Paket (ca. 13 MB) laden, auf der Startseite („Für Offline-Nutzung laden“) oder im Simulator unter **⋯** › **Hilfe und Info** › **Offline verfügbar machen**. Danach laufen Lernwelt, Labor, Studio und alle Aufgaben ohne Internet. Ohne ausdrückliche Zustimmung wird nichts vorab geladen, damit kein Datenvolumen verbraucht wird.
 
 Die vollständigen Anforderungen stehen in [optoria/REQUIREMENTS.md](optoria/REQUIREMENTS.md).

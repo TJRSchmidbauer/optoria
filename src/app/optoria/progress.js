@@ -1,12 +1,13 @@
 /* SPDX-License-Identifier: Apache-2.0. Optoria local task progress (browser storage only). */
 import { tasks } from './tasks.js';
-import { ui } from './state.js';
+import { recordComplete } from './task-completion.mjs';
+import { ui, autosaveStore } from './state.js';
 
 const KEY = 'optoria-task-';
 
 export function readRecord(id) {
   try {
-    const r = JSON.parse(localStorage.getItem(KEY + id) || '{}');
+    const r = JSON.parse(autosaveStore.readWork(KEY + id) || '{}');
     const s = v => (typeof v === 'string' ? v : '');
     return { prediction: s(r.prediction), answer: s(r.answer), numericAnswer: s(r.numericAnswer), numericChecked: r.numericChecked === true, started: r.started === true, solved: r.solved === true };
   } catch {
@@ -16,16 +17,16 @@ export function readRecord(id) {
 
 export function writeRecord(id, record) {
   try {
-    localStorage.setItem(KEY + id, JSON.stringify(record));
+    const ok = autosaveStore.writeWork(KEY + id, JSON.stringify(record));
     ui.completedVersion++;
-    return true;
+    return ok;
   } catch {
     return false;
   }
 }
 
 export function isDone(id) {
-  return readRecord(id).answer.trim() !== '';
+  return recordComplete(tasks.find(t => t.id === id), readRecord(id));
 }
 
 export function completedCount() {

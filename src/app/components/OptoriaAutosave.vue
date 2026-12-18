@@ -9,7 +9,7 @@
       </div>
     </template>
     <template v-else>
-      <p class="o-autosave-text"><strong>{{ L('Arbeit lokal sichern?', 'Save your work locally?') }}</strong> {{ L('Optoria kann deinen Stand in diesem Browser sichern, damit er nach dem Neuladen noch da ist. Die Daten bleiben auf diesem Gerät. Du kannst sie jederzeit unter ⋯ › Hilfe und Info löschen.', 'Optoria can keep your work in this browser so it survives a reload. The data stays on this device. You can delete it any time under ⋯ › Help and info.') }}</p>
+      <p class="o-autosave-text"><strong>{{ L('Arbeit lokal sichern?', 'Save your work locally?') }}</strong> {{ L('Optoria kann Projekte, Antworten und Messwerte in diesem Browser sichern, damit er nach dem Neuladen noch da ist. Die Daten bleiben auf diesem Gerät. Du kannst sie jederzeit unter ⋯ › Hilfe und Info löschen.', 'Optoria can keep projects, answers and measurements in this browser so it survives a reload. The data stays on this device. You can delete it any time under ⋯ › Help and info.') }}</p>
       <div class="o-autosave-actions">
         <button class="o-btn o-autosave-btn" type="button" data-testid="autosave-no" @click="decide(false)">{{ L('Nicht speichern', 'Do not save') }}</button>
         <button class="o-btn o-autosave-btn" type="button" data-testid="autosave-yes" @click="decide(true)">{{ L('Lokal speichern', 'Save locally') }}</button>
@@ -19,9 +19,9 @@
 
   <section v-else-if="mode === 'section'" class="o-autosave-section">
     <h3 class="o-group-title">{{ L('Lokal speichern', 'Local saving') }}</h3>
-    <p>{{ L('Aus, bis du zustimmst. Dann sichert Optoria Tabs und Szenen im Labor und im Studio in diesem Browser (localStorage) und bietet beim nächsten Start an, den letzten Stand wiederherzustellen. Es gibt keine Anfragen ins Netz und kein Konto. Wer das Gerät mitbenutzt, kann den Stand sehen. Auf geteilten Geräten besser aus lassen.', 'Off until you agree. Then Optoria keeps tabs and scenes of Lab and Studio in this browser (localStorage) and offers to restore the last state at the next start. No network requests, no account. Anyone sharing this device could see the saved state, so leave it off on shared devices.') }}</p>
+    <p>{{ L('Nach Zustimmung sichert Optoria Projekte, Antworten und Messwerte lokal. Ohne Zustimmung bleiben Antworten und Messwerte nur bis zum Neuladen im Arbeitsspeicher. Eigene Aufgabendateien werden nicht automatisch gesichert. Es gibt keine Anfragen ins Netz und kein Konto. Wer das Gerät mitbenutzt, kann den Stand sehen. Auf geteilten Geräten besser aus lassen.', 'With consent Optoria stores projects, answers and measurements locally. Without consent answers and measurements stay in memory until reload. Imported tasks are not saved automatically. No network requests, no account. Anyone sharing this device could see the saved state, so leave it off on shared devices.') }}</p>
     <div class="o-autosave-actions">
-      <button v-if="s.consent !== 'on'" class="o-btn o-autosave-btn" type="button" data-testid="autosave-enable" @click="decide(true)">{{ L('Lokal speichern', 'Save locally') }}</button>
+      <button v-if="s.consent !== 'on' || !workEnabled" class="o-btn o-autosave-btn" type="button" data-testid="autosave-enable" @click="decide(true)">{{ L('Lokal speichern', 'Save locally') }}</button>
       <button v-else class="o-btn o-autosave-btn" type="button" data-testid="autosave-disable" @click="decide(false)">{{ L('Nicht mehr speichern', 'Stop saving') }}</button>
       <button class="o-btn o-autosave-btn" type="button" data-testid="autosave-delete" @click="wipe">{{ L('Lokale Daten löschen', 'Delete local data') }}</button>
     </div>
@@ -50,7 +50,7 @@ function currentProject() {
 
 function saveNow() {
   clearTimeout(timer);
-  if (s.consent !== 'on' || s.offer || !dirty) return;
+  if (ui.workspace === 'learn' || s.consent !== 'on' || s.offer || !dirty) return;
   const p = currentProject();
   if (!p) return;
   const r = store.save(p);
@@ -69,6 +69,7 @@ export default {
   props: { mode: { type: String, default: 'prompt' } },
   data() { return { s, ui }; },
   computed: {
+    workEnabled() { void ui.completedVersion; return s.consent === 'on' && store.workConsent(); },
     when() {
       const p = store.load(ui.workspace);
       if (!p?.savedAt) return '';
@@ -77,7 +78,7 @@ export default {
     },
     status() {
       if (s.error) return t('Speichern hat nicht geklappt (Speicher voll oder blockiert).', 'Saving failed (storage full or blocked).');
-      if (s.consent !== 'on') return t('Lokales Speichern ist aus. Es liegen keine Daten von Optoria auf diesem Gerät.', 'Local saving is off. Optoria keeps no data on this device.');
+      if (s.consent !== 'on') return t('Lokales Speichern ist aus. Antworten und Messwerte werden nicht dauerhaft gespeichert.', 'Local saving is off. Answers and measurements are not stored persistently.');
       return s.savedAt ? t('Lokales Speichern ist an. Zuletzt gesichert um ', 'Local saving is on. Last saved at ') + new Date(s.savedAt).toLocaleTimeString(ui.lang === 'en' ? 'en-GB' : 'de-DE', { timeStyle: 'short' }) + '.' : t('Lokales Speichern ist an. Gesichert wird bei der nächsten Änderung.', 'Local saving is on. The next change will be saved.');
     },
   },
@@ -109,15 +110,18 @@ export default {
       s.ask = false;
       if (on) {
         if (!store.setConsent(true)) { s.error = true; return; }
-        s.consent = 'on'; s.error = false;
+        s.consent = 'on'; s.error = false; ui.completedVersion++;
         dirty = true; saveNow();
       } else {
         store.setConsent(false); // also removes any saved data
-        s.consent = 'off'; s.savedAt = 0; s.error = false;
+        s.consent = 'off'; s.savedAt = 0; s.error = false; ui.completedVersion++;
       }
     },
     wipe() {
+      if (!confirm(t('Alle gespeicherten Projekte, Antworten und Messwerte auf diesem Gerät löschen?', 'Delete all saved projects, answers and measurements on this device?'))) return;
+      store.setConsent(false);
       store.clear();
+      ui.workResetVersion++; ui.completedVersion++;
       s.consent = 'off'; s.offer = false; s.ask = false; s.savedAt = 0; s.error = false;
       dirty = false; clearTimeout(timer);
       notify(t('Lokale Daten gelöscht.', 'Local data deleted.'));

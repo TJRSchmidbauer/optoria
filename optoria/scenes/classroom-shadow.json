@@ -1,0 +1,109 @@
+{
+  "version": 5,
+  "objs": [
+    {
+      "type": "PointSource",
+      "x": 140,
+      "y": 160,
+      "brightness": 0.12
+    },
+    {
+      "type": "PointSource",
+      "x": 140,
+      "y": 190,
+      "brightness": 0.12
+    },
+    {
+      "type": "PointSource",
+      "x": 140,
+      "y": 220,
+      "brightness": 0.12
+    },
+    {
+      "type": "PointSource",
+      "x": 140,
+      "y": 250,
+      "brightness": 0.12
+    },
+    {
+      "type": "PointSource",
+      "x": 140,
+      "y": 280,
+      "brightness": 0.12
+    },
+    {
+      "type": "PointSource",
+      "x": 140,
+      "y": 310,
+      "brightness": 0.12
+    },
+    {
+      "type": "PointSource",
+      "x": 140,
+      "y": 340,
+      "brightness": 0.12
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 450,
+        "y": 180
+      },
+      "p2": {
+        "x": 450,
+        "y": 360
+      }
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 780,
+        "y": 70
+      },
+      "p2": {
+        "x": 780,
+        "y": 470
+      }
+    },
+    {
+      "type": "TextLabel",
+      "x": 70,
+      "y": 105,
+      "text": "Extended light source (7 points)",
+      "fontSize": 18,
+      "font": "Sans-serif"
+    },
+    {
+      "type": "TextLabel",
+      "x": 390,
+      "y": 150,
+      "text": "Obstacle",
+      "fontSize": 18,
+      "font": "Sans-serif"
+    },
+    {
+      "type": "TextLabel",
+      "x": 725,
+      "y": 45,
+      "text": "Screen",
+      "fontSize": 18,
+      "font": "Sans-serif"
+    },
+    {
+      "type": "TextLabel",
+      "x": 80,
+      "y": 480,
+      "text": "Model: multiple points represent an extended source.",
+      "fontSize": 18,
+      "font": "Sans-serif"
+    }
+  ],
+  "width": 960,
+  "height": 540,
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "scale": 1,
+  "rayModeDensity": 0.18
+}

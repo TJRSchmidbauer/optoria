@@ -32,7 +32,7 @@ import OptoriaIcon from './OptoriaIcon.vue';
 import { parseNumber } from '../optoria/numeric.mjs';
 import { measurementsCSV } from '../optoria/measurements.mjs';
 import { tasks } from '../optoria/tasks.js';
-import { ui, t, download } from '../optoria/state.js';
+import { ui, t, download, autosaveStore } from '../optoria/state.js';
 
 const presets = {
   reflection: [['Einfallswinkel α (°)', 'Reflexionswinkel β (°)'], ['Incidence angle α (°)', 'Reflection angle β (°)']],
@@ -46,6 +46,8 @@ export default {
   components: { OptoriaIcon },
   data() { return { rows: [], storageError: false }; },
   computed: {
+    resetVersion() { return ui.workResetVersion; },
+    localTask() { return ui.localTask; },
     entry() { return ui.localTask ? null : tasks.find(x => x.id === ui.taskId) || null; },
     storeKey() { return 'optoria-measure-' + (ui.localTask ? 'local' : ui.taskId || 'free'); },
     context() { return ui.localTask ? ui.localTask.title : this.entry ? this.entry[ui.lang].title : t('Freies Experimentieren', 'Free experiment'); },
@@ -55,7 +57,7 @@ export default {
     },
     invalid() { return this.rows.some(r => r.some(v => v.trim() !== '' && parseNumber(v) === null)); },
   },
-  watch: { storeKey: { immediate: true, handler() { this.restore(); } } },
+  watch: { localTask() { this.restore(); }, resetVersion() { this.restore(); }, storeKey: { immediate: true, handler() { this.restore(); } } },
   methods: {
     L: t,
     parseNumber,
@@ -64,11 +66,11 @@ export default {
       this.storageError = false;
       this.rows = this.blank();
       try {
-        const r = JSON.parse(localStorage.getItem(this.storeKey) || 'null');
+        const r = ui.localTask ? null : JSON.parse(autosaveStore.readWork(this.storeKey) || 'null');
         if (Array.isArray(r) && r.length <= 100 && r.every(x => Array.isArray(x) && x.length === 2 && x.every(v => typeof v === 'string'))) this.rows = r;
       } catch { this.storageError = true; }
     },
-    save() { try { localStorage.setItem(this.storeKey, JSON.stringify(this.rows)); } catch { this.storageError = true; } },
+    save() { if (ui.localTask) return; this.storageError = !autosaveStore.writeWork(this.storeKey, JSON.stringify(this.rows)); },
     add() { this.rows.push(['', '']); this.save(); },
     remove(i) { this.rows.splice(i, 1); this.save(); },
     clear() { if (confirm(t('Alle Werte dieser Tabelle löschen?', 'Delete all values in this table?'))) { this.rows = this.blank(); this.save(); } },

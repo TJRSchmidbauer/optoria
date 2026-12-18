@@ -6,6 +6,8 @@ import { sanitizeLook } from './export-profiles.mjs';
 export const AUTOSAVE_FORMAT = 'optoria-autosave';
 export const AUTOSAVE_VERSION = 1;
 export const CONSENT_KEY = 'optoria-autosave-consent';
+export const WORK_CONSENT_KEY = 'optoria-work-consent';
+export const WORK_PREFIXES = ['optoria-task-', 'optoria-measure-'];
 export const DATA_PREFIX = 'optoria-autosave:';
 export const STARTED_KEY = 'optoria-started';
 export const MAX_TABS = 30;
@@ -67,6 +69,8 @@ export function hasContent(project) {
  */
 export function createStore(local, session) {
   const dataKey = ws => DATA_PREFIX + ws;
+  const work = new Map();
+  const isWork = key => WORK_PREFIXES.some(prefix => key.startsWith(prefix));
   const store = {
     /** @returns {'on'|'off'|'unset'} */
     consent() {
@@ -74,9 +78,30 @@ export function createStore(local, session) {
       try { if (session.getItem(CONSENT_KEY) === 'off') return 'off'; } catch { /* unavailable */ }
       return 'unset';
     },
+    workConsent() { try { return local.getItem(WORK_CONSENT_KEY) === 'on' && store.consent() === 'on'; } catch { return false; } },
+    readWork(key) {
+      if (!isWork(key)) return null;
+      if (work.has(key)) return work.get(key);
+      if (!store.workConsent()) return null;
+      try { return local.getItem(key); } catch { return null; }
+    },
+    writeWork(key, text) {
+      if (!isWork(key)) return false;
+      work.set(key, text);
+      if (!store.workConsent()) return true; // memory only, lost on reload
+      try { local.setItem(key, text); return true; } catch { return false; }
+    },
     setConsent(on) {
-      if (on) { try { local.setItem(CONSENT_KEY, 'on'); session.removeItem(CONSENT_KEY); } catch { return false; } return true; }
-      store.clear();
+      if (on) { try {
+        // Old releases persisted task work without separate consent. Never reveal that
+        // previous learner's data when a new user opts in on a shared device.
+        if (!store.workConsent()) {
+          const stale = [];
+          for (let i = 0; i < local.length; i++) { const k = local.key(i); if (k && isWork(k)) stale.push(k); }
+          stale.forEach(k => local.removeItem(k));
+        }
+        local.setItem(CONSENT_KEY, 'on'); local.setItem(WORK_CONSENT_KEY, 'on'); session.removeItem(CONSENT_KEY); for (const [k,v] of work) local.setItem(k,v); } catch { return false; } return true; }
+      store.clear(false);
       try { session.setItem(CONSENT_KEY, 'off'); } catch { /* unavailable */ }
       return true;
     },
@@ -91,10 +116,11 @@ export function createStore(local, session) {
     },
     has(workspace) { return !!store.load(workspace); },
     /** Deletes all autosave data and the consent flag. */
-    clear() {
+    clear(clearMemory = true) {
+      if (clearMemory) work.clear();
       try {
         const keys = [];
-        for (let i = 0; i < local.length; i++) { const k = local.key(i); if (k && (k === CONSENT_KEY || k.startsWith(DATA_PREFIX))) keys.push(k); }
+        for (let i = 0; i < local.length; i++) { const k = local.key(i); if (k && (k === CONSENT_KEY || k === WORK_CONSENT_KEY || k.startsWith(DATA_PREFIX) || isWork(k))) keys.push(k); }
         keys.forEach(k => local.removeItem(k));
       } catch { /* unavailable */ }
     },

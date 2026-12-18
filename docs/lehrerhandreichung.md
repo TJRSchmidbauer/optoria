@@ -3,7 +3,7 @@
 
 **Optik-Lernwerkstatt für den Physikunterricht am bayerischen Gymnasium**
 
-Stand: 13.12.2026 · Fassung 1.0 für die Fachschaft · Zur Vorschauversion von Optoria
+Stand: 18.12.2026 · Fassung 1.0 für die Fachschaft · Zur Vorschauversion von Optoria
 
 > **Wie diese Handreichung zu lesen ist.** Sie beschreibt, was Optoria kann und wie sich das im Unterricht nutzen lässt. Die Bedienung stützt sich auf den Quelltext und die README der Vorschau. Die Unterrichtsvorschläge sind fachdidaktische Vorschläge, noch nicht in der Klasse erprobt. Was angenommen wurde oder noch fehlt, steht gesammelt im Kapitel [Annahmen, Lücken und offene Fragen](#17-annahmen-lücken-und-offene-fragen). Wer es eilig hat, liest Kapitel 2 („Schnellstart“) und den Anhang B („Checkliste vor der Stunde“). Fertige Stundenverläufe stehen in Anhang D, Technik und Datenschutz für die Schul-IT in Anhang E.
 
@@ -47,7 +47,7 @@ Optoria läuft im Browser, ist für Tablets und Touchbedienung gebaut, braucht k
 | Lichtwege sichtbar machen | Strahlenmodell mit einstellbarer Strahlenzahl, verlängerte Strahlen und virtuelle Bilder gestrichelt |
 | Versuche vorbereiten und ergänzen | Aufbau vorab ausprobieren; Messwerte in eine Tabelle übernehmen und als CSV sichern |
 | Tafelbild und Heftbild | Konstruktionsstrahlen mit Parallel-, Mittelpunkt- und Brennpunktstrahl, saubere Bildexporte |
-| Selbstständiges Erarbeiten | 125 Aufgaben nach LehrplanPLUS mit Vermuten, Versuch, Auswerten, gestuften Hilfen |
+| Selbstständiges Erarbeiten | 127 Aufgaben nach LehrplanPLUS mit Vermuten, Versuch, Auswerten, gestuften Hilfen |
 | Selbst Aufgaben stellen | Aufgabe erstellen: Aufbau, Fragen, Tipp, Musterlösung, Arbeitsblatt |
 | Ausgabe für jedes Medium | Ansichten für Beamer, Bildschirm, Lehrbuch, Arbeitsblatt farbig, grau und Schwarz-Weiß |
 
@@ -162,17 +162,17 @@ Werkzeugleiste, Darstellungsarten und Reiter sind je ein Tab-Stopp, darin wechse
 
 ### 5.1 Überblick
 
-Optoria enthält **125 Aufgaben**, auf Deutsch und Englisch, davon **15 Rätsel** und **63 Rechenaufgaben** mit automatischer Prüfung. Sie sind den Lernbereichen des LehrplanPLUS zugeordnet:
+Optoria enthält **127 Aufgaben**, auf Deutsch und Englisch, davon **15 Rätsel** und **63 Rechenaufgaben** mit automatischer Prüfung. Sie sind den Lernbereichen des LehrplanPLUS zugeordnet:
 
 | Lernweg | Lernbereich | Aufgaben | Rechnen |
 | --- | --- | --- | --- |
-| Natur und Technik 5 · Licht und Farben | NT5 1.2 | 4 | – |
+| Natur und Technik 5 · Licht und Farben | NT5 1.2 | 5 | – |
 | Natur und Technik 7 · Optische Phänomene | NT7 1.2 | 26 | 7 |
-| Physik 8 · Optik | Ph8 2 | 48 | 14 |
+| Physik 8 · Optik | Ph8 2 | 49 | 14 |
 | Physik 12 · Biophysik: Das Auge | Ph12 Biophysik 1 | 34 | 29 |
 | Zusatz · über den Lehrplan hinaus | – | 13 | 13 |
 
-Die Niveaus: 23 Aufgaben auf **Grundlagen**, 47 auf **Mittel**, 55 auf **Vertiefung**. Das Niveau steht auf der Aufgabenkarte; im Fenster **Aufgaben** lässt sich nach Jahrgangsstufe und Niveau filtern und suchen.
+Die Niveaus: 25 Aufgaben auf **Grundlagen**, 47 auf **Mittel**, 55 auf **Vertiefung**. Das Niveau steht auf der Aufgabenkarte; im Fenster **Aufgaben** lässt sich nach Jahrgangsstufe und Niveau filtern und suchen.
 
 Die Reihenfolge innerhalb eines Lernwegs folgt drei Regeln: erst das Phänomen, dann die Regel; erst der Begriff, dann die Übung; die Reihenfolge des Lehrplans.
 
@@ -203,7 +203,7 @@ Jedes Thema ist gleich aufgebaut: **Lernziele**, **Aufgaben in Optoria**, **Eins
 
 ### 6.1 Natur und Technik 5 · Licht und Farben
 
-**Aufgaben:** Licht bündeln, Licht zerlegen, Regenbogen, Rätsel „Das Brennglas“.
+**Aufgaben:** Licht bündeln, Ein Bild mit der Linse, Licht zerlegen, Regenbogen, Rätsel „Das Brennglas“.
 
 **Lernziele.** Die Schüler erfahren, dass eine Sammellinse Licht bündelt (Brennpunkt), und dass ein Prisma weißes Licht in Farben zerlegt. Fachbegriffe wie Wellenlänge oder Brechungsindex kommen bewusst nicht vor.
 
@@ -211,7 +211,7 @@ Jedes Thema ist gleich aufgebaut: **Lernziele**, **Aufgaben in Optoria**, **Eins
 
 **Stolpersteine.** Der Brennpunkt wird als „Mitte der Linse“ oder als „Brennstrahl“ missverstanden. Bei der Farbzerlegung glauben Kinder, das Prisma „färbe“ das Licht ein. Hilfreich ist die Frage: *Woher kommen die Farben, wenn das Licht vorher weiß war?*
 
-**Realversuch.** Prisma und Taschenlampe mit Spalt; Sonnenlicht und Lupe (Sicherheitshinweis: nie in die Sonne schauen, Linsen nicht unbeaufsichtigt in der Sonne liegen lassen).
+**Realversuch.** Prisma und geeignete schwache Lichtquelle; Abbildung mit einem beleuchteten Gegenstand an der optischen Bank. Realaufbau und Sicherheit vorab durch die Lehrkraft prüfen.
 
 ### 6.2 Natur und Technik 7 · Optische Phänomene
 
@@ -235,9 +235,9 @@ Jedes Thema ist gleich aufgebaut: **Lernziele**, **Aufgaben in Optoria**, **Eins
 
 #### Schatten (12 Aufgaben, davon 7 Rechenaufgaben)
 
-*Kern- und Halbschatten, Lochkamera, Öffnung und Lichtmenge, Bildgröße der Lochkamera (plus 6 Rechenvarianten), Rätsel „Schatten für die Schnecke“ und „Schatten bis zur Tür“.*
+*Kern-, Halb- und Übergangsschatten, Lochkamera, Öffnung und Lichtmenge, Bildgröße der Lochkamera (plus 6 Rechenvarianten), Rätsel „Schatten für die Schnecke“ und „Schatten bis zur Tür“.*
 
-- **Lernziele.** Kern- und Halbschatten bei ausgedehnter oder mehreren Lichtquellen skizzieren und erklären; die Lochkamera als Anwendung der geradlinigen Ausbreitung; Bildgröße über ähnliche Dreiecke (B/G = b/g).
+- **Lernziele.** Kern-, Halb- und Übergangsschatten bei ausgedehnter oder mehreren Lichtquellen skizzieren und erklären; die Lochkamera als Anwendung der geradlinigen Ausbreitung; Bildgröße über ähnliche Dreiecke (B/G = b/g).
 - **Einsatzidee (Doppelstunde).** Stunde 1: Schatten. Mit zwei Lampen im Rätsel „Schatten für die Schnecke“ entsteht der Halbschatten fast von selbst. Stunde 2: Lochkamera als Gruppenarbeit; Rechenvarianten als Differenzierung für Schnelle.
 - **Stolpersteine.** Halbschatten als „zweiter, hellerer Schatten“ gesehen; Verwechslung Bild/Schatten bei der Lochkamera; umgekehrtes Bild wird für einen Fehler gehalten; Rechenaufgabe mit falscher Zuordnung der Längen (Gegenstandsweite g ist der Abstand zum Loch, nicht zum Schirm).
 - **Realversuch.** Taschenlampe, Pappe mit Loch, Pergamentpapier. Die Simulation liefert Zahlen, der Realversuch das Staunen.
@@ -463,7 +463,7 @@ Im Studio steht **Bild exportieren** in der Kopfleiste, sonst im Menü **Datei**
 
 ## 10 Eigene Aufgaben erstellen und verteilen
 
-Für alles, was nicht unter den 125 eingebauten Aufgaben ist, gibt es im Studio **⋯ › Aufgabe erstellen**.
+Für alles, was nicht unter den 127 eingebauten Aufgaben ist, gibt es im Studio **⋯ › Aufgabe erstellen**.
 
 1. **Versuch aufbauen** auf der Fläche.
 2. **Texte eintragen:** Titel, Frage zur Vermutung, Arbeitsauftrag, Tipp, Musterlösung.
@@ -593,7 +593,7 @@ Das ist für die Elternkommunikation und die Schulleitung nützlich.
 - **Kein Konto, keine Anmeldung, kein Tracking.**
 - **Keine Fremdserver.** Schriften, QR-Code-Erzeugung und alle Versuche kommen von derselben Adresse wie die App. Es gibt keine Telemetrie.
 - **Antworten und Messwerte bleiben im Browser des Geräts** und lassen sich als Datei sichern.
-- **Lokal speichern** (Labor und Studio) ist standardmäßig aus. Beim ersten Bearbeiten fragt Optoria nach (zwei gleichwertige Knöpfe). Nur nach Zustimmung landen Tabs und Szenen im `localStorage` des Browsers. Widerruf und **Lokale Daten löschen** unter **⋯ › Hilfe und Info**.
+- **Lokal speichern** ist standardmäßig aus. Antworten und Messwerte bleiben ohne ausdrückliche Zustimmung nur bis zum Neuladen im Arbeitsspeicher. Im Labor und Studio fragt Optoria beim ersten Bearbeiten nach (zwei gleichwertige Knöpfe). Nur nach Zustimmung landen Projekte, Antworten und Messwerte im `localStorage` des Browsers. Widerruf und **Lokale Daten löschen** unter **⋯ › Hilfe und Info**.
 - **Offline-Paket** auf Wunsch (ca. 13 MB), nichts wird ungefragt vorab geladen.
 - Eine restriktive Content-Security-Policy ist gesetzt (in `optoria/REQUIREMENTS.md` beschrieben).
 
@@ -612,18 +612,18 @@ Die Handreichung wurde aus Code, README und Lehrplanabgleich erstellt, nicht aus
 2. **Bedienung** stammt aus README und Quelltext, nicht aus einem frischen Durchlauf auf dem Gerät. Bezeichnungen von Knöpfen (zum Beispiel „Aufgabendatei öffnen“, „Offline verfügbar machen“) sind aus dem Code übernommen; kleine Abweichungen sind möglich.
 3. **Zeitangaben, Stundenentwürfe, Realversuche und Merkhilfen** sind Vorschläge und nicht erprobt.
 4. **Stolpersteine** stützen sich auf bekannte Befunde der Physikdidaktik und auf die Aufgaben, nicht auf Daten aus der eigenen Klasse.
-5. **Lehrplanbezug** folgt `optoria/CURRICULUM.md` (Stand 12.12.2026). Den Wortlaut der Kompetenzerwartungen vor dem Einsatz gegenlesen.
-6. **Aufgabenzahlen** (125, davon 15 Rätsel, 63 Rechenaufgaben) stammen aus `src/app/optoria/tasks.js`. `optoria/CURRICULUM.md` nennt im Text noch „108 Aufgaben“ und ist an dieser Stelle veraltet.
+5. **Lehrplanbezug** folgt `optoria/CURRICULUM.md` (Stand 18.12.2026). Den Wortlaut der Kompetenzerwartungen vor dem Einsatz gegenlesen.
+6. **Aufgabenzahlen** (127, davon 15 Rätsel, 63 Rechenaufgaben) stammen aus `src/app/optoria/tasks.js`. Die Übersicht in `optoria/CURRICULUM.md` wurde aktualisiert.
 7. **Rechenvarianten** („· Zahl“ im Titel) sind als Varianten derselben Aufgabe mit anderen Zahlen gelesen; nicht jede einzeln geprüft.
 8. **Priorität der Jahrgangsstufen:** Es wurde keine festgelegt, deshalb sind alle Lernwege gleichmäßig mit Stundenentwürfen bedient (Anhang D).
 9. **Screenshots** stammen aus `optoria/screenshots/` (Stand der README) und können bei neueren Versionen leicht abweichen.
 
 ### Lücken
 
-- **Keine fertigen Arbeitsblätter, Tafelbilder oder Lösungsschlüssel.** Die Lösungen aller 125 Aufgaben liefert das Lehrerbegleitheft (Build-Ergebnis).
+- **Keine fertigen Arbeitsblätter, Tafelbilder oder Lösungsschlüssel.** Die Lösungen aller 127 Aufgaben liefert das Lehrerbegleitheft (Build-Ergebnis).
 - **Realversuche** sind genannt, nicht ausgearbeitet (Material, Aufbau, Sicherheit).
 - **Wellenoptik** und Jahrgangsstufe 11/12 ohne Biophysik sind nicht Teil von Optoria.
-- **Übergangsschatten, Laserpointer in Physik 8, digitale Fotos als Dokumentation:** laut `CURRICULUM.md` nicht oder nur am Rand abgedeckt.
+- **Übergangsschatten und Lasersicherheit:** neue bzw. überarbeitete Modellaufgaben sind vorhanden, aber noch nicht im Unterricht abgenommen. Digitale Fotos bleiben Teil der Dokumentation des Realversuchs.
 - **Mittelschule, Realschule und andere Länder:** nicht abgedeckt.
 - **Barrierefreiheit:** technische Angaben sind aufgeführt, eine Erprobung mit betroffenen Schülerinnen und Schülern gab es noch nicht.
 
@@ -652,14 +652,15 @@ Erzeugt aus `src/app/optoria/tasks.js` mit `node optoria/build-handreichung-anha
 
 ### Natur und Technik 5 · Licht und Farben
 
-4 Aufgaben.
+5 Aufgaben.
 
 | Nr. | Aufgabe | Niveau | Einstiegsfrage (Vermutung) | Kennung |
 | --- | --- | --- | --- | --- |
 | 1 | Licht bündeln | Grundlagen | Was passiert mit Sonnenlicht hinter einer Lupe? | `parallel` |
-| 2 | Licht zerlegen | Grundlagen | Was passiert mit weißem Licht, wenn es durch ein Glasprisma geht? | `color` |
-| 3 | Regenbogen | Mittel | Wie kann ein Regentropfen Sonnenlicht in Farben zerlegen? | `rainbow` |
-| 4 | Rätsel: Das Brennglas | Grundlagen | Wo muss die Lupe stehen, damit das Sonnenlicht das Papier anzünden könnte? | `puzzle-burning-glass` |
+| 2 | Ein Bild mit der Linse | Grundlagen | Kann eine Lupe ein umgekehrtes Bild auf einem Schirm erzeugen? | `nt5-image` |
+| 3 | Licht zerlegen | Grundlagen | Was passiert mit weißem Licht, wenn es durch ein Glasprisma geht? | `color` |
+| 4 | Regenbogen | Mittel | Wie kann ein Regentropfen Sonnenlicht in Farben zerlegen? | `rainbow` |
+| 5 | Rätsel: Das Brennglas | Grundlagen | Wo muss die Lupe stehen, damit das Sonnenlicht das Papier anzünden könnte? | `puzzle-burning-glass` |
 
 ### Natur und Technik 7 · Optische Phänomene
 
@@ -673,7 +674,7 @@ Erzeugt aus `src/app/optoria/tasks.js` mit `node optoria/build-handreichung-anha
 | 4 | Raue Oberflächen | Mittel | Warum siehst du ein Blatt Papier von überall, dein Spiegelbild aber nur von einer Stelle aus? | `diffuse` |
 | 5 | Warum ist rotes Papier rot? | Grundlagen | Weißes Licht fällt auf weißes, rotes und schwarzes Papier. Welche Farbe kommt jeweils beim Auge an? | `colour-paper` |
 | 6 | Rotes Papier im grünen Licht | Mittel | Du hältst einen Grünfilter vor die Lampe über dem roten Papier. Welche Farbe hat das Papier dann? | `colour-filter` |
-| 7 | Kern- und Halbschatten | Grundlagen | Warum ist ein Schatten nicht überall gleich dunkel? | `shadow2` |
+| 7 | Kern-, Halb- und Übergangsschatten | Grundlagen | Warum ist der Schatten eines Körpers nicht überall gleich dunkel? | `shadow2` |
 | 8 | Lochkamera | Mittel | Welche Orientierung erwartest du auf dem Schirm? | `camera` |
 | 9 | Öffnung und Lichtmenge | Mittel | Was erwartest du bei einer größeren Lochöffnung? | `shadow-design` |
 | 10 | Bildgröße der Lochkamera | Vertiefung | Ein 12 cm hoher Gegenstand steht 60 cm vor dem Loch, der Schirm 20 cm dahinter. Wie hoch ist das Bild? | `pinhole-size` |
@@ -690,7 +691,7 @@ Erzeugt aus `src/app/optoria/tasks.js` mit `node optoria/build-handreichung-anha
 
 ### Physik 8 · Optik
 
-48 Aufgaben, davon 10 Rechenvarianten (Titel mit „· Zahl“), die hier nicht einzeln stehen.
+49 Aufgaben, davon 10 Rechenvarianten (Titel mit „· Zahl“), die hier nicht einzeln stehen.
 
 | Nr. | Aufgabe | Niveau | Einstiegsfrage (Vermutung) | Kennung |
 | --- | --- | --- | --- | --- |
@@ -712,26 +713,27 @@ Erzeugt aus `src/app/optoria/tasks.js` mit `node optoria/build-handreichung-anha
 | 26 | Versuchsplanung zur Bildweite | Vertiefung | Was passiert mit der Bildweite, wenn die Gegenstandsweite oberhalb der Brennweite größer wird? | `lensplan` |
 | 27 | Modell und Realexperiment | Mittel | Welche Aussagen kann ein idealisiertes Strahlenmodell nicht liefern? | `model` |
 | 28 | Gefahren einer Sammellinse | Grundlagen | Warum kann eine Sammellinse in Sonnenlicht gefährlich werden? | `safety` |
-| 29 | Kamera und Schärfe | Mittel | Was muss bei einer Änderung der Gegenstandsweite angepasst werden? | `camera2` |
-| 30 | Mikroskop: Zwischenbild | Vertiefung | Welche Aufgabe hat das Objektiv? | `microscope` |
-| 31 | Kepler-Fernrohr | Vertiefung | Welche Aufgabe haben die beiden Sammellinsen? | `telescope` |
-| 32 | Auge und Netzhaut | Grundlagen | Wo muss ein scharfes Bild im Auge entstehen? | `eye` |
-| 33 | Akkommodation | Mittel | Warum muss das Auge für nahe Gegenstände stärker brechen? | `accommodation` |
-| 34 | Zerstreuungslinse | Mittel | Wo scheinen die austretenden Strahlen ihren Ursprung zu haben? | `diverge` |
-| 35 | Sammel- und Zerstreuungslinse vergleichen | Mittel | Wie unterscheiden sich die austretenden Bündel? | `lens-compare` |
-| 36 | Kurzsichtigkeit | Mittel | Wo liegt der Fokus eines kurzsichtigen Auges bei einem fernen Gegenstand? | `myopia` |
-| 37 | Weitsichtigkeit | Mittel | Wo läge der Fokus eines entspannten weitsichtigen Auges? | `hyperopia` |
-| 38 | Totalreflexion | Grundlagen | Unter welchen Bedingungen kann Totalreflexion auftreten? | `tir` |
-| 39 | Die verschwindende Katze | Mittel | Eine schwarze Katze ist auf Papier gemalt, ihr Umriss auf die Plastiktüte darüber. Was siehst du, wenn die Tüte unter Wasser liegt? | `bag-underwater` |
-| 40 | Lichtleiter in der Technik | Mittel | Warum kann Licht in einem gebogenen Lichtleiter geführt werden? | `fiber` |
-| 41 | Rätsel: Laser ins Ziel | Grundlagen | Wie musst du den Spiegel drehen, damit der Laser das Ziel trifft? | `puzzle-laser-target` |
-| 42 | Rätsel: Um zwei Ecken | Mittel | Mit zwei Spiegeln soll der Laser durch den Gang ins Ziel. Wie müssen die Spiegel stehen? | `puzzle-around-corner` |
-| 43 | Rätsel: Versteckspiel mit Spiegel | Mittel | Hinter dem Schrank bist du sicher – oder verrät dich der Spiegel an der Wand? | `puzzle-hide-and-seek` |
-| 44 | Rätsel: Wie groß muss der Spiegel sein? | Vertiefung | Eine 180 cm große Person will sich im Wandspiegel von Kopf bis Fuß sehen. Wie lang muss der Spiegel mindestens sein? | `puzzle-mirror-height` |
-| 45 | Rätsel: Den Fisch anleuchten | Grundlagen | Du zielst mit dem Laser genau auf den Fisch. Trifft der Strahl? | `puzzle-fish` |
-| 46 | Rätsel: Mit Glas über die Mauer | Mittel | Lässt sich Licht mit Glasprismen umlenken wie mit Spiegeln? | `puzzle-prisms` |
-| 47 | Rätsel: Ein scharfes Bild der Kerze | Mittel | Kerze und Schirm stehen 80 cm auseinander. Wo muss die Linse mit f = 15 cm stehen, damit die Flamme scharf auf dem Schirm erscheint? | `puzzle-sharp-image` |
-| 48 | Rätsel: Eine Brille für Kurzsichtige | Mittel | Bei diesem kurzsichtigen Auge treffen sich die Strahlen vor der Netzhaut. Welches Brillenglas hilft? | `puzzle-myopia` |
+| 29 | Sicher mit Lasern | Grundlagen | Warum kann auch reflektiertes Laserlicht gefährlich sein? | `ph8-laser-safety` |
+| 30 | Kamera und Schärfe | Mittel | Was muss bei einer Änderung der Gegenstandsweite angepasst werden? | `camera2` |
+| 31 | Mikroskop: Zwischenbild | Vertiefung | Welche Aufgabe hat das Objektiv? | `microscope` |
+| 32 | Kepler-Fernrohr | Vertiefung | Welche Aufgabe haben die beiden Sammellinsen? | `telescope` |
+| 33 | Auge und Netzhaut | Grundlagen | Wo muss ein scharfes Bild im Auge entstehen? | `eye` |
+| 34 | Akkommodation | Mittel | Warum muss das Auge für nahe Gegenstände stärker brechen? | `accommodation` |
+| 35 | Zerstreuungslinse | Mittel | Wo scheinen die austretenden Strahlen ihren Ursprung zu haben? | `diverge` |
+| 36 | Sammel- und Zerstreuungslinse vergleichen | Mittel | Wie unterscheiden sich die austretenden Bündel? | `lens-compare` |
+| 37 | Kurzsichtigkeit | Mittel | Wo liegt der Fokus eines kurzsichtigen Auges bei einem fernen Gegenstand? | `myopia` |
+| 38 | Weitsichtigkeit | Mittel | Wo läge der Fokus eines entspannten weitsichtigen Auges? | `hyperopia` |
+| 39 | Totalreflexion | Grundlagen | Unter welchen Bedingungen kann Totalreflexion auftreten? | `tir` |
+| 40 | Die verschwindende Katze | Mittel | Eine schwarze Katze ist auf Papier gemalt, ihr Umriss auf die Plastiktüte darüber. Was siehst du, wenn die Tüte unter Wasser liegt? | `bag-underwater` |
+| 41 | Lichtleiter in der Technik | Mittel | Warum kann Licht in einem gebogenen Lichtleiter geführt werden? | `fiber` |
+| 42 | Rätsel: Laser ins Ziel | Grundlagen | Wie musst du den Spiegel drehen, damit der Laser das Ziel trifft? | `puzzle-laser-target` |
+| 43 | Rätsel: Um zwei Ecken | Mittel | Mit zwei Spiegeln soll der Laser durch den Gang ins Ziel. Wie müssen die Spiegel stehen? | `puzzle-around-corner` |
+| 44 | Rätsel: Versteckspiel mit Spiegel | Mittel | Hinter dem Schrank bist du sicher – oder verrät dich der Spiegel an der Wand? | `puzzle-hide-and-seek` |
+| 45 | Rätsel: Wie groß muss der Spiegel sein? | Vertiefung | Eine 180 cm große Person will sich im Wandspiegel von Kopf bis Fuß sehen. Wie lang muss der Spiegel mindestens sein? | `puzzle-mirror-height` |
+| 46 | Rätsel: Den Fisch anleuchten | Grundlagen | Du zielst mit dem Laser genau auf den Fisch. Trifft der Strahl? | `puzzle-fish` |
+| 47 | Rätsel: Mit Glas über die Mauer | Mittel | Lässt sich Licht mit Glasprismen umlenken wie mit Spiegeln? | `puzzle-prisms` |
+| 48 | Rätsel: Ein scharfes Bild der Kerze | Mittel | Kerze und Schirm stehen 80 cm auseinander. Wo muss die Linse mit f = 15 cm stehen, damit die Flamme scharf auf dem Schirm erscheint? | `puzzle-sharp-image` |
+| 49 | Rätsel: Eine Brille für Kurzsichtige | Mittel | Bei diesem kurzsichtigen Auge treffen sich die Strahlen vor der Netzhaut. Welches Brillenglas hilft? | `puzzle-myopia` |
 
 ### Physik 12 · Biophysik: Das Auge
 
@@ -757,6 +759,7 @@ Erzeugt aus `src/app/optoria/tasks.js` mit `node optoria/build-handreichung-anha
 | 1 | Brechungswinkel berechnen | Vertiefung | Welchen Brechungswinkel erwartest du beim Übergang von Luft (n=1) in Glas (n=1,5) bei 30° Einfall? | `snell30` |
 | 8 | Grenzwinkel berechnen | Vertiefung | Wie groß ist der Grenzwinkel für Glas (n=1,5) gegen Luft (n=1)? | `critical` |
 
+---
 
 ## Anhang B: Checkliste vor der Stunde
 
@@ -824,13 +827,13 @@ Dreizehn Entwürfe quer durch alle Lernwege, jeweils für eine Unterrichtsstunde
 
 | Zeit | Phase | Inhalt | Optoria |
 | --- | --- | --- | --- |
-| 5 | Einstieg | Lupe über das Papier halten: Was passiert mit dem Licht des Fensters? Vermutungen sammeln | – |
+| 5 | Einstieg | Lernwelt: Licht bündeln als Demonstration; wie entsteht ein scharfes Bild? Vermutungen sammeln | – |
 | 10 | Erarbeitung 1 | „Licht bündeln“ zu zweit; Stelle zeichnen, an der die Strahlen zusammenlaufen | Lernwelt |
 | 10 | Erarbeitung 2 | „Licht zerlegen“; Frage: Woher kommen die Farben? | Lernwelt |
 | 10 | Anwendung | Rätsel „Das Brennglas“: Lupe so schieben, dass fast alles Licht auf eine kleine Stelle trifft | Lernwelt |
 | 10 | Sicherung | Zwei Merksätze, Skizze beider Versuche; Sicherheitsregel nennen | – |
 
-**Hefteintrag.** *Eine Sammellinse lenkt paralleles Licht so ab, dass es sich in einem Punkt trifft: dem Brennpunkt. Ein Prisma zerlegt weißes Licht in Farben.* **Sicherheit:** nie durch Linsen in die Sonne schauen. **Differenzierung.** Schnelle: „Regenbogen“ (Mittel). **Hausaufgabe.** Zu Hause eine Lupe im Sonnenlicht auf Papier halten (nur mit Erwachsenen) und den Abstand Lupe–Papier messen.
+**Hefteintrag.** *Eine Sammellinse lenkt paralleles Licht so ab, dass es sich in einem Punkt trifft: dem Brennpunkt. Ein Prisma zerlegt weißes Licht in Farben.* **Sicherheit:** nie durch Linsen in die Sonne schauen. **Differenzierung.** Schnelle: „Regenbogen“ (Mittel). **Hausaufgabe.** Die Aufgabe „Ein Bild mit der Linse“ in Optoria bearbeiten und die Bildentstehung skizzieren. Keine Experimente mit gebündeltem Sonnenlicht zu Hause.
 
 ### D2 NT7: Sehen und Lichtweg
 
@@ -862,14 +865,14 @@ Dreizehn Entwürfe quer durch alle Lernwege, jeweils für eine Unterrichtsstunde
 
 ### D4 NT7: Schatten und Halbschatten
 
-**Lernziele.** Kern- und Halbschatten bei zwei Lichtquellen oder ausgedehnter Quelle skizzieren und erklären. **Aufgaben.** `shadow2`, `puzzle-snail-shadow`, `puzzle-lamp-shadow`.
+**Lernziele.** Kern-, Halb- und Übergangsschatten bei zwei Lichtquellen oder ausgedehnter Quelle skizzieren und erklären. **Aufgaben.** `shadow2`, `puzzle-snail-shadow`, `puzzle-lamp-shadow`.
 
 | Zeit | Phase | Inhalt | Optoria |
 | --- | --- | --- | --- |
 | 5 | Einstieg | Hand im Licht von zwei Taschenlampen: Wie viele Schatten, wie dunkel? | real |
-| 10 | Erarbeitung | „Kern- und Halbschatten“: Lampe einzeln ein- und ausschalten, beobachten, welche Bereiche wann hell sind | Lernwelt |
+| 10 | Erarbeitung | „Kern-, Halb- und Übergangsschatten“: Modell mit sieben Lichtpunkten untersuchen; zwei Lampen einzeln nur im Realversuch vergleichen | Lernwelt |
 | 15 | Anwendung | Rätsel „Schatten für die Schnecke“ (Stein schieben, Schnecke im Kernschatten, Blume im Licht), danach „Schatten bis zur Tür“ | Lernwelt |
-| 10 | Sicherung | Skizze mit Randstrahlen; Begriffe Kern- und Halbschatten | Studio |
+| 10 | Sicherung | Skizze mit Randstrahlen; Begriffe Kern-, Halb- und Übergangsschatten | Studio |
 | 5 | Ausblick | Wo begegnet uns das? (Sonnenfinsternis, nächste Stunde) | – |
 
 **Hefteintrag.** *Kernschatten: Von keiner Lichtquelle erreicht. Halbschatten: Von einem Teil der Lichtquelle erreicht.* **Stolperstein.** „Halbschatten ist ein zweiter, schwächerer Schatten.“
@@ -924,7 +927,7 @@ Dreizehn Entwürfe quer durch alle Lernwege, jeweils für eine Unterrichtsstunde
 | --- | --- | --- | --- |
 | 5 | Einstieg | Vermutung: Wie groß muss ein Spiegel sein, damit man sich ganz sieht? Abstimmung | – |
 | 15 | Erarbeitung | „Virtuelles Spiegelbild“: Verlängerte Strahlen (Ansicht **Verlängert**) treffen sich hinter dem Spiegel | Lernwelt |
-| 10 | Rätsel | „Versteckspiel mit Spiegel“: Person sehen, ohne selbst gesehen zu werden; Umkehrbarkeit des Lichtweges | Lernwelt |
+| 10 | Rätsel | „Versteckspiel mit Spiegel“: Ort finden, an dem die Sucherin einen weder direkt noch im Spiegel sieht; Umkehrbarkeit des Lichtweges | Lernwelt |
 | 10 | Rätsel | „Wie groß muss der Spiegel sein?“ | Lernwelt |
 | 5 | Sicherung | *Spiegelhöhe = halbe Körpergröße, unabhängig vom Abstand.* Real nachprüfen mit Klebeband auf einem Wandspiegel | – |
 
@@ -994,8 +997,8 @@ Dreizehn Entwürfe quer durch alle Lernwege, jeweils für eine Unterrichtsstunde
 | Zeit | Phase | Inhalt | Optoria |
 | --- | --- | --- | --- |
 | 5 | Wiederholung | Konstruktion am Studio-Tafelbild (g > 2f) | Studio |
-| 15 | Erarbeitung | Linsengleichung herleiten oder als Fachmodell einführen, Beispiel f = 6 cm, g = 10 cm: b = 15 cm | Tafel |
-| 15 | Vorhersage und Messung | „Bildweite berechnen“, dann Bildweite am Schirm im Versuch prüfen; Abweichung besprechen (Ablesegenauigkeit) | Lernwelt |
+| 15 | Erarbeitung | Linsengleichung herleiten oder als Fachmodell einführen, Beispiel f = 10 cm, g = 15 cm: b = 30 cm | Tafel |
+| 15 | Vorhersage und Messung | „Bildweite berechnen“, Schirm bis zum Schnittpunkt verschieben; 10 LE entsprechen 1 cm. Bildweite ablesen und Abweichung besprechen | Lernwelt |
 | 10 | Anwendung | „Abbildungsmaßstab“, „Brechkraft einer Linse“ mit je einer Variante pro Paar | Lernwelt |
 
 **Hefteintrag.** *1/f = 1/g + 1/b. Abbildungsmaßstab B/G = b/g. Brechkraft D = 1/f in dpt (Zerstreuungslinse: f < 0).* **Folgestunde (Modellkritik).** „Grenzen des Augenmodells“: drei Grenzen des Linse-Schirm-Modells benennen und mit `eye-sources` Quellen kritisch beurteilen.
@@ -1022,7 +1025,7 @@ Dieser Anhang richtet sich an Kolleginnen und Kollegen, die Optoria im Fachberei
 ### E2 Datenschutz im Überblick
 
 - Keine Konten, keine Anmeldung, keine Telemetrie.
-- Antworten, Messwerte und Projekte liegen nur im Browser des Geräts (`localStorage`), und nur nach ausdrücklicher Zustimmung beim ersten Bearbeiten (Labor, Studio). Widerruf und Löschen unter **⋯ › Hilfe und Info**.
+- Antworten und Messwerte sind ohne Zustimmung nur bis zum Neuladen im Arbeitsspeicher. Dauerhafte lokale Sicherung kann unter Hilfe und Info aktiviert werden. Frühere Zustimmung ausschließlich zur Projektsicherung schaltet Schülerdaten nicht automatisch frei. Widerruf und Löschen unter **⋯ › Hilfe und Info**.
 - Die Aufgabenlösungen der eingebauten Aufgaben sind im Programmcode enthalten. Es gibt keine Lehrerdatei mit privaten Daten im öffentlichen Build.
 - Von Schülern erzeugte Dateien (Projekt, CSV, Aufgabendateien) enthalten nur das, was sie selbst eingegeben haben.
 - Die Content-Security-Policy erlaubt Skripte nur von der eigenen Herkunft (plus ein gehashtes Inline-Skript und `blob:` für Editor-Worker und Bildexport). Details stehen in `optoria/REQUIREMENTS.md`.
@@ -1033,7 +1036,7 @@ Dieser Anhang richtet sich an Kolleginnen und Kollegen, die Optoria im Fachberei
 
 1. Einmal mit Internet öffnen, Offline-Paket laden (Startseite „Für Offline-Nutzung laden“ oder **⋯ › Hilfe und Info › Offline verfügbar machen**).
 2. Danach laufen Lernwelt, Labor, Studio und alle Aufgaben ohne Netz.
-3. Der Cache gehört zur Adresse (Scope) und wird bei einer neuen Version ersetzt. Beim nächsten Öffnen mit Netz lädt die App die neue Version; manchmal ist dafür ein zweites Neuladen nötig.
+3. Der Cache gehört zur Adresse (Scope) und wird bei einer neuen Version ersetzt. Bei einer vorhandenen Offlineinstallation wird die neue Version erst nach abgeschlossenem Paketdownload aktiviert. Bei einem Fehler bleibt die alte Version verfügbar. Vor einem Update Dateien sichern und offene Arbeiten abschließen.
 4. Vor dem Löschen von Browserdaten Projekte als `.optoria`-Datei sichern.
 
 **Für den Schulrechner mit Profilbereinigung** (Browserdaten werden beim Abmelden gelöscht): Projekte und Messwerte als Datei auf dem Schulserver sichern und das Offline-Paket nach jeder Bereinigung neu laden, oder ein Browserprofil ohne Bereinigung nutzen.
@@ -1047,5 +1050,5 @@ Dieser Anhang richtet sich an Kolleginnen und Kollegen, die Optoria im Fachberei
 
 ### E5 Rückmeldungen
 
-Fehler und Wünsche bitte im Repository als Issue melden (<https://github.com/TJRSchmidbauer/optoria/issues>) oder direkt an den Entwickler. Hilfreich sind: Gerät und Browser, Bereich (Lernwelt, Labor, Studio), Aufgabenkennung, was erwartet wurde und was passierte, gegebenenfalls ein Screenshot.
+Fehler und Wünsche bitte direkt an den Entwickler melden (GitHub Issues sind derzeit deaktiviert). Hilfreich sind: Gerät und Browser, Bereich (Lernwelt, Labor, Studio), Aufgabenkennung, was erwartet wurde und was passierte, gegebenenfalls ein Screenshot.
 

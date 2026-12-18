@@ -1,0 +1,86 @@
+{
+  "version": 5,
+  "objs": [
+    {
+      "type": "PointSource",
+      "x": 180,
+      "y": 210,
+      "brightness": 0.5
+    },
+    {
+      "type": "PointSource",
+      "x": 180,
+      "y": 240,
+      "brightness": 0.5
+    },
+    {
+      "type": "PointSource",
+      "x": 180,
+      "y": 270,
+      "brightness": 0.5
+    },
+    {
+      "type": "IdealLens",
+      "p1": {
+        "x": 480,
+        "y": 100
+      },
+      "p2": {
+        "x": 480,
+        "y": 400
+      },
+      "focalLength": 120
+    },
+    {
+      "type": "Blocker",
+      "p1": {
+        "x": 680,
+        "y": 100
+      },
+      "p2": {
+        "x": 680,
+        "y": 400
+      }
+    },
+    {
+      "type": "TextLabel",
+      "x": 150,
+      "y": 165,
+      "text": "Gegenstand (3 Lichtpunkte)",
+      "fontSize": 18,
+      "font": "Sans-serif"
+    },
+    {
+      "type": "TextLabel",
+      "x": 448,
+      "y": 75,
+      "text": "Linse",
+      "fontSize": 18,
+      "font": "Sans-serif"
+    },
+    {
+      "type": "TextLabel",
+      "x": 650,
+      "y": 75,
+      "text": "Schirm",
+      "fontSize": 18,
+      "font": "Sans-serif"
+    },
+    {
+      "type": "TextLabel",
+      "x": 120,
+      "y": 455,
+      "text": "Verschiebe den Schirm zur scharfen Abbildung.",
+      "fontSize": 18,
+      "font": "Sans-serif"
+    }
+  ],
+  "width": 960,
+  "height": 540,
+  "origin": {
+    "x": 0,
+    "y": 0
+  },
+  "scale": 1,
+  "rayModeDensity": 0.18
+}

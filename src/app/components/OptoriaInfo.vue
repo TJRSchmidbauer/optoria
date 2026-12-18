@@ -13,10 +13,11 @@
         <h3 class="o-group-title">{{ L('Über Optoria', 'About Optoria') }}</h3>
         <p>{{ L('Optoria ist eine eigenständige Weiterentwicklung von Ray Optics Simulation für den Physikunterricht am bayerischen Gymnasium, gepflegt von Tobias Schmidbauer mit KI-Unterstützung. Sie ist kein offizielles Produkt des Originalprojekts.', 'Optoria is an independent educational adaptation of Ray Optics Simulation for physics lessons at Bavarian Gymnasien, maintained by Tobias Schmidbauer with AI assistance. It is not an official product of the original project.') }}</p>
         <p>{{ L('Entwicklungsstand: Vorschau, noch nicht für den Unterricht freigegeben. Alle Aufgaben sind vor dem Einsatz zu prüfen.', 'Status: preview, not yet approved for classroom use. Check every task before using it.') }}</p>
-        <p>{{ L('Datenschutz: Optoria lädt nichts von fremden Servern, legt keine Konten an und speichert Antworten nur in diesem Browser.', 'Privacy: Optoria loads nothing from other servers, creates no accounts and keeps answers in this browser only.') }}</p>
+        <p>{{ L('Datenschutz: Optoria lädt nichts von fremden Servern, legt keine Konten an und speichert Antworten dauerhaft nur nach Zustimmung in diesem Browser.', 'Privacy: Optoria loads nothing from other servers, creates no accounts and keeps answers persistently in this browser only with consent.') }}</p>
       </section>
       <OptoriaOffline />
-      <OptoriaAutosave v-if="ui.workspace !== 'learn'" mode="section" />
+      <section><h3 class="o-group-title">{{ L('Für Lehrkräfte', 'For teachers') }}</h3><a class="o-btn is-tinted" href="../lehrerhandreichung.html" target="_blank" rel="noopener">{{ L('Lehrerhandreichung (Deutsch)', 'Teacher guide (German)') }}</a></section>
+      <OptoriaAutosave mode="section" />
       <section>
         <h3 class="o-group-title">{{ L('Lizenz und Quellen', 'License and sources') }}</h3>
         <ul class="o-info-links o-card">

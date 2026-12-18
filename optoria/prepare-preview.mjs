@@ -50,6 +50,7 @@ for(const e of fs.readdirSync('dist',{withFileTypes:true})) if(e.isDirectory()&&
 for(const f of ['about.html','de/index.html','de/about.html','de/modules','modules/modules.html']) rm(f);
 for(const d of ['gallery','de/gallery']) for(const f of fs.readdirSync(path.join('dist',d))) if(f.endsWith('.html')) rm(path.join(d,f));
 console.log('Pruned upstream website pages:',pruned,'entries (plus gallery/*.html)');
+await import('./build-online-guide.mjs');
 walk('dist');
 if(!fs.existsSync('dist/simulator/main.js')||fs.existsSync('dist/LICENSE')||!fs.existsSync('dist/LICENSE.txt')) throw Error('Incomplete preview build');
 

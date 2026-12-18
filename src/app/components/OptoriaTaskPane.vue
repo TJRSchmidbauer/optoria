@@ -83,7 +83,7 @@
         <button class="o-btn is-quiet" type="button" @click="downloadQR">{{ L('Als Bild sichern', 'Save as image') }}</button>
       </div>
       <p v-if="message" class="o-meta" role="status">{{ message }}</p>
-      <p class="o-meta o-task-note">{{ L('Antworten werden nur in diesem Browser gespeichert', 'Answers are stored in this browser only') }}</p>
+      <p class="o-meta o-task-note">{{ durable && !local ? L('Antworten bleiben lokal in diesem Browser.', 'Answers stay locally in this browser.') : L('Antworten bleiben bis zum Neuladen in dieser Sitzung. Sichere sie als Datei.', 'Answers stay in this session until reload. Save them as a file.') }}</p>
     </template>
   </div>
 </template>
@@ -95,7 +95,7 @@ import { tasks } from '../optoria/tasks.js';
 import { checkNumber, diagnoseNumber } from '../optoria/numeric.mjs';
 import { sensorPowers, evaluateGoals, resetUndoBase } from '../optoria/puzzle.js';
 import { lockPuzzle, unlockPuzzle, hookPuzzleLock } from '../optoria/puzzle-lock.js';
-import { ui, t, showPanel, download, centerStageInFreeArea, buildUrl } from '../optoria/state.js';
+import { ui, t, showPanel, download, centerStageInFreeArea, buildUrl, autosaveStore, autosaveState } from '../optoria/state.js';
 import { readRecord, writeRecord, levelNames } from '../optoria/progress.js';
 import { app } from '../services/app.js';
 
@@ -105,8 +105,11 @@ export default {
   emits: ['library'],
   data() { return { rec: readRecord(''), goals: { solved: false, results: [] }, timer: 0, loading: false, error: '', diag: null, qr: false, message: '', solutionNote: '' }; },
   computed: {
+    resetVersion() { return ui.workResetVersion; },
+    durable() { void ui.completedVersion; return autosaveState.consent === 'on' && autosaveStore.workConsent(); },
     autoKey() { return ui.autoload; },
     local() { return !!ui.localTask; },
+    localTaskIdentity() { return ui.localTask; },
     entry() { return ui.localTask ? null : tasks.find(x => x.id === ui.taskId) || null; },
     key() { return this.local ? 'local' : ui.taskId; },
     task() {
@@ -125,7 +128,7 @@ export default {
       return (c.grade ? t('Jgst.', 'Grade') + ' ' + c.grade : t('Zusatz', 'Extra')) + ' · ' + level;
     },
     steps() { return [t('Vermuten', 'Predict'), t('Versuch', 'Experiment'), t('Auswerten', 'Evaluate')]; },
-    step() { return !this.rec.started ? 0 : (this.goalList.length && !this.rec.solved) || !this.rec.answer.trim() ? 1 : (this.numeric && checkNumber(this.rec.numericAnswer, this.numeric) !== 'correct') ? 2 : 3; },
+    step() { return !this.rec.started ? 0 : (this.goalList.length && !this.rec.solved) || !this.rec.answer.trim() ? 1 : (this.numeric && (!this.rec.numericChecked || checkNumber(this.rec.numericAnswer, this.numeric) !== 'correct')) ? 2 : 3; },
     lockNote() { return this.puzzle?.note ? this.puzzle.note[ui.lang] : ''; },
     feedback() {
       const d = this.diag;
@@ -152,7 +155,9 @@ export default {
     },
   },
   watch: {
+    'localTaskIdentity'() { if (this.local) { this.restore(); this.autoload(); } },
     key: { immediate: true, handler() { this.restore(); this.autoload(); this.resume(); } },
+    resetVersion() { this.restore(); },
     autoKey() { this.autoload(); },
     'ui.lang'() { this.syncWelcome(); },
   },

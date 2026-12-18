@@ -38,10 +38,10 @@ export default {
     if (!('serviceWorker' in navigator) || !window.caches) { this.state = 'unsupported'; return; }
     try {
       // Registers only the small core (fonts, start page); the engine package waits for consent.
-      const reg = await navigator.serviceWorker.register(root() + 'sw.js');
-      await navigator.serviceWorker.ready;
+      const reg = await navigator.serviceWorker.getRegistration(root());
+      if (!reg?.active) { this.state = 'off'; return; }
       this.info = await this.ask(reg, 'INFO');
-      this.state = (await caches.match(root() + 'simulator/index.html')) ? 'ready' : 'off';
+      this.state = this.info.complete ? 'ready' : 'off';
     } catch { this.state = 'unsupported'; }
   },
   methods: {
@@ -57,6 +57,7 @@ export default {
     async install() {
       this.state = 'busy';
       try {
+        await navigator.serviceWorker.register(root() + 'sw.js');
         const reg = await navigator.serviceWorker.ready;
         await this.ask(reg, 'INSTALL_ENGINE');
         this.state = 'ready';

@@ -41,6 +41,7 @@ export const ui = reactive({
   canUndo: false,
   canRedo: false,
   completedVersion: 0,
+  workResetVersion: 0,
 });
 
 watch(() => ui.expert, v => {

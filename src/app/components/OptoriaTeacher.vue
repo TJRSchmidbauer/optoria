@@ -25,6 +25,7 @@
         <button class="o-btn is-tinted" type="button" @click="capture">{{ scene ? L('Erneut übernehmen', 'Capture again') : L('Aufbau übernehmen', 'Capture setup') }}</button>
       </div>
       <p v-if="status" class="o-meta" role="status">{{ status }}</p>
+      <p v-if="validationError" class="o-meta" role="alert">{{ validationError }}</p>
 
       <div class="o-teacher-actions">
         <button class="o-btn is-filled" type="button" :disabled="!ready" :aria-describedby="missing.length ? 'o-t-missing' : null" @click="save(false)"><OptoriaIcon name="download" />{{ L('Schüleraufgabe', 'Student task') }}</button>
@@ -42,6 +43,8 @@ import OptoriaSheet from './OptoriaSheet.vue';
 import OptoriaIcon from './OptoriaIcon.vue';
 import { app } from '../services/app.js';
 import { t, download } from '../optoria/state.js';
+import { serializeStudentTask, describeImportError } from '../optoria/task-import.mjs';
+import { ui } from '../optoria/state.js';
 import { printWorksheet } from '../optoria/worksheet.mjs';
 
 export default {
@@ -51,7 +54,11 @@ export default {
   emits: ['close'],
   data() { return { title: '', prediction: '', activity: '', hint: '', solution: '', scene: null, status: '' }; },
   computed: {
-    ready() { return this.missing.length === 0; },
+    ready() { return this.missing.length === 0 && !this.validationError; },
+    validationError() {
+      if (this.missing.length) return '';
+      try { serializeStudentTask(this); return ''; } catch (e) { return describeImportError(e, ui.lang); }
+    },
     missing() {
       const m = [];
       if (!this.title.trim()) m.push(t('Titel', 'title'));
@@ -67,6 +74,9 @@ export default {
       catch { this.status = t('Der Aufbau ist gerade nicht verfügbar', 'The setup is not available right now'); }
     },
     save(key) {
+      let student;
+      try { student = serializeStudentTask(this); } catch (e) { this.status = describeImportError(e, ui.lang); return; }
+      if (!key) { download('optoria-aufgabe.json', new Blob([student], {type:'application/json'})); return; }
       const data = { format: key ? 'optoria-teacher-key' : 'optoria-task', version: 1, title: this.title, prediction: this.prediction, activity: this.activity, hint: this.hint, scene: this.scene };
       if (key) data.solution = this.solution;
       download(key ? 'optoria-loesung.json' : 'optoria-aufgabe.json', new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));

@@ -126,3 +126,5 @@ A01 alle acht Referenzen; A02 unabhängige Physikrechnungen (35° Reflexion, 28,
 ## Priorisierung
 
 P0 Studio-Konstruktionen, Einheiten, Ebenen, Tabs, Grafikexport, Vorlagen, Beamer, Aufgabenexport, konsistente Touchbedienung, Datenschutz und korrekte Modelle. P1 Engine-Austausch, Messdienst, eigene Vorlagen, Offline, Handbuch, Lernwelt-Überarbeitung. P2 fortgeschrittene Wellenmodelle, TikZ, realistische Geräteansicht. Die vollständige Übersetzung und fachliche Prüfung bleiben Freigabekriterien. Keine neue Konzeptbefragung nötig.
+
+Aktuelle, priorisierte [Unterrichtsabnahme](UNTERRICHTSABNAHME.md) mit reproduzierbaren technischen Prüfungen und offenen Realgerätetests.
